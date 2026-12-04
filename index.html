@@ -15,59 +15,328 @@
 @font-face{font-family:"Vela Sans";src:url("fonts/VelaSans-SemiBold.woff2") format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"Vela Sans";src:url("fonts/VelaSans-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
 
-/* ПИМС — дизайн-система (компьютерная версия). Один источник: build.py вставляет этот блок в главную и в UI-кит. */
+/* ПИМС — дизайн-система. Один источник: build.py вставляет этот блок в главную и в UI-кит.
+   Токены --pims-… — по ds/tokens-pravila.md: примитивы → смысловые → компонентные; десктоп в :root,
+   ноутбук 1001–1439, планшет 761–1000, телефон до 760 — по одному @media. Ниже них — старые имена (уходят по мере перевода блоков). */
+
+/* ========== ТОКЕНЫ ========== */
+:root{
+  /* ---------- 1. Примитивы (только внутри ds.css) ---------- */
+  /* палитра */
+  --pims-color-red-500:#FF0500;
+  --pims-color-red-600:#E00400;
+  --pims-color-pink-100:#FFEAED;
+  --pims-color-pink-200:#FFD9E0;
+  --pims-color-lime-300:#DCFF73;
+  --pims-color-ink-900:#1C1919;
+  --pims-color-ink-800:#2A2626;
+  --pims-color-ink-700:#3A3535;
+  --pims-color-ink-600:#5F5959;
+  --pims-color-ink-500:#8E8888;
+  --pims-color-ink-400:#A29B9B;
+  --pims-color-ink-200:#ECE8E8;
+  --pims-color-ink-100:#F1EEEE;
+  --pims-color-ink-50:#F6F6F6;
+  --pims-color-white:#FFFFFF;
+  --pims-color-ink-a10:rgba(28,25,25,.10);
+  --pims-color-ink-a18:rgba(28,25,25,.18);
+  --pims-color-ink-a22:rgba(28,25,25,.22);
+  --pims-gradient-brand:linear-gradient(100deg,#FF0500 0%,#FF3A6B 55%,#E888D1 100%);
+  --pims-gradient-button:linear-gradient(100deg,#FF0500 0%,#FF0500 20%,#FF2D6A 45%,#FF5C9A 60%,#FF2D6A 75%,#FF0500 100%);
+  --pims-gradient-text:linear-gradient(95deg,#FF0500 0%,#FF1F55 55%,#FF4D8A 100%);
+  --pims-gradient-rose-plate:radial-gradient(70% 90% at 25% 15%,#FF0500 0%,rgba(255,5,0,.85) 35%,rgba(255,5,0,0) 75%),radial-gradient(55% 70% at 100% 20%,#E888D1 0%,rgba(232,136,209,0) 72%),radial-gradient(60% 70% at 85% 100%,#F1A3B9 0%,rgba(241,163,185,0) 72%),radial-gradient(50% 60% at 0% 100%,#FF3A6B 0%,rgba(255,58,107,0) 72%),#F23A6A;
+  --pims-gradient-rose-light:radial-gradient(48% 60% at 62% 30%,rgba(255,58,107,.30) 0%,rgba(255,58,107,0) 75%),radial-gradient(45% 60% at 0% 0%,#FFD3DE 0%,rgba(255,211,222,0) 72%),radial-gradient(40% 65% at 100% 38%,#EBC2F7 0%,rgba(235,194,247,0) 72%),radial-gradient(55% 55% at 100% 100%,#F7C0D6 0%,rgba(247,192,214,0) 72%),radial-gradient(55% 60% at 0% 100%,#F9CFE0 0%,rgba(249,207,224,0) 72%),#FFF1F5;
+  --pims-gradient-haze:radial-gradient(60% 80% at 0% 0%,#FDE1E4 0%,rgba(253,225,228,0) 70%),radial-gradient(55% 75% at 100% 8%,#F3D6FB 0%,rgba(243,214,251,0) 70%),radial-gradient(60% 70% at 88% 100%,#F7C7D9 0%,rgba(247,199,217,0) 70%),radial-gradient(55% 65% at 10% 100%,#FBDDE8 0%,rgba(251,221,232,0) 70%),#FFF5F7;
+  --pims-gradient-coral:radial-gradient(62% 78% at 90% 4%,#FF0500 0%,rgba(255,5,0,.78) 34%,rgba(255,5,0,0) 78%),radial-gradient(58% 70% at 4% 104%,#FF8A80 0%,rgba(255,138,128,0) 74%),#FF5A4C;
+  /* шрифты */
+  --pims-font-head:"Vela Sans","Onest",system-ui,sans-serif;
+  --pims-font-text:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --pims-font-weight-regular:400;
+  --pims-font-weight-medium:500;
+  --pims-font-weight-semibold:600;
+  /* шкала размеров текста */
+  --pims-font-size-4xs:11px;
+  --pims-font-size-3xs:12px;
+  --pims-font-size-2xs:13px;
+  --pims-font-size-xs:14px;
+  --pims-font-size-sm:15px;
+  --pims-font-size-md:16px;
+  --pims-font-size-lg:18px;
+  --pims-font-size-xl:24px;
+  --pims-font-size-2xl:32px;
+  --pims-font-size-3xl:34px;
+  --pims-font-size-4xl:40px;
+  --pims-font-size-5xl:42px;
+  /* шкала отступов */
+  --pims-space-2xs:4px;
+  --pims-space-xs:8px;
+  --pims-space-sm:12px;
+  --pims-space-md:16px;
+  --pims-space-lg:20px;
+  --pims-space-xl:24px;
+  --pims-space-2xl:32px;
+  --pims-space-3xl:36px;
+  --pims-space-4xl:40px;
+  --pims-space-5xl:48px;
+  --pims-space-6xl:96px;
+  --pims-space-7xl:112px;
+  --pims-space-8xl:160px;
+  --pims-space-9xl:192px;
+  /* скругления */
+  --pims-radius-sm:12px;
+  --pims-radius-md:16px;
+  --pims-radius-lg:20px;
+  --pims-radius-xl:24px;
+  --pims-radius-2xl:32px;
+  --pims-radius-full:999px;
+  /* тени */
+  --pims-shadow-sm:0 1px 4px rgba(28,25,25,.08);
+  --pims-shadow-md:0 16px 40px -20px rgba(28,25,25,.28);
+  --pims-shadow-lg:0 30px 80px -24px rgba(28,25,25,.32);
+  /* движение */
+  --pims-motion-fast:.2s;
+  --pims-motion-ease-out:cubic-bezier(.2,.7,.2,1);
+
+  /* ---------- 2. Смысловые ---------- */
+  /* раскладка и отступы */
+  --pims-layout-gutter:var(--pims-space-5xl);       /* от края экрана до текста вне карточек; все секции */
+  --pims-layout-edge:var(--pims-space-5xl);         /* от края экрана до карточки; ленты, плитки, видео */
+  --pims-layout-max:1624px;                         /* ширина контента; дальше поля растут */
+  --pims-space-section:var(--pims-space-9xl);       /* от содержимого секции до заголовка следующей; все секции */
+  --pims-space-section-head:var(--pims-space-5xl);  /* от заголовка секции (с подводкой) до содержимого */
+  --pims-space-card-gap:var(--pims-space-xl);       /* между карточками в лентах и сетках */
+  --pims-space-card-pad:var(--pims-space-xl);       /* поле внутри карточки */
+  --pims-space-panel-pad:var(--pims-space-5xl);     /* поле внутри большой плашки (контакты, «Учитесь…», «С чего начать») */
+  /* текст: H1 главной (H1 внутренних страниц — в шаге 5, решение 4 дек.) */
+  --pims-text-h1-size:clamp(68px,calc(6.72px + 4.233vw),88px);
+  --pims-text-h1-leading:1.04;
+  --pims-text-h1-tracking:-.04em;
+  /* текст: H2 — заголовок секции */
+  --pims-text-h2-size:clamp(48px,3.3vw,56px);
+  --pims-text-h2-leading:1;
+  --pims-text-h2-tracking:-.045em;
+  /* текст: H3 — заголовок карточки */
+  --pims-text-h3-size:var(--pims-font-size-xl);
+  --pims-text-h3-leading:1.12;
+  --pims-text-h3-tracking:-.02em;
+  /* текст: H3 крупный — заголовок карточки-акцента («Возьмите в собственность», «Форматы») */
+  --pims-text-h3-lg-size:var(--pims-font-size-2xl);
+  --pims-text-h3-lg-leading:1.1;
+  --pims-text-h3-lg-tracking:-.03em;
+  /* текст: подводка к заголовку секции */
+  --pims-text-lead-size:var(--pims-font-size-lg);
+  --pims-text-lead-leading:1.55;
+  /* текст: основной */
+  --pims-text-body-size:var(--pims-font-size-md);
+  --pims-text-body-leading:1.55;
+  /* текст: описание в карточке, текст отзыва */
+  --pims-text-card-size:var(--pims-font-size-xs);
+  --pims-text-card-leading:1.45;
+  /* текст: подпись под цифрами, мелкое пояснение */
+  --pims-text-caption-size:var(--pims-font-size-2xs);
+  --pims-text-caption-leading:1.4;
+  /* текст: надзаголовок капсом (обложки) */
+  --pims-text-eyebrow-size:var(--pims-font-size-3xs);
+  --pims-text-eyebrow-leading:1.3;
+  --pims-text-eyebrow-tracking:.1em;
+  --pims-text-head-weight:var(--pims-font-weight-semibold); /* жирность всех заголовков */
+  /* цвета по ролям */
+  --pims-color-text:var(--pims-color-ink-900);                 /* основной текст */
+  --pims-color-text-secondary:var(--pims-color-ink-600);       /* подводки, описания */
+  --pims-color-text-muted:var(--pims-color-ink-500);           /* подписи, второстепенное */
+  --pims-color-text-inverse:var(--pims-color-white);           /* текст на тёмном и красном */
+  --pims-color-accent:var(--pims-color-red-500);               /* красная кнопка, активная точка, акцент */
+  --pims-color-accent-hover:var(--pims-color-red-600);         /* красное при наведении */
+  --pims-color-accent-soft:var(--pims-color-pink-100);         /* розовая заливка: метки, наведение белой кнопки */
+  --pims-color-accent-soft-hover:var(--pims-color-pink-200);   /* розовая заливка при наведении */
+  --pims-color-highlight:var(--pims-color-lime-300);           /* лаймовая метка-акцент */
+  --pims-color-bg-page:var(--pims-color-ink-50);               /* фон страницы */
+  --pims-color-surface:var(--pims-color-white);                /* карточки, плашки */
+  --pims-color-surface-soft:var(--pims-color-ink-100);         /* серые плашки внутри карточек */
+  --pims-color-surface-dark:var(--pims-color-ink-900);         /* тёмная кнопка, тёмные плашки */
+  --pims-color-surface-dark-2:var(--pims-color-ink-800);       /* тёмная плашка второго уровня */
+  --pims-color-surface-dark-3:var(--pims-color-ink-700);       /* тёмная кнопка при наведении */
+  --pims-color-placeholder:var(--pims-color-ink-200);          /* заглушка вместо фото */
+  --pims-color-placeholder-text:var(--pims-color-ink-400);     /* подпись на заглушке */
+  --pims-color-line:var(--pims-color-ink-a10);                 /* разделители, рамки карточек */
+  --pims-color-line-strong:var(--pims-color-ink-a18);          /* рамка контурной кнопки и метки */
+  /* скругления по ролям */
+  --pims-radius-card:var(--pims-radius-xl);    /* карточки: мастер-класс, аппарат, отзыв, обложка, покупка */
+  --pims-radius-panel:var(--pims-radius-2xl);  /* большие плашки: контакты, «Учитесь…», «С чего начать» */
+  --pims-radius-inner:var(--pims-radius-md);   /* фото и вложенные плашки внутри карточки */
+  --pims-radius-small:var(--pims-radius-sm);   /* мелкие плашки: дата, иконка */
+  --pims-radius-pill:var(--pims-radius-full);  /* кнопки, метки, кружки */
+
+  /* ---------- 3. Компонентные ---------- */
+  /* кнопка */
+  --pims-btn-height-lg:56px;                         /* большая кнопка */
+  --pims-btn-height-md:48px;                         /* кнопка в карточках */
+  --pims-btn-text-lg:var(--pims-font-size-md);       /* текст большой кнопки */
+  --pims-btn-text-md:var(--pims-font-size-sm);       /* текст кнопки в карточке */
+  --pims-btn-pad-lg:28px;                            /* поле по бокам большой кнопки */
+  --pims-btn-pad-md:22px;                            /* поле по бокам кнопки в карточке */
+  --pims-btn-icon:18px;                              /* значок в кнопке и в круглой кнопке */
+  --pims-btn-gap:var(--pims-space-xs);               /* между значком и текстом */
+  --pims-btn-round-size:44px;                        /* круглая кнопка-иконка: мессенджеры, стрелки лент */
+  /* метка: маленькая (бейдж −50%, «Тест-драйв»), средняя (на карточках), большая (фильтр, обложки) */
+  --pims-chip-height-sm:23px;
+  --pims-chip-text-sm:var(--pims-font-size-4xs);
+  --pims-chip-pad-sm:9px;
+  --pims-chip-weight-sm:var(--pims-font-weight-semibold);
+  --pims-chip-height-md:32px;
+  --pims-chip-text-md:var(--pims-font-size-2xs);
+  --pims-chip-pad-md:14px;
+  --pims-chip-weight-md:var(--pims-font-weight-medium);
+  --pims-chip-height-lg:36px;
+  --pims-chip-text-lg:var(--pims-font-size-md);
+  --pims-chip-pad-lg:var(--pims-space-sm);
+  --pims-chip-weight-lg:var(--pims-font-weight-regular);
+  /* шеврон после текста — в долях размера текста */
+  --pims-chevron-size:.5em;                          /* после заголовка: карточки обложки, «С чего начать», крупные слова, концевые карточки лент */
+  --pims-chevron-gap:.34em;                          /* зазор после заголовка */
+  --pims-chevron-size-sm:.7em;                       /* внутри кнопки и ссылки (текст 15–20 px) */
+  --pims-chevron-gap-sm:.6em;                        /* зазор в ссылке; в кнопке зазор задаёт кнопка */
+  --pims-chevron-shift-hover:var(--pims-space-2xs);  /* дополнительный сдвиг при наведении */
+  /* лента со стрелками: мастер-классы, аренда, каталог, отзывы, спикеры, покупка */
+  --pims-ribbon-arrow-size:var(--pims-btn-round-size); /* стрелка ленты */
+  --pims-ribbon-nav-gap:var(--pims-space-xl);        /* от видимого края карточек до стрелок */
+  --pims-ribbon-arrow-gap:var(--pims-space-xs);      /* между двумя стрелками */
+  --pims-ribbon-dot-size:6px;                        /* точка */
+  --pims-ribbon-dot-gap:6px;                         /* между точками */
+  --pims-ribbon-dot-active-width:20px;               /* активная точка-черта */
+  --pims-ribbon-dot-color:var(--pims-color-ink-a22); /* точка */
+  --pims-ribbon-dot-active-color:var(--pims-color-accent); /* активная точка */
+  /* мессенджеры */
+  --pims-msg-size:var(--pims-btn-round-size);        /* круг WhatsApp / MAX: шапка, обложки, подвал, окошко Марины */
+  --pims-msg-size-row:var(--pims-btn-height-lg);     /* круг в одном ряду с большой кнопкой: контакты, мобильное меню */
+  /* шапка */
+  --pims-header-btn-size:var(--pims-btn-round-size); /* кнопки в шапке: звонок, мессенджеры, меню */
+  /* блок «Учитесь / Арендуйте / Зарабатывайте» */
+  --pims-way-word-size:clamp(56px,4.4vw,84px);       /* крупные слова */
+  /* квиз «подбор аппарата» */
+  --pims-quiz-title-size:var(--pims-font-size-5xl);  /* заголовок шага */
+}
+
+/* ноутбук 1001–1439 */
+@media (min-width:1001px) and (max-width:1439px){
+  :root{
+    --pims-space-section:var(--pims-space-8xl);
+    --pims-space-section-head:var(--pims-space-4xl);
+    --pims-space-panel-pad:var(--pims-space-3xl);
+    --pims-text-h1-size:60px;
+    --pims-text-h2-size:clamp(40px,3.3vw,46px);
+    --pims-text-eyebrow-size:var(--pims-font-size-4xs);
+  }
+}
+
+/* планшет 761–1000 */
+@media (min-width:761px) and (max-width:1000px){
+  :root{
+    --pims-layout-gutter:var(--pims-space-2xl);
+    --pims-layout-edge:var(--pims-space-2xl);
+    --pims-space-section:var(--pims-space-7xl);
+    --pims-space-section-head:var(--pims-space-xl);
+    --pims-space-card-gap:var(--pims-space-md);
+    --pims-space-card-pad:var(--pims-space-md);
+    --pims-space-panel-pad:var(--pims-space-xl);
+    --pims-text-h1-size:56px;
+    --pims-text-h2-size:var(--pims-font-size-4xl);
+    --pims-text-h2-leading:1.08;
+    --pims-text-h2-tracking:-.02em;
+    --pims-text-lead-size:var(--pims-font-size-md);
+    --pims-text-lead-leading:1.5;
+    --pims-radius-card:var(--pims-radius-lg);
+    --pims-radius-panel:var(--pims-radius-xl);
+    --pims-chevron-gap:.22em;
+    --pims-ribbon-nav-gap:var(--pims-space-lg);
+    --pims-header-btn-size:46px;
+    --pims-way-word-size:var(--pims-font-size-3xl);
+  }
+}
+
+/* телефон до 760; узкие (375 и уже, 320) — clamp() по ds/adaptiv.md */
+@media (max-width:760px){
+  :root{
+    --pims-layout-gutter:var(--pims-space-md);
+    --pims-layout-edge:var(--pims-space-xs);
+    --pims-space-section:var(--pims-space-6xl);
+    --pims-space-section-head:var(--pims-space-xl);
+    --pims-space-card-gap:var(--pims-space-xs);
+    --pims-space-card-pad:var(--pims-space-md);
+    --pims-space-panel-pad:var(--pims-space-md);
+    --pims-text-h1-size:clamp(29px,calc(13.82vw - 14.82px),37px);                       /* 37; 360 → 35; 320 → 29 */
+    --pims-text-h2-size:clamp(26px,max(calc(7.27vw + 2.73px),calc(26.67vw - 70px)),34px); /* 34; 375 → 30; 320 → 26 */
+    --pims-text-h2-leading:1.08;
+    --pims-text-h2-tracking:-.02em;
+    --pims-text-h3-size:clamp(21px,max(calc(1.82vw + 15.18px),calc(13.33vw - 28px)),24px); /* 24; 375 → 22; 320 → 21 */
+    --pims-text-body-size:clamp(15px,calc(6.67vw - 10px),16px);                          /* 16; 375 → 15 */
+    --pims-text-lead-size:var(--pims-text-body-size);
+    --pims-text-lead-leading:1.5;
+    --pims-text-card-size:clamp(13px,calc(6.67vw - 12px),14px);                          /* 14; 375 → 13 */
+    --pims-text-eyebrow-size:clamp(9px,max(calc(2vw + 2.6px),calc(4.67vw - 7px)),10.5px);  /* 10,5; 360 → 9,8; 320 → 9 */
+    --pims-radius-card:var(--pims-radius-lg);
+    --pims-radius-panel:var(--pims-radius-xl);
+    --pims-chevron-gap:.22em;
+    --pims-ribbon-nav-gap:var(--pims-space-lg);
+    --pims-ribbon-arrow-size:clamp(40px,calc(26.67vw - 60px),44px);                     /* 44; 375 → 40 */
+    --pims-header-btn-size:clamp(42px,calc(26.67vw - 58px),46px);                       /* 46; 375 → 42 */
+    --pims-way-word-size:var(--pims-font-size-3xl);
+  }
+}
+
+/* ========== СТАРЫЕ ИМЕНА ========== */
 :root{
   color-scheme:light;
   /* бренд — из презентаций ПИМС в Фигме (ПИМС × Beauty) */
   /* фирменный красный ПИМС (v0.8: вернули); кислоту разбавляем розовым в градиентах */
-  --red:#FF0500;
-  --red-h:#E00400;
-  --red-brand:#FF0500;
-  --pink:#FFEAED;
-  --pink-2:#FFD9E0;
-  --lime:#DCFF73;
+  --red:var(--pims-color-red-500);
+  --red-h:var(--pims-color-red-600);
+  --red-brand:var(--pims-color-red-500);
+  --pink:var(--pims-color-pink-100);
+  --pink-2:var(--pims-color-pink-200);
+  --lime:var(--pims-color-lime-300);
   /* фирменный градиент: красный → малиновый, для акцентов */
   /* палитра Rosé (референс Rosé Sunrise): вишнёво-красный, коралл, роза, орхидея, румянец */
-  --rs-red:#FF0500;
+  --rs-red:var(--pims-color-red-500);
   --rs-coral:#E15476;
   --rs-rose:#F1A3B9;
   --rs-orchid:#E888D1;
   --rs-blush:#F7C7D9;
-  --grad:linear-gradient(100deg,#FF0500 0%,#FF3A6B 55%,#E888D1 100%);
+  --grad:var(--pims-gradient-brand);
   /* градиент кнопок: красный → малиново-розовый */
-  --grad-btn:linear-gradient(100deg,#FF0500 0%,#FF0500 20%,#FF2D6A 45%,#FF5C9A 60%,#FF2D6A 75%,#FF0500 100%);
+  --grad-btn:var(--pims-gradient-button);
   /* градиент для акцентных слов в заголовках */
-  --grad-text:linear-gradient(95deg,#FF0500 0%,#FF1F55 55%,#FF4D8A 100%);
+  --grad-text:var(--pims-gradient-text);
   /* плашка Rosé: фирменный красный в ядре, роза и орхидея по краям */
-  --rose-plate:radial-gradient(70% 90% at 25% 15%,#FF0500 0%,rgba(255,5,0,.85) 35%,rgba(255,5,0,0) 75%),radial-gradient(55% 70% at 100% 20%,#E888D1 0%,rgba(232,136,209,0) 72%),radial-gradient(60% 70% at 85% 100%,#F1A3B9 0%,rgba(241,163,185,0) 72%),radial-gradient(50% 60% at 0% 100%,#FF3A6B 0%,rgba(255,58,107,0) 72%),#F23A6A;
+  --rose-plate:var(--pims-gradient-rose-plate);
   /* светлая подложка Rosé — как фон обложки */
-  --rose-light:radial-gradient(48% 60% at 62% 30%,rgba(255,58,107,.30) 0%,rgba(255,58,107,0) 75%),radial-gradient(45% 60% at 0% 0%,#FFD3DE 0%,rgba(255,211,222,0) 72%),radial-gradient(40% 65% at 100% 38%,#EBC2F7 0%,rgba(235,194,247,0) 72%),radial-gradient(55% 55% at 100% 100%,#F7C0D6 0%,rgba(247,192,214,0) 72%),radial-gradient(55% 60% at 0% 100%,#F9CFE0 0%,rgba(249,207,224,0) 72%),#FFF1F5;
+  --rose-light:var(--pims-gradient-rose-light);
   /* пастельная дымка Rosé — фон карточек, как в Avina */
-  --haze:radial-gradient(60% 80% at 0% 0%,#FDE1E4 0%,rgba(253,225,228,0) 70%),radial-gradient(55% 75% at 100% 8%,#F3D6FB 0%,rgba(243,214,251,0) 70%),radial-gradient(60% 70% at 88% 100%,#F7C7D9 0%,rgba(247,199,217,0) 70%),radial-gradient(55% 65% at 10% 100%,#FBDDE8 0%,rgba(251,221,232,0) 70%),#FFF5F7;
+  --haze:var(--pims-gradient-haze);
   /* нейтральные */
-  --ink:#1C1919;
-  --ink-2:#5F5959;
-  --ink-3:#8E8888;
-  --bg:#F6F6F6;
-  --paper:#FFFFFF;
-  --soft:#F1EEEE;
-  --line:rgba(28,25,25,.10);
-  --line-2:rgba(28,25,25,.18);
-  --dark:#1C1919;
-  --dark-2:#2A2626;
-  --dark-3:#3A3535;
-  --ph:#ECE8E8;
-  --ph-t:#A29B9B;
+  --ink:var(--pims-color-ink-900);
+  --ink-2:var(--pims-color-ink-600);
+  --ink-3:var(--pims-color-ink-500);
+  --bg:var(--pims-color-ink-50);
+  --paper:var(--pims-color-white);
+  --soft:var(--pims-color-ink-100);
+  --line:var(--pims-color-ink-a10);
+  --line-2:var(--pims-color-ink-a18);
+  --dark:var(--pims-color-ink-900);
+  --dark-2:var(--pims-color-ink-800);
+  --dark-3:var(--pims-color-ink-700);
+  --ph:var(--pims-color-ink-200);
+  --ph-t:var(--pims-color-ink-400);
   /* старые имена прототипа → новые токены */
   --red-d:var(--red-h);
 
   /* шрифты: заголовки и текст; меняются одной строкой */
-  --head:"Vela Sans","Onest",system-ui,sans-serif;
-  --text:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --head:var(--pims-font-head);
+  --text:var(--pims-font-text);
 
   /* типографика: размер / межстрочный / трекинг */
   /* жирность заголовков (v0.7: 600, было 500) */
-  --fw-h:600;
+  --fw-h:var(--pims-font-weight-semibold);
   --fs-d:96px; --lh-d:.95; --ls-d:-.05em;
   /* заголовок раздела (v0.10): крупнее H1, мельче дисплея */
   --fs-sec:clamp(46px,3.3vw,62px); --lh-sec:1; --ls-sec:-.045em;
@@ -86,16 +355,16 @@
   /* скругления */
   --r-2xs:4px;
   --r-xs:8px;
-  --r-sm:12px;
-  --r-md:16px;
+  --r-sm:var(--pims-radius-sm);
+  --r-md:var(--pims-radius-md);
   --r-lg:24px;
   --r-xl:32px;
-  --r-pill:999px;
+  --r-pill:var(--pims-radius-full);
 
   /* тени */
-  --sh-sm:0 1px 4px rgba(28,25,25,.08);
-  --sh-md:0 16px 40px -20px rgba(28,25,25,.28);
-  --sh-lg:0 30px 80px -24px rgba(28,25,25,.32);
+  --sh-sm:var(--pims-shadow-sm);
+  --sh-md:var(--pims-shadow-md);
+  --sh-lg:var(--pims-shadow-lg);
 
   /* отступы: шаг 4 */
   --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:20px; --s-6:24px; --s-8:32px; --s-10:40px; --s-12:48px; --s-16:64px; --s-24:96px;
@@ -103,8 +372,8 @@
   --sp:112px;
 
   /* кнопки */
-  --btn-l:56px;
-  --btn-m:48px;
+  --btn-l:var(--pims-btn-height-lg);
+  --btn-m:var(--pims-btn-height-md);
   --btn-s:40px;
 }
 /* вариант шрифта для сравнения: Inter, если ПИМС подтвердит его */
