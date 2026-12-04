@@ -29,7 +29,7 @@ with sync_playwright() as pw:
     for w in [390,1280]:
         mob=w<500
         p=b.new_page(viewport={'width':w,'height':900},is_mobile=mob,has_touch=mob); p.goto(B+'index.html'); p.wait_for_timeout(600)
-        m=p.query_selector('.burger,[aria-label*="еню"]')
-        if m and m.is_visible(): m.click(); p.wait_for_timeout(500); p.screenshot(path=f'{OUT}state-menu-{w}.png')
+        m=next((e for e in p.query_selector_all('.burger,[aria-label*="еню"]') if e.is_visible()),None)
+        if m: m.click(); p.wait_for_timeout(500); p.screenshot(path=f'{OUT}state-menu-{w}.png')
         p.close()
     b.close()
