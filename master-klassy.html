@@ -7106,6 +7106,53 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
   html body .ct-ms .btn-red{padding-inline:12px!important;gap:6px!important}
 }
 
+/* ============================================================
+   НОУТБУК 1001–1439 px (главная). Наложения блоков нет — обычная прокрутка.
+   Одна сетка: края карточек в 48 px от края экрана (как .wrap).
+   Мастер-классы и аренда — ленты со стрелками и точками, как на телефоне.
+   ============================================================ */
+@media (min-width:1001px) and (max-width:1439px){
+  /* ленты: 3 карточки на 1200+, 2,4 карточки уже; лента выходит к краю экрана */
+  html body #mk #mkp,html body #rent #hmRent{display:grid!important;grid-template-columns:none!important;grid-template-rows:none!important;grid-auto-flow:column!important;grid-auto-columns:calc((100% - 32px) / 3)!important;gap:16px!important;overflow-x:auto!important;overflow-y:visible!important;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;margin-inline:-48px!important;padding:6px 48px 24px!important;scroll-padding-inline:48px}
+  html body #mkp::-webkit-scrollbar,html body #hmRent::-webkit-scrollbar{display:none}
+  html body #mk #mkp>*,html body #rent #hmRent>*{scroll-snap-align:start;grid-row:1!important;grid-column:auto!important;width:auto!important;min-width:0!important;max-width:none!important}
+  html body #rentNav{display:none!important}
+  html body #mk .mcar-nav,html body #rent .mcar-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:0}
+  html body #mk .mcar-b,html body #rent .mcar-b{width:44px;height:44px;border-radius:50%;border:0;display:grid;place-items:center;background:var(--ink,#1C1919);color:#fff;cursor:pointer;flex:none;transition:opacity .2s,background .2s}
+  html body #mk .mcar-b:disabled,html body #rent .mcar-b:disabled{background:#fff;color:var(--ink,#1C1919);opacity:.45;cursor:default}
+  html body #mk .mcar-d,html body #rent .mcar-d{display:flex;gap:6px;align-items:center}
+  html body #mk .mcar-d i,html body #rent .mcar-d i{width:6px;height:6px;border-radius:3px;background:rgba(28,25,25,.22);transition:width .25s,background .25s;cursor:pointer}
+  html body #mk .mcar-d i.on,html body #rent .mcar-d i.on{width:20px;background:var(--red,#FF0500)}
+  /* кнопки в карточках мастер-классов и аренды — в одну строку, поровну */
+  html body #mkp .mkh-ac,html body #hmRent .rc-ac{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}
+  html body #mkp .mkh-ac>.btn,html body #hmRent .rc-ac>.btn{width:100%!important;min-width:0!important;justify-content:center!important;padding-inline:12px!important;white-space:nowrap}
+}
+@media (min-width:1001px) and (max-width:1199px){
+  html body #mk #mkp,html body #rent #hmRent{grid-auto-columns:calc((100% - 16px) / 2.4)!important}
+  /* обложка: 4 карточки в 2 колонки */
+  html body #hm .hm-dr{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:none!important}
+  html body #hm .hm-dr>.hd{grid-column:auto!important;grid-row:auto!important}
+  /* «Возьмите в собственность»: текст сверху, ниже BeeLift, Dawei и Иван в ряд */
+  html body #buy .by-td{grid-template-columns:repeat(3,minmax(0,1fr))!important;min-height:0!important}
+  html body #buy .by-td>.by-td-c{grid-column:1 / -1!important;grid-row:auto!important}
+  html body #buy .by-td>*{grid-row:auto!important}
+  /* подвал: логотип и описание строкой сверху, ниже 4 колонки */
+  html body .ftr-g{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  html body .ftr-about{grid-column:1 / -1!important;padding-right:0!important;border-right:0!important;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.12)}
+  /* заголовок секции и подводка — две равные колонки, подводка в 3 строки */
+  html body .sh{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  html body .sh>.h2,html body .sh>h2{grid-column:1!important}
+  html body .sh>.sh-r{grid-column:2!important;max-width:none!important;justify-self:stretch!important}
+  /* «Как можно купить»: заголовок строкой, ниже 3 карточки в ряд */
+  html body #buy .by-cn{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  html body #buy .by-cn>.by-cn-h{grid-column:1 / -1!important;grid-row:auto!important;flex-direction:row!important;align-items:baseline!important;justify-content:space-between!important;gap:24px!important}
+  html body #buy .by-cn-c{grid-column:auto!important;grid-row:auto!important}
+  /* подвал: логотип, описание и соцсети в одну строку */
+  html body .ftr-about{display:flex!important;align-items:center!important;gap:20px 32px!important;flex-wrap:wrap}
+  html body .ftr-about>.ftr-soc{margin-left:auto}
+
+}
+
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></symbol><symbol id="i-truck" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5h11v9h-11zM13.5 9.5h4l3 3v3h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></g></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.5" width="18" height="12.5" rx="2.5"/><path d="M6 6.5 15.5 3.5l1 3M16 12.75h2"/></g></symbol><symbol id="i-try" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.4 12.3 2.5 2.5 4.8-5.1"/></g></symbol><symbol id="i-card" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M2.5 9.5h19M6 14.5h4"/></g></symbol><symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.2v13.6L19 12z"/></symbol>
