@@ -11,3 +11,5 @@ source/design/kontakty.html
 serve.ps1
 запустить.bat
 __pycache__/
+# рабочие файлы агента: замеры, снимки, эталон
+.tmp/
