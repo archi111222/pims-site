@@ -6,58 +6,98 @@
 <meta name="robots" content="noindex,nofollow">
 <title>ПИМС — проверка ширин</title>
 <style>
-/* Служебная страница: все ширины сайта рядом. В сайт не входит, ссылок на неё нет. */
+/* Служебная страница: ширины сайта рядом или по одной. В сайт не входит, ссылок на неё нет. */
 :root{--bg:#f4f2f1;--ink:#1c1919;--mute:#7a7371;--line:#e4dfdd;--red:#ff0500}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
-.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:12px 20px;background:#fff;border-bottom:1px solid var(--line)}
-.bar b{font-size:15px;margin-right:6px}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column;overflow:hidden}
+.bar{flex:none;display:flex;flex-direction:column;gap:10px;padding:12px 20px;background:#fff;border-bottom:1px solid var(--line)}
+.ln{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.ln>b{font-size:15px;margin-right:4px}
+.lb{color:var(--mute);font-size:12.5px;min-width:52px}
 .seg{display:flex;gap:4px;flex-wrap:wrap}
-.seg button{height:34px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;cursor:pointer}
+.seg button{height:34px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;cursor:pointer;white-space:nowrap}
+.seg button:hover{border-color:#c9c2bf}
 .seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
-.bar label{display:flex;align-items:center;gap:6px;color:var(--mute)}
-.bar input[type=number]{width:70px;height:34px;padding:0 8px;border:1px solid var(--line);border-radius:8px;font:inherit}
-.go{height:34px;padding:0 14px;border:0;border-radius:999px;background:var(--red);color:#fff;font:inherit;cursor:pointer}
-.hint{color:var(--mute);font-size:12.5px}
-.row{display:flex;gap:28px;align-items:flex-start;padding:24px 20px 40px;overflow-x:auto}
+.ws button{min-width:58px;padding:0 10px}
+.ws button small{display:block;font-size:10px;line-height:1;opacity:.6;margin-top:-1px}
+.ws button{height:40px;line-height:1.15}
+.sp{flex:1}
+.go{height:34px;padding:0 16px;border:0;border-radius:999px;background:var(--red);color:#fff;font:inherit;cursor:pointer}
+.nv{height:34px;width:34px;border:1px solid var(--line);border-radius:50%;background:#fff;cursor:pointer;font-size:16px}
+.nv:disabled{opacity:.35;cursor:default}
+.row{flex:1;min-height:0;display:flex;gap:24px;align-items:flex-start;padding:16px 20px;overflow:auto}
+.row.one{justify-content:center}
 .cell{flex:none}
-.cap{display:flex;justify-content:space-between;gap:10px;margin-bottom:8px;font-weight:600}
+.cap{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px;font-weight:600}
+.cap span small{font-weight:400;color:var(--mute);margin-left:6px}
 .cap a{color:var(--mute);font-weight:400;text-decoration:none}
 .cap a:hover{color:var(--red)}
 .win{overflow:hidden;border-radius:10px;background:#fff;box-shadow:0 0 0 1px var(--line),0 10px 30px rgba(28,25,25,.08)}
 .win iframe{display:block;border:0;transform-origin:0 0}
+.empty{margin:auto;color:var(--mute)}
 </style>
 </head>
 <body>
 <div class="bar">
-  <b>Проверка ширин</b>
-  <div class="seg" id="pages"></div>
-  <div class="seg" id="sets"></div>
-  <label>Масштаб <input type="number" id="sc" min="20" max="100" step="5" value="50">%</label>
-  <label>Высота <input type="number" id="hh" min="400" max="3000" step="100" value="1200">px</label>
-  <button class="go" id="re" type="button">Обновить</button>
-  <span class="hint">Каждое окно — настоящая ширина экрана, уменьшенная для обзора. Прокручивается внутри.</span>
+  <div class="ln">
+    <b>Проверка ширин</b>
+    <div class="seg" id="pages"></div>
+    <span class="sp"></span>
+    <span class="lb">Масштаб</span>
+    <div class="seg" id="scale"></div>
+    <button class="go" id="re" type="button">Обновить</button>
+  </div>
+  <div class="ln">
+    <span class="lb">Наборы</span>
+    <div class="seg" id="sets"></div>
+    <span class="lb">Ширины</span>
+    <div class="seg ws" id="widths"></div>
+    <button class="nv" id="prev" type="button" aria-label="Предыдущая ширина">‹</button>
+    <button class="nv" id="next" type="button" aria-label="Следующая ширина">›</button>
+  </div>
 </div>
 <div class="row" id="row"></div>
 <script>
 {
   const PAGES=[["index.html","Главная"],["master-klassy.html","Мастер-классы"],["arenda.html","Аренда"],["kontakty.html","Контакты"]];
-  const SETS={"Все":[320,375,390,430,480,768,820,1024,1280,1440],"Телефон":[320,375,390,430,480],"Планшет":[768,820,1000],"Десктоп":[1024,1280,1366,1440,1920]};
-  const st={page:"index.html",set:"Все",sc:50,h:1200,v:Date.now()};
-  try{Object.assign(st,JSON.parse(localStorage.getItem("pims-razmery")||"{}"))}catch(e){}
+  const WIDTHS=[[320,"телефон"],[375,"телефон"],[390,"телефон"],[430,"телефон"],[480,"телефон"],[768,"планшет"],[820,"планшет"],[1024,"планшет ↔"],[1280,"ноутбук"],[1366,"ноутбук"],[1440,"десктоп"],[1920,"десктоп"]];
+  const SETS={"Телефон":[320,375,390,430,480],"Планшет":[768,820,1024],"Ноутбук":[1024,1280,1366],"Десктоп":[1440,1920],"Все":WIDTHS.map(w=>w[0])};
+  const SCALES=[["fit","Вписать"],["100","100%"],["75","75%"],["50","50%"],["33","33%"]];
+  const st={page:"index.html",sel:[1280],scale:"fit",v:Date.now()};
+  try{const s=JSON.parse(localStorage.getItem("pims-razmery2")||"{}");Object.assign(st,s);st.v=Date.now()}catch(e){}
   const $=id=>document.getElementById(id);
-  const save=()=>{try{localStorage.setItem("pims-razmery",JSON.stringify({page:st.page,set:st.set,sc:st.sc,h:st.h}))}catch(e){}};
-  const seg=(el,items,cur,on)=>{el.innerHTML=items.map(([v,t])=>'<button type="button" data-v="'+v+'" aria-pressed="'+(v===cur)+'">'+t+'</button>').join("");el.onclick=e=>{const b=e.target.closest("button");if(b)on(b.dataset.v)}};
-  const draw=()=>{
-    seg($("pages"),PAGES,st.page,v=>{st.page=v;save();draw()});
-    seg($("sets"),Object.keys(SETS).map(k=>[k,k]),st.set,v=>{st.set=v;save();draw()});
-    $("sc").value=st.sc;$("hh").value=st.h;
-    const k=st.sc/100,url="../"+st.page+"?v="+st.v;
-    $("row").innerHTML=SETS[st.set].map(w=>'<div class="cell"><div class="cap"><span>'+w+' px</span><a href="'+url+'" target="_blank" rel="noopener">открыть ↗</a></div><div class="win" style="width:'+Math.round(w*k)+'px;height:'+Math.round(st.h*k)+'px"><iframe src="'+url+'" title="'+w+' px" style="width:'+w+'px;height:'+st.h+'px;transform:scale('+k+')" loading="lazy"></iframe></div></div>').join("");
-  };
-  $("sc").onchange=()=>{st.sc=Math.min(100,Math.max(20,+$("sc").value||50));save();draw()};
-  $("hh").onchange=()=>{st.h=Math.min(3000,Math.max(400,+$("hh").value||1200));save();draw()};
+  const save=()=>{try{localStorage.setItem("pims-razmery2",JSON.stringify({page:st.page,sel:st.sel,scale:st.scale}))}catch(e){}};
+  const seg=(el,items,isOn,on)=>{el.innerHTML=items.map(([v,t])=>'<button type="button" data-v="'+v+'" aria-pressed="'+isOn(v)+'">'+t+'</button>').join("");el.onclick=e=>{const b=e.target.closest("button");if(b)on(b.dataset.v,e)}};
+  const same=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x));
+  function bar(){
+    seg($("pages"),PAGES,v=>v===st.page,v=>{st.page=v;save();draw()});
+    seg($("scale"),SCALES,v=>v===st.scale,v=>{st.scale=v;save();draw()});
+    seg($("sets"),Object.keys(SETS).map(k=>[k,k]),k=>same(SETS[k],st.sel),k=>{st.sel=SETS[k].slice();save();draw()});
+    $("widths").innerHTML=WIDTHS.map(([w,t])=>'<button type="button" data-v="'+w+'" aria-pressed="'+st.sel.includes(w)+'" title="Щелчок — показать только эту ширину. Shift/Ctrl + щелчок — добавить или убрать.">'+w+'<small>'+t+'</small></button>').join("");
+    $("widths").onclick=e=>{const b=e.target.closest("button");if(!b)return;const w=+b.dataset.v;
+      if(e.shiftKey||e.ctrlKey||e.metaKey){st.sel=st.sel.includes(w)?st.sel.filter(x=>x!==w):st.sel.concat(w).sort((a,b)=>a-b)}else{st.sel=[w]}
+      save();draw()};
+    const one=st.sel.length===1,i=one?WIDTHS.findIndex(x=>x[0]===st.sel[0]):-1;
+    $("prev").disabled=!one||i<=0;$("next").disabled=!one||i>=WIDTHS.length-1;
+  }
+  function step(d){if(st.sel.length!==1)return;const i=WIDTHS.findIndex(x=>x[0]===st.sel[0])+d;if(i<0||i>=WIDTHS.length)return;st.sel=[WIDTHS[i][0]];save();draw()}
+  $("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
+  document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1)});
+  function draw(){
+    bar();
+    const row=$("row"),ws=st.sel.slice().sort((a,b)=>a-b);
+    row.classList.toggle("one",ws.length===1);
+    if(!ws.length){row.innerHTML='<p class="empty">Выберите ширину</p>';return}
+    const cs=getComputedStyle(row),padX=parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight),padY=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom);
+    const availW=row.clientWidth-padX-24*(ws.length-1)-2,availH=row.clientHeight-padY-30;
+    let k=st.scale==="fit"?Math.min(1,availW/ws.reduce((s,w)=>s+w,0)):(+st.scale/100);
+    k=Math.max(.1,k);
+    const ifH=Math.round(availH/k),url="../"+st.page+"?v="+st.v;
+    row.innerHTML=ws.map(w=>'<div class="cell"><div class="cap"><span>'+w+' px<small>'+Math.round(k*100)+'%</small></span><a href="'+url+'" target="_blank" rel="noopener">открыть ↗</a></div><div class="win" style="width:'+Math.round(w*k)+'px;height:'+Math.round(ifH*k)+'px"><iframe src="'+url+'" title="'+w+' px" style="width:'+w+'px;height:'+ifH+'px;transform:scale('+k+')"></iframe></div></div>').join("");
+  }
   $("re").onclick=()=>{st.v=Date.now();draw()};
+  let t;addEventListener("resize",()=>{clearTimeout(t);t=setTimeout(draw,150)});
   draw();
 }
 </script>
