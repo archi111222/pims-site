@@ -4137,7 +4137,7 @@ html.team-off .ab-team{display:none}
 </div>
 
 <div class="proto min" id="proto">
-  <button class="proto-h" id="protoH">Главная · дизайн v0.52<i id="protoI">открыть</i></button>
+  <button class="proto-h" id="protoH">Главная · дизайн v0.53<i id="protoI">открыть</i></button>
   <div class="proto-b">
     <div class="proto-r"><span>Фото и видео<small class="proto-sm">временно, из Telegram ПИМС</small></span><div class="seg" data-k="vis"><button data-v="on" class="on">показать</button><button data-v="off">заглушки</button></div></div>
     <div class="proto-r"><span>Фото команды</span><div class="seg" data-k="tm2"><button data-v="on">показать</button><button data-v="off" class="on">скрыть</button></div></div>
@@ -4352,7 +4352,7 @@ html.team-off .ab-team{display:none}
       <div class="ct2-c">
         <div class="ct-hd">
           <h2 class="h2">Остались вопросы? <span class="acc t-hide">Напишите Марине</span></h2>
-          <div class="ct-lead2"><span class="ct-av"><img src="media/av-marina.jpg" alt="Марина, менеджер ПИМС"></span><p class="ct-lead">Расскажет о ближайших мастер-классах,<br> подберёт аппарат в аренду или для покупки.<span class="pm">один менеджер или по аренде — Наталья?</span></p></div>
+          <div class="ct-lead2"><span class="ct-av"><img src="media/av-marina.jpg" alt="Марина, менеджер ПИМС"></span><p class="ct-lead"><span class="ct-lead-d">Расскажет о ближайших мастер-классах,<br> подберёт аппарат в аренду или для покупки.</span><span class="ct-lead-m"><b>Марина</b>менеджер ПИМС</span><span class="pm">один менеджер или по аренде — Наталья?</span></p></div>
         </div>
         <div class="ct-ms">
           <a class="btn btn-red" href="https://t.me/marina_pims" target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg><span><span class="m-hide">Написать в </span>Telegram</span></a>
@@ -4798,7 +4798,7 @@ $("#hmRent").innerHTML=[0,2,3].map(function(k){var d=DEVS[k],fs=["day","hour"].f
     '<div class="rc-b"><h3>'+(im?'InMode':d.n)+'</h3>'+'<p class="rc-t">'+d.t.replace(/(\S+-\S+)/g,'<span class="nw">$1</span>')+'</p>'+
     '<div class="rc-ft"><ul class="rc-pl">'+fs.map(function(x){var p=d.m[x],u=/^в (сутки|час)$/.test(p[1])?"":' <small>('+p[1]+')</small>';return '<li><span>'+(x==="day"&&d.long?"В вашей клинике":FLH[x])+u+'</span><b>'+p[0]+'</b></li>'}).join("")+'</ul></div></div>'+
     '<div class="rc-ac cta-v"><a class="btn btn-red" href="'+tg("Здравствуйте! Хочу арендовать "+d.n+". Подскажите условия.")+'" target="_blank" rel="noopener">Арендовать</a><button class="btn cv-2" data-dev="'+k+'">Подробнее<svg class="ic chv"><use href="#i-chev-r"/></svg></button></div></article>'}).join("")+
-  '<a class="rc-all anim-plate" href="'+RENT+'" target="_blank" rel="noopener"><span class="tl-tx"><span class="mkh-all-k">Аренда</span><b>Все аппараты <span class="nw">и&nbsp;цены<svg class="ic chv"><use href="#i-chev-r"/></svg></span></b><span>Почасово у нас и посуточно в вашей клинике — с тест-драйвом перед покупкой</span></span><span class="tl-pc" aria-hidden="true"><span class="pc-sw"><i class="on">Почасово</i><i>Посуточно</i></span><span class="pc-r" style="--k:0"><b>Morpheus8</b><em>7 500 ₽<small>в час</small></em></span><span class="pc-r" style="--k:1"><b>Lumecca</b><em>7 500 ₽<small>в час</small></em></span><span class="pc-r" style="--k:2"><b>Ultraformer III</b><em>от 18 ₽<small>за линию</small></em></span><span class="pc-r" style="--k:3"><b>Volnewmer</b><em>от 85 ₽<small>за импульс</small></em></span><span class="pc-r" style="--k:4"><b>BeeLift</b><em>14 ₽<small>за линию</small></em></span><span class="pc-tag">Тест-драйв перед покупкой</span></span></a>';
+  '<a class="rc-all anim-plate" href="'+RENT+'" target="_blank" rel="noopener"><span class="tl-tx"><span class="mkh-all-k">Аренда</span><b>Все аппараты <span class="nw">и&nbsp;цены<svg class="ic chv"><use href="#i-chev-r"/></svg></span></b><span>Почасово у нас и посуточно в вашей клинике — с&nbsp;тест‑драйвом перед покупкой</span></span><span class="tl-pc" aria-hidden="true"><span class="pc-sw"><i class="on">Почасово</i><i>Посуточно</i></span><span class="pc-r" style="--k:0"><b>Morpheus8</b><em>7 500 ₽<small>в час</small></em></span><span class="pc-r" style="--k:1"><b>Lumecca</b><em>7 500 ₽<small>в час</small></em></span><span class="pc-r" style="--k:2"><b>Ultraformer III</b><em>от 18 ₽<small>за линию</small></em></span><span class="pc-r" style="--k:3"><b>Volnewmer</b><em>от 85 ₽<small>за импульс</small></em></span><span class="pc-r" style="--k:4"><b>BeeLift</b><em>14 ₽<small>за линию</small></em></span><span class="pc-tag">Тест-драйв перед покупкой</span></span></a>';
 /* фото-слайдер манипул в карточке аппарата */
 $$("#hmRent .rc-ph").forEach(function(box){var tr=$(".rc-sl",box),ds=$$(".rc-dots button",box),hp=$(".rc-hp",box),nm=JSON.parse(box.dataset.hp||"[]"),cur=0;
   function mark(){ds.forEach(function(d,i){d.classList.toggle("on",i===cur)});if(hp)hp.textContent=nm[cur]}
