@@ -14,6 +14,13 @@ for name in ('glavnaya', 'ui-kit', 'mk', 'arenda', 'kontakty'):
     ui = open(os.path.join(D, 'pims-ui.css')).read()
     k = s.rindex('</style>')
     s = s[:k] + '</style>\n<style id="pims-ui">\n' + ui + '\n' + s[k:]
+    mp = os.path.join(D, 'pims-mob.css')
+    if os.path.exists(mp):
+        k = s.rindex('</style>')
+        s = s[:k] + '</style>\n<style id="pims-mob">\n' + open(mp).read() + '\n' + s[k:]
+    mj = os.path.join(D, 'pims-mob.js')
+    if os.path.exists(mj):
+        s = s.rstrip() + '\n<script id="pims-mob-js">\n' + open(mj).read() + '\n</script>\n'
     if INTER not in s:
         s = s.replace('rel="stylesheet">', 'rel="stylesheet">\n' + INTER, 1)
     open(os.path.join(D, name + '.html'), 'w').write(s)

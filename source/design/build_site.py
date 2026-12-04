@@ -27,7 +27,8 @@ for src,out in PAGES.items():
     if ver: s=s.replace('</title>','</title>\n<meta name="pims-version" content="'+ver.group(1).strip()+'">',1)
     s=s+'\n<style>#proto{display:none!important}</style>\n'
     # заглушка для телефонов
-    stub=open(D+'site-stub.html',encoding='utf-8').read(); s=s+stub
+    # мобильная версия: вместо заглушки — нормальный viewport
+    s='<!DOCTYPE html>\n<html lang="ru">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n'+s
     open(O+out,'w',encoding='utf-8').write(s)
     for f in os.listdir(D+'media'):
         st=os.path.splitext(f)[0]
