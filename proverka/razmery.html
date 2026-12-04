@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ПИМС — проверка ширин</title>
+<style>
+/* Служебная страница: все ширины сайта рядом. В сайт не входит, ссылок на неё нет. */
+:root{--bg:#f4f2f1;--ink:#1c1919;--mute:#7a7371;--line:#e4dfdd;--red:#ff0500}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:12px 20px;background:#fff;border-bottom:1px solid var(--line)}
+.bar b{font-size:15px;margin-right:6px}
+.seg{display:flex;gap:4px;flex-wrap:wrap}
+.seg button{height:34px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.bar label{display:flex;align-items:center;gap:6px;color:var(--mute)}
+.bar input[type=number]{width:70px;height:34px;padding:0 8px;border:1px solid var(--line);border-radius:8px;font:inherit}
+.go{height:34px;padding:0 14px;border:0;border-radius:999px;background:var(--red);color:#fff;font:inherit;cursor:pointer}
+.hint{color:var(--mute);font-size:12.5px}
+.row{display:flex;gap:28px;align-items:flex-start;padding:24px 20px 40px;overflow-x:auto}
+.cell{flex:none}
+.cap{display:flex;justify-content:space-between;gap:10px;margin-bottom:8px;font-weight:600}
+.cap a{color:var(--mute);font-weight:400;text-decoration:none}
+.cap a:hover{color:var(--red)}
+.win{overflow:hidden;border-radius:10px;background:#fff;box-shadow:0 0 0 1px var(--line),0 10px 30px rgba(28,25,25,.08)}
+.win iframe{display:block;border:0;transform-origin:0 0}
+</style>
+</head>
+<body>
+<div class="bar">
+  <b>Проверка ширин</b>
+  <div class="seg" id="pages"></div>
+  <div class="seg" id="sets"></div>
+  <label>Масштаб <input type="number" id="sc" min="20" max="100" step="5" value="50">%</label>
+  <label>Высота <input type="number" id="hh" min="400" max="3000" step="100" value="1200">px</label>
+  <button class="go" id="re" type="button">Обновить</button>
+  <span class="hint">Каждое окно — настоящая ширина экрана, уменьшенная для обзора. Прокручивается внутри.</span>
+</div>
+<div class="row" id="row"></div>
+<script>
+{
+  const PAGES=[["index.html","Главная"],["master-klassy.html","Мастер-классы"],["arenda.html","Аренда"],["kontakty.html","Контакты"]];
+  const SETS={"Все":[320,375,390,430,480,768,820,1024,1280,1440],"Телефон":[320,375,390,430,480],"Планшет":[768,820,1000],"Десктоп":[1024,1280,1366,1440,1920]};
+  const st={page:"index.html",set:"Все",sc:50,h:1200,v:Date.now()};
+  try{Object.assign(st,JSON.parse(localStorage.getItem("pims-razmery")||"{}"))}catch(e){}
+  const $=id=>document.getElementById(id);
+  const save=()=>{try{localStorage.setItem("pims-razmery",JSON.stringify({page:st.page,set:st.set,sc:st.sc,h:st.h}))}catch(e){}};
+  const seg=(el,items,cur,on)=>{el.innerHTML=items.map(([v,t])=>'<button type="button" data-v="'+v+'" aria-pressed="'+(v===cur)+'">'+t+'</button>').join("");el.onclick=e=>{const b=e.target.closest("button");if(b)on(b.dataset.v)}};
+  const draw=()=>{
+    seg($("pages"),PAGES,st.page,v=>{st.page=v;save();draw()});
+    seg($("sets"),Object.keys(SETS).map(k=>[k,k]),st.set,v=>{st.set=v;save();draw()});
+    $("sc").value=st.sc;$("hh").value=st.h;
+    const k=st.sc/100,url="../"+st.page+"?v="+st.v;
+    $("row").innerHTML=SETS[st.set].map(w=>'<div class="cell"><div class="cap"><span>'+w+' px</span><a href="'+url+'" target="_blank" rel="noopener">открыть ↗</a></div><div class="win" style="width:'+Math.round(w*k)+'px;height:'+Math.round(st.h*k)+'px"><iframe src="'+url+'" title="'+w+' px" style="width:'+w+'px;height:'+st.h+'px;transform:scale('+k+')" loading="lazy"></iframe></div></div>').join("");
+  };
+  $("sc").onchange=()=>{st.sc=Math.min(100,Math.max(20,+$("sc").value||50));save();draw()};
+  $("hh").onchange=()=>{st.h=Math.min(3000,Math.max(400,+$("hh").value||1200));save();draw()};
+  $("re").onclick=()=>{st.v=Date.now();draw()};
+  draw();
+}
+</script>
+</body>
+</html>

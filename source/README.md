@@ -10,7 +10,7 @@
 - `gen/ar/make_ar.py` → `arenda.src.html` («Аренда»): так же, плюс `ar.css`, `ar.js`; использует и `mk.css`.
 - `gen/ct/make_ct.py` → `kontakty.src.html` («Контакты»): `hero.html`, `form.html`, `blocks.html`, `ct.css`, `ct.js`; CSS = mk + ar + ct.
 - `design/build.py` вставляет ds.css и pims-ui.css → `*.html`.
-- `design/build_site.py` собирает папку сайта: переименовывает страницы, ссылки claude.ai/artifact → относительные, логотип на внутренних страницах → index.html, копирует нужные media и fonts, добавляет заглушку для телефона (`site-stub.html`).
+- `design/build_site.py` собирает папку сайта: переименовывает страницы, ссылки claude.ai/artifact → относительные, логотип на внутренних страницах → index.html, копирует нужные media и fonts, добавляет meta viewport (мобильная версия — `pims-mob.css` и `pims-mob.js`, их подключает `build.py`). `site-stub.html` больше не используется.
 
 ## Порядок сборки
 
@@ -37,3 +37,7 @@ python3 source/design/build_site.py
 ## Документы
 
 `docs/` — правки дизайна (круг 1) и вопросы команде.
+
+## Проверка ширин
+
+`proverka/razmery.html` — служебная страница: все ширины рядом, выбор страницы. В сайт не входит, ссылок на неё нет. Открывать: https://archi111222.github.io/pims-site/proverka/razmery.html
