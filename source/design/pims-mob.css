@@ -73,16 +73,7 @@
 
 @media (max-width:1000px){
   /* окна-шторки: «Покупка» и «Заказать звонок» — в одну колонку */
-  html body .cbm{grid-template-columns:minmax(0,1fr)!important;max-height:calc(100dvh - 24px);overflow-y:auto!important;padding:10px!important}
-  html body .cbm>.cbm-ph,html body .cbm>.cbm-im{grid-column:1!important;grid-row:1!important;position:relative!important;left:auto!important;height:200px!important;min-height:0!important;width:auto!important;border-radius:var(--r-lg)!important;overflow:hidden}
-  html body .cbm>.cbm-ph2{grid-template-columns:1fr 1fr!important;gap:8px!important}
-  html body .cbm>.cbm-ph2 img,html body .cbm>.cbm-im img{position:static!important;width:100%!important;height:200px!important;object-fit:cover;border-radius:var(--r-md)}
-  html body .cbm>.cbm-im img{object-position:50% 25%}
-  html body .cbm>.cbm-b{grid-column:1!important;grid-row:2!important;padding:18px 8px 8px!important;width:auto!important}
-  html body .cbm .cbm-b>*{width:auto!important;max-width:none!important}
-  html body .cbm h3{font-size:28px!important;line-height:1.08!important}
-  html body .cbm .mdl-x{top:18px!important;right:18px!important;left:auto!important}
-  html body .cbm input{font-size:16px!important}
+
   /* нижняя полоса в окнах: две кнопки в ряд */
   html body .mk-bar{padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px))!important;gap:10px!important}
   html body .mk-bar .dw-cta-b{flex-direction:row!important;gap:8px!important}

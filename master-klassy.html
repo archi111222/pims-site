@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta charset="utf-8">
 <title>ПИМС — Мастер-классы</title>
-<meta name="pims-version" content="Мастер-классы · дизайн v0.66">
+<meta name="pims-version" content="Мастер-классы · дизайн v0.67">
 <meta name="description" content="Прототип главной страницы ПИМС">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -550,6 +550,19 @@
   --pims-about-chip-gap:3px;
   --pims-about-chip-tracking:-.03em;
   --pims-about-chip-word:block;                     /* «мастер-классов»; уже десктопа — только «в месяц» */
+  /* окно с фото: «Заказать звонок», «Покупка аппаратов» */
+  --pims-photo-modal-cols:minmax(0,.9fr) minmax(0,1fr);   /* фото слева; на планшете и телефоне — сверху */
+  --pims-photo-modal-pics:0px;                          /* фото не задают высоту окна, а тянутся по тексту; на планшете и телефоне — полоса 200 */
+  --pims-photo-modal-pics-min:100%;
+  --pims-photo-modal-pics-flow:row;                     /* два фото друг под другом; на планшете и телефоне — рядом */
+  --pims-photo-modal-pad:28px var(--pims-space-xl) var(--pims-space-xl) 32px;
+  --pims-photo-modal-gap:var(--pims-space-md);
+  --pims-photo-modal-title-end:44px;                    /* заголовок не заходит под крестик */
+  --pims-photo-modal-item-pad:14px;
+  --pims-photo-modal-pics-gap:var(--pims-space-xs);
+  --pims-photo-modal-item-gap:var(--pims-space-sm);
+  --pims-photo-modal-name-color:var(--pims-color-text);   /* при наведении на строку — красное */
+  --pims-photo-modal-name:20px;                         /* название аппарата в списке */
   /* «С чего начать» */
   --pims-home-start-cols:repeat(2,minmax(0,1fr));     /* две карточки; на телефоне друг под другом */
   --pims-home-start-gap:var(--pims-space-sm);
@@ -1440,6 +1453,12 @@
     --pims-home-start-dev-fit:cover;
     --pims-home-start-dev-pos:50% 0%;
     --pims-home-start-dev-back:none;
+    --pims-photo-modal-cols:minmax(0,1fr);
+    --pims-photo-modal-name:var(--pims-font-size-lg);
+    --pims-photo-modal-pics:200px;
+    --pims-photo-modal-pics-min:0px;
+    --pims-photo-modal-pics-flow:column;
+    --pims-photo-modal-pad:18px var(--pims-space-xs) var(--pims-space-xs);
   }
 }
 
@@ -1770,6 +1789,12 @@
     --pims-home-start-dev-back:none;
     --pims-home-start-cols:minmax(0,1fr);
     --pims-home-start-rent-title:none;                 /* на телефоне «Аренда аппаратов» в строку, как было */
+    --pims-photo-modal-cols:minmax(0,1fr);
+    --pims-photo-modal-name:var(--pims-font-size-lg);
+    --pims-photo-modal-pics:200px;
+    --pims-photo-modal-pics-min:0px;
+    --pims-photo-modal-pics-flow:column;
+    --pims-photo-modal-pad:18px var(--pims-space-xs) var(--pims-space-xs);
   }
 }
 
@@ -2882,9 +2907,6 @@ html:not(.pm-on) .phd>.pm{display:none}
 .mk-act{display:flex;align-items:center;gap:10px;padding:18px 36px 22px 32px;border-top:1px solid var(--line);background:var(--bg)}
 .mk-act .btn{flex:0 0 auto;padding:0 26px}
 .mk-act .btn-red{flex:1 1 auto;padding:0 30px}
-.sm-p{position:relative;width:min(480px,100%);max-height:calc(100dvh - 48px);overflow:auto;background:var(--bg);border-radius:var(--r-xl);padding:32px;display:grid;gap:18px}
-.sm-p h3{font:var(--fw-h) var(--fs-h3)/1.05 var(--head);letter-spacing:var(--ls-h2);padding-right:44px}
-.sm-p .phd{aspect-ratio:16/10;border-radius:var(--r-md)}
 
 /* ---------- proto plate ---------- */
 .proto{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:90;background:rgba(28,25,25,.93);color:#fff;border-radius:var(--r-md);font:500 var(--fs-xs)/1.2 var(--text);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:var(--sh-md);max-width:calc(100vw - 32px)}
@@ -2964,7 +2986,7 @@ html:not(.pm-on) .phd>.pm{display:none}
   .spm-ph{display:block;margin:12px 12px 0;aspect-ratio:4/3}
   .spm-sc{overflow:visible}
   .spm-act{position:sticky;bottom:0}
-  .sm-p{border-radius:var(--r-lg) var(--r-lg) 0 0;max-height:94dvh;width:100%}
+  
   .abn-mp{border-radius:var(--r-lg) var(--r-lg) 0 0;max-height:94dvh}
 }
 @media (max-width:760px){
@@ -3063,7 +3085,6 @@ html:not(.pm-on) .phd>.pm{display:none}
   .mk-th{grid-template-columns:repeat(6,minmax(52px,1fr));overflow-x:auto}
   .mk-res{grid-template-columns:minmax(0,1fr)}
   .mk-sc{padding:24px 18px 0}
-  .sm-p{padding:24px 20px}
 
 }
 @media (max-width:380px){
@@ -3500,13 +3521,7 @@ html.hc-glass .hd-tabs button.on{background:#fff;border-color:#fff;color:var(--i
 }
 
 /* общие: окно звонка, меню, подвал */
-.sm-p.cbm{width:min(820px,100%);padding:12px;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:0;align-items:stretch}
-.sm-p.cbm .cbm-ph{aspect-ratio:auto;min-height:100%;border-radius:var(--r-lg)}
-.cbm-b{padding:28px 24px 24px 32px;display:grid;align-content:start}
-.cbm-t{font-size:var(--fs-body);line-height:1.5;color:var(--ink-2);margin-top:-8px}
 
-.cbm .byb-l{margin:0}
-.cbm .byb-l li{grid-template-columns:minmax(0,1fr);gap:4px}
 .prb{background:var(--paper);border-radius:var(--r-xl);padding:12px clamp(20px,3vw,40px) 12px 12px;display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,3vw,40px);align-items:center}
 .prb-im{aspect-ratio:4/3;border-radius:var(--r-lg);align-self:stretch}
 .prb-l{display:grid;gap:10px}
@@ -3556,10 +3571,7 @@ html.ct-off .ctg{display:none}
 .byb{background:var(--paper);border-radius:var(--r-xl);padding:12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:stretch}
 .byb-c{padding:clamp(20px,2.6vw,40px);display:flex;flex-direction:column;align-items:flex-start;gap:18px}
 .byb-c .lead-t{max-width:30em}
-.byb-l{width:100%;display:grid;border-top:1px solid var(--line);margin-top:4px}
-.byb-l li{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:4px 20px;padding:14px 0;border-bottom:1px solid var(--line);align-items:baseline}
-.byb-l b{font:var(--fw-h) var(--fs-h5)/1.25 var(--head);letter-spacing:var(--ls-h4)}
-.byb-l li>span{font-size:var(--fs-sm);line-height:1.45;color:var(--ink-2)}
+
 .byb-c .btn{margin-top:auto}
 .byb-ph{border-radius:var(--r-lg);min-height:360px}
 
@@ -6436,8 +6448,7 @@ html body #mk .sh>.sh-r.lead-t{justify-self:end;width:min(560px,100%)!important;
 /* «Как можно купить»: красным только 12 мес. */
 
 /* окно «Покупка аппаратов»: две фотографии */
-.cbm-ph2{display:grid;grid-template-rows:1fr 1fr;gap:8px;padding:0!important;background:none!important;overflow:hidden}
-.cbm-ph2 img{width:100%;height:100%;object-fit:cover;border-radius:var(--r-lg);min-height:0}
+
 /* отзывы: аватар, имя, специализация */
 .rvq-a{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
 .rvq-a>i{flex:none;width:44px;height:44px;border-radius:50%;background:var(--bg);display:grid;place-items:center;color:var(--ink-3)}
@@ -6449,11 +6460,6 @@ html body #mk .sh>.sh-r.lead-t{justify-self:end;width:min(560px,100%)!important;
 
 /* нижний баннер: фото с УЗИ уходит под край, чтобы не было видно обреза */
 /* подвал: логотип крупнее, описание в 2 строки */
-
-html body .cbm-ph2{height:470px;align-self:center;grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
-.cbm-lk{cursor:pointer;position:relative;padding-right:28px!important;transition:color .2s}
-.cbm-lk::after{content:"";position:absolute;right:6px;top:50%;width:8px;height:8px;border-top:2px solid var(--red);border-right:2px solid var(--red);transform:translateY(-50%) rotate(45deg)}
-.cbm-lk:hover b{color:var(--red)}
 
 /* отзывы: слайдер со стрелками, листается мышью */
 
@@ -6581,8 +6587,7 @@ html body .mq-ld:hover .mq-ld-v.in .mq-pdf-3{transform:translate(-50%,-50%) rota
 html body .mq-ld:hover .mq-ld-v.in .mq-pdf-2{transform:translate(-50%,-50%) rotate(5deg) translate(24px,3px)!important}
 html body .ar-gd-pdf,html body .mq-pdf-1 i{background:var(--ink)!important;color:#fff!important}
 /* окно «Заказать звонок»: фото Марины */
-.cbm-ph.cbm-im{position:relative;overflow:hidden;background:var(--bg)!important}
-.cbm-ph.cbm-im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+
 /* окно аппарата: фото процедур — на весь кадр; «до/после» и аппараты — целиком на светлом фоне, без размытия */
 html body #devModal .dm-bl{display:none!important}
 html body #devModal .dm-p .dm-im{object-fit:cover!important}
@@ -6683,12 +6688,13 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 
 /* ---------- Атом: ссылка pims-link ----------
    Где: «Всё расписание», ссылки блока «Учитесь…», ссылки подвала, ссылки в тексте согласия.
-   Шрифт и цвет берёт у места: <h3 class="pims-text-h3"><a class="pims-link">…</a></h3>. Не смешивать с pims-text-… на одном элементе — font:inherit их перекроет. _strong — жирная. Шеврон внутри — pims-chevron_size_sm.
+   Шрифт и цвет берёт у места: <h3 class="pims-text-h3"><a class="pims-link">…</a></h3>. Не смешивать с pims-text-… на одном элементе — font:inherit их перекроет. _strong — жирная; _underline — подчёркнутая внутри текста (согласие в формах). Шеврон внутри — pims-chevron_size_sm.
    Состояния: наведение (цвет и сдвиг шеврона), нажатие, фокус. На тёмном (.pims-inverse) наведение белое. */
 .pims-link{margin:0;padding:0;border:0;border-radius:var(--pims-radius-small);background:none;color:inherit;font:inherit;text-decoration:none;cursor:pointer;transition:color var(--pims-duration-fast)}
 .pims-link:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
 .pims-link:active{color:var(--pims-link-color-active)}
 .pims-link_strong{font-weight:var(--pims-text-weight-semibold)}
+.pims-link_underline{color:var(--pims-color-text);text-decoration:underline;text-decoration-color:var(--pims-color-line-strong);text-underline-offset:var(--pims-link-underline-offset)}
 @media (hover:hover){
   .pims-link:hover{color:var(--pims-link-color-hover);--pims-chevron-shift:var(--pims-chevron-shift-hover)}
 }
@@ -7248,6 +7254,29 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 
 /* ========== БЛОКИ: раскладка секций из компонентов ========== */
 
+/* ---------- Блок: окно с фото pims-photo-modal ----------
+   Где: окна «Заказать звонок» (#cbModal) и «Покупка аппаратов» (#buyModal) на всех страницах. Каркас — pims-modal; внутри __body: фото __pics (__img, одно или два)
+   и __content: заголовок __title (pims-text-h3-lg), текст __text, форма __form (pims-field) и «Спасибо» __done (__done-btn), список аппаратов __list (__item — кнопка с шевроном: __name, __note).
+   Фото слева; на планшете и телефоне — полосой сверху, два фото рядом. */
+.pims-photo-modal__body{display:grid;grid-template-columns:var(--pims-photo-modal-cols)}
+.pims-photo-modal__pics{display:grid;grid-auto-flow:var(--pims-photo-modal-pics-flow);grid-auto-rows:minmax(0,1fr);grid-auto-columns:minmax(0,1fr);gap:var(--pims-photo-modal-pics-gap);height:var(--pims-photo-modal-pics);min-height:var(--pims-photo-modal-pics-min)}
+.pims-photo-modal__img{display:block;width:100%;height:100%;min-height:0;object-fit:cover;border-radius:var(--pims-radius-card)}
+.pims-photo-modal__img_face{object-position:50% 20%}
+.pims-photo-modal__content{display:grid;align-content:start;gap:var(--pims-photo-modal-gap);padding:var(--pims-photo-modal-pad)}
+.pims-photo-modal__title{margin:0;padding-inline-end:var(--pims-photo-modal-title-end)}
+.pims-photo-modal__text{margin:0;color:var(--pims-color-text-secondary)}
+.pims-photo-modal__form,.pims-photo-modal__done{display:grid;gap:var(--pims-photo-modal-gap)}
+.pims-photo-modal__form[hidden],.pims-photo-modal__done[hidden]{display:none}
+.pims-photo-modal__done-btn{justify-self:start}
+.pims-photo-modal__list{display:grid;margin:0;padding:0;list-style:none;border-top:1px solid var(--pims-color-line)}
+.pims-photo-modal__item{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:var(--pims-photo-modal-item-gap);width:100%;margin:0;padding:var(--pims-photo-modal-item-pad) 0;border:0;border-bottom:1px solid var(--pims-color-line);background:none;color:var(--pims-color-text);font:inherit;text-align:start;cursor:pointer;--pims-chevron-color:var(--pims-color-accent)}
+.pims-photo-modal__item:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
+.pims-photo-modal__name{display:block;font-family:var(--pims-text-family-head);font-weight:var(--pims-text-head-weight);font-size:var(--pims-photo-modal-name);line-height:var(--pims-link-card-title-leading);color:var(--pims-photo-modal-name-color);transition:color var(--pims-duration-fast)}
+.pims-photo-modal__note{display:block;color:var(--pims-color-text-secondary)}
+@media (hover:hover){
+  .pims-photo-modal__item:hover{--pims-chevron-shift:var(--pims-chevron-shift-hover);--pims-photo-modal-name-color:var(--pims-color-accent)}
+}
+
 /* ---------- Блок: «С чего начать» pims-home-start ----------
    Где: главная, «Мастер-классы» (#start; на «Аренде» и «Контактах» скрыт). Надзаголовок __kicker (pims-text-eyebrow), сетка __grid из двух карточек __card
    (pims-link-card _size_lg): красная __card_mk (_accent) и светлая __card_rent. Внутри: картинка __pic (фото __photo или аппараты __device, _back — второй),
@@ -7701,16 +7730,7 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 
 @media (max-width:1000px){
   /* окна-шторки: «Покупка» и «Заказать звонок» — в одну колонку */
-  html body .cbm{grid-template-columns:minmax(0,1fr)!important;max-height:calc(100dvh - 24px);overflow-y:auto!important;padding:10px!important}
-  html body .cbm>.cbm-ph,html body .cbm>.cbm-im{grid-column:1!important;grid-row:1!important;position:relative!important;left:auto!important;height:200px!important;min-height:0!important;width:auto!important;border-radius:var(--r-lg)!important;overflow:hidden}
-  html body .cbm>.cbm-ph2{grid-template-columns:1fr 1fr!important;gap:8px!important}
-  html body .cbm>.cbm-ph2 img,html body .cbm>.cbm-im img{position:static!important;width:100%!important;height:200px!important;object-fit:cover;border-radius:var(--r-md)}
-  html body .cbm>.cbm-im img{object-position:50% 25%}
-  html body .cbm>.cbm-b{grid-column:1!important;grid-row:2!important;padding:18px 8px 8px!important;width:auto!important}
-  html body .cbm .cbm-b>*{width:auto!important;max-width:none!important}
-  html body .cbm h3{font-size:28px!important;line-height:1.08!important}
-  html body .cbm .mdl-x{top:18px!important;right:18px!important;left:auto!important}
-  html body .cbm input{font-size:16px!important}
+
   /* нижняя полоса в окнах: две кнопки в ряд */
   html body .mk-bar{padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px))!important;gap:10px!important}
   html body .mk-bar .dw-cta-b{flex-direction:row!important;gap:8px!important}
@@ -8261,7 +8281,7 @@ html body .mcar-nav>.mcar-d{order:-1;margin-right:auto}
 </div>
 
 <div class="proto min" id="proto">
-  <button class="proto-h" id="protoH">Мастер-классы · дизайн v0.66<i id="protoI">открыть</i></button>
+  <button class="proto-h" id="protoH">Мастер-классы · дизайн v0.67<i id="protoI">открыть</i></button>
   <div class="proto-b">
     <div class="proto-r"><span>Фото и видео<small class="proto-sm">временно, из Telegram ПИМС</small></span><div class="seg" data-k="vis"><button data-v="on" class="on">показать</button><button data-v="off">заглушки</button></div></div>
     <div class="proto-r"><span>Доп. блоки с Главной</span><div class="seg" data-k="mkhm"><button data-v="off" class="on">скрыть</button><button data-v="on">показать</button></div></div>
@@ -8935,38 +8955,39 @@ html body .mcar-nav>.mcar-d{order:-1;margin-right:auto}
   </div>
 </div>
 
-<div class="mdl" id="buyModal" hidden role="dialog" aria-modal="true" aria-labelledby="buyTitle">
-  <div class="sm-p cbm">
-    <button class="mdl-x" data-x aria-label="Закрыть">×</button>
-    <div class="cbm-ph cbm-ph2"><img src="media/dm-bee-1.jpg" alt="Аппарат BeeLift"><img src="media/fg-uzi-face.jpg" alt="Карманное УЗИ Dawei в работе"></div>
-    <div class="cbm-b" style="gap:16px">
-      <h3 id="buyTitle">Возьмите аппарат в собственность</h3>
-      <p class="cbm-t">Когда пациентов стало много, выгоднее работать на своём. Поможем подобрать аппарат под ваши процедуры.<span class="pm">что сейчас в продаже — сверить</span></p>
-      <ul class="byb-l">
-        <li class="cbm-lk" data-dev="4" tabindex="0" role="button"><b>BeeLift</b><span>SMAS-лифтинг · 2,3&nbsp;млн&nbsp;₽ или 210&nbsp;000&nbsp;₽ в&nbsp;месяц<span class="pm">по презентации BeeLift в Фигме — сверить</span></span></li>
-        <li class="cbm-lk" data-dawei tabindex="0" role="button"><b>Карманные УЗИ Dawei</b><span>5 моделей беспроводных датчиков · 350 000–500 000 ₽</span></li>
-      </ul>
-      <a class="btn btn-ink" href="https://t.me/marina_pims?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C%20%D1%81%D0%B2%D0%BE%D0%B9%20%D0%B0%D0%BF%D0%BF%D0%B0%D1%80%D0%B0%D1%82%20%E2%80%94%20%D0%BF%D0%BE%D0%BC%D0%BE%D0%B3%D0%B8%D1%82%D0%B5%20%D0%BF%D0%BE%D0%B4%D0%BE%D0%B1%D1%80%D0%B0%D1%82%D1%8C." target="_blank" rel="noopener">Подобрать аппарат</a>
+<div class="pims-modal pims-photo-modal" id="buyModal" data-pims-modal hidden>
+  <div class="pims-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="buyTitle">
+    <button class="pims-modal__close pims-btn pims-btn_shape_round pims-btn_color_dark" type="button" data-pims-modal-close aria-label="Закрыть"><svg class="pims-icon pims-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <div class="pims-modal__body pims-photo-modal__body">
+      <div class="pims-photo-modal__pics"><img class="pims-photo-modal__img" src="media/dm-bee-1.jpg" alt="Аппарат BeeLift"><img class="pims-photo-modal__img" src="media/fg-uzi-face.jpg" alt="Карманное УЗИ Dawei в работе"></div>
+      <div class="pims-photo-modal__content">
+        <h3 class="pims-photo-modal__title pims-text-h3-lg" id="buyTitle">Возьмите аппарат в&nbsp;собственность</h3>
+        <p class="pims-photo-modal__text pims-text-body">Когда пациентов стало много, выгоднее работать на&nbsp;своём. Поможем подобрать аппарат под&nbsp;ваши процедуры.<span class="pm">что сейчас в продаже — сверить</span></p>
+        <ul class="pims-photo-modal__list"><li><button class="pims-photo-modal__item" type="button" data-dev="4"><span><b class="pims-photo-modal__name">BeeLift</b><span class="pims-photo-modal__note pims-text-card">SMAS-лифтинг · 2,3&nbsp;млн&nbsp;₽ или 210&nbsp;000&nbsp;₽ в&nbsp;месяц<span class="pm">по презентации BeeLift в Фигме — сверить</span></span></span><svg class="pims-chevron pims-chevron_size_sm" aria-hidden="true"><use href="#i-chev-r"/></svg></button></li><li><button class="pims-photo-modal__item" type="button" data-dawei><span><b class="pims-photo-modal__name">Карманные УЗИ Dawei</b><span class="pims-photo-modal__note pims-text-card">5 моделей беспроводных датчиков · 350&nbsp;000–500&nbsp;000&nbsp;₽</span></span><svg class="pims-chevron pims-chevron_size_sm" aria-hidden="true"><use href="#i-chev-r"/></svg></button></li></ul>
+        <a class="pims-btn pims-btn_color_dark" href="https://t.me/marina_pims?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C%20%D1%81%D0%B2%D0%BE%D0%B9%20%D0%B0%D0%BF%D0%BF%D0%B0%D1%80%D0%B0%D1%82%20%E2%80%94%20%D0%BF%D0%BE%D0%BC%D0%BE%D0%B3%D0%B8%D1%82%D0%B5%20%D0%BF%D0%BE%D0%B4%D0%BE%D0%B1%D1%80%D0%B0%D1%82%D1%8C." target="_blank" rel="noopener"><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-tg"/></svg>Подобрать аппарат</a>
+      </div>
     </div>
   </div>
 </div>
 <div class="mdl" id="catModal" hidden role="dialog" aria-modal="true" aria-labelledby="catTitle">
   <div class="cat-p"><button class="mdl-x" data-x aria-label="Закрыть">×</button><div id="catBody"></div></div>
 </div>
-<div class="mdl" id="cbModal" hidden role="dialog" aria-modal="true" aria-labelledby="cbTitle">
-  <div class="sm-p cbm">
-    <button class="mdl-x" data-x aria-label="Закрыть">×</button>
-    <div class="cbm-ph cbm-im"><img src="media/av-marina.jpg" alt="Марина, менеджер ПИМС"></div>
-    <div class="cbm-b">
-      <form id="cbForm" style="display:grid;gap:18px">
-        <h3 id="cbTitle">Перезвоним и ответим на вопросы</h3>
-        <p class="cbm-t">Оставьте телефон — менеджер Марина перезвонит в рабочее время: ежедневно, 10:00–20:00.<span class="pm">время работы — пример, уточнить</span></p>
-        <label class="fld"><span>Имя</span><input name="name" autocomplete="name" required></label>
-        <label class="fld"><span>Телефон</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7" required></label>
-        <label class="cb1-ok"><input type="checkbox" name="agree" required><span>Соглашаюсь с <a href="#" onclick="return false">политикой конфиденциальности</a> и даю <a href="#" onclick="return false">согласие на обработку персональных данных</a></span></label>
-        <button class="btn btn-ink" type="submit">Жду звонка</button>
-      </form>
-      <div class="ok" hidden><b>Спасибо, заявка у Марины</b><p class="lead-t">Она перезвонит и ответит на вопросы.</p><button class="btn btn-out" data-x style="justify-self:start;margin-top:8px">Закрыть</button></div>
+<div class="pims-modal pims-photo-modal" id="cbModal" data-pims-modal hidden>
+  <div class="pims-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="cbTitle">
+    <button class="pims-modal__close pims-btn pims-btn_shape_round pims-btn_color_dark" type="button" data-pims-modal-close aria-label="Закрыть"><svg class="pims-icon pims-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <div class="pims-modal__body pims-photo-modal__body">
+      <div class="pims-photo-modal__pics"><img class="pims-photo-modal__img pims-photo-modal__img_face" src="media/av-marina.jpg" alt="Марина, менеджер ПИМС"></div>
+      <div class="pims-photo-modal__content">
+        <form class="pims-photo-modal__form" id="cbForm">
+          <h3 class="pims-photo-modal__title pims-text-h3-lg" id="cbTitle">Перезвоним и&nbsp;ответим на&nbsp;вопросы</h3>
+          <p class="pims-photo-modal__text pims-text-body">Оставьте телефон&nbsp;— менеджер Марина перезвонит в&nbsp;рабочее время: ежедневно, 10:00–20:00.<span class="pm">время работы — пример, уточнить</span></p>
+          <label class="pims-field"><span class="pims-field__label">Имя</span><input class="pims-field__input" name="name" autocomplete="name" required></label>
+          <label class="pims-field"><span class="pims-field__label">Телефон</span><input class="pims-field__input" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7" required></label>
+          <label class="pims-field pims-field_type_check"><input class="pims-field__check" type="checkbox" name="agree" required><span class="pims-field__text">Соглашаюсь с&nbsp;<a class="pims-link pims-link_underline" href="#" onclick="return false">политикой конфиденциальности</a> и&nbsp;даю <a class="pims-link pims-link_underline" href="#" onclick="return false">согласие на&nbsp;обработку персональных данных</a></span></label>
+          <button class="pims-btn pims-btn_color_red" type="submit">Жду звонка</button>
+        </form>
+        <div class="pims-photo-modal__done" hidden><h3 class="pims-photo-modal__title pims-text-h3-lg">Спасибо, заявка у&nbsp;Марины</h3><p class="pims-photo-modal__text pims-text-body">Она перезвонит и&nbsp;ответит на&nbsp;вопросы.</p><button class="pims-btn pims-btn_color_outline pims-photo-modal__done-btn" type="button" data-pims-modal-close>Закрыть</button></div>
+      </div>
     </div>
   </div>
 </div>
@@ -9061,7 +9082,7 @@ function dmGo(i){if(!DMEDIA.length)return;dmI=(i+DMEDIA.length)%DMEDIA.length;va
 
 /* окно DAWEI */
 (function(){var M=document.getElementById("dwModal");if(!M)return;document.body.appendChild(M);
- function op(){[].forEach.call(document.querySelectorAll(".mdl"),function(x){if(x!==M)x.hidden=true});M.hidden=false;document.documentElement.style.overflow="hidden";var p=M.querySelector(".dw-p");if(p)p.scrollTop=0}
+ function op(){[].forEach.call(document.querySelectorAll(".mdl,[data-pims-modal]"),function(x){if(x!==M)x.hidden=true});M.hidden=false;document.documentElement.style.overflow="hidden";var p=M.querySelector(".dw-p");if(p)p.scrollTop=0}
  function cl(){M.hidden=true;document.documentElement.style.overflow=""}
  document.addEventListener("click",function(e){if(e.target.closest("[data-dawei]")){e.preventDefault();op()}});
  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!M.hidden)cl();if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches("[data-dawei]")){e.preventDefault();op()}});
@@ -9111,7 +9132,7 @@ function openDev(k){var d=DEVS[k];
     TB.map(function(t,i){return '<div class="mk-pane" data-p="'+t[0]+'"'+(i===0?'':' hidden')+'>'+t[2]+'</div>'}).join("");
   var md=d.m.day?"day":"hour";$("#dvAct").innerHTML='<div class="dw-iv mk-mgr"><img src="media/av-marina.jpg" alt="Марина"><div><b>Марина, менеджер ПИМС</b><span>поможет с&nbsp;арендой и&nbsp;подберёт дату</span></div></div><div class="dw-cta-b"><a class="btn btn-red" href="'+tg("Здравствуйте! "+FT[md].replace("%s",d.n))+'" target="_blank" rel="noopener">'+(md==="day"?"Арендовать":"Забронировать")+'</a><a class="btn btn-out" href="tel:+79811707828"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Позвонить</a>'+(DBUY[d.n]?'<a class="btn btn-out" href="'+tg("Здравствуйте! Хочу купить "+d.n+". Расскажите об условиях покупки и рассрочки.")+'" target="_blank" rel="noopener">Купить '+d.n+'</a>':'')+'</div>';
   typo($("#devModal"));tgIcons($("#devModal"));
-  $$(".mdl").forEach(function(x){x.hidden=true});openModal($("#devModal"));$("#dvSc").scrollTop=0}
+  $$(".mdl,[data-pims-modal]").forEach(function(x){x.hidden=true});openModal($("#devModal"));$("#dvSc").scrollTop=0}
 $("#dvBd").addEventListener("click",function(e){var b=e.target.closest(".mk-tabs button");if(b){$$("#dvBd .mk-tabs button").forEach(function(x){x.classList.toggle("on",x===b)});$$("#dvBd .mk-pane").forEach(function(p){p.hidden=p.dataset.p!==b.dataset.t});return}
   var c=e.target.closest("[data-calc]");if(c){window.open(RENT+"#earn","_blank","noopener")}});
 $("#dvL").addEventListener("click",function(e){var b=e.target.closest("[data-m]");if(b){dmGo(dmI+ +b.dataset.m);return}var t=e.target.closest("[data-mi]");if(t)dmGo(+t.dataset.mi)});
@@ -9147,14 +9168,14 @@ function ex(k){var c=CALC[k],rev=c.pt*c.p,cost=c.fix.reduce(function(a,f){return
 /* формы */
 document.addEventListener("click",function(e){
   var c=e.target.closest("[data-call]");
-  if(c){e.preventDefault();$$(".mdl").forEach(function(m){m.hidden=true});if(!$("#mnav").hidden)toggleNav(false);$("#cbForm").hidden=false;$("#cbModal .ok").hidden=true;openModal($("#cbModal"));setTimeout(function(){var i=$("#cbForm input[name=name]");if(i)i.focus()},60)}
+  if(c){e.preventDefault();$$(".mdl,[data-pims-modal]").forEach(function(m){m.hidden=true});if(!$("#mnav").hidden)toggleNav(false);$("#cbForm").hidden=false;$("#cbModal .pims-photo-modal__done").hidden=true;pimsModal.open($("#cbModal"));setTimeout(function(){var i=$("#cbForm input[name=name]");if(i)i.focus()},60)}
   if(e.target.closest("[data-wa],[data-max]"))e.preventDefault();
   var vv=e.target.closest("[data-video]");
   if(vv){e.preventDefault();var vp=$("#vidModal .vm-p"),vb=$("#vidModal .vm-v"),old=$("video",vb);if(old)old.remove();vp.classList.toggle("vert",vv.hasAttribute("data-vert"));$("span",vb).textContent=vv.getAttribute("data-video")||VDEF;var src=vv.getAttribute("data-src");vb.classList.toggle("has-v",!!src);if(src){vb.insertAdjacentHTML("afterbegin",'<video class="vm-vid" src="'+src+'" controls autoplay playsinline></video>')}openModal($("#vidModal"))}
 });
-$("#cbForm").addEventListener("submit",function(e){e.preventDefault();$("#cbForm").hidden=true;$("#cbModal .ok").hidden=false});
+$("#cbForm").addEventListener("submit",function(e){e.preventDefault();$("#cbForm").hidden=true;$("#cbModal .pims-photo-modal__done").hidden=false});
 /* «Покупка аппаратов» в меню и подвале — окно */
-document.addEventListener("click",function(e){var b=e.target.closest("[data-buy]");if(!b)return;e.preventDefault();$$(".mdl").forEach(function(m){m.hidden=true});if(!$("#mnav").hidden)toggleNav(false);typo($("#buyModal"));tgIcons($("#buyModal"));openModal($("#buyModal"))});
+document.addEventListener("click",function(e){var b=e.target.closest("[data-buy]");if(!b)return;e.preventDefault();$$(".mdl,[data-pims-modal]").forEach(function(m){m.hidden=true});if(!$("#mnav").hidden)toggleNav(false);typo($("#buyModal"));pimsModal.open($("#buyModal"))});
 (function(){var f=$("#ctForm");if(!f)return;var inp=$("#cbIn"),btn=$("#cbBtn"),ag=$("input[name=agree]",f);
   var M={call:["tel","+7 (___) ___-__-__","Телефон для звонка","Перезвоните мне","tel"],tg:["text","@username или номер в Telegram","Telegram","Напишите мне в Telegram","text"],wa:["tel","Номер в WhatsApp","Номер WhatsApp","Напишите мне в WhatsApp","tel"]};
   function sync(){var v=$("input[name=ch]:checked",f).value,m=M[v];inp.type=m[0];inp.placeholder=m[1];inp.setAttribute("aria-label",m[2]);inp.inputMode=m[4];btn.textContent=m[3];btn.disabled=!ag.checked}
@@ -9244,7 +9265,7 @@ var PREPS=[
 if($("#preps")){$("#preps").style.setProperty("--n",PREPS.length);$("#preps").innerHTML=PREPS.map(function(p,i){return '<a class="chip prb-c" style="--k:'+i+'" href="'+tg("Здравствуйте! Хочу заказать "+p.n+".")+'" target="_blank" rel="noopener">'+p.n+'</a>'}).join("")}
 function openCat(){$("#catBody").innerHTML='<div class="cat-hd"><h3 id="catTitle">Препараты</h3><p>Заказ — через менеджера, доставка и самовывоз ежедневно.<span class="pm">сверить список и описания</span></p></div><div class="cat-g">'+
     PREPS.map(function(d){return '<article class="cat-c"><div class="phd"><span>Фото препарата '+d.n+'</span></div><div class="cat-b"><h4>'+d.n+'</h4><p>'+d.t+'</p><a class="btn btn-out btn-sm" href="'+tg("Здравствуйте! Хочу заказать "+d.n+".")+'" target="_blank" rel="noopener">Заказать через менеджера</a></div></article>'}).join("")+'</div>';
-  typo($("#catModal"));tgIcons($("#catModal"));$$(".mdl").forEach(function(m){m.hidden=true});openModal($("#catModal"));$(".cat-p").scrollTop=0}
+  typo($("#catModal"));tgIcons($("#catModal"));$$(".mdl,[data-pims-modal]").forEach(function(m){m.hidden=true});openModal($("#catModal"));$(".cat-p").scrollTop=0}
 document.addEventListener("click",function(e){var b=e.target.closest("[data-cat]");if(!b)return;e.preventDefault();openCat()});
 /* ленты: листаются мышью и стрелками */
 function strip(tr,nav){if(!tr||!nav)return;dragScroll(tr);var bs=$$("button",nav);
@@ -9820,6 +9841,7 @@ mark();var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(mar
     if (c) { closeModal(c.closest('[data-pims-modal]')); return; }
     if (e.target.hasAttribute && e.target.hasAttribute('data-pims-modal')) closeModal(e.target);
   });
+  window.pimsModal = { open: openModal, close: closeModal };   /* для скриптов страницы, которые сами решают, какое окно открыть */
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
     var open = document.querySelector('[data-pims-modal]:not([hidden])');

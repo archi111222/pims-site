@@ -116,6 +116,7 @@
     if (c) { closeModal(c.closest('[data-pims-modal]')); return; }
     if (e.target.hasAttribute && e.target.hasAttribute('data-pims-modal')) closeModal(e.target);
   });
+  window.pimsModal = { open: openModal, close: closeModal };   /* для скриптов страницы, которые сами решают, какое окно открыть */
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
     var open = document.querySelector('[data-pims-modal]:not([hidden])');

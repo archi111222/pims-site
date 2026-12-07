@@ -277,8 +277,7 @@ html body #mk .sh>.sh-r.lead-t{justify-self:end;width:min(560px,100%)!important;
 /* «Как можно купить»: красным только 12 мес. */
 
 /* окно «Покупка аппаратов»: две фотографии */
-.cbm-ph2{display:grid;grid-template-rows:1fr 1fr;gap:8px;padding:0!important;background:none!important;overflow:hidden}
-.cbm-ph2 img{width:100%;height:100%;object-fit:cover;border-radius:var(--r-lg);min-height:0}
+
 /* отзывы: аватар, имя, специализация */
 .rvq-a{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
 .rvq-a>i{flex:none;width:44px;height:44px;border-radius:50%;background:var(--bg);display:grid;place-items:center;color:var(--ink-3)}
@@ -290,11 +289,6 @@ html body #mk .sh>.sh-r.lead-t{justify-self:end;width:min(560px,100%)!important;
 
 /* нижний баннер: фото с УЗИ уходит под край, чтобы не было видно обреза */
 /* подвал: логотип крупнее, описание в 2 строки */
-
-html body .cbm-ph2{height:470px;align-self:center;grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
-.cbm-lk{cursor:pointer;position:relative;padding-right:28px!important;transition:color .2s}
-.cbm-lk::after{content:"";position:absolute;right:6px;top:50%;width:8px;height:8px;border-top:2px solid var(--red);border-right:2px solid var(--red);transform:translateY(-50%) rotate(45deg)}
-.cbm-lk:hover b{color:var(--red)}
 
 /* отзывы: слайдер со стрелками, листается мышью */
 
@@ -422,8 +416,7 @@ html body .mq-ld:hover .mq-ld-v.in .mq-pdf-3{transform:translate(-50%,-50%) rota
 html body .mq-ld:hover .mq-ld-v.in .mq-pdf-2{transform:translate(-50%,-50%) rotate(5deg) translate(24px,3px)!important}
 html body .ar-gd-pdf,html body .mq-pdf-1 i{background:var(--ink)!important;color:#fff!important}
 /* окно «Заказать звонок»: фото Марины */
-.cbm-ph.cbm-im{position:relative;overflow:hidden;background:var(--bg)!important}
-.cbm-ph.cbm-im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+
 /* окно аппарата: фото процедур — на весь кадр; «до/после» и аппараты — целиком на светлом фоне, без размытия */
 html body #devModal .dm-bl{display:none!important}
 html body #devModal .dm-p .dm-im{object-fit:cover!important}
@@ -524,12 +517,13 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 
 /* ---------- Атом: ссылка pims-link ----------
    Где: «Всё расписание», ссылки блока «Учитесь…», ссылки подвала, ссылки в тексте согласия.
-   Шрифт и цвет берёт у места: <h3 class="pims-text-h3"><a class="pims-link">…</a></h3>. Не смешивать с pims-text-… на одном элементе — font:inherit их перекроет. _strong — жирная. Шеврон внутри — pims-chevron_size_sm.
+   Шрифт и цвет берёт у места: <h3 class="pims-text-h3"><a class="pims-link">…</a></h3>. Не смешивать с pims-text-… на одном элементе — font:inherit их перекроет. _strong — жирная; _underline — подчёркнутая внутри текста (согласие в формах). Шеврон внутри — pims-chevron_size_sm.
    Состояния: наведение (цвет и сдвиг шеврона), нажатие, фокус. На тёмном (.pims-inverse) наведение белое. */
 .pims-link{margin:0;padding:0;border:0;border-radius:var(--pims-radius-small);background:none;color:inherit;font:inherit;text-decoration:none;cursor:pointer;transition:color var(--pims-duration-fast)}
 .pims-link:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
 .pims-link:active{color:var(--pims-link-color-active)}
 .pims-link_strong{font-weight:var(--pims-text-weight-semibold)}
+.pims-link_underline{color:var(--pims-color-text);text-decoration:underline;text-decoration-color:var(--pims-color-line-strong);text-underline-offset:var(--pims-link-underline-offset)}
 @media (hover:hover){
   .pims-link:hover{color:var(--pims-link-color-hover);--pims-chevron-shift:var(--pims-chevron-shift-hover)}
 }
@@ -1088,6 +1082,29 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 .pims-actions{display:flex;flex-direction:var(--pims-actions-direction);flex-wrap:wrap;align-items:stretch;gap:var(--pims-actions-gap)}
 
 /* ========== БЛОКИ: раскладка секций из компонентов ========== */
+
+/* ---------- Блок: окно с фото pims-photo-modal ----------
+   Где: окна «Заказать звонок» (#cbModal) и «Покупка аппаратов» (#buyModal) на всех страницах. Каркас — pims-modal; внутри __body: фото __pics (__img, одно или два)
+   и __content: заголовок __title (pims-text-h3-lg), текст __text, форма __form (pims-field) и «Спасибо» __done (__done-btn), список аппаратов __list (__item — кнопка с шевроном: __name, __note).
+   Фото слева; на планшете и телефоне — полосой сверху, два фото рядом. */
+.pims-photo-modal__body{display:grid;grid-template-columns:var(--pims-photo-modal-cols)}
+.pims-photo-modal__pics{display:grid;grid-auto-flow:var(--pims-photo-modal-pics-flow);grid-auto-rows:minmax(0,1fr);grid-auto-columns:minmax(0,1fr);gap:var(--pims-photo-modal-pics-gap);height:var(--pims-photo-modal-pics);min-height:var(--pims-photo-modal-pics-min)}
+.pims-photo-modal__img{display:block;width:100%;height:100%;min-height:0;object-fit:cover;border-radius:var(--pims-radius-card)}
+.pims-photo-modal__img_face{object-position:50% 20%}
+.pims-photo-modal__content{display:grid;align-content:start;gap:var(--pims-photo-modal-gap);padding:var(--pims-photo-modal-pad)}
+.pims-photo-modal__title{margin:0;padding-inline-end:var(--pims-photo-modal-title-end)}
+.pims-photo-modal__text{margin:0;color:var(--pims-color-text-secondary)}
+.pims-photo-modal__form,.pims-photo-modal__done{display:grid;gap:var(--pims-photo-modal-gap)}
+.pims-photo-modal__form[hidden],.pims-photo-modal__done[hidden]{display:none}
+.pims-photo-modal__done-btn{justify-self:start}
+.pims-photo-modal__list{display:grid;margin:0;padding:0;list-style:none;border-top:1px solid var(--pims-color-line)}
+.pims-photo-modal__item{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:var(--pims-photo-modal-item-gap);width:100%;margin:0;padding:var(--pims-photo-modal-item-pad) 0;border:0;border-bottom:1px solid var(--pims-color-line);background:none;color:var(--pims-color-text);font:inherit;text-align:start;cursor:pointer;--pims-chevron-color:var(--pims-color-accent)}
+.pims-photo-modal__item:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
+.pims-photo-modal__name{display:block;font-family:var(--pims-text-family-head);font-weight:var(--pims-text-head-weight);font-size:var(--pims-photo-modal-name);line-height:var(--pims-link-card-title-leading);color:var(--pims-photo-modal-name-color);transition:color var(--pims-duration-fast)}
+.pims-photo-modal__note{display:block;color:var(--pims-color-text-secondary)}
+@media (hover:hover){
+  .pims-photo-modal__item:hover{--pims-chevron-shift:var(--pims-chevron-shift-hover);--pims-photo-modal-name-color:var(--pims-color-accent)}
+}
 
 /* ---------- Блок: «С чего начать» pims-home-start ----------
    Где: главная, «Мастер-классы» (#start; на «Аренде» и «Контактах» скрыт). Надзаголовок __kicker (pims-text-eyebrow), сетка __grid из двух карточек __card

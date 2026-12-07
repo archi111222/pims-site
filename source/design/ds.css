@@ -533,6 +533,19 @@
   --pims-about-chip-gap:3px;
   --pims-about-chip-tracking:-.03em;
   --pims-about-chip-word:block;                     /* «мастер-классов»; уже десктопа — только «в месяц» */
+  /* окно с фото: «Заказать звонок», «Покупка аппаратов» */
+  --pims-photo-modal-cols:minmax(0,.9fr) minmax(0,1fr);   /* фото слева; на планшете и телефоне — сверху */
+  --pims-photo-modal-pics:0px;                          /* фото не задают высоту окна, а тянутся по тексту; на планшете и телефоне — полоса 200 */
+  --pims-photo-modal-pics-min:100%;
+  --pims-photo-modal-pics-flow:row;                     /* два фото друг под другом; на планшете и телефоне — рядом */
+  --pims-photo-modal-pad:28px var(--pims-space-xl) var(--pims-space-xl) 32px;
+  --pims-photo-modal-gap:var(--pims-space-md);
+  --pims-photo-modal-title-end:44px;                    /* заголовок не заходит под крестик */
+  --pims-photo-modal-item-pad:14px;
+  --pims-photo-modal-pics-gap:var(--pims-space-xs);
+  --pims-photo-modal-item-gap:var(--pims-space-sm);
+  --pims-photo-modal-name-color:var(--pims-color-text);   /* при наведении на строку — красное */
+  --pims-photo-modal-name:20px;                         /* название аппарата в списке */
   /* «С чего начать» */
   --pims-home-start-cols:repeat(2,minmax(0,1fr));     /* две карточки; на телефоне друг под другом */
   --pims-home-start-gap:var(--pims-space-sm);
@@ -1423,6 +1436,12 @@
     --pims-home-start-dev-fit:cover;
     --pims-home-start-dev-pos:50% 0%;
     --pims-home-start-dev-back:none;
+    --pims-photo-modal-cols:minmax(0,1fr);
+    --pims-photo-modal-name:var(--pims-font-size-lg);
+    --pims-photo-modal-pics:200px;
+    --pims-photo-modal-pics-min:0px;
+    --pims-photo-modal-pics-flow:column;
+    --pims-photo-modal-pad:18px var(--pims-space-xs) var(--pims-space-xs);
   }
 }
 
@@ -1753,6 +1772,12 @@
     --pims-home-start-dev-back:none;
     --pims-home-start-cols:minmax(0,1fr);
     --pims-home-start-rent-title:none;                 /* на телефоне «Аренда аппаратов» в строку, как было */
+    --pims-photo-modal-cols:minmax(0,1fr);
+    --pims-photo-modal-name:var(--pims-font-size-lg);
+    --pims-photo-modal-pics:200px;
+    --pims-photo-modal-pics-min:0px;
+    --pims-photo-modal-pics-flow:column;
+    --pims-photo-modal-pad:18px var(--pims-space-xs) var(--pims-space-xs);
   }
 }
 
