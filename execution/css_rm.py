@@ -129,8 +129,13 @@ def main():
         s2 = re.sub(r'<style[^>]*>.*?</style>', '', s, flags=re.S) if kind == 'html' else ''
         for c in cls:
             if re.search(r'(?<![\w-])' + re.escape(c) + r'(?![\w-])', s2): left.append((os.path.relpath(f, ROOT), c))
+    # скрипты отдельными файлами (pims-mob.js и др.) — там тоже бывают старые классы
+    for js in glob.glob(os.path.join(ROOT, 'source', 'design', '*.js')):
+        t = open(js, encoding='utf-8').read()
+        for c in cls:
+            if re.search(r'(?<![\w-])' + re.escape(c) + r'(?![\w-])', t): left.append((os.path.relpath(js, ROOT), c))
     print(f'итого затронуто правил: {total}' + (' (пробный прогон)' if a.dry else ''))
-    if left: print('классы ещё встречаются вне стилей (разметка, скрипты):', ', '.join(sorted({c for _, c in left})))
+    if left: print('классы ещё встречаются вне стилей (разметка, скрипты):', ', '.join(sorted({c + ' — ' + f for f, c in left})))
     return 0
 
 

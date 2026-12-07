@@ -30,9 +30,9 @@
   /* «О ПИМС» */
 
   /* горизонтальные ленты карточек */
-  html body #mk #mkp,html body #rent #hmRent{display:grid!important;grid-template-columns:none!important;grid-auto-flow:column!important;grid-auto-columns:80%!important;gap:10px!important;overflow-x:auto!important;scroll-snap-type:x mandatory;margin-inline:calc(var(--gut) * -1)!important;padding:4px var(--gut) 12px!important;scroll-padding-inline:var(--gut);scrollbar-width:none}
-  html body #mkp::-webkit-scrollbar,html body #hmRent::-webkit-scrollbar{display:none}
-  html body #mk #mkp>*,html body #rent #hmRent>*{scroll-snap-align:start;grid-row:1!important;grid-column:auto!important;width:auto!important;min-width:0}
+  html body #rent #hmRent{display:grid!important;grid-template-columns:none!important;grid-auto-flow:column!important;grid-auto-columns:80%!important;gap:10px!important;overflow-x:auto!important;scroll-snap-type:x mandatory;margin-inline:calc(var(--gut) * -1)!important;padding:4px var(--gut) 12px!important;scroll-padding-inline:var(--gut);scrollbar-width:none}
+  html body #hmRent::-webkit-scrollbar{display:none}
+  html body #rent #hmRent>*{scroll-snap-align:start;grid-row:1!important;grid-column:auto!important;width:auto!important;min-width:0}
 
   /* «Как проходят» — мозаика 2 колонки */
   html body .bnt{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:none!important;grid-auto-rows:150px!important;grid-template-areas:"a a" "a a" "b c" "d c" "e f"!important;gap:8px!important}
@@ -205,7 +205,7 @@
   /* основатели — с отступом, не внахлёст */
 
   /* ленты: место под тень карточек */
-  html body #mk #mkp,html body #rent #hmRent{padding-bottom:36px!important}
+  html body #rent #hmRent{padding-bottom:36px!important}
   /* кнопки в карточках мастер-классов и аренды — в две строки */
   html body .mkh-ac.cta-v,html body .rc-ac.cta-v{grid-template-columns:minmax(0,1fr)!important;gap:6px!important}
   html body .mkh-ac.cta-v .btn,html body .rc-ac.cta-v .btn{width:100%!important;justify-content:center!important}
@@ -374,8 +374,8 @@
   html body #rent .rf li:nth-child(3){flex-basis:56%!important}
 
   /* карточки-плитки в конце лент: без маленькой подписи, шеврон не прилипает */
-  html body .rc-all .mkh-all-k,html body .mkh-all .mkh-all-k{display:none!important}
-  html body .rc-all b svg.ic.chv,html body .mkh-all b svg.ic.chv{margin-left:.4em!important}
+  html body .rc-all .mkh-all-k{display:none!important}
+  html body .rc-all b svg.ic.chv{margin-left:.4em!important}
 
   /* шаги «Учитесь / Арендуйте / Зарабатывайте»: заголовок и описание над фото */
   html body #way .stk-c{display:flex!important;flex-direction:column!important;gap:16px!important}
@@ -447,7 +447,7 @@
   html body #way .stk-cta a svg{width:14px!important;height:14px!important}
 
   /* карточки мастер-классов: поле поменьше, спикер в одну строку */
-  html body #mk #mkp{grid-auto-columns:84%!important}
+  
   html body .mkc-b{padding:16px 12px 12px!important}
   html body .mkh-sp{gap:10px!important}
   html body .mkh-sp small{font-size:12px!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
@@ -466,7 +466,7 @@
   html body .by-cn-tr::-webkit-scrollbar{display:none}
   html body .by-cn-tr>.by-cn-c{scroll-snap-align:start;grid-row:auto!important;grid-column:auto!important}
   html body .by-cn .mcar-nav{margin:12px 0 0!important}
-  html body #mkp,html body #hmRent,html body .rvq-t,html body #rent .rf{overscroll-behavior-x:contain}
+  html body #hmRent,html body .rvq-t,html body #rent .rf{overscroll-behavior-x:contain}
 
   /* «Остались вопросы»: текст в 3 строки */
   html body .ct-lead br{display:none}
@@ -623,7 +623,7 @@
   /* «Пространство»: текст слева, видео справа; цифры в ряд */
 
   /* ленты мастер-классов и аренды → сетка 2 колонки, без стрелок */
-  html body #mk #mkp,html body #rent #hmRent{grid-auto-flow:row!important;grid-template-columns:1fr 1fr!important;grid-auto-columns:auto!important;overflow:visible!important;margin-inline:calc(var(--m-edge) - var(--gut))!important;padding:0 0 8px!important;gap:var(--m-edge)!important}
+  html body #rent #hmRent{grid-auto-flow:row!important;grid-template-columns:1fr 1fr!important;grid-auto-columns:auto!important;overflow:visible!important;margin-inline:calc(var(--m-edge) - var(--gut))!important;padding:0 0 8px!important;gap:var(--m-edge)!important}
   html body #mk .mcar-nav,html body #rent .mcar-nav{display:none!important}
   html body #rent #hmRent>*:last-child:nth-child(odd){grid-column:1/-1!important}
   /* условия аренды — в ряд, без прокрутки */
@@ -672,9 +672,9 @@
 }
 @media (min-width:761px) and (max-width:1000px){
   /* сбросить «одна колонка» телефона у детей сеток */
-  html body .prb2>*,html body #way .stk-c>*,html body #buy .by-td>.by-p,html body #mk #mkp>*,html body #rent #hmRent>*,html body .ct2>*,html body .end2>*{grid-column:auto!important;grid-row:auto!important}
-  html body #mk #mkp,html body #rent #hmRent{grid-template-rows:none!important;grid-auto-rows:auto!important}
-  html body #mk #mkp>*,html body #rent #hmRent>*{width:auto!important;min-width:0!important;max-width:none!important}
+  html body .prb2>*,html body #way .stk-c>*,html body #buy .by-td>.by-p,html body #rent #hmRent>*,html body .ct2>*,html body .end2>*{grid-column:auto!important;grid-row:auto!important}
+  html body #rent #hmRent{grid-template-rows:none!important;grid-auto-rows:auto!important}
+  html body #rent #hmRent>*{width:auto!important;min-width:0!important;max-width:none!important}
   
   html body #way .stk-ph,html body #way .stk-c .dvs{min-height:440px!important}
   html body .prb2-r,html body .prb2>*:last-child{min-height:300px}
@@ -739,7 +739,7 @@
 /* ===== планшет, круг 2 (4 дек) ===== */
 @media (min-width:761px) and (max-width:1000px){
   /* одна сетка: края карточек = край заголовков (32 px от экрана) */
-  html body .by-g,html body .prb2,html body .ct2,html body .end2,html body #way .stk-c,html body #mk #mkp,html body #rent #hmRent,html body #rent .rf{margin-inline:0!important}
+  html body .by-g,html body .prb2,html body .ct2,html body .end2,html body #way .stk-c,html body #rent #hmRent,html body #rent .rf{margin-inline:0!important}
   html body .by-cn{margin-inline:0!important}
   html body .by-cn>.by-cn-h{padding:8px 0 16px!important}
   html body .by-cn>.by-cn-tr{padding:0 0 8px!important}
@@ -881,9 +881,9 @@
    ============================================================ */
 @media (min-width:1001px) and (max-width:1439px){
   /* ленты: 3 карточки на 1200+, 2,4 карточки уже; лента выходит к краю экрана */
-  html body #mk #mkp,html body #rent #hmRent{display:grid!important;grid-template-columns:none!important;grid-template-rows:none!important;grid-auto-flow:column!important;grid-auto-columns:calc((100% - 32px) / 3)!important;gap:16px!important;overflow-x:auto!important;overflow-y:visible!important;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;margin-inline:-48px!important;padding:6px 48px 24px!important;scroll-padding-inline:48px}
-  html body #mkp::-webkit-scrollbar,html body #hmRent::-webkit-scrollbar{display:none}
-  html body #mk #mkp>*,html body #rent #hmRent>*{scroll-snap-align:start;grid-row:1!important;grid-column:auto!important;width:auto!important;min-width:0!important;max-width:none!important}
+  html body #rent #hmRent{display:grid!important;grid-template-columns:none!important;grid-template-rows:none!important;grid-auto-flow:column!important;grid-auto-columns:calc((100% - 32px) / 3)!important;gap:16px!important;overflow-x:auto!important;overflow-y:visible!important;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;margin-inline:-48px!important;padding:6px 48px 24px!important;scroll-padding-inline:48px}
+  html body #hmRent::-webkit-scrollbar{display:none}
+  html body #rent #hmRent>*{scroll-snap-align:start;grid-row:1!important;grid-column:auto!important;width:auto!important;min-width:0!important;max-width:none!important}
   html body #rentNav{display:none!important}
   html body #mk .mcar-nav,html body #rent .mcar-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:0}
   html body #mk .mcar-b,html body #rent .mcar-b{width:44px;height:44px;border-radius:50%;border:0;display:grid;place-items:center;background:var(--ink,#1C1919);color:#fff;cursor:pointer;flex:none;transition:opacity .2s,background .2s}
@@ -892,11 +892,11 @@
   html body #mk .mcar-d i,html body #rent .mcar-d i{width:6px;height:6px;border-radius:3px;background:rgba(28,25,25,.22);transition:width .25s,background .25s;cursor:pointer}
   html body #mk .mcar-d i.on,html body #rent .mcar-d i.on{width:20px;background:var(--red,#FF0500)}
   /* кнопки в карточках мастер-классов и аренды — в одну строку, поровну */
-  html body #mkp .mkh-ac,html body #hmRent .rc-ac{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}
-  html body #mkp .mkh-ac>.btn,html body #hmRent .rc-ac>.btn{width:100%!important;min-width:0!important;justify-content:center!important;padding-inline:12px!important;white-space:nowrap}
+  html body #hmRent .rc-ac{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}
+  html body #hmRent .rc-ac>.btn{width:100%!important;min-width:0!important;justify-content:center!important;padding-inline:12px!important;white-space:nowrap}
 }
 @media (min-width:1001px) and (max-width:1199px){
-  html body #mk #mkp,html body #rent #hmRent{grid-auto-columns:calc((100% - 16px) / 2.4)!important}
+  html body #rent #hmRent{grid-auto-columns:calc((100% - 16px) / 2.4)!important}
   /* обложка: 4 карточки в 2 колонки */
 
   /* «Возьмите в собственность»: текст сверху, ниже BeeLift, Dawei и Иван в ряд */
@@ -1008,9 +1008,8 @@ html body .mcar-nav>.mcar-d{order:-1;margin-right:auto}
   /* карточки мастер-классов: должность спикера целиком, в 2 строки */
   html body .mkh-sp small{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.3!important}
   /* «Всё расписание» и «Все аппараты и цены»: поля как у остальных карточек, телефон крупнее и по центру */
-  html body #mkp .mkh-all,html body #hmRent .rc-all{padding:20px 16px 0!important}
-  html body #mkp .mkh-all .tl-phone{width:calc(100% - 8px)!important;max-width:280px!important;margin-inline:auto!important}
-  
+  html body #hmRent .rc-all{padding:20px 16px 0!important}
+
 }
 @media (max-width:374px){
   /* маленькие карточки обложки: шеврон сразу после «аппаратов» */

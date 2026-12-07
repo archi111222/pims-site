@@ -1636,9 +1636,7 @@ html.hc-glass .hd-tabs button.on{background:#fff;border-color:#fff;color:var(--i
 .tp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
 .tp-c{background:var(--paper);border-radius:var(--r-lg);padding:clamp(22px,2.4vw,34px);display:flex;flex-direction:column}
 .tp-c>.tp-ph{margin-inline:calc(clamp(22px,2.4vw,34px) * -1 + 12px)}
-.tp-hd{display:grid;gap:10px;justify-items:start;padding-bottom:22px}
-.tp-hd h3{font:var(--fw-h) var(--fs-h3)/1.05 var(--head);letter-spacing:var(--ls-h2);margin-top:4px}
-.tp-hd p{font-size:var(--fs-body);line-height:1.45;color:var(--ink-2)}
+
 .tp-dev{border-top:1px solid var(--line);padding:12px 0}
 .tp-r{display:flex;align-items:center;gap:14px}
 .tp-r b{flex:1;min-width:0}
@@ -1648,7 +1646,7 @@ html.hc-glass .hd-tabs button.on{background:#fff;border-color:#fff;color:var(--i
 .tp-k{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:var(--fs-sm);line-height:1.3;color:var(--ink-3);padding:24px 0 12px}
 .tp-k .chip{height:32px;padding:0 14px;font-size:var(--fs-sm)}
 .tp-ph{aspect-ratio:16/6;border-radius:var(--r-md);margin-bottom:22px}
-.tp-hd+.tp-k{padding-top:0}
+
 .tp-r b{font:500 var(--fs-lead)/1.3 var(--text)}
 .tp-r>span{font:500 var(--fs-lead)/1.3 var(--text);white-space:nowrap;text-align:right}
 .tp-s{display:grid;gap:8px;margin-top:10px;padding-left:16px;border-left:2px solid var(--line)}
@@ -2522,15 +2520,10 @@ html.mkbg-none #mk .mkh{background:var(--haze)}
 #mk .mkh h3{margin-top:0}
 #mk .mkh-sp{padding-top:16px}
 #mk .mkh .cta-j{margin:18px -22px 0;width:calc(100% + 44px)}
-.mkh-all{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-lg);padding:24px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;background:var(--rose-plate);background-size:130% 130%;animation:hgBg 15s ease-in-out infinite alternate;color:#fff;box-shadow:0 18px 40px -26px rgba(200,0,40,.55);transition:transform .3s ease}
-.mkh-all:hover{transform:translateY(-3px)}
+
 .mkh-all-k{position:absolute;top:24px;left:24px;font:500 var(--fs-xs)/1 var(--text);color:rgba(255,255,255,.85)}
-.mkh-all b{font:var(--fw-h) var(--fs-h3)/1.04 var(--head);letter-spacing:var(--ls-h2);display:block}
-.mkh-all b svg.ic.chv{height:.55em!important;margin-left:.2em;vertical-align:.02em;transition:transform .25s}
-.mkh-all:hover b svg{transform:translateX(4px)}
-.mkh-all>span:last-child{font-size:var(--fs-sm);line-height:1.4;color:rgba(255,255,255,.86);text-wrap:balance}
-html.mkbg-red .mkh-all{background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);animation:none}
-@media (max-width:1100px){#mk .mkp{grid-template-columns:repeat(2,minmax(0,1fr))}.mkh-all{min-height:200px}}
+
+@media (max-width:1100px){#mk .mkp{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* ---------- аренда: сами аппараты на розовом ---------- */
 .rgr .rc>.phd.rc-dv,.rgr .rc>.phd.rc-dv.has-v{background:var(--haze);aspect-ratio:4/3}
@@ -2627,10 +2620,10 @@ html.vis-off .prb-im>.pr-l,html.vis-off .prb-im>.pr-r{display:none}
 .mkb-pan>.wrap,#way .way-pan>.wrap{max-width:calc(1720px - 24px);padding-inline:calc(var(--gut) - 12px)}
 
 #mk .mkp{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,.74fr)}
-.mkh-all b{font-size:clamp(22px,1.75vw,30px);line-height:1.08}
+
 .phd.has-v>.rc-hps{display:flex}
 .way-hd .h2{max-width:19em}
-.ec-t svg.ic.chv,.mkh-all b svg.ic.chv{display:inline-block}
+.ec-t svg.ic.chv{display:inline-block}
 .ec-red .ec-bg img{width:78%;height:86%;object-fit:contain;opacity:.62;mix-blend-mode:normal;filter:blur(18px) saturate(.5) brightness(1.15)}
 .ec-red:hover .ec-bg img{filter:blur(10px) saturate(.5) brightness(1.15)}
 
@@ -2690,13 +2683,13 @@ html.hg-r .hero-gr i:nth-child(4){animation-duration:9s;animation-name:hgL2}
 .mkh::before,.rc::before{display:none!important}
 #mk .mkh:hover,.rc2:hover,.by-p:hover{outline:1.5px solid rgba(225,84,118,.65);outline-offset:-1.5px;box-shadow:0 18px 40px -28px rgba(160,20,60,.35)}
 #mk .mkh .mkh-top{min-height:66px}
-.mkh-all,.rc-all{border-radius:var(--r-lg);padding:24px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;color:#fff;box-shadow:0 18px 40px -26px rgba(200,0,40,.55);transition:transform .3s ease}
-.mkh-all:hover,.rc-all:hover{transform:translateY(-3px)}
-.mkh-all b,.rc-all b{font:var(--fw-h) clamp(24px,1.9vw,32px)/1.06 var(--head);letter-spacing:var(--ls-h2);white-space:nowrap}
+.rc-all{border-radius:var(--r-lg);padding:24px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;color:#fff;box-shadow:0 18px 40px -26px rgba(200,0,40,.55);transition:transform .3s ease}
+.rc-all:hover{transform:translateY(-3px)}
+.rc-all b{font:var(--fw-h) clamp(24px,1.9vw,32px)/1.06 var(--head);letter-spacing:var(--ls-h2);white-space:nowrap}
 .rc-all b{white-space:normal}
-.mkh-all b svg.ic.chv,.rc-all b svg.ic.chv{height:.55em!important;margin-left:.2em;vertical-align:.02em;transition:transform .25s}
-.mkh-all:hover b svg,.rc-all:hover b svg{transform:translateX(4px)}
-.mkh-all>span:last-child,.rc-all>span:last-child{font-size:var(--fs-sm);line-height:1.4;color:rgba(255,255,255,.88);text-wrap:balance}
+.rc-all b svg.ic.chv{height:.55em!important;margin-left:.2em;vertical-align:.02em;transition:transform .25s}
+.rc-all:hover b svg{transform:translateX(4px)}
+.rc-all>span:last-child{font-size:var(--fs-sm);line-height:1.4;color:rgba(255,255,255,.88);text-wrap:balance}
 .rc-all .mkh-all-k{position:absolute;top:24px;left:24px;font:500 var(--fs-xs)/1 var(--text);color:rgba(255,255,255,.85)}
 
 /* ---------- «Как проходят мастер-классы» — бенто ---------- */
@@ -3000,7 +2993,7 @@ html.cv-g .cta-v .cv-2:hover{background:var(--pink-2);color:var(--red)}
 .rc-all-pics img:nth-child(3){height:82%;right:4%}
 .rc-all:hover .rc-all-pics img:nth-child(2){transform:translateX(-50%) translateY(-6px)}
 .rc-all b{white-space:normal!important}
-.rc-all b svg.ic.chv,.mkh-all b svg.ic.chv{display:inline-block!important}
+.rc-all b svg.ic.chv{display:inline-block!important}
 .rc-all-pics img{transform:none}
 
 /* покупка: четыре колонки по сетке, разделитель */
@@ -3062,13 +3055,13 @@ html.cv-g .cta-v .cv-2:hover{background:var(--pink-2);color:var(--red)}
 
 /* ===== v0.19 ===== */
 /* плитки «Всё расписание» и «Все аппараты»: текст сверху, картинка снизу, выглядывает из-за края */
-.mkh-all,.rc-all{justify-content:flex-start!important;padding:24px 24px 0!important;gap:0!important}
+.rc-all{justify-content:flex-start!important;padding:24px 24px 0!important;gap:0!important}
 .tl-tx{position:relative;z-index:2;display:grid;gap:10px}
 .tl-tx .mkh-all-k{position:static!important;margin-bottom:4px}
 .tl-tx>span:last-child{font-size:var(--fs-sm);line-height:1.4;color:rgba(255,255,255,.88);text-wrap:balance}
 .tl-ph{position:relative;margin-top:28px;flex:1 1 0;min-height:0;align-self:center;width:90%;border-radius:20px 20px 0 0;overflow:hidden;transform:translateY(14%);box-shadow:0 0 0 5px rgba(255,255,255,.35);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .tl-ph img{width:100%;height:100%;object-fit:cover}
-.mkh-all:hover .tl-ph{transform:translateY(8%)}
+
 .rc-all .rc-all-pics{position:relative!important;inset:auto!important;top:auto!important;margin-top:auto;height:58%;flex:none;width:100%;transform:translateY(8%)}
 .rc-all .rc-all-pics img{bottom:auto!important;top:0}
 .rc-all .rc-all-pics img:nth-child(1){height:88%!important;left:2%!important;top:18%}
@@ -3117,13 +3110,7 @@ main .prb2 h2.h2{color:var(--ink)}
 .ab-c1-chip::before{content:none!important}
 
 /* плитка «Всё расписание»: телефон с расписанием */
-.tl-phone{position:relative;margin-top:28px;flex:1 1 0;min-height:0;align-self:center;width:92%;border-radius:30px 30px 0 0;padding:7px 7px 0;background:#1C1919;box-shadow:0 -10px 40px -10px rgba(90,0,20,.45);transform:translateY(16px);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
-.mkh-all:hover .tl-phone{transform:translateY(4px)}
-.tl-phone::before{content:"";position:absolute;top:15px;left:50%;width:56px;height:16px;border-radius:999px;background:#1C1919;transform:translateX(-50%);z-index:2}
-.tp-scr{display:flex;flex-direction:column;height:100%;border-radius:24px 24px 0 0;background:var(--bg);overflow:hidden;padding:34px 8px 0;text-align:left;color:var(--ink)}
-.tp-hd{display:flex;align-items:baseline;justify-content:space-between;padding:0 4px 10px}
-.tp-hd b{font:var(--fw-h) 18px/1 var(--head);letter-spacing:-.02em}
-.tp-hd i{font:500 11px/1 var(--text);font-style:normal;color:var(--ink-3)}
+
 .tp-ls{flex:1;min-height:0;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent);mask-image:linear-gradient(180deg,#000 80%,transparent)}
 .tp-mv{display:grid;gap:6px;animation:tpMv 16s linear infinite}
 @keyframes tpMv{to{transform:translateY(calc(-50% - 3px))}}
@@ -3187,7 +3174,7 @@ main .prb2 h2.h2{color:var(--ink)}
 #start .ec{min-height:clamp(360px,27vw,430px)!important}
 #start .ec-im.ec-cut{height:84%!important}
 .tl-tx{padding-bottom:20px}
-.tl-pc b,.tl-pc em,.tp-r b,.tp-hd b{color:var(--ink)!important;-webkit-text-fill-color:currentColor}
+.tl-pc b,.tl-pc em,.tp-r b{color:var(--ink)!important;-webkit-text-fill-color:currentColor}
 .tp-r small{-webkit-text-fill-color:currentColor}
 .tp-r b{font-size:11.5px}
 .tp-mv{grid-template-columns:minmax(0,1fr)}
@@ -3198,13 +3185,13 @@ main .prb2 h2.h2{color:var(--ink)}
 /* тени: только мягкое размытие, без обводки */
 :root{--sh-card:0 12px 40px -20px rgba(110,30,60,.14);--sh-card-h:0 22px 50px -22px rgba(110,30,60,.2)}
 #mk .mkc:hover,.rc.rc2:hover,.by-p:hover,#mk .mkh:hover,.rc2:hover{outline:none!important}
-.mkh-all,.rc-all{box-shadow:0 16px 40px -24px rgba(200,0,40,.26)!important}
+.rc-all{box-shadow:0 16px 40px -24px rgba(200,0,40,.26)!important}
 #way .stk-s{box-shadow:0 -24px 60px -34px rgba(90,0,20,.2)!important}
 #contacts .ct2-c,#contacts .ct-mapc{box-shadow:var(--sh-card)!important}
 .stk .dvs-bar{box-shadow:0 10px 30px -18px rgba(28,25,25,.16)!important}
 #rent .rf-i{box-shadow:0 6px 18px -12px rgba(140,20,55,.2)!important}
 
-.tl-phone,.tl-pc{box-shadow:0 -8px 36px -14px rgba(90,0,20,.24)!important}
+.tl-pc{box-shadow:0 -8px 36px -14px rgba(90,0,20,.24)!important}
 
 /* обложка: красный центр, розовое по краям */
 html.hg-r{--hg1:rgba(255,10,20,.42);--hg3:rgba(242,120,165,.5);--hg4:rgba(255,255,255,.08)}
@@ -3233,23 +3220,8 @@ html.hg-r .hero-gr{background:
 /* «О ПИМС»: цифры без фото, четыре карточки */
 
 /* плитка «Всё расписание»: универсальный календарь без месяца и тем */
-.tp-hd i{display:inline-flex;align-items:center;gap:4px}
-.tp-hd i::before{content:"";width:6px;height:6px;border-radius:50%;background:#56B947}
-.tp-wd,.tp-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}
-.tp-wd i{font:600 8.5px/1 var(--text);font-style:normal;color:var(--ink-3);padding:2px 0 5px}
-.tp-cal .d{display:grid;place-items:center;aspect-ratio:1;border-radius:7px;font:500 10px/1 var(--text);color:var(--ink-2)}
-.tp-cal .d.e{visibility:hidden}
-.tp-cal .d.m{background:var(--lime);color:var(--ink);font-weight:600;animation:tpDay 11s ease-in-out infinite;animation-delay:calc(var(--k) * 1s)}
+
 @keyframes tpDay{0%,6%{background:var(--ink);color:#fff;transform:scale(1.1)}11%,100%{background:var(--lime);color:var(--ink);transform:none}}
-.tp-ev+.tp-ev{margin-top:6px!important}
-.tl-phone .tp-hd b{font-size:16px}
-.tp-hd i{white-space:nowrap}
-.tp-ev{margin-top:10px;display:flex;align-items:center;gap:8px;background:#fff;border-radius:12px;padding:7px;min-width:0}
-.tp-ev em{flex:none;width:34px;height:34px;border-radius:9px;background:var(--red);color:#fff;display:grid;place-items:center;font:600 9.5px/1 var(--text);font-style:normal}
-.tp-ev>span{display:grid;gap:2px;min-width:0;text-align:left}
-.tl-phone .tp-ev b{font:600 11.5px/1.2 var(--text);color:var(--ink)!important;-webkit-text-fill-color:currentColor;white-space:nowrap}
-.tp-ev small{font-size:10px;line-height:1.2;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media (prefers-reduced-motion:reduce){.tp-cal .d.m{animation:none}}
 
 /* мастер-классы: подзаголовок темнее */
 #mk .sh-r.lead-t{color:rgba(28,25,25,.8)!important}
@@ -3282,8 +3254,7 @@ html.hg-r .hero-gr{background:
 /* «О ПИМС»: 10–12 в месяц — лёгкий стикер, карточки одинаковые */
 
 /* телефон с календарём: без салатового */
-.tp-hd i::before{background:var(--red)}
-.tp-cal .d.m{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(28,25,25,.08);animation-name:tpDay2}
+
 @keyframes tpDay2{0%,6%{background:var(--red);color:#fff;transform:scale(1.1)}11%,100%{background:#fff;color:var(--ink);transform:none}}
 
 /* «В одном пространстве»: главная строка — белая плашка, «Арендуйте» — аппараты на светлом фоне */
@@ -3653,7 +3624,7 @@ html.mkcov-t .mkc-tag{left:auto!important;right:12px}
 @media (min-width:1101px){.by-cn{grid-template-columns:minmax(0,1.2fr) minmax(0,.82fr) minmax(0,.82fr) minmax(0,1fr)!important;padding:8px!important;gap:8px!important}}
 
 /* телефон с расписанием на узких экранах: без обрезанной подписи */
-@media (max-width:1399px){.tp-hd i{display:none!important}.tl-phone .tp-hd b{font-size:15px}}
+
 /* спикер без фото — инициалы */
 .mkh-sp .ava:not(.has-v){background:var(--pink)!important;display:grid;place-items:center}
 .mkh-sp .ava:not(.has-v)>span{font:600 11px/1 var(--text);color:var(--red);padding:0}
@@ -3733,7 +3704,7 @@ html.mkcov-t .mkc-tag{left:auto!important;right:12px}
 </div>
 
 <div class="proto min" id="proto">
-  <button class="proto-h" id="protoH">Главная · дизайн v0.61<i id="protoI">открыть</i></button>
+  <button class="proto-h" id="protoH">Главная · дизайн v0.62<i id="protoI">открыть</i></button>
   <div class="proto-b">
     <div class="proto-r"><span>Фото и видео<small class="proto-sm">временно, из Telegram ПИМС</small></span><div class="seg" data-k="vis"><button data-v="on" class="on">показать</button><button data-v="off">заглушки</button></div></div>
     <div class="proto-r"><span>Фото команды</span><div class="seg" data-k="tm2"><button data-v="on">показать</button><button data-v="off" class="on">скрыть</button></div></div>
@@ -3820,14 +3791,23 @@ html.mkcov-t .mkc-tag{left:auto!important;right:12px}
   </div>
 </section>
 
-<section class="sec pan-sec stk-over" id="mk">
-  <div class="mkb-pan pan">
-  <div class="wrap">
-    <div class="sh">
-      <h2 class="h2">Ближайшие<br>мастер-классы</h2>
-      <p class="sh-r lead-t">Экспертная теория и практика в течение одного дня. Каждую неделю на площадке ПИМС на Кременчугской — новые темы и профессиональные направления.</p>
+<section class="pims-home-mk" id="mk" data-pims-stack>
+  <div class="pims-home-mk__panel">
+  <div class="pims-wrap pims-home-mk__in">
+    <div class="pims-section-head">
+      <h2 class="pims-section-head__title pims-text-h2">Ближайшие<br>мастер-классы</h2>
+      <p class="pims-section-head__lead pims-text-lead">Экспертная теория и практика в течение одного дня. Каждую неделю на площадке ПИМС на Кременчугской — новые темы и профессиональные направления.</p>
     </div>
-    <div class="mkp" id="mkp"></div>
+    <div class="pims-ribbon pims-ribbon_grid_tablet pims-ribbon_grid_desktop pims-home-mk__ribbon" data-pims-ribbon>
+      <div class="pims-ribbon__viewport" data-pims-ribbon-viewport><div class="pims-ribbon__track" id="mkp"></div></div>
+      <div class="pims-ribbon__nav">
+        <div class="pims-ribbon__dots" data-pims-ribbon-dots></div>
+        <div class="pims-ribbon__arrows">
+          <button class="pims-btn pims-btn_shape_round pims-btn_color_dark pims-ribbon__arrow" type="button" data-pims-ribbon-prev aria-label="Назад"><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-chev-l"/></svg></button>
+          <button class="pims-btn pims-btn_shape_round pims-btn_color_dark pims-ribbon__arrow" type="button" data-pims-ribbon-next aria-label="Вперёд"><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-chev-r"/></svg></button>
+        </div>
+      </div>
+    </div>
   </div>
   </div>
 </section>
@@ -4314,7 +4294,7 @@ window.addEventListener("scroll",onScroll,{passive:true});onScroll();
 
 /* reveal: плавное появление блоков при прокрутке */
 function revealInit(){if(!("IntersectionObserver" in window)||reduce)return;
-  var els=$$(".sh, .mk-pan, .mkh, .gl-tr > *, .rf li, .rc, .rent-ft, .byb-hd, .byb-o li, .byb-p, .byb > .btn-xl, .prb-hd, .prb-sh, .way-hd, .pims-about__panel > *, .ab-nm > div, .rvw-c, .ct2 > *, .end-sh, .dr > *, .mkp > *, .bnt > *, .by-g > *, .by-cn > *, .prb2, .pims-about__stats > *, .end2 > *, .st-k, .rsl2 > *, .rvq, .way-hd, .ct2-c, .ct2-ph, .hf > *, .bya > *");
+  var els=$$(".sh, .pims-section-head, .mk-pan, .mkh, .pims-mk-card, .gl-tr > *, .rf li, .rc, .rent-ft, .byb-hd, .byb-o li, .byb-p, .byb > .btn-xl, .prb-hd, .prb-sh, .way-hd, .pims-about__panel > *, .ab-nm > div, .rvw-c, .ct2 > *, .end-sh, .dr > *, .mkp > *, .bnt > *, .by-g > *, .by-cn > *, .prb2, .pims-about__stats > *, .end2 > *, .st-k, .rsl2 > *, .rvq, .way-hd, .ct2-c, .ct2-ph, .hf > *, .bya > *");
   var vh=window.innerHeight;
   var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.remove("rv-h");io.unobserve(en.target)}})},{rootMargin:"0px 0px -8% 0px"});
   els.forEach(function(el){if(el.getBoundingClientRect().top>vh){var k=[].indexOf.call(el.parentNode.children,el);el.style.transitionDelay=Math.min(k,4)*60+"ms";el.classList.add("rv-h","rv-s");io.observe(el)}});
@@ -4342,7 +4322,7 @@ setTimeout(revealInit,60);
   dragScroll(tr)})();
 /* блоки наезжают друг на друга: предыдущий останавливается низом у края экрана, следующий выезжает поверх */
 (function(){var mq=window.matchMedia("(min-width:1440px) and (min-height:760px)"),secs=$$("main>section:not([hidden]),main>footer");
-  function setup(){secs.forEach(function(sc,i){sc.style.zIndex=i+1;var nx=secs[i+1],on=mq.matches&&!reduce&&nx&&nx.classList.contains("stk-over");
+  function setup(){secs.forEach(function(sc,i){sc.style.zIndex=i+1;var nx=secs[i+1],on=mq.matches&&!reduce&&nx&&(nx.classList.contains("stk-over")||nx.hasAttribute("data-pims-stack"));
     sc.classList.toggle("stick",!!on);if(nx)nx.style.marginTop=on&&sc.offsetHeight>=window.innerHeight-60?"18vh":"";sc.style.top=on?Math.min(0,window.innerHeight-sc.offsetHeight)+"px":""});cov()}
   function cov(){secs.forEach(function(sc,i){if(!sc.classList.contains("stick"))return;var t=secs[i+1].getBoundingClientRect().top,p=Math.min(1,Math.max(0,(window.innerHeight-t)/window.innerHeight));sc.style.setProperty("--cov",p.toFixed(3));sc.style.visibility=p>=1?"hidden":""})}
   setup();window.addEventListener("scroll",function(){requestAnimationFrame(cov)},{passive:true});window.addEventListener("resize",setup);window.addEventListener("load",setup);
@@ -4370,15 +4350,16 @@ var SPN={ponomareva:["Екатерина Пономарёва","Косметол
 var MKH=[{d:"3 ноября",w:"вторник",t:"Morpheus8 + Lumecca",p:"Игольчатый RF-лифтинг и фотоомоложение",sp:"kolke"},
   {d:"6 ноября",w:"пятница",t:"Volnewmer",p:"Монополярный RF-лифтинг лица и тела",sp:"ponomareva",tag:"Новинка"},
   {d:"12 ноября",w:"четверг",t:"Полимолочная кислота и пилинг Exo-Clarity",p:"Коллагеностимуляция и пилинг с ПДРН и экзосомами",sp:"anganova"}];
-document.addEventListener("click",function(e){var c=e.target.closest(".mkc");if(!c||e.target.closest("a,button"))return;var a=c.querySelector(".cv-2");if(a)a.click()});
+document.addEventListener("click",function(e){var c=e.target.closest(".mkc,.pims-mk-card[data-href]");if(!c||e.target.closest("a,button"))return;var a=c.querySelector(".cv-2,[data-mk-more]");if(a)a.click()});
 function nwh(t){return t.replace(/(\S+-\S+)/g,'<span class="nw">$1</span>')}
 var MON={"января":"янв","февраля":"фев","марта":"мар","апреля":"апр","мая":"мая","июня":"июн","июля":"июл","августа":"авг","сентября":"сен","октября":"окт","ноября":"ноя","декабря":"дек"};
 var MNUM={"января":1,"февраля":2,"марта":3,"апреля":4,"мая":5,"июня":6,"июля":7,"августа":8,"сентября":9,"октября":10,"ноября":11,"декабря":12},MKIMG=["rc-m8","rc-vol","pr-sfero"],MKCOV=[{k:"RF-лифтинг и IPL",ph:"mkc-inmode3"},{k:"Монополярный RF",ph:"mkc-vol3"},{k:"Препараты",ph:"mkc-prep2"}];
-$("#mkp").innerHTML=MKH.map(function(m,i){var dd=m.d.split(" "),url="https://claude.ai/artifact/MgEtoEobnKeekMLqn8AYn1#schedule";return '<article class="mkh mkc" data-href="'+url+'">'+
-  '<div class="phd mkc-im has-v"><img class="vimg" src="media/'+MKIMG[i]+'.jpg" alt="'+m.t+'" loading="lazy">'+VTAG+'<span>Фото с мастер-класса</span>'+(MKCOV[i]?'<div class="mkc-cov" aria-hidden="true"><em>'+MKCOV[i].k+'</em>'+(MKCOV[i].ph?'<img class="ph" src="media/'+MKCOV[i].ph+'.jpg" alt="">':MKCOV[i].i.map(function(x){return '<img class="'+x[0]+'" src="media/'+x[1]+'.webp" alt="">'}).join(""))+'</div>':'')+(m.tag?'<span class="chip chip-lime mkc-tag">'+m.tag+'</span>':'')+'<div class="mkc-pd"><b>'+dd[0]+'.'+MNUM[dd[1]]+'</b><span>'+({"понедельник":"пн","вторник":"вт","среда":"ср","четверг":"чт","пятница":"пт","суббота":"сб","воскресенье":"вс"}[m.w]||m.w)+'</span></div></div>'+
-  '<div class="mkc-b"><h3>'+nwh(m.t)+'</h3><p>'+nwh(m.p)+'</p><div class="mkh-sp"><span class="phd round ava'+vc(AVIMG[m.sp])+'">'+vm(AVIMG[m.sp],SPN[m.sp][0],false)+'<span>'+(AVIMG[m.sp]?'':SPN[m.sp][0].split(' ').map(function(w){return w[0]}).join('').slice(0,2))+'</span></span><span><b>'+SPN[m.sp][0]+'</b><small>'+SPN[m.sp][1]+'</small></span></div>'+
-  '<div class="mkh-ac cta-v"><a class="btn btn-red" href="'+tg("Здравствуйте! Хочу записаться на мастер-класс "+m.d+" — "+m.t+".")+'" target="_blank" rel="noopener">Записаться</a><a class="btn cv-2" href="'+url+'" target="_blank" rel="noopener">Подробнее<svg class="ic chv"><use href="#i-chev-r"/></svg></a></div></div></article>'}).join("")+
-  '<a class="mkh-all anim-plate" href="https://claude.ai/artifact/MgEtoEobnKeekMLqn8AYn1#schedule" target="_blank" rel="noopener"><span class="tl-tx"><b>Всё расписание<svg class="ic chv"><use href="#i-chev-r"/></svg></b><span>10–12 тем каждый месяц: аппараты, нити и препараты</span></span><span class="tl-phone" aria-hidden="true"><span class="tp-scr"><span class="tp-hd"><b>Расписание</b><i>запись</i></span><span class="tp-wd"><i>Пн</i><i>Вт</i><i>Ср</i><i>Чт</i><i>Пт</i><i>Сб</i><i>Вс</i></span><span class="tp-cal"><span class="d e"></span><span class="d e"></span><span class="d">1</span><span class="d m" style="--k:0">2</span><span class="d">3</span><span class="d m" style="--k:1">4</span><span class="d">5</span><span class="d">6</span><span class="d m" style="--k:2">7</span><span class="d">8</span><span class="d m" style="--k:3">9</span><span class="d">10</span><span class="d m" style="--k:4">11</span><span class="d">12</span><span class="d">13</span><span class="d m" style="--k:5">14</span><span class="d">15</span><span class="d m" style="--k:6">16</span><span class="d">17</span><span class="d m" style="--k:7">18</span><span class="d">19</span><span class="d">20</span><span class="d m" style="--k:8">21</span><span class="d">22</span><span class="d">23</span><span class="d m" style="--k:9">24</span><span class="d">25</span><span class="d">26</span><span class="d m" style="--k:10">27</span><span class="d">28</span><span class="d">29</span><span class="d">30</span><span class="d e"></span><span class="d e"></span><span class="d e"></span></span><span class="tp-ev"><em>10:00</em><span><b>Теория</b><small>разбор параметров</small></span></span><span class="tp-ev"><em>13:30</em><span><b>Практика</b><small>на своей модели</small></span></span></span></span></span></span></a>';
+$("#mkp").innerHTML=MKH.map(function(m,i){var dd=m.d.split(" "),url="https://claude.ai/artifact/MgEtoEobnKeekMLqn8AYn1#schedule",sp=SPN[m.sp],av=AVIMG[m.sp];return '<div class="pims-ribbon__item"><article class="pims-mk-card" data-href="'+url+'">'+
+  '<div class="pims-mk-card__media"><img class="pims-mk-card__photo" src="media/'+MKCOV[i].ph+'.jpg" alt="'+m.t+'" loading="lazy">'+(m.tag?'<span class="pims-mk-card__tags"><span class="pims-chip pims-chip_color_dark">'+m.tag+'</span></span>':'')+'<span class="pims-mk-card__date"><b class="pims-mk-card__day">'+dd[0]+'.'+MNUM[dd[1]]+'</b><span class="pims-mk-card__weekday">'+({"понедельник":"пн","вторник":"вт","среда":"ср","четверг":"чт","пятница":"пт","суббота":"сб","воскресенье":"вс"}[m.w]||m.w)+'</span></span></div>'+
+  '<div class="pims-mk-card__body"><h3 class="pims-mk-card__title pims-text-h3">'+nwh(m.t)+'</h3><p class="pims-mk-card__text pims-text-card">'+nwh(m.p)+'</p>'+
+  '<div class="pims-mk-card__speaker pims-person pims-person_size_sm"><span class="pims-person__avatar">'+(av?'<img class="pims-person__photo" src="media/'+av+'.jpg" alt="'+sp[0]+'" loading="lazy">':'<span class="pims-person__initials">'+sp[0].split(' ').map(function(w){return w[0]}).join('').slice(0,2)+'</span>')+'</span><span class="pims-person__text"><b class="pims-person__name">'+sp[0]+'</b><span class="pims-person__role">'+sp[1]+'</span></span></div>'+
+  '<div class="pims-mk-card__actions"><a class="pims-btn pims-btn_size_md pims-btn_color_red" href="'+tg("Здравствуйте! Хочу записаться на мастер-класс "+m.d+" — "+m.t+".")+'" target="_blank" rel="noopener">Записаться</a><a class="pims-btn pims-btn_size_md pims-btn_color_outline" href="'+url+'" target="_blank" rel="noopener" data-mk-more>Подробнее</a></div></div></article></div>'}).join("")+
+  '<div class="pims-ribbon__item"><a class="pims-link-card pims-link-card_accent pims-home-mk__all" href="https://claude.ai/artifact/MgEtoEobnKeekMLqn8AYn1#schedule" target="_blank" rel="noopener"><span class="pims-link-card__body"><span class="pims-link-card__title pims-home-mk__all-title">Всё расписание&#8288;<svg class="pims-chevron" aria-hidden="true"><use href="#i-chev-r"/></svg></span><span class="pims-link-card__text pims-text-card">10–12 тем каждый месяц: аппараты, нити и препараты</span></span><span class="pims-home-mk__phone" aria-hidden="true"><span class="pims-home-mk__screen"><span class="pims-home-mk__screen-head"><b class="pims-home-mk__screen-title">Расписание</b><i class="pims-home-mk__rec">запись</i></span><span class="pims-home-mk__week"><i class="pims-home-mk__wd">Пн</i><i class="pims-home-mk__wd">Вт</i><i class="pims-home-mk__wd">Ср</i><i class="pims-home-mk__wd">Чт</i><i class="pims-home-mk__wd">Пт</i><i class="pims-home-mk__wd">Сб</i><i class="pims-home-mk__wd">Вс</i></span><span class="pims-home-mk__cal"><span class="pims-home-mk__day pims-home-mk__day_empty"></span><span class="pims-home-mk__day pims-home-mk__day_empty"></span><span class="pims-home-mk__day">1</span><span class="pims-home-mk__day pims-home-mk__day_mark" style="--pims-home-mk-day-index:0">2</span><span class="pims-home-mk__day">3</span><span class="pims-home-mk__day pims-home-mk__day_mark" style="--pims-home-mk-day-index:1">4</span><span class="pims-home-mk__day">5</span><span class="pims-home-mk__day">6</span><span class="pims-home-mk__day pims-home-mk__day_mark" style="--pims-home-mk-day-index:2">7</span><span class="pims-home-mk__day">8</span><span class="pims-home-mk__day pims-home-mk__day_mark" style="--pims-home-mk-day-index:3">9</span><span class="pims-home-mk__day">10</span><span class="pims-home-mk__day pims-home-mk__day_mark" style="--pims-home-mk-day-index:4">11</span><span class="pims-home-mk__day">12</span><span class="pims-home-mk__day">13</span><span class="pims-home-mk__day pims-home-mk__day_mark" style="--pims-home-mk-day-index:5">14</span><span class="pims-home-mk__day">15</span><span class="pims-home-mk__day pims-home-mk__day_mark" style="--pims-home-mk-day-index:6">16</span><span class="pims-home-mk__day">17</span><span class="pims-home-mk__day pims-home-mk__day_mark" style="--pims-home-mk-day-index:7">18</span><span class="pims-home-mk__day">19</span><span class="pims-home-mk__day">20</span><span class="pims-home-mk__day pims-home-mk__day_mark" style="--pims-home-mk-day-index:8">21</span><span class="pims-home-mk__day">22</span><span class="pims-home-mk__day">23</span><span class="pims-home-mk__day pims-home-mk__day_mark" style="--pims-home-mk-day-index:9">24</span><span class="pims-home-mk__day">25</span><span class="pims-home-mk__day">26</span><span class="pims-home-mk__day pims-home-mk__day_mark" style="--pims-home-mk-day-index:10">27</span><span class="pims-home-mk__day">28</span><span class="pims-home-mk__day">29</span><span class="pims-home-mk__day">30</span><span class="pims-home-mk__day pims-home-mk__day_empty"></span><span class="pims-home-mk__day pims-home-mk__day_empty"></span><span class="pims-home-mk__day pims-home-mk__day_empty"></span></span><span class="pims-home-mk__events"><span class="pims-home-mk__ev"><em class="pims-home-mk__ev-time">10:00</em><span class="pims-home-mk__ev-text"><b class="pims-home-mk__ev-title">Теория</b><small class="pims-home-mk__ev-note">разбор параметров</small></span></span><span class="pims-home-mk__ev"><em class="pims-home-mk__ev-time">13:30</em><span class="pims-home-mk__ev-text"><b class="pims-home-mk__ev-title">Практика</b><small class="pims-home-mk__ev-note">на своей модели</small></span></span></span></span></span></a></div>';
 /* аренда: 4 аппарата, по клику — то же окно аппарата, что на странице аренды */
 var FLH={day:"Посуточно",hour:"Почасово"};
 var DVZ=[[172,7],[172,7],[178,6],[162,5],[176,7],[138,5]];

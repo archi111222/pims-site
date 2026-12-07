@@ -56,6 +56,7 @@
   --pims-gradient-plate-red:radial-gradient(70% 90% at 25% 15%,#FF0500 0%,rgba(255,5,0,.85) 35%,rgba(255,5,0,0) 75%),radial-gradient(55% 70% at 100% 20%,#FF9B99 0%,rgba(255,155,153,0) 72%),radial-gradient(60% 70% at 85% 100%,#FFB3A6 0%,rgba(255,179,166,0) 72%),radial-gradient(50% 60% at 0% 100%,#FF3A2E 0%,rgba(255,58,46,0) 72%),#FF5A4C;
   --pims-gradient-hero-shade:radial-gradient(130% 75% at 25% 50%,rgba(226,0,0,.78) 0%,rgba(240,8,0,.5) 45%,rgba(255,5,0,0) 78%);
   --pims-gradient-photo-shade:linear-gradient(180deg,rgba(0,0,0,0) 58%,rgba(0,0,0,.32));
+  --pims-gradient-panel-pink:radial-gradient(48% 60% at 62% 30%,rgba(255,155,153,.22) 0%,rgba(255,155,153,0) 75%),radial-gradient(45% 60% at 0% 0%,#FFDCD8 0%,rgba(255,220,216,0) 72%),radial-gradient(40% 65% at 100% 38%,#FFE2DC 0%,rgba(255,226,220,0) 72%),radial-gradient(55% 55% at 100% 100%,#FFD3CE 0%,rgba(255,211,206,0) 72%),#FFEEEB;
   --pims-gradient-coral:radial-gradient(62% 78% at 90% 4%,#FF0500 0%,rgba(255,5,0,.78) 34%,rgba(255,5,0,0) 78%),radial-gradient(58% 70% at 4% 104%,#FF8A80 0%,rgba(255,138,128,0) 74%),#FF5A4C;
   /* шрифты */
   --pims-font-head:"Vela Sans","Onest",system-ui,sans-serif;
@@ -112,6 +113,9 @@
   --pims-shadow-drop-ink:drop-shadow(0 14px 18px rgba(28,25,25,.14));
   --pims-shadow-red:0 10px 26px -12px rgba(255,5,0,.4);
   --pims-shadow-text:0 1px 14px rgba(0,0,0,.45);
+  --pims-shadow-device:0 -8px 36px -14px rgba(90,0,20,.24);
+  --pims-shadow-cell:0 1px 3px rgba(28,25,25,.08);
+  --pims-shadow-raise:0 22px 50px -22px rgba(110,30,60,.2);
   --pims-shadow-chip:0 6px 16px -8px rgba(28,25,25,.3);
   /* движение */
   --pims-motion-fast:.2s;
@@ -233,6 +237,10 @@
   --pims-color-photo-shade:var(--pims-gradient-photo-shade);   /* затемнение низа фото под подписью */
   --pims-shadow-play:var(--pims-shadow-red);                   /* красный кружок «смотреть» */
   --pims-shadow-on-photo:var(--pims-shadow-text);              /* подпись поверх фото (text-shadow) */
+  --pims-color-panel-pink:var(--pims-gradient-panel-pink);     /* розовая панель секции: «Ближайшие мастер-классы» */
+  --pims-shadow-mockup:var(--pims-shadow-device);              /* телефон-макет на красной карточке */
+  --pims-shadow-cell-raised:var(--pims-shadow-cell);           /* выбранный день в мини-календаре */
+  --pims-shadow-card-lift:var(--pims-shadow-raise);           /* белая карточка при наведении */
   --pims-z-behind:-1;                                          /* подложка под содержимым детали */
   /* фокус с клавиатуры: обводка 2 px с зазором 2 px; на тёмных и красных подложках — белая (микс .pims-inverse ниже) */
   --pims-focus-width:2px;
@@ -356,6 +364,7 @@
   --pims-ribbon-bleed:calc(var(--pims-layout-gutter) * -1);  /* лента выходит к краям экрана */
   --pims-ribbon-top-room:4px;                        /* запас сверху под тень */
   --pims-ribbon-tablet-cols:2;                       /* _grid_tablet: колонок на планшете */
+  --pims-ribbon-desktop-cols:minmax(0,1fr);         /* _grid_desktop: колонки (узор повторяется); блок может задать свои */
   /* фото с плашками: метки и дата в углу */
   --pims-media-inset:var(--pims-space-sm);           /* от края фото до метки, даты */
   /* дата мастер-класса на фото */
@@ -367,6 +376,7 @@
   --pims-date-day-tracking:.06em;
   /* карточка мастер-класса */
   --pims-mk-card-ratio:16 / 10;                      /* фото */
+  --pims-mk-card-lift:-4px;                         /* при наведении карточка приподнимается */
   --pims-mk-card-pad:18px 20px 20px;                 /* поля текста: сверху, по бокам, снизу */
   --pims-mk-card-gap:6px;                            /* между заголовком и описанием */
   --pims-mk-card-block-gap:var(--pims-space-md);     /* до спикера и до кнопок */
@@ -486,6 +496,55 @@
   --pims-about-chip-gap:3px;
   --pims-about-chip-tracking:-.03em;
   --pims-about-chip-word:block;                     /* «мастер-классов»; уже десктопа — только «в месяц» */
+  /* «Ближайшие мастер-классы» на главной */
+  --pims-home-mk-radius:40px;                       /* розовая панель */
+  --pims-home-mk-pad:clamp(56px,6vw,104px);
+  --pims-home-mk-flow:18s;                          /* переливание панели */
+  --pims-home-mk-cols:minmax(0,1.35fr) minmax(0,1.35fr) minmax(0,1.35fr) minmax(0,1fr); /* с 1440: три карточки и узкая «Всё расписание» */
+  --pims-home-mk-all-title:clamp(22px,1.7vw,30px);  /* «Всё расписание» — в одну строку в узкой колонке */
+  --pims-home-mk-all-pad:var(--pims-space-xl) var(--pims-space-xl) 0px;
+  --pims-home-mk-all-body-pad:0px 0px 48px;           /* 20 под текстом + 28 до телефона */
+  --pims-home-mk-all-gap:10px;
+  --pims-home-mk-lift:-3px;                         /* карточка «Всё расписание» при наведении */
+  --pims-home-mk-phone-width:92%;                   /* телефон-календарь */
+  --pims-home-mk-phone-max:none;
+  --pims-home-mk-phone-radius:30px 30px 0px 0px;
+  --pims-home-mk-phone-pad:7px 7px 0px;
+  --pims-home-mk-phone-y:16px;                      /* телефон выглядывает снизу; при наведении — 4 */
+  --pims-home-mk-phone-y-hover:4px;
+  --pims-home-mk-phone-time:.4s;
+  --pims-home-mk-notch-w:56px;
+  --pims-home-mk-notch-h:16px;
+  --pims-home-mk-notch-top:15px;
+  --pims-home-mk-screen-radius:24px 24px 0px 0px;
+  --pims-home-mk-screen-pad:34px 8px 0px;
+  --pims-home-mk-screen-head-pad:0px 4px 10px;
+  --pims-home-mk-screen-title:16px;
+  --pims-home-mk-rec:inline-flex;                   /* «● запись»; уже 1440 скрыто */
+  --pims-home-mk-rec-size:11px;
+  --pims-home-mk-rec-dot:6px;
+  --pims-home-mk-rec-gap:4px;
+  --pims-home-mk-cal-gap:3px;
+  --pims-home-mk-cal-cols:repeat(7,minmax(0,1fr));    /* неделя */
+  --pims-home-mk-day-ratio:1;
+  --pims-home-mk-wd-size:8.5px;
+  --pims-home-mk-wd-pad:2px 0px 5px;
+  --pims-home-mk-day-size:10px;
+  --pims-home-mk-day-radius:7px;
+  --pims-home-mk-day-index:0;                       /* очередь вспышки дня — в разметке */
+  --pims-home-mk-day-time:11s;
+  --pims-home-mk-day-step:1s;
+  --pims-home-mk-ev-gap:6px;
+  --pims-home-mk-ev-top:10px;
+  --pims-home-mk-ev-pad:7px;
+  --pims-home-mk-ev-inner-gap:8px;
+  --pims-home-mk-ev-text-gap:2px;
+  --pims-home-mk-ev-radius:12px;
+  --pims-home-mk-ev-time:34px;
+  --pims-home-mk-ev-time-radius:9px;
+  --pims-home-mk-ev-time-size:9.5px;
+  --pims-home-mk-ev-title:11.5px;
+  --pims-home-mk-ev-note:10px;
   /* обложка главной */
   --pims-home-hero-inset:var(--pims-header-inset);   /* от края экрана до рамки — как у шапки */
   --pims-home-hero-radius:var(--pims-radius-2xl);
@@ -800,6 +859,8 @@
     --pims-about-chip-top:12px;
     --pims-about-chip-right:10px;
     --pims-about-chip-gap:2px;
+    --pims-home-mk-rec:none;
+    --pims-home-mk-screen-title:15px;
   }
 }
 
@@ -951,6 +1012,10 @@
     --pims-about-video-min:440px;
     --pims-about-num-size:36px;
     --pims-about-chip:none;
+    --pims-home-mk-radius:var(--pims-radius-xl);
+    --pims-home-mk-pad:var(--pims-space-2xl);
+    --pims-home-mk-rec:none;
+    --pims-home-mk-screen-title:15px;
   }
 }
 
@@ -1146,6 +1211,13 @@
     --pims-about-chip-top:10px;
     --pims-about-chip-right:8px;
     --pims-about-chip-gap:2px;
+    --pims-home-mk-radius:var(--pims-radius-xl);
+    --pims-home-mk-pad:var(--pims-space-2xl);
+    --pims-home-mk-rec:none;
+    --pims-home-mk-screen-title:15px;
+    --pims-home-mk-all-pad:var(--pims-space-lg) var(--pims-space-md) 0px;
+    --pims-home-mk-phone-width:calc(100% - 8px);
+    --pims-home-mk-phone-max:280px;
   }
 }
 
