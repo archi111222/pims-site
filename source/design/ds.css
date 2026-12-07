@@ -532,6 +532,10 @@
   --pims-about-chip-gap:3px;
   --pims-about-chip-tracking:-.03em;
   --pims-about-chip-word:block;                     /* «мастер-классов»; уже десктопа — только «в месяц» */
+  /* «Остались вопросы? Напишите Марине» на главной */
+  --pims-home-contacts-accent:inline;               /* «Напишите Марине»; на планшете скрыто, как было */
+  --pims-home-contacts-tg-pre:inline;               /* «Написать в»; на телефоне — просто «Telegram» */
+  --pims-home-contacts-walk:2.4s;                   /* бегущий пунктир и прыгающая метка на карте */
   /* «Учитесь / Арендуйте / Зарабатывайте» */
   --pims-way-pad:clamp(80px,7vw,120px) 0px clamp(48px,4vw,72px);  /* красная панель */
   --pims-way-lead-max:612px;
@@ -1343,6 +1347,7 @@
     --pims-way-card-cols:minmax(0,1fr) minmax(0,1fr);
     --pims-way-card-pad:var(--pims-space-md);
     --pims-way-main-pad:24px 16px 16px;
+    --pims-home-contacts-accent:none;
   }
 }
 
@@ -1645,6 +1650,7 @@
     --pims-way-media-ratio:4 / 3;
     --pims-way-long:none;
     --pims-way-slider-ratio:4 / 5;
+    --pims-home-contacts-tg-pre:none;
   }
 }
 

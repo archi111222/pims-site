@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta charset="utf-8">
 <title>ПИМС — Контакты</title>
-<meta name="pims-version" content="Контакты · дизайн v0.9">
+<meta name="pims-version" content="Контакты · дизайн v0.10">
 <meta name="description" content="Прототип главной страницы ПИМС">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -549,6 +549,10 @@
   --pims-about-chip-gap:3px;
   --pims-about-chip-tracking:-.03em;
   --pims-about-chip-word:block;                     /* «мастер-классов»; уже десктопа — только «в месяц» */
+  /* «Остались вопросы? Напишите Марине» на главной */
+  --pims-home-contacts-accent:inline;               /* «Напишите Марине»; на планшете скрыто, как было */
+  --pims-home-contacts-tg-pre:inline;               /* «Написать в»; на телефоне — просто «Telegram» */
+  --pims-home-contacts-walk:2.4s;                   /* бегущий пунктир и прыгающая метка на карте */
   /* «Учитесь / Арендуйте / Зарабатывайте» */
   --pims-way-pad:clamp(80px,7vw,120px) 0px clamp(48px,4vw,72px);  /* красная панель */
   --pims-way-lead-max:612px;
@@ -1360,6 +1364,7 @@
     --pims-way-card-cols:minmax(0,1fr) minmax(0,1fr);
     --pims-way-card-pad:var(--pims-space-md);
     --pims-way-main-pad:24px 16px 16px;
+    --pims-home-contacts-accent:none;
   }
 }
 
@@ -1662,6 +1667,7 @@
     --pims-way-media-ratio:4 / 3;
     --pims-way-long:none;
     --pims-way-slider-ratio:4 / 5;
+    --pims-home-contacts-tg-pre:none;
   }
 }
 
@@ -2627,15 +2633,10 @@ html:not(.faq-tabs) .ftabs{display:none}
 
 /* ---------- contacts ---------- */
 .ct{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px}
-.ct2{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:12px}
-.ct2-c{background:var(--paper);border-radius:var(--r-xl);padding:clamp(24px,3.6vw,48px);display:flex;flex-direction:column;gap:24px;align-items:flex-start}
-.ct2-c .h2{font-size:var(--fs-h2)}
+
 .cb1{width:100%;margin-top:auto;padding-top:22px;border-top:1px solid var(--line);display:grid;gap:12px}
 .cb1-t{font:500 var(--fs-body)/1.3 var(--text);color:var(--ink-2)}
-.ct-ms{display:flex;align-items:center;gap:10px;flex-wrap:wrap;width:100%}
-.ct-ms .ct-wa{width:52px;padding:0}
-.ct-ms .ct-wa svg{width:22px;height:22px}
-.ct-ms .ph-n{margin-left:14px;font:var(--fw-h) var(--fs-h4)/1 var(--head);letter-spacing:-.01em;white-space:nowrap;user-select:all}
+
 .cb1-sw{display:inline-flex;padding:4px;border-radius:var(--r-pill);background:var(--bg);gap:2px;justify-self:start}
 .cb1-sw label{position:relative;cursor:pointer}
 .cb1-sw input{position:absolute;opacity:0;pointer-events:none}
@@ -2656,16 +2657,14 @@ html:not(.faq-tabs) .ftabs{display:none}
 .cb1 .ok b{color:var(--ink)}
 .ct2-ph{position:relative;border-radius:var(--r-xl);overflow:hidden;min-height:520px}
 .ct2-im{position:absolute;inset:0;border-radius:0}
-.ct2-adr{position:absolute;left:14px;right:14px;bottom:14px;background:var(--paper);border-radius:var(--r-lg);padding:20px 22px;display:grid;gap:8px;justify-items:start}
-.ct2-adr b{font:500 var(--fs-h5)/1.25 var(--text)}
-.ct2-adr p{font-size:var(--fs-sm);line-height:1.45;color:var(--ink-2)}
+
 .ct-c{background:var(--paper);border-radius:var(--r-xl);padding:clamp(24px,3.6vw,48px);display:flex;flex-direction:column;gap:24px;align-items:flex-start}
 .ct-c .h2{font-size:var(--fs-h2)}
 .ct-m{display:flex;align-items:center;gap:16px;width:100%;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);flex-wrap:wrap}
 .ct-m .phd.round{width:60px;height:60px}
 .ct-m b{display:block;font:600 var(--fs-lead)/1.25 var(--text)}
 .ct-m .r{font-size:var(--fs-sm);color:var(--ink-2)}
-.ct-m .ph-n{margin-left:auto;font:var(--fw-h) var(--fs-h4)/1 var(--head);letter-spacing:-.01em;white-space:nowrap;user-select:all}
+
 .adr{display:grid;gap:6px;font-size:var(--fs-body);color:var(--ink-2)}
 .adr b{color:var(--ink);font:500 var(--fs-lead)/1.3 var(--text)}
 .cbf{background:var(--paper);border-radius:var(--r-xl);padding:clamp(24px,3.6vw,48px);display:flex;flex-direction:column;gap:18px}
@@ -2911,7 +2910,7 @@ html:not(.pm-on) .phd>.pm{display:none}
   .spk{grid-auto-columns:min(78vw,300px)}
   .jr{grid-template-columns:minmax(0,1fr)}
 
-  .fm2,.prb,.fq,.cta2,.cat-g,.ct2{grid-template-columns:minmax(0,1fr)}
+  .fm2,.prb,.fq,.cta2,.cat-g{grid-template-columns:minmax(0,1fr)}
   .ct2-ph{min-height:420px}
   .cat-p{border-radius:var(--r-lg) var(--r-lg) 0 0;max-height:94dvh}
   
@@ -2988,8 +2987,7 @@ html:not(.pm-on) .phd>.pm{display:none}
   .af-c .af-big{margin-top:12px}
   .sl-tr,.sl-tr.c3{grid-auto-columns:80%;margin-inline:calc(var(--gut) * -1);padding-inline:var(--gut);scroll-padding-inline:var(--gut)}
   .acc .a{padding-right:0}
-  .ct-m .ph-n{margin-left:76px}
-  
+
   .big-cta{border-radius:var(--r-lg);height:76px;font-size:var(--fs-lead);padding:0 16px}
   .big-cta .lg{display:none}.big-cta .sm{display:inline}
   .ftr-g{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -3124,7 +3122,7 @@ html.hc-glass .hd-tabs button.on{background:#fff;border-color:#fff;color:var(--i
 .mg2-b{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-top:6px}
 .mg2-b .btn-out{border-color:rgba(255,255,255,.3);color:#fff}
 .mg2-b .btn-out:hover{background:#fff;color:var(--ink)}
-.mg2-b .ph-n{font:var(--fw-h) var(--fs-h5)/1 var(--head);color:rgba(255,255,255,.8);margin-left:6px}
+
 .mg2 .pm{color:var(--ink)}
 .rc-bn.one{grid-template-columns:minmax(0,1fr)}
 .mg2-h{font-size:var(--fs-xs);line-height:1.45;color:rgba(255,255,255,.5);text-wrap:balance}
@@ -3451,7 +3449,6 @@ html.hc-glass .hd-tabs button.on{background:#fff;border-color:#fff;color:var(--i
 .ftr-g{grid-template-columns:minmax(0,1.25fr) repeat(4,minmax(0,1fr))!important}
 .ftr-about{padding-right:32px;border-right:1px solid rgba(255,255,255,.12);align-self:stretch}
 
-.ph-n small{display:block;font:400 var(--fs-xs)/1.3 var(--text);color:var(--ink-3);margin-top:6px}
 .cbm .byb-l{margin:0}
 .cbm .byb-l li{grid-template-columns:minmax(0,1fr);gap:4px}
 .prb{background:var(--paper);border-radius:var(--r-xl);padding:12px clamp(20px,3vw,40px) 12px 12px;display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,3vw,40px);align-items:center}
@@ -3669,7 +3666,6 @@ svg.ic{width:20px;height:20px;flex:none;display:block}
 
 /* метки */
 
-.ct2-tag{position:absolute;top:16px;left:16px;z-index:2}
 /* шапка: наведение */
 
 /* меню: слева ссылки, справа картинка по наведению */
@@ -3681,7 +3677,7 @@ svg.ic{width:20px;height:20px;flex:none;display:block}
 .fab span{order:1;height:28px;padding:0 12px;border-radius:var(--r-pill);background:var(--paper);box-shadow:var(--sh-sm);display:inline-flex;align-items:center;font:500 var(--fs-2xs)/1 var(--text);color:var(--ink-2)}
 .fab:hover i{background:var(--red)}
 /* контакты */
-.ct-ms .ct-wa{width:var(--btn-l);height:var(--btn-l)}
+
 .ct-m .r{max-width:26em}
 .big2{background:none;gap:0}
 .big2 a:first-child{background:var(--red)}
@@ -3834,10 +3830,6 @@ html.ga .way-st button.on i{background:var(--grad)}
 .way-st.out>div{pointer-events:none}
 
 /* контакты: форма обратного звонка — в аккуратной плашке */
-.ct2-c .cb1{margin-top:auto;padding:24px;border-top:0;background:var(--bg);border-radius:var(--r-lg);gap:14px}
-.ct2-c .cb1-sw{background:var(--paper)}
-.ct2-c .cb1-sw input:checked+span{background:var(--ink);color:#fff;box-shadow:none}
-.ct2-c .cb1-r input[type=tel],.ct2-c .cb1-r input#cbIn,.ct2-c .cb1-r input{background:var(--paper)}
 
 /* контакты: стрелки в больших ссылках */
 .big2 a{gap:14px}
@@ -3898,11 +3890,7 @@ html.ga .ab-nm b{background:var(--grad);-webkit-background-clip:text;background-
 .byb-p .byb-im{background:rgba(255,255,255,.38)}
 .byb-t em{color:var(--rs-red)}
 .prb .prb-sh .prb-im{background:var(--haze);border:0}
-.ct2-c{background:var(--haze)}
-.ct2-c .cb1{background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.ct2-c .cb1-sw{background:var(--bg)}
-.ct2-c .cb1-r input[type=tel],.ct2-c .cb1-r input#cbIn,.ct2-c .cb1-r input{background:var(--bg)}
-.ct2-c .ct-m,.ct2-c .ct-m+*{border-color:rgba(28,25,25,.08)}
+
 /* свечение за заголовком «В одном пространстве» */
 #way{position:relative}
 #way::before{content:"";position:absolute;left:50%;top:-40px;width:min(1400px,96vw);height:620px;transform:translateX(-50%);background:
@@ -3934,8 +3922,6 @@ html.ga .btn-red:hover,html.ga .big2 a:first-child:hover{animation-duration:2.2s
 @media (prefers-reduced-motion:reduce){html.ga .btn-red,html.ga .big2 a:first-child{animation:none}}
 
 /* форма обратного звонка: красная кнопка, красная галочка, выбранный способ — розовый */
-.ct2-c .cb1-ok input{accent-color:var(--red)}
-.ct2-c .cb1-sw input:checked+span{background:var(--pink);color:var(--red);box-shadow:none}
 
 /* ===== v0.9 ===== */
 /* обложка: акцентная строка — градиентом фирменного красного */
@@ -3956,10 +3942,10 @@ html.ga .btn-red:hover,html.ga .big2 a:first-child:hover{animation-duration:1.4s
 
 /* ===== v0.10 ===== */
 /* заголовки разделов — крупный уровень */
-main h2.h2,main .ct2-c h2.h2{font:var(--fw-h) var(--fs-sec)/var(--lh-sec) var(--head);letter-spacing:var(--ls-sec);text-wrap:balance}
+main h2.h2{font:var(--fw-h) var(--fs-sec)/var(--lh-sec) var(--head);letter-spacing:var(--ls-sec);text-wrap:balance}
 .byb-hd{margin-bottom:56px}
 /* в половинных карточках («О ПИМС», контакты) — чуть меньше, чтобы влезали длинные слова */
-main .ct2-c h2.h2{font-size:clamp(40px,3vw,56px)}
+
 /* обложка: заголовок чуть крупнее */
 
 /* H1 (SEO-строка): колонка как у карточек ниже, контейнер по левому краю третьей колонки, вместо точки — вертикальная черта */
@@ -4064,8 +4050,6 @@ html.bf-off .btn-red,html.bf-off .btn-red:hover{animation:none;background-image:
 /* «О ПИМС»: видео вписано в белую подложку */
 
 /* контакты: без подложки, тонкая обводка; форма — белая плашка */
-.ct2-c{background:transparent;box-shadow:inset 0 0 0 1px var(--line-2)}
-.ct2-c .cb1{background:var(--paper);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:inset 0 0 0 1px var(--line)}
 
 /* «С чего начать» — на светлой подложке Rosé */
 .end-pan{margin-top:var(--sp);border-radius:var(--r-xl);padding:clamp(32px,3.6vw,64px) clamp(16px,2.2vw,32px) clamp(16px,2.2vw,32px);background:var(--rose-light);background-size:124% 124%;animation:hgBg 18s ease-in-out infinite alternate}
@@ -4203,8 +4187,6 @@ html.vis-off .prb-im>.pr-l,html.vis-off .prb-im>.pr-r{display:none}
 /* «Зарабатывайте» — на красном Rosé, как обложка */
 
 /* ---------- контакты: карточка на розовой подложке ---------- */
-#contacts .ct2-c{background:var(--rose-light);background-size:130% 130%;animation:hgBg 18s ease-in-out infinite alternate;box-shadow:none}
-@media (prefers-reduced-motion:reduce){#contacts .ct2-c{animation:none}}
 
 /* ---------- «С чего начать»: фон на всю ширину, карточки красная и розовая ---------- */
 #contacts{padding-bottom:0}
@@ -4329,14 +4311,12 @@ html.hg-r .hero-gr i:nth-child(4){animation-duration:9s;animation-name:hgL2}
 /* ---------- «В одном пространстве» — как обложка ---------- */
 
 /* ---------- контакты ---------- */
-.ct2-c{gap:30px!important}
-.ct-hd{display:grid;gap:18px}
-.ct-lead{font-size:var(--fs-lead);line-height:1.5;color:var(--ink-2);max-width:30em}
+
 .ct-m .phd.round.has-v{background:var(--ph)}
 .ct-alt{margin-top:auto;width:100%;padding-top:24px;border-top:1px solid rgba(28,25,25,.08);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .ct-alt p{font-size:var(--fs-body);color:var(--ink-2)}
 .ct-alt .btn svg{width:18px;height:18px}
-.ct2-adr{left:12px!important;right:12px!important;bottom:12px!important;border-radius:20px!important}
+
 .ct-map{margin-top:6px;gap:8px}
 .ct-map svg{width:16px;height:16px;color:var(--red)}
 
@@ -4411,34 +4391,14 @@ html.cv-g .cta-v .cv-2:hover{background:var(--pink-2);color:var(--red)}
 
 /* ---------- отзывы: бегущая лента ---------- */
 
-@keyframes rvq{to{transform:translateX(calc(-50% - 6px))}}
 
 /* ---------- контакты ---------- */
-.ct2-c{gap:36px!important}
-.ct-hd{padding-bottom:8px}
-.ct-ms{gap:10px 12px!important}
-.ct-ms .ct-cb{margin-left:auto}
-.ct-ms .ct-cb svg{width:18px;height:18px}
-.ct-mapc{background:#F7EEF1}
-.map-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.map-st{font:500 15px var(--text,sans-serif);fill:#8E7F86;letter-spacing:.01em}
-.map-ml{font:600 14px var(--text,sans-serif);fill:#1C1919}
-.map-m text:not(.map-ml){font:700 15px var(--text,sans-serif)}
-.map-lab text{font:700 15px var(--text,sans-serif);letter-spacing:.06em}
-.map-t15{font:600 13px var(--text,sans-serif);fill:#FF0500}
-.map-walk{animation:mapWalk 2.4s linear infinite}
-@keyframes mapWalk{to{stroke-dashoffset:-22}}
-.map-pin{animation:mapPin 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
-@keyframes mapPin{50%{transform:translateY(-6px)}}
-@media (prefers-reduced-motion:reduce){.map-walk,.map-pin{animation:none}}
-.map-y{position:absolute;top:16px;right:16px;z-index:2;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px 0 10px;border-radius:999px;background:#fff;color:var(--ink);font:500 var(--fs-xs)/1 var(--text);box-shadow:0 6px 16px -8px rgba(28,25,25,.3);transition:background-color .2s,color .2s}
-.map-y svg{width:16px;height:16px;color:var(--red)}
-.map-y:hover{background:var(--ink);color:#fff}
-.ct-mapc .ct2-adr{display:grid!important;grid-template-columns:92px minmax(0,1fr);gap:16px;align-items:center;justify-items:stretch}
+
+
+
 .ct-door{position:relative;width:92px;height:92px;border-radius:14px;overflow:hidden}
 .ct-door>span:not(.ctg){position:absolute;left:6px;bottom:6px;z-index:2;display:inline-flex!important;height:20px;padding:0 7px;border-radius:999px;background:#fff;color:var(--ink);font:500 11px/20px var(--text)}
 .ct-door>span::before{content:none!important}
-.ct-mapc .ct2-adr>div{display:grid;gap:6px}
 
 /* ---------- «С чего начать» ---------- */
 #start .pan-rose{padding:clamp(64px,6vw,112px) 0}
@@ -4500,10 +4460,6 @@ html.cv-g .cta-v .cv-2:hover{background:var(--pink-2);color:var(--red)}
 /* отзывы: лента листается */
 
 /* контакты */
-.ct-mapc .ct2-adr{padding:10px 18px 10px 10px!important;gap:14px!important;left:12px!important;right:12px!important;bottom:12px!important}
-.ct-ms{align-items:center}
-.ct-ms .btn,.ct-ms .ct-wa{height:52px!important}
-.ct-ms .ct-wa{width:52px!important}
 
 /* «С чего начать»: без подложки блока, вырезанное фото, чистый аппарат */
 #start .pan-rose{background:none!important;animation:none!important;padding:0!important}
@@ -4593,8 +4549,6 @@ html.cv-g .cta-v .cv-2:hover{background:var(--pink-2);color:var(--red)}
 @keyframes usSoft{0%{transform:translate(-50%,-50%) scale(.04);opacity:0}10%{opacity:.9}65%{opacity:.35}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
 
 /* «Остались вопросы»: лёгкая обводка и тень */
-#contacts .ct2-c{box-shadow:inset 0 0 0 1px rgba(225,84,118,.22),var(--sh-card)!important}
-#contacts .ct-mapc{box-shadow:inset 0 0 0 1px rgba(225,84,118,.16),var(--sh-card)}
 
 /* «С чего начать»: текст сверху, меньше отступы */
 #start .ec-tx{top:0!important;bottom:auto!important;padding:clamp(28px,2.6vw,40px) 20px 0 clamp(28px,2.6vw,40px)!important}
@@ -4612,8 +4566,6 @@ html.cv-g .cta-v .cv-2:hover{background:var(--pink-2);color:var(--red)}
 /* тени: только мягкое размытие, без обводки */
 :root{--sh-card:0 12px 40px -20px rgba(110,30,60,.14);--sh-card-h:0 22px 50px -22px rgba(110,30,60,.2)}
 #mk .mkc:hover,#mk .mkh:hover{outline:none!important}
-
-#contacts .ct2-c,#contacts .ct-mapc{box-shadow:var(--sh-card)!important}
 
 /* обложка: красный центр, розовое по краям */
 html.hg-r{--hg1:rgba(255,10,20,.42);--hg3:rgba(242,120,165,.5);--hg4:rgba(255,255,255,.08)}
@@ -4636,7 +4588,6 @@ html.hg-r .hero-gr{background:
 
 /* плитка «Всё расписание»: универсальный календарь без месяца и тем */
 
-@keyframes tpDay{0%,6%{background:var(--ink);color:#fff;transform:scale(1.1)}11%,100%{background:var(--lime);color:var(--ink);transform:none}}
 
 /* мастер-классы: подзаголовок темнее */
 #mk .sh-r.lead-t{color:rgba(28,25,25,.8)!important}
@@ -4668,14 +4619,10 @@ html.hg-r .hero-gr{background:
 
 /* телефон с календарём: без салатового */
 
-@keyframes tpDay2{0%,6%{background:var(--red);color:#fff;transform:scale(1.1)}11%,100%{background:#fff;color:var(--ink);transform:none}}
 
 /* «В одном пространстве»: главная строка — белая плашка, «Арендуйте» — аппараты на светлом фоне */
 
 /* «Остались вопросы»: белая карточка, «Напишите — подскажем» красным; у карты обводка */
-#contacts .ct2-c{background:var(--paper)!important;animation:none!important}
-#contacts .ct2-c .acc{background:none!important;-webkit-text-fill-color:var(--red)!important;color:var(--red)!important}
-#contacts .ct-mapc{box-shadow:none!important;outline:1px solid rgba(28,25,25,.12);outline-offset:-1px}
 
 /* кнопка «Менеджер на связи»: фото Марины, значок Telegram, салатовая подпись */
 .fab i{position:relative;background:var(--paper)!important;overflow:visible}
@@ -4703,12 +4650,7 @@ html.hg-r .hero-gr{background:
 /* аренда: стрелки по бокам слайдера, место для подъёма карточек */
 
 /* контакты: «Написать в Telegram» красная, обратный звонок — ссылка рядом с телефоном */
-.ct-ph2{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-.ct-ph2 .ph-n{margin-left:0!important;font:var(--fw-h) var(--fs-h4)/1 var(--head);letter-spacing:-.01em;white-space:nowrap;user-select:all}
-.ct-ph2 .ct-dv{width:1px;align-self:stretch;min-height:40px;background:var(--line-2)}
-.ct-cbl{display:inline-flex;align-items:center;gap:8px;padding:0 0 4px;border-bottom:1px solid var(--line-2);font:500 var(--fs-body)/1.2 var(--text);color:var(--ink);transition:color .2s,border-color .2s}
-.ct-cbl svg{width:18px;height:18px;color:var(--red)}
-.ct-cbl:hover{color:var(--red);border-color:var(--red)}
+
 /* «С чего начать»: первый чипс — салатовый */
 #start .ec-ch i.ac{background:var(--lime);color:var(--ink);-webkit-backdrop-filter:none;backdrop-filter:none}
 
@@ -4718,7 +4660,7 @@ html.hg-r .hero-gr{background:
 /* «Арендуйте»: как в каталоге — серый фон, видна верхушка аппарата */
 
 /* контакты: чат с менеджером в свободном углу карточки */
-#contacts .ct2-c{position:relative}
+
 .ct-chat{position:absolute;right:clamp(24px,3.6vw,48px);bottom:clamp(24px,3.6vw,48px);width:236px;display:grid;gap:6px;pointer-events:none}
 .cc-b{font:400 12.5px/1.35 var(--text);padding:9px 12px;border-radius:16px;max-width:90%;animation:ccMe 11s ease-in-out infinite both}
 .cc-me{justify-self:end;background:var(--red);color:#fff;border-bottom-right-radius:5px}
@@ -4742,7 +4684,7 @@ html.hg-r .hero-gr{background:
 
 /* карта: метро чёрным */
 /* контакты: переписка в телефоне, выглядывает из нижнего края карточки */
-#contacts .ct2-c{overflow:hidden}
+
 .ct-chat{right:clamp(32px,3.6vw,56px)!important;bottom:0!important;width:240px!important;height:212px;display:block!important;gap:0!important}
 .ccp{position:absolute;inset:0;border-radius:32px 32px 0 0;padding:7px 7px 0;background:#1C1919;transform:translateY(16px)}
 .ccp::before{content:"";position:absolute;top:14px;left:50%;width:54px;height:15px;border-radius:999px;background:#1C1919;transform:translateX(-50%);z-index:2}
@@ -4762,47 +4704,17 @@ html.hg-r .hero-gr{background:
 /* ===== v0.26 ===== */
 /* контакты: без разделителя под Мариной; телефон с перепиской выше и крупнее, без красного */
 #contacts .ct-m{border-bottom:0!important}
-.cphone{position:absolute;right:clamp(28px,2.6vw,48px);bottom:0;top:var(--cpt,auto);width:256px;border-radius:36px 36px 0 0;padding:8px 8px 0;background:#1C1919;transform:translateY(8px);pointer-events:none;box-shadow:0 -10px 40px -18px rgba(28,25,25,.3)}
-.cphone::before{content:"";position:absolute;top:16px;left:50%;width:60px;height:16px;border-radius:999px;background:#1C1919;transform:translateX(-50%);z-index:2}
-.cp-s{height:100%;border-radius:28px 28px 0 0;background:var(--bg);overflow:hidden;display:flex;flex-direction:column}
-.cp-h{display:flex;align-items:center;gap:9px;padding:36px 14px 9px;background:#fff;border-bottom:1px solid var(--line)}
-.cp-h img{width:30px;height:30px;border-radius:50%;object-fit:cover}
-.cp-h b{display:block;font:600 12px/1.2 var(--text);color:var(--ink)}
-.cp-h small{display:block;font:400 10.5px/1.2 var(--text);color:var(--ink-3)}
-.cp-m{display:grid;align-content:start;gap:5px;padding:10px 10px}
-.cp-b{font:400 12px/1.35 var(--text);padding:8px 11px;border-radius:15px;max-width:86%;color:var(--ink);opacity:0}
-.cp-o{justify-self:end;background:#EEF8C6;border-bottom-right-radius:4px}
-.cp-i{justify-self:start;background:#fff;border-bottom-left-radius:4px}
-.cp-ty,.cp2{grid-area:2 / 1}
-.cp-ty{display:inline-flex;gap:4px;padding:11px 12px}
-.cp-ty i{width:6px;height:6px;border-radius:50%;background:var(--ink-3);animation:ccDot 1s ease-in-out infinite}
-.cp-ty i:nth-child(2){animation-delay:.15s}.cp-ty i:nth-child(3){animation-delay:.3s}
-.cp-f{display:flex;align-items:center;gap:9px;padding:8px 12px 8px 8px}
-.cp-f em{flex:none;width:32px;height:32px;border-radius:9px;background:var(--lime);display:grid;place-items:center}
-.cp-f em svg{width:17px;height:17px;color:var(--ink)}
-.cp-f b{display:block;font:600 11.5px/1.2 var(--text)}
-.cp-f small{display:block;font-size:10px;line-height:1.3;color:var(--ink-3)}
-.cp1{animation:cp1 13s ease-in-out infinite}
-.cp-ty{animation:cpTy 13s ease-in-out infinite}
-.cp2{animation:cp2 13s ease-in-out infinite}
-.cp3{animation:cp3 13s ease-in-out infinite}
-.cp4{animation:cp4 13s ease-in-out infinite}
-@keyframes cp1{0%{opacity:0;transform:translateY(6px)}5%,92%{opacity:1;transform:none}97%,100%{opacity:0}}
-@keyframes cpTy{0%,12%{opacity:0}15%,24%{opacity:1}27%,100%{opacity:0}}
-@keyframes cp2{0%,26%{opacity:0;transform:translateY(6px)}31%,92%{opacity:1;transform:none}97%,100%{opacity:0}}
-@keyframes cp3{0%,40%{opacity:0;transform:translateY(6px)}45%,92%{opacity:1;transform:none}97%,100%{opacity:0}}
-@keyframes cp4{0%,56%{opacity:0;transform:translateY(6px)}61%,92%{opacity:1;transform:none}97%,100%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.cp-b{animation:none!important;opacity:1}.cp-ty{display:none}}
-@media (max-width:1599px){.cphone{display:none}}
+
+
 @media (min-width:1600px){#contacts .ct-m{padding-right:290px;flex-wrap:nowrap}#contacts .ct-m>div:last-child{flex:1;min-width:0}}
 
 /* ===== v0.27 ===== */
 /* контакты: Марина под кнопками, линия над кнопками */
-#contacts .ct-ms{border-top:1px solid var(--line);padding-top:32px}
+
 #contacts .ct-m{border:0!important;padding:0!important;margin-top:-14px}
 #contacts .ct-m .phd.round{width:44px;height:44px}
 #contacts .ct-m b{font-size:var(--fs-body)}
-#contacts .ct-ph2{margin-top:-4px}
+
 @media (min-width:1600px){#contacts .ct-m{padding-right:290px!important}}
 /* аренда: иконки чёрные, тест-драйв — красный акцент */
 
@@ -4840,10 +4752,6 @@ html.pal-r{--pal-a:#FF3B30;--pal-a-rgb:255,59,48;--pal-base:#F50400;--pal-low:#D
 
 :is(html.pal-w,html.pal-c,html.pal-r) .anim-plate::after{background:radial-gradient(closest-side,rgba(var(--pal-a-rgb),.6),transparent)}
 
-.map-w{fill:#E7DDF2}
-:is(html.pal-w,html.pal-c,html.pal-r) .map-w{fill:var(--map-w)}
-:is(html.pal-w,html.pal-c,html.pal-r) .ct-mapc{background:var(--map-bg)}
-
 /* ===== v0.31 ===== */
 /* «Ближайшие мастер-классы»: обложка типа обучения — один шаблон на тему, меняется только дата */
 .mkc-cov{display:none;position:absolute;inset:0;z-index:1;overflow:hidden;background:var(--rose-plate)}
@@ -4870,10 +4778,6 @@ html.mkcov-t .mkc-tag{left:auto!important;right:12px}
 .rc-sw button.on{background:var(--paper);color:var(--ink);box-shadow:0 2px 8px -3px rgba(28,25,25,.25)}
 
 /* контакты: без линий, «Обратный звонок» — иконка и текст */
-#contacts .ct-ms{border-top:0!important;padding-top:4px!important}
-#contacts .ct-ph2 .ct-dv{display:none}
-#contacts .ct-ph2{gap:28px}
-.ct-cbl{border-bottom:0!important;padding:0!important}
 
 /* ===== v0.33 ===== */
 
@@ -4915,21 +4819,8 @@ html.mkcov-t .mkc-tag{left:auto!important;right:12px}
 .mkc:hover .mkc-cov img.ph{transform:scale(1.03)}
 .mkc-cov::before,.mkc-cov::after{display:none!important}
 
-.ct-lead2{display:flex;align-items:center;gap:16px}
-.ct-av{width:56px;height:56px;border-radius:50%;overflow:hidden;flex:none;background:var(--soft)}
-.ct-av img{width:100%;height:100%;object-fit:cover;display:block}
-.ct-lead2 .ct-lead{margin:0}
-
-.ct-lead2 .ct-lead{max-width:none;text-wrap:pretty}
-
 /* v0.37 — карточки «Учитесь/Арендуйте/Зарабатывайте» на белом, выделенные строки персиковые; слайдер аппаратов — розовые фото; контакты: блок кнопок к низу, телефон выше, аватар Марины в рамке */
 
-#contacts .ct-ms{margin-top:auto}
-#contacts .ct2-c{gap:28px!important}
-.ct-av{width:62px;height:62px;padding:3px;background:linear-gradient(135deg,#FF0500,#FF4D7A);overflow:visible}
-.ct-av img{border:3px solid #fff;border-radius:50%;box-sizing:border-box}
-@media (min-width:1600px){#contacts .cphone{width:228px;right:28px}#contacts .ct-lead2{max-width:calc(100% - 224px)}}
-@media (min-width:1600px) and (max-width:1799px){#contacts .ct-lead2 .ct-lead{font-size:16px}}
 /* v0.38 — «О ПИМС»: три цифры вместо аватарок; фото команды с ярлычками; «С чего начать»: новые фото */
 .ab2-nums{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 28px;align-items:start}
 .ab2-nums>div{display:grid;gap:6px;align-content:start}
@@ -4942,9 +4833,6 @@ html.mkcov-t .mkc-tag{left:auto!important;right:12px}
 .ab2-nums span{white-space:nowrap}
 
 /* v0.40 — разделитель над телефоном; адрес без фото входа; «Команда ПИМС» салатовой плашкой по центру */
-#contacts .ct-ph2{width:100%;border-top:1px solid var(--line);padding-top:20px;margin-top:-8px!important}
-@media (min-width:1600px){#contacts .ct-ph2{width:calc(100% - 248px)}}
-.ct-mapc .ct2-adr{grid-template-columns:minmax(0,1fr)!important;padding:16px 20px!important}
 
 /* «Как можно купить»: колонки совпадают с красной карточкой сверху */
 
@@ -6700,11 +6588,9 @@ html.m3bg .cth .ar-facts li>i{background:rgba(255,255,255,.12);color:#fff}
 .cth .ct-adr .mk3-nx-go{top:20px!important;right:20px!important;margin-top:0!important;background:var(--bg)!important}
 .cth .ct-adr:hover .mk3-nx-go{background:var(--red)!important;color:#fff!important}
 /* «Напишите Марине» + форма */
-.ct-pg .ct2{align-items:stretch}
-.ct-pg .ct2-c{justify-content:space-between;gap:28px}
+
 .ct-pg .ct-row{display:flex;align-items:center;flex-wrap:wrap;gap:20px 28px;width:100%;padding-top:24px;border-top:1px solid var(--line)}
-.ct-pg .ct-row .ct-ms{width:auto}
-.ct-pg .ct-row .ct-ph2{margin:0;padding:0;border:0;width:auto}
+
 .ct-pg .ct-fm{min-height:0!important;align-items:stretch!important;padding:clamp(24px,3.6vw,48px)!important}
 .ct-pg .ct-fm-b{align-content:space-between;gap:18px}
 .ct-pg .ct-fm-b h3{font-size:clamp(26px,2vw,34px)}
@@ -6718,7 +6604,7 @@ html.m3bg .cth .ar-facts li>i{background:rgba(255,255,255,.12);color:#fff}
 @media (max-width:1100px){.ct-rq-l{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:20px}.ct-rq-l div:nth-child(4){border-left:0;padding-left:0!important}}
 html.m3bg .cth .mk3-b{background:var(--red)!important;color:#fff!important;box-shadow:none!important}
 html.m3bg .cth .mk3-b:hover{background:#fff!important;color:var(--red)!important}
-#contacts.ct-pg .ct-row .ct-ph2{width:auto!important;margin:0!important;padding:0!important;border:0!important}
+
 #contacts.ct-pg .ct-row .ct-m{margin:0!important}
 .ct-pg .ct-fm-h{display:grid;gap:12px}
 .ct-pg .ct-fm-h p{margin:0;color:var(--ink-2);max-width:34em}
@@ -6798,7 +6684,7 @@ html body .cth .ct-adr .mk3-nx-tx,html body .cth .ct-adr .mk3-nx-l,html body .ct
 /* ---------- 2. Компоненты ---------- */
 
 /* Текст */
-.t-sec,main .sh .h2,main .mq-fq-l .h2,main .mq-ld-c .h2,main .ct-hd .h2{font:var(--fw-h) var(--fs-sec)/var(--lh-tight) var(--head)!important;letter-spacing:var(--ls-sec)!important}
+.t-sec,main .sh .h2,main .mq-fq-l .h2,main .mq-ld-c .h2{font:var(--fw-h) var(--fs-sec)/var(--lh-tight) var(--head)!important;letter-spacing:var(--ls-sec)!important}
 .t-h3{font:var(--fw-h) var(--fs-h3)/var(--lh-head) var(--head);letter-spacing:-.03em}
 .t-h4{font:var(--fw-h) var(--fs-h4)/1.12 var(--head);letter-spacing:-.02em}
 .t-h6{font:500 var(--fs-h6)/1.25 var(--head);letter-spacing:-.01em}
@@ -6873,7 +6759,6 @@ html body .mdl-x:hover,html body .mdl .mdl-x.mdl-x:hover{background:var(--red)!i
 
 /* ---------- 3. Привязка старых блоков к системе (сильнее блочных правил) ---------- */
 
-html body main .ct-ms .btn{height:var(--btn-l)!important}
 html.m3bg body main .mk3-b,html body main .mk3-b{box-shadow:none!important}
 
 html body main .mkh-pl{background:var(--ink)!important}
@@ -7017,10 +6902,7 @@ html body #mk .sh>.sh-r.lead-t{justify-self:end;width:min(560px,100%)!important;
 .rvq-a b{font:600 var(--fs-sm)/1.2 var(--text)}
 .rvq-a small{font:400 var(--fs-xs)/1.3 var(--text);color:var(--ink-3)}
 /* адрес: ссылка на Яндекс.Карты с красной стрелкой */
-.ct2-ya{display:inline-flex;align-items:center;gap:8px;color:inherit;text-decoration:none}
-.ct2-ya svg.ic{width:9px;height:15px;color:var(--red);transition:transform .2s}
-.ct2-ya:hover svg.ic{transform:translateX(3px)}
-.ct2-ya:hover b{color:var(--red)}
+
 /* нижний баннер: фото с УЗИ уходит под край, чтобы не было видно обреза */
 /* подвал: логотип крупнее, описание в 2 строки */
 html body .ftr-about .logo-s{width:158px;height:56px}
@@ -7833,6 +7715,22 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 
 /* ========== БЛОКИ: раскладка секций из компонентов ========== */
 
+/* ---------- Блок: «Остались вопросы? Напишите Марине» на главной pims-home-contacts ----------
+   Где: главная, «Мастер-классы», «Аренда» (#contacts; на «Контактах» генератор ставит вместо карты форму). Компонент pims-contacts;
+   своё: схема проезда __map-svg (бегущий пунктир __walk, метка __pin), «Напишите Марине» __accent (на планшете скрыто), «Написать в» __tg-pre (на телефоне скрыто). */
+.pims-home-contacts{padding-block-end:var(--pims-space-section-end)}
+.pims-home-contacts__accent{display:var(--pims-home-contacts-accent)}
+.pims-home-contacts__tg-pre{display:var(--pims-home-contacts-tg-pre)}
+.pims-home-contacts__map-svg{position:absolute;inset:0;display:block;width:100%;height:100%}
+.pims-home-contacts__walk{animation:pims-home-contacts-walk var(--pims-home-contacts-walk) linear infinite}
+.pims-home-contacts__pin{transform-box:fill-box;transform-origin:50% 100%;animation:pims-home-contacts-pin var(--pims-home-contacts-walk) ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){
+  .pims-home-contacts__walk{animation:none}
+  .pims-home-contacts__pin{animation:none}
+}
+@keyframes pims-home-contacts-walk{to{stroke-dashoffset:-22}}
+@keyframes pims-home-contacts-pin{50%{transform:translateY(-6px)}}
+
 /* ---------- Блок: «Что говорят врачи» pims-home-reviews ----------
    Где: главная, «Мастер-классы» (#reviews). Заголовок pims-section-head и лента pims-ribbon с карточками pims-review-card; стрелки снизу справа, точки слева (решение 4). */
 .pims-home-reviews{padding-block-end:var(--pims-space-section-end)}
@@ -8214,7 +8112,7 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
   /* «Учитесь → Арендуйте → Зарабатывайте» */
 
   /* Контакты */
-  html body .ct2{grid-template-columns:minmax(0,1fr)!important}
+  
   html body .ct2-ph{min-height:420px}
 
   /* С чего начать */
@@ -8307,7 +8205,6 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
   /* обложка: надзаголовок без «ПИМС» (логотип уже рядом), заголовок ближе к подзаголовку */
 
   /* карточки — на 8px от края экрана */
-  html body .ct2{margin-inline:calc(var(--m-edge) - var(--gut))!important}
 
   /* «ПИМС — пространство для врачей-косметологов» */
 
@@ -8386,22 +8283,10 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
   html body .rvq-nav{display:none!important}
 
   /* «Остались вопросы» */
-  html body .ct2-c{padding:24px var(--m-pad) var(--m-pad)!important}
-  html body .ct-hd{gap:16px!important}
-  html body .ct-lead2{gap:12px!important;align-items:center!important}
-  html body .ct-av{width:48px!important;height:48px!important;flex:none!important}
-  html body .ct-av img{width:100%!important;height:100%!important}
-  html body .ct-lead{font-size:var(--m-sm)!important;line-height:1.45!important}
-  html body .ct-ms{flex-wrap:nowrap!important;gap:8px!important}
-  html body .ct-ms .btn-red{flex:1 1 auto!important;width:auto!important;min-width:0!important;justify-content:center!important}
-  html body .ct-ms .ct-wa{flex:none!important;width:52px!important}
+
   /* карта: заметная карточка, карта видна, адрес под ней */
   html body .ct2-ph{display:flex!important;flex-direction:column!important;min-height:0!important;height:auto!important;padding:var(--m-edge)!important;background:#fff!important;border:0!important;border-radius:var(--r-xl)!important;box-shadow:0 12px 40px -20px rgba(110,30,60,.18)!important;overflow:hidden}
   html body .ct2-ph>svg{top:var(--m-edge)!important;left:var(--m-edge)!important;right:var(--m-edge)!important;width:calc(100% - 2 * var(--m-edge))!important;height:280px!important;bottom:auto!important;border-radius:calc(var(--r-xl) - var(--m-edge));background:#FFF4F1}
-  html body .ct2-ph .ct2-tag{left:20px!important;top:20px!important;right:auto!important;width:auto!important;max-width:none!important}
-  html body .ct2-ph .map-y{right:20px!important;top:20px!important;left:auto!important}
-  html body .ct2-adr{position:relative!important;inset:auto!important;left:auto!important;right:auto!important;bottom:auto!important;margin-top:280px!important;width:auto!important;padding:16px var(--m-edge) var(--m-edge)!important;box-shadow:none!important;background:transparent!important}
-  html body .ct2-adr p{font-size:12px!important;line-height:1.45!important}
 
   /* «С чего начать» */
   html body .end2{margin-inline:calc(var(--m-edge) - var(--gut))!important;gap:var(--m-edge)!important}
@@ -8420,7 +8305,7 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
   html body .end2 .ec-tx{align-self:stretch!important;justify-self:stretch!important;padding:0!important;margin:0!important;grid-template-columns:minmax(0,1fr)!important}
   html body .end2 .ec-ch{align-self:stretch!important}
   html body .end2 .ec{min-height:320px!important}
-  html body .ct2-adr{margin:280px 0 0!important;padding:16px var(--m-edge) 4px!important;gap:6px!important;grid-template-columns:minmax(0,1fr)!important}
+  
 }
 @media (max-width:1000px){
   html body #start .end2 .ec .ec-tx{position:relative!important;inset:auto!important;width:auto!important;max-width:none!important;padding:0!important;margin:0!important;align-self:stretch!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
@@ -8434,7 +8319,7 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 }
 @media (max-width:1000px){
   html body #start .end2 .ec-red .ec-im{width:56%!important;height:76%!important}
-  html body .ct2-adr p{margin-bottom:0!important}
+  
 }
 
 /* окошко «Менеджер на связи» — на всех ширинах */
@@ -8462,11 +8347,8 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
   /* шаги «Учитесь / Арендуйте / Зарабатывайте»: заголовок и описание над фото */
 
   /* «Остались вопросы»: Марина крупнее */
-  html body .ct-av{width:64px!important;height:64px!important}
-  html body .ct-lead2{gap:14px!important}
+
   /* карта: ровные поля у адреса */
-  html body .ct2-adr{padding:20px var(--m-pad) var(--m-pad)!important}
-  html body .ct2-adr>div{gap:8px!important}
 
   /* «С чего начать»: картинки крупнее, аппарат без колёс; при нажатии ничего не прыгает */
   html body #start .end2 .ec:hover,html body #start .end2 .ec:active{transform:none!important}
@@ -8527,10 +8409,8 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
   /* «Как можно купить»: заголовок стоит на месте, листаются только варианты */
 
   /* «Остались вопросы»: текст в 3 строки */
-  html body .ct-lead br{display:none}
+  
   /* карта: поля одинаковые — 8 px вокруг карты, текст в 16 px от края карточки */
-  html body .ct2-adr{padding:16px var(--m-edge) var(--m-edge)!important}
-  html body .ct2-adr>div{padding:0!important;margin:0!important}
 
   /* «С чего начать»: картинки в правом нижнем углу, крупно и обрезаны краем */
   html body #start .end2 .ec{min-height:340px!important}
@@ -8557,7 +8437,7 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 }
 
 @media (max-width:1000px){
-  html body #contacts .ct2-ph .ct2-adr{position:static!important;left:auto!important;right:auto!important;transform:none!important;width:auto!important;margin:280px 0 0!important;padding:16px var(--m-edge) var(--m-edge)!important}
+  
   html body .ftr .ftr-ct{display:grid!important;gap:14px!important}
   html body .ftr .ftr-ct li{margin:0!important}
 }
@@ -8567,9 +8447,6 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 
   html body .mkh-sp small{font-size:11px!important}
 
-  html body .ct2-ph .map-y{font-size:0!important;gap:0!important;width:40px!important;padding:0!important;justify-content:center!important}
-  html body .ct2-ph .ct2-tag{font-size:12px!important}
-  html body .ct2-adr b{font-size:18px!important}
   html body #start .end2 .ec .ec-p{max-width:66%!important}
 }
 
@@ -8584,11 +8461,6 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
   /* «Как можно купить» без рамки: заголовок по сетке текста, варианты от края карточек */
 
   /* «Остались вопросы»: кнопки ближе к Марине, круглые кнопки — круглые */
-  html body .ct2-c{gap:20px!important}
-  html body .ct-hd{padding-bottom:0!important}
-  html body .ct-ms{padding-top:0!important;align-items:center!important}
-  html body .ct-ms .btn-red{height:52px!important}
-  html body .ct-ms .ct-wa{width:52px!important;height:52px!important;min-height:0!important;padding:0!important;border-radius:50%!important;display:grid!important;place-items:center!important}
 
   /* шевроны после заголовков — одинаково везде: 0,5 em, зазор 0,22 em, по центру строки */
   html body #start .ec-t svg{width:.5em!important;height:.5em!important;margin-left:.22em!important;vertical-align:.02em!important}
@@ -8663,9 +8535,8 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
   /* отзывы — карточки уже, листаются */
 
   /* «Остались вопросы»: контакты и карта рядом */
-  html body .ct2{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:var(--m-edge)!important;align-items:stretch!important}
+  
   html body .ct2-ph>svg{height:300px!important}
-  html body #contacts .ct2-ph .ct2-adr{margin-top:300px!important}
 
   /* «С чего начать»: две карточки рядом */
   html body .end2{display:grid!important;grid-template-columns:1fr 1fr!important}
@@ -8681,7 +8552,7 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 }
 @media (min-width:761px) and (max-width:1000px){
   /* сбросить «одна колонка» телефона у детей сеток */
-  html body .ct2>*,html body .end2>*{grid-column:auto!important;grid-row:auto!important}
+  html body .end2>*{grid-column:auto!important;grid-row:auto!important}
 
 }
 
@@ -8702,8 +8573,6 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 
   html body .mcar-b{width:40px!important;height:40px!important}
 
-  html body .ct-lead{font-size:13px!important}
-
 }
 @media (max-width:340px){
   :root{--m-h2:26px;--m-h3:21px}
@@ -8716,7 +8585,7 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 /* ===== планшет, круг 2 (4 дек) ===== */
 @media (min-width:761px) and (max-width:1000px){
   /* одна сетка: края карточек = край заголовков (32 px от экрана) */
-  html body .ct2,html body .end2{margin-inline:0!important}
+  html body .end2{margin-inline:0!important}
 
   /* обложка: без «красного пятна» под текстом */
   
@@ -8733,9 +8602,8 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
   /* шаги: условия и ссылка прижаты к низу */
 
   /* контакты: карта ниже, без пустоты в левой карточке */
-  html body .ct2{align-items:start!important}
+  
   html body .ct2-ph>svg{height:210px!important}
-  html body #contacts .ct2-ph .ct2-adr{margin-top:210px!important}
 
   /* «С чего начать»: заголовки размером H3+ */
   html body #start .end2 .ec .ec-t{font-size:32px!important}
@@ -8751,10 +8619,10 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 @media (min-width:761px) and (max-width:1000px){
 
   /* контакты: карточки одной высоты, карта заполняет место над адресом */
-  html body .ct2{align-items:stretch!important}
+  
   html body .ct2-ph{position:relative!important;display:block!important;min-height:0!important}
   html body .ct2-ph>svg{height:auto!important;bottom:var(--adr-h,170px)!important}
-  html body #contacts .ct2-ph .ct2-adr{position:absolute!important;left:0!important;right:0!important;bottom:0!important;margin:0!important;padding:16px 16px 16px!important}
+  
 }
 @media (min-width:761px) and (max-width:1000px){
   html body .ct2-ph>svg{height:calc(100% - var(--adr-h,170px) - var(--m-edge))!important;bottom:auto!important;top:var(--m-edge)!important}
@@ -8790,8 +8658,7 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
   /* шаги: слова поменьше, не упираются в фото */
   
   /* «Остались вопросы»: короткий заголовок поменьше */
-  html body .ct2 .t-hide{display:none}
-  html body main .ct2 .h2,html body .ct2 .h2{font-size:32px!important}
+
   /* подвал: соцсети справа от логотипа, 4 колонки, контакты компактно */
   html body .ftr .ftr-g{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.3fr)!important;gap:32px 24px!important}
   html body .ftr .ftr-g>.ftr-about{grid-column:1/-1!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:start!important;column-gap:24px}
@@ -8814,10 +8681,6 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 }
 @media (min-width:761px) and (max-width:1000px){
   html body .ftr .ftr-g h4 .ftr-h{font-size:13px!important;letter-spacing:.05em!important;gap:4px!important}
-}
-
-@media (max-width:340px){
-  html body .ct-ms .btn-red{padding-inline:12px!important;gap:6px!important}
 }
 
 /* ============================================================
@@ -8872,16 +8735,12 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 html body .mcar-nav{justify-content:flex-start!important;gap:8px!important}
 html body .mcar-nav>.mcar-d{order:-1;margin-right:auto}
 /* «Остались вопросы»: короткая подпись только на телефоне и планшете */
-.ct-lead-m{display:none}
-.ct-lead-m b{display:block;font-weight:600;color:var(--ink,#1C1919)}
 
 @media (max-width:1000px){
   /* условия аренды: иконка слева, текст справа */
 
   /* «Остались вопросы»: «Марина, менеджер ПИМС» вместо длинного текста */
-  html body .ct-lead-d{display:none}
-  html body .ct-lead-m{display:block;font-size:14px;line-height:1.35;color:var(--ink-2,#5E5757)}
-  html body .ct-lead-m b{font-size:16px;margin-bottom:2px}
+
   /* большие карточки обложки: подпись в 2 строки */
   
 }
@@ -8903,8 +8762,7 @@ html body .mcar-nav>.mcar-d{order:-1;margin-right:auto}
   /* «Попробуйте BeeLift»: текст в 2 строки */
   
   /* «Остались вопросы»: текст и адрес мельче */
-  html body .ct-lead{font-size:15px!important;line-height:1.45!important}
-  html body .ct2-adr p{font-size:13px!important;line-height:1.45!important}
+
   /* «С чего начать»: в аренде один аппарат, опущен вниз; текст в 3 строки */
   html body #start .end2 .ec-pink .ec-im img.d2{display:none!important}
   html body #start .end2 .ec-pink .ec-p{max-width:16em!important;text-wrap:balance!important}
@@ -9021,7 +8879,7 @@ html body .mcar-nav>.mcar-d{order:-1;margin-right:auto}
 </div>
 
 <div class="proto min" id="proto">
-  <button class="proto-h" id="protoH">Контакты · дизайн v0.9<i id="protoI">открыть</i></button>
+  <button class="proto-h" id="protoH">Контакты · дизайн v0.10<i id="protoI">открыть</i></button>
   <div class="proto-b">
     <div class="proto-r"><span>Фото и видео<small class="proto-sm">временно, из Telegram ПИМС</small></span><div class="seg" data-k="vis"><button data-v="on" class="on">показать</button><button data-v="off">заглушки</button></div></div>
     <div class="proto-r"><span>Фото команды</span><div class="seg" data-k="tm2"><button data-v="on">показать</button><button data-v="off" class="on">скрыть</button></div></div>
@@ -9094,24 +8952,15 @@ html body .mcar-nav>.mcar-d{order:-1;margin-right:auto}
     </div>
   </div>
 </section>
-<section class="sec ct-pg" id="contacts">
-  <div class="wrap">
-    <div class="ct2">
-      <div class="ct2-c">
-        <div class="ct-hd">
-          <h2 class="h2">Остались вопросы? <span class="acc t-hide">Напишите Марине</span></h2>
-          <div class="ct-lead2"><span class="ct-av"><img src="media/av-marina.jpg" alt="Марина, менеджер ПИМС"></span><p class="ct-lead"><span class="ct-lead-d">Расскажет о ближайших мастер-классах,<br> подберёт аппарат в аренду или для покупки.</span><span class="ct-lead-m"><b>Марина</b>менеджер ПИМС</span><span class="pm">один менеджер или по аренде — Наталья?</span></p></div>
+<section class="pims-home-contacts ct-pg" id="contacts">
+  <div class="pims-wrap">
+    <div class="pims-contacts">
+      <div class="pims-contacts__card">
+        <div class="pims-contacts__head"><h2 class="pims-contacts__title pims-text-h2">Остались вопросы? <span class="pims-text-accent pims-home-contacts__accent">Напишите Марине</span></h2>
+          <div class="pims-contacts__lead"><span class="pims-person"><span class="pims-person__avatar"><img class="pims-person__photo" src="media/av-marina.jpg" alt="Марина, менеджер ПИМС"></span></span><span class="pims-contacts__who"><b class="pims-contacts__name">Марина</b><span class="pims-contacts__role">менеджер ПИМС</span></span><p class="pims-contacts__about pims-text-body">Расскажет о&nbsp;ближайших мастер‑классах,<br> подберёт аппарат в&nbsp;аренду или для&nbsp;покупки.<span class="pm">один менеджер или по аренде — Наталья?</span></p></div>
         </div>
-        <div class="ct-row"><div class="ct-ms">
-          <a class="btn btn-red" href="https://t.me/marina_pims" target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg><span><span class="m-hide">Написать в </span>Telegram</span></a>
-          <a class="btn btn-out ct-wa" href="#" data-wa aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
-          <a class="btn btn-out ct-wa" href="#" data-max aria-label="MAX"><svg><use href="#i-max"/></svg></a>
-        </div><div class="ct-ph2">
-          <span class="ph-n">+7 981 170-78-28<small>ежедневно, 10:00–20:00<span class="pm">время работы — пример, уточнить</span></small></span>
-          
-          
-        </div></div>
-        
+        <div class="pims-msg pims-msg_size_row pims-msg_fill-phone"><a class="pims-btn pims-btn_color_red" href="https://t.me/marina_pims" target="_blank" rel="noopener"><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-tg"/></svg><span><span class="pims-home-contacts__tg-pre">Написать в&nbsp;</span>Telegram</span></a><a class="pims-btn pims-btn_shape_round pims-btn_color_outline" href="#" data-wa aria-label="WhatsApp"><svg class="pims-icon pims-msg__icon" aria-hidden="true"><use href="#i-wa"/></svg></a><a class="pims-btn pims-btn_shape_round pims-btn_color_outline" href="#" data-max aria-label="MAX"><svg class="pims-icon pims-msg__icon" aria-hidden="true"><use href="#i-max"/></svg></a></div>
+        <div class="pims-contacts__phone"><span class="pims-contacts__number">+7&nbsp;981&nbsp;170-78-28<span class="pims-contacts__hours">ежедневно, 10:00–20:00<span class="pm">время работы — пример, уточнить</span></span></span></div>
       </div>
       <div class="ct2-ph ct-fm">
         <div class="ct-fm-b">
@@ -9707,7 +9556,7 @@ window.addEventListener("scroll",onScroll,{passive:true});onScroll();
 
 /* reveal: плавное появление блоков при прокрутке */
 function revealInit(){if(!("IntersectionObserver" in window)||reduce)return;
-  var els=$$(".sh, .pims-section-head, .mk-pan, .mkh, .pims-mk-card, .gl-tr > *, .pims-home-rent__feature, .pims-device-card, .rent-ft, .byb-hd, .byb-o li, .byb-p, .byb > .btn-xl, .prb-hd, .prb-sh, .pims-about__panel > *, .ab-nm > div, .pims-review-card, .ct2 > *, .end-sh, .dr > *, .mkp > *, .pims-atm__grid > *, .pims-home-buy__plate, .pims-home-buy__how, .pims-home-preps__panel, .pims-about__stats > *, .end2 > *, .st-k, .rsl2 > *, .ct2-c, .ct2-ph, .hf > *, .bya > *");
+  var els=$$(".sh, .pims-section-head, .mk-pan, .mkh, .pims-mk-card, .gl-tr > *, .pims-home-rent__feature, .pims-device-card, .rent-ft, .byb-hd, .byb-o li, .byb-p, .byb > .btn-xl, .prb-hd, .prb-sh, .pims-about__panel > *, .ab-nm > div, .pims-review-card, .pims-contacts > *, .end-sh, .dr > *, .mkp > *, .pims-atm__grid > *, .pims-home-buy__plate, .pims-home-buy__how, .pims-home-preps__panel, .pims-about__stats > *, .end2 > *, .st-k, .rsl2 > *, .hf > *, .bya > *");
   var vh=window.innerHeight;
   var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.remove("rv-h");io.unobserve(en.target)}})},{rootMargin:"0px 0px -8% 0px"});
   els.forEach(function(el){if(el.getBoundingClientRect().top>vh){var k=[].indexOf.call(el.parentNode.children,el);el.style.transitionDelay=Math.min(k,4)*60+"ms";el.classList.add("rv-h","rv-s");io.observe(el)}});
@@ -9730,8 +9579,6 @@ setTimeout(revealInit,60);
   setup();window.addEventListener("scroll",function(){requestAnimationFrame(cov)},{passive:true});window.addEventListener("resize",setup);window.addEventListener("load",setup);
   if(window.ResizeObserver){var ro=new ResizeObserver(function(){clearTimeout(ro.t);ro.t=setTimeout(setup,80)});secs.forEach(function(sc){ro.observe(sc)})}
 })();
-/* контакты: телефон с перепиской начинается под первой линией карточки */
-(function(){var c=$(".cphone"),m=$("#contacts .ct-lead2");if(!c||!m)return;function f(){c.style.setProperty("--cpt",(m.offsetTop+4)+"px")}f();window.addEventListener("resize",f);window.addEventListener("load",f)})();
 /* обложка: мягкий свет за курсором */
 (function(){var h=$("#hm");if(!h||reduce)return;var tx=70,ty=30,x=70,y=30,run=false;
   function step(){x+=(tx-x)*.08;y+=(ty-y)*.08;h.style.setProperty("--pims-home-hero-mx",x.toFixed(2)+"%");h.style.setProperty("--pims-home-hero-my",y.toFixed(2)+"%");if(Math.abs(tx-x)>.1||Math.abs(ty-y)>.1)requestAnimationFrame(step);else run=false}
@@ -9983,12 +9830,6 @@ mark();var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(mar
 })();
 
 
-/* планшет: карта в контактах занимает место над адресом */
-(function(){
-  function fit(){var c=document.querySelector('.ct2-ph'),a=c&&c.querySelector('.ct2-adr');if(!a)return;c.style.setProperty('--adr-h',(a.offsetHeight+8)+'px')}
-  function init(){fit();addEventListener('resize',fit);if(window.ResizeObserver){var a=document.querySelector('.ct2-adr');if(a)new ResizeObserver(fit).observe(a)}}
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
-})();
 
 </script>
 <script id="pims-ui-js">

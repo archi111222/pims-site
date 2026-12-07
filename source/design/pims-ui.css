@@ -69,7 +69,7 @@
 /* ---------- 2. Компоненты ---------- */
 
 /* Текст */
-.t-sec,main .sh .h2,main .mq-fq-l .h2,main .mq-ld-c .h2,main .ct-hd .h2{font:var(--fw-h) var(--fs-sec)/var(--lh-tight) var(--head)!important;letter-spacing:var(--ls-sec)!important}
+.t-sec,main .sh .h2,main .mq-fq-l .h2,main .mq-ld-c .h2{font:var(--fw-h) var(--fs-sec)/var(--lh-tight) var(--head)!important;letter-spacing:var(--ls-sec)!important}
 .t-h3{font:var(--fw-h) var(--fs-h3)/var(--lh-head) var(--head);letter-spacing:-.03em}
 .t-h4{font:var(--fw-h) var(--fs-h4)/1.12 var(--head);letter-spacing:-.02em}
 .t-h6{font:500 var(--fs-h6)/1.25 var(--head);letter-spacing:-.01em}
@@ -144,7 +144,6 @@ html body .mdl-x:hover,html body .mdl .mdl-x.mdl-x:hover{background:var(--red)!i
 
 /* ---------- 3. Привязка старых блоков к системе (сильнее блочных правил) ---------- */
 
-html body main .ct-ms .btn{height:var(--btn-l)!important}
 html.m3bg body main .mk3-b,html body main .mk3-b{box-shadow:none!important}
 
 html body main .mkh-pl{background:var(--ink)!important}
@@ -288,10 +287,7 @@ html body #mk .sh>.sh-r.lead-t{justify-self:end;width:min(560px,100%)!important;
 .rvq-a b{font:600 var(--fs-sm)/1.2 var(--text)}
 .rvq-a small{font:400 var(--fs-xs)/1.3 var(--text);color:var(--ink-3)}
 /* адрес: ссылка на Яндекс.Карты с красной стрелкой */
-.ct2-ya{display:inline-flex;align-items:center;gap:8px;color:inherit;text-decoration:none}
-.ct2-ya svg.ic{width:9px;height:15px;color:var(--red);transition:transform .2s}
-.ct2-ya:hover svg.ic{transform:translateX(3px)}
-.ct2-ya:hover b{color:var(--red)}
+
 /* нижний баннер: фото с УЗИ уходит под край, чтобы не было видно обреза */
 /* подвал: логотип крупнее, описание в 2 строки */
 html body .ftr-about .logo-s{width:158px;height:56px}
@@ -1103,6 +1099,22 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 .pims-actions{display:flex;flex-direction:var(--pims-actions-direction);flex-wrap:wrap;align-items:stretch;gap:var(--pims-actions-gap)}
 
 /* ========== БЛОКИ: раскладка секций из компонентов ========== */
+
+/* ---------- Блок: «Остались вопросы? Напишите Марине» на главной pims-home-contacts ----------
+   Где: главная, «Мастер-классы», «Аренда» (#contacts; на «Контактах» генератор ставит вместо карты форму). Компонент pims-contacts;
+   своё: схема проезда __map-svg (бегущий пунктир __walk, метка __pin), «Напишите Марине» __accent (на планшете скрыто), «Написать в» __tg-pre (на телефоне скрыто). */
+.pims-home-contacts{padding-block-end:var(--pims-space-section-end)}
+.pims-home-contacts__accent{display:var(--pims-home-contacts-accent)}
+.pims-home-contacts__tg-pre{display:var(--pims-home-contacts-tg-pre)}
+.pims-home-contacts__map-svg{position:absolute;inset:0;display:block;width:100%;height:100%}
+.pims-home-contacts__walk{animation:pims-home-contacts-walk var(--pims-home-contacts-walk) linear infinite}
+.pims-home-contacts__pin{transform-box:fill-box;transform-origin:50% 100%;animation:pims-home-contacts-pin var(--pims-home-contacts-walk) ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){
+  .pims-home-contacts__walk{animation:none}
+  .pims-home-contacts__pin{animation:none}
+}
+@keyframes pims-home-contacts-walk{to{stroke-dashoffset:-22}}
+@keyframes pims-home-contacts-pin{50%{transform:translateY(-6px)}}
 
 /* ---------- Блок: «Что говорят врачи» pims-home-reviews ----------
    Где: главная, «Мастер-классы» (#reviews). Заголовок pims-section-head и лента pims-ribbon с карточками pims-review-card; стрелки снизу справа, точки слева (решение 4). */

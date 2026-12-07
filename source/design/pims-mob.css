@@ -42,7 +42,7 @@
   /* «Учитесь → Арендуйте → Зарабатывайте» */
 
   /* Контакты */
-  html body .ct2{grid-template-columns:minmax(0,1fr)!important}
+  
   html body .ct2-ph{min-height:420px}
 
   /* С чего начать */
@@ -135,7 +135,6 @@
   /* обложка: надзаголовок без «ПИМС» (логотип уже рядом), заголовок ближе к подзаголовку */
 
   /* карточки — на 8px от края экрана */
-  html body .ct2{margin-inline:calc(var(--m-edge) - var(--gut))!important}
 
   /* «ПИМС — пространство для врачей-косметологов» */
 
@@ -214,22 +213,10 @@
   html body .rvq-nav{display:none!important}
 
   /* «Остались вопросы» */
-  html body .ct2-c{padding:24px var(--m-pad) var(--m-pad)!important}
-  html body .ct-hd{gap:16px!important}
-  html body .ct-lead2{gap:12px!important;align-items:center!important}
-  html body .ct-av{width:48px!important;height:48px!important;flex:none!important}
-  html body .ct-av img{width:100%!important;height:100%!important}
-  html body .ct-lead{font-size:var(--m-sm)!important;line-height:1.45!important}
-  html body .ct-ms{flex-wrap:nowrap!important;gap:8px!important}
-  html body .ct-ms .btn-red{flex:1 1 auto!important;width:auto!important;min-width:0!important;justify-content:center!important}
-  html body .ct-ms .ct-wa{flex:none!important;width:52px!important}
+
   /* карта: заметная карточка, карта видна, адрес под ней */
   html body .ct2-ph{display:flex!important;flex-direction:column!important;min-height:0!important;height:auto!important;padding:var(--m-edge)!important;background:#fff!important;border:0!important;border-radius:var(--r-xl)!important;box-shadow:0 12px 40px -20px rgba(110,30,60,.18)!important;overflow:hidden}
   html body .ct2-ph>svg{top:var(--m-edge)!important;left:var(--m-edge)!important;right:var(--m-edge)!important;width:calc(100% - 2 * var(--m-edge))!important;height:280px!important;bottom:auto!important;border-radius:calc(var(--r-xl) - var(--m-edge));background:#FFF4F1}
-  html body .ct2-ph .ct2-tag{left:20px!important;top:20px!important;right:auto!important;width:auto!important;max-width:none!important}
-  html body .ct2-ph .map-y{right:20px!important;top:20px!important;left:auto!important}
-  html body .ct2-adr{position:relative!important;inset:auto!important;left:auto!important;right:auto!important;bottom:auto!important;margin-top:280px!important;width:auto!important;padding:16px var(--m-edge) var(--m-edge)!important;box-shadow:none!important;background:transparent!important}
-  html body .ct2-adr p{font-size:12px!important;line-height:1.45!important}
 
   /* «С чего начать» */
   html body .end2{margin-inline:calc(var(--m-edge) - var(--gut))!important;gap:var(--m-edge)!important}
@@ -248,7 +235,7 @@
   html body .end2 .ec-tx{align-self:stretch!important;justify-self:stretch!important;padding:0!important;margin:0!important;grid-template-columns:minmax(0,1fr)!important}
   html body .end2 .ec-ch{align-self:stretch!important}
   html body .end2 .ec{min-height:320px!important}
-  html body .ct2-adr{margin:280px 0 0!important;padding:16px var(--m-edge) 4px!important;gap:6px!important;grid-template-columns:minmax(0,1fr)!important}
+  
 }
 @media (max-width:1000px){
   html body #start .end2 .ec .ec-tx{position:relative!important;inset:auto!important;width:auto!important;max-width:none!important;padding:0!important;margin:0!important;align-self:stretch!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
@@ -262,7 +249,7 @@
 }
 @media (max-width:1000px){
   html body #start .end2 .ec-red .ec-im{width:56%!important;height:76%!important}
-  html body .ct2-adr p{margin-bottom:0!important}
+  
 }
 
 /* окошко «Менеджер на связи» — на всех ширинах */
@@ -290,11 +277,8 @@
   /* шаги «Учитесь / Арендуйте / Зарабатывайте»: заголовок и описание над фото */
 
   /* «Остались вопросы»: Марина крупнее */
-  html body .ct-av{width:64px!important;height:64px!important}
-  html body .ct-lead2{gap:14px!important}
+
   /* карта: ровные поля у адреса */
-  html body .ct2-adr{padding:20px var(--m-pad) var(--m-pad)!important}
-  html body .ct2-adr>div{gap:8px!important}
 
   /* «С чего начать»: картинки крупнее, аппарат без колёс; при нажатии ничего не прыгает */
   html body #start .end2 .ec:hover,html body #start .end2 .ec:active{transform:none!important}
@@ -355,10 +339,8 @@
   /* «Как можно купить»: заголовок стоит на месте, листаются только варианты */
 
   /* «Остались вопросы»: текст в 3 строки */
-  html body .ct-lead br{display:none}
+  
   /* карта: поля одинаковые — 8 px вокруг карты, текст в 16 px от края карточки */
-  html body .ct2-adr{padding:16px var(--m-edge) var(--m-edge)!important}
-  html body .ct2-adr>div{padding:0!important;margin:0!important}
 
   /* «С чего начать»: картинки в правом нижнем углу, крупно и обрезаны краем */
   html body #start .end2 .ec{min-height:340px!important}
@@ -385,7 +367,7 @@
 }
 
 @media (max-width:1000px){
-  html body #contacts .ct2-ph .ct2-adr{position:static!important;left:auto!important;right:auto!important;transform:none!important;width:auto!important;margin:280px 0 0!important;padding:16px var(--m-edge) var(--m-edge)!important}
+  
   html body .ftr .ftr-ct{display:grid!important;gap:14px!important}
   html body .ftr .ftr-ct li{margin:0!important}
 }
@@ -395,9 +377,6 @@
 
   html body .mkh-sp small{font-size:11px!important}
 
-  html body .ct2-ph .map-y{font-size:0!important;gap:0!important;width:40px!important;padding:0!important;justify-content:center!important}
-  html body .ct2-ph .ct2-tag{font-size:12px!important}
-  html body .ct2-adr b{font-size:18px!important}
   html body #start .end2 .ec .ec-p{max-width:66%!important}
 }
 
@@ -412,11 +391,6 @@
   /* «Как можно купить» без рамки: заголовок по сетке текста, варианты от края карточек */
 
   /* «Остались вопросы»: кнопки ближе к Марине, круглые кнопки — круглые */
-  html body .ct2-c{gap:20px!important}
-  html body .ct-hd{padding-bottom:0!important}
-  html body .ct-ms{padding-top:0!important;align-items:center!important}
-  html body .ct-ms .btn-red{height:52px!important}
-  html body .ct-ms .ct-wa{width:52px!important;height:52px!important;min-height:0!important;padding:0!important;border-radius:50%!important;display:grid!important;place-items:center!important}
 
   /* шевроны после заголовков — одинаково везде: 0,5 em, зазор 0,22 em, по центру строки */
   html body #start .ec-t svg{width:.5em!important;height:.5em!important;margin-left:.22em!important;vertical-align:.02em!important}
@@ -491,9 +465,8 @@
   /* отзывы — карточки уже, листаются */
 
   /* «Остались вопросы»: контакты и карта рядом */
-  html body .ct2{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:var(--m-edge)!important;align-items:stretch!important}
+  
   html body .ct2-ph>svg{height:300px!important}
-  html body #contacts .ct2-ph .ct2-adr{margin-top:300px!important}
 
   /* «С чего начать»: две карточки рядом */
   html body .end2{display:grid!important;grid-template-columns:1fr 1fr!important}
@@ -509,7 +482,7 @@
 }
 @media (min-width:761px) and (max-width:1000px){
   /* сбросить «одна колонка» телефона у детей сеток */
-  html body .ct2>*,html body .end2>*{grid-column:auto!important;grid-row:auto!important}
+  html body .end2>*{grid-column:auto!important;grid-row:auto!important}
 
 }
 
@@ -530,8 +503,6 @@
 
   html body .mcar-b{width:40px!important;height:40px!important}
 
-  html body .ct-lead{font-size:13px!important}
-
 }
 @media (max-width:340px){
   :root{--m-h2:26px;--m-h3:21px}
@@ -544,7 +515,7 @@
 /* ===== планшет, круг 2 (4 дек) ===== */
 @media (min-width:761px) and (max-width:1000px){
   /* одна сетка: края карточек = край заголовков (32 px от экрана) */
-  html body .ct2,html body .end2{margin-inline:0!important}
+  html body .end2{margin-inline:0!important}
 
   /* обложка: без «красного пятна» под текстом */
   
@@ -561,9 +532,8 @@
   /* шаги: условия и ссылка прижаты к низу */
 
   /* контакты: карта ниже, без пустоты в левой карточке */
-  html body .ct2{align-items:start!important}
+  
   html body .ct2-ph>svg{height:210px!important}
-  html body #contacts .ct2-ph .ct2-adr{margin-top:210px!important}
 
   /* «С чего начать»: заголовки размером H3+ */
   html body #start .end2 .ec .ec-t{font-size:32px!important}
@@ -579,10 +549,10 @@
 @media (min-width:761px) and (max-width:1000px){
 
   /* контакты: карточки одной высоты, карта заполняет место над адресом */
-  html body .ct2{align-items:stretch!important}
+  
   html body .ct2-ph{position:relative!important;display:block!important;min-height:0!important}
   html body .ct2-ph>svg{height:auto!important;bottom:var(--adr-h,170px)!important}
-  html body #contacts .ct2-ph .ct2-adr{position:absolute!important;left:0!important;right:0!important;bottom:0!important;margin:0!important;padding:16px 16px 16px!important}
+  
 }
 @media (min-width:761px) and (max-width:1000px){
   html body .ct2-ph>svg{height:calc(100% - var(--adr-h,170px) - var(--m-edge))!important;bottom:auto!important;top:var(--m-edge)!important}
@@ -618,8 +588,7 @@
   /* шаги: слова поменьше, не упираются в фото */
   
   /* «Остались вопросы»: короткий заголовок поменьше */
-  html body .ct2 .t-hide{display:none}
-  html body main .ct2 .h2,html body .ct2 .h2{font-size:32px!important}
+
   /* подвал: соцсети справа от логотипа, 4 колонки, контакты компактно */
   html body .ftr .ftr-g{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.3fr)!important;gap:32px 24px!important}
   html body .ftr .ftr-g>.ftr-about{grid-column:1/-1!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:start!important;column-gap:24px}
@@ -642,10 +611,6 @@
 }
 @media (min-width:761px) and (max-width:1000px){
   html body .ftr .ftr-g h4 .ftr-h{font-size:13px!important;letter-spacing:.05em!important;gap:4px!important}
-}
-
-@media (max-width:340px){
-  html body .ct-ms .btn-red{padding-inline:12px!important;gap:6px!important}
 }
 
 /* ============================================================
@@ -700,16 +665,12 @@
 html body .mcar-nav{justify-content:flex-start!important;gap:8px!important}
 html body .mcar-nav>.mcar-d{order:-1;margin-right:auto}
 /* «Остались вопросы»: короткая подпись только на телефоне и планшете */
-.ct-lead-m{display:none}
-.ct-lead-m b{display:block;font-weight:600;color:var(--ink,#1C1919)}
 
 @media (max-width:1000px){
   /* условия аренды: иконка слева, текст справа */
 
   /* «Остались вопросы»: «Марина, менеджер ПИМС» вместо длинного текста */
-  html body .ct-lead-d{display:none}
-  html body .ct-lead-m{display:block;font-size:14px;line-height:1.35;color:var(--ink-2,#5E5757)}
-  html body .ct-lead-m b{font-size:16px;margin-bottom:2px}
+
   /* большие карточки обложки: подпись в 2 строки */
   
 }
@@ -731,8 +692,7 @@ html body .mcar-nav>.mcar-d{order:-1;margin-right:auto}
   /* «Попробуйте BeeLift»: текст в 2 строки */
   
   /* «Остались вопросы»: текст и адрес мельче */
-  html body .ct-lead{font-size:15px!important;line-height:1.45!important}
-  html body .ct2-adr p{font-size:13px!important;line-height:1.45!important}
+
   /* «С чего начать»: в аренде один аппарат, опущен вниз; текст в 3 строки */
   html body #start .end2 .ec-pink .ec-im img.d2{display:none!important}
   html body #start .end2 .ec-pink .ec-p{max-width:16em!important;text-wrap:balance!important}

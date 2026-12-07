@@ -47,9 +47,3 @@
 })();
 
 
-/* планшет: карта в контактах занимает место над адресом */
-(function(){
-  function fit(){var c=document.querySelector('.ct2-ph'),a=c&&c.querySelector('.ct2-adr');if(!a)return;c.style.setProperty('--adr-h',(a.offsetHeight+8)+'px')}
-  function init(){fit();addEventListener('resize',fit);if(window.ResizeObserver){var a=document.querySelector('.ct2-adr');if(a)new ResizeObserver(fit).observe(a)}}
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
-})();
