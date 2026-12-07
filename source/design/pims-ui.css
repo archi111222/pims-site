@@ -290,14 +290,11 @@ html body #mk .sh>.sh-r.lead-t{justify-self:end;width:min(560px,100%)!important;
 
 /* нижний баннер: фото с УЗИ уходит под край, чтобы не было видно обреза */
 /* подвал: логотип крупнее, описание в 2 строки */
-html body .ftr-about .logo-s{width:158px;height:56px}
-html body .ftr-about p{font-size:var(--fs-sm)!important;line-height:1.45;max-width:none!important}
 
 html body .cbm-ph2{height:470px;align-self:center;grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
 .cbm-lk{cursor:pointer;position:relative;padding-right:28px!important;transition:color .2s}
 .cbm-lk::after{content:"";position:absolute;right:6px;top:50%;width:8px;height:8px;border-top:2px solid var(--red);border-right:2px solid var(--red);transform:translateY(-50%) rotate(45deg)}
 .cbm-lk:hover b{color:var(--red)}
-html body .ftr-about p{font-size:13px!important;white-space:nowrap}
 
 /* отзывы: слайдер со стрелками, листается мышью */
 
@@ -306,10 +303,7 @@ html body .ftr-about p{font-size:13px!important;white-space:nowrap}
 
 /* ---------- Круг 1: «Мастер-классы» и общее ---------- */
 /* подвал: заголовки колонок — ссылки на страницы */
-.ftr-h{display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font:600 var(--fs-2xs)/1.2 var(--text);letter-spacing:var(--ls-up);text-transform:uppercase;transition:color .2s}
-.ftr-h svg.ic{width:7px;height:12px;color:var(--red);transition:transform .2s}
-.ftr-h:hover{color:var(--red)}
-.ftr-h:hover svg.ic{transform:translateX(3px)}
+
 /* табы в окнах мастер-класса и аппарата: у неактивных подложка не пропадает, ховер одинаковый */
 html body #mkModal .mk-tabs button:not(.on),html body #devModal .mk-tabs button:not(.on){background:#fff!important;color:var(--ink)!important}
 html body #mkModal .mk-tabs button:not(.on):hover,html body #devModal .mk-tabs button:not(.on):hover{background:var(--pink-2)!important;color:var(--ink)!important}
@@ -436,17 +430,8 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 
 /* ноутбуки 1280–1440: адаптив, круг 1 */
 @media (max-height:820px) and (min-width:1001px){html body .mk3-mid{padding:8px 0!important;transform:none!important}}
-@media (max-width:1440px){
-  .ftr-soc div{gap:6px}
-  .ftr-soc a{height:36px;padding:0 12px 0 10px;font-size:13px}
-  .ftr-soc a.ftr-ic{width:36px;padding:0}
-  .ftr-soc a svg{width:15px;height:15px}
-}
 
 @media (max-height:760px) and (min-width:1001px){html body .arh .mk3-t{font-size:44px!important}html body .mk3-mid .mk3-t{margin-top:18px!important}}
-@media (max-width:1440px) and (min-width:1001px){html body .ftr-g{grid-template-columns:minmax(0,1.55fr) repeat(4,minmax(0,1fr))!important;column-gap:28px}}
-@media (max-width:1440px) and (min-width:1001px){html body .ftr-g{grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr)) minmax(0,1.15fr)!important}.ftr-ct .ftr-ph,.ftr-ct small{white-space:nowrap}}
-@media (max-width:1366px) and (min-width:1001px){.ftr-ct .ftr-ph{font-size:18px}}
 
 /* карточки мастер-классов: спикер и кнопки — по низу, в ряду на одной линии */
 .mkc .mkc-b{flex:1 1 auto}
@@ -457,7 +442,7 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 @media (max-width:1440px) and (min-width:1001px){.mq-s-c p{min-height:2.6em}}
 
 /* подвал: логотип скромнее */
-html body .ftr-about .logo-s{width:124px!important;height:44px!important}
+
 /* «Мастер-классы»: расписание — 3 колонки на ноутбуках */
 @media (max-width:1439px) and (min-width:1001px){#schG.sch-g{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 
@@ -960,7 +945,7 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 
 /* ---------- Организм: подвал pims-footer ----------
    Где: все страницы. Тёмный (+ pims-inverse). Элементы: __top, __about (__logo-img, __tagline, __social: __social-title, __social-row, __social-link, __social-icon),
-   __col, __title (ссылка с красным шевроном), __links, __contacts, __contact (__contact-icon; _wide — Telegram, WhatsApp, MAX строками с планшета; _phone — на телефоне вместо них pims-msg: Telegram плашкой и круги, решение 12), __legal (__legal-title, __legal-text), __warning, __bottom (__bottom-links).
+   __col, __title (ссылка с красным шевроном), __links, __contacts, __contact (__contact-icon, __contact-note — вторая строка; _wide — Telegram, WhatsApp, MAX строками с планшета; _phone — на телефоне вместо них pims-msg: Telegram плашкой и круги, решение 12), __legal (__legal-title, __legal-text), __warning, __bottom (__bottom-links, __credit с логотипом __credit-logo).
    __logo, __logo-img — логотип. Десктоп: логотип и 4 колонки в ряд; ноутбук и планшет: логотип строкой сверху, ниже 4 колонки; телефон: друг под другом, ссылки в 2 колонки.
    Места под «Менеджер на связи» внизу нет (решение 13). */
 .pims-footer{padding:var(--pims-footer-pad-top) 0 var(--pims-footer-pad-bottom);background-color:var(--pims-color-surface-dark);color:var(--pims-color-text-inverse);font-family:var(--pims-text-family-body);--pims-chevron-color:var(--pims-color-accent)}
@@ -984,6 +969,7 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 .pims-footer__contacts{grid-template-columns:minmax(0,1fr)}
 .pims-footer__contact{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:var(--pims-footer-contact-gap);align-items:start}
 .pims-footer__contact_phone{display:none}
+.pims-footer__contact-note{display:block;color:var(--pims-color-text-inverse-faint)}
 .pims-footer__contact-icon{color:var(--pims-color-text-inverse-faint);--pims-icon-size:var(--pims-footer-icon)}
 .pims-footer__legal{display:grid;grid-template-columns:var(--pims-footer-legal-cols);gap:var(--pims-footer-legal-gap);padding-block:var(--pims-footer-section-pad);border-top:1px solid var(--pims-color-line-inverse);font-size:var(--pims-footer-small);line-height:var(--pims-text-card-leading);color:var(--pims-color-text-inverse-faint)}
 .pims-footer__legal-block{display:grid;align-content:start;gap:var(--pims-footer-legal-block-gap)}
@@ -992,6 +978,8 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 .pims-footer__warning{margin:0;padding-block:var(--pims-footer-warn-pad);border-top:1px solid var(--pims-color-line-inverse);border-bottom:1px solid var(--pims-color-line-inverse);font-size:var(--pims-footer-warn-size);font-weight:var(--pims-text-weight-semibold);line-height:var(--pims-text-eyebrow-leading);letter-spacing:var(--pims-footer-warn-tracking);text-align:var(--pims-footer-warn-align);text-transform:uppercase;color:var(--pims-color-text-inverse-ghost)}
 .pims-footer__bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--pims-footer-bottom-gap);padding-block-start:var(--pims-footer-section-pad);font-size:var(--pims-footer-small);line-height:var(--pims-text-card-leading);color:var(--pims-color-text-inverse-faint)}
 .pims-footer__bottom-links{display:flex;flex-wrap:wrap;gap:var(--pims-footer-bottom-links-gap)}
+.pims-footer__credit{display:inline-flex;align-items:center;gap:var(--pims-footer-credit-gap)}
+.pims-footer__credit-logo{display:block;width:auto;height:var(--pims-footer-credit-logo);color:var(--pims-color-text-inverse-soft)}
 @media (max-width:760px){
   .pims-footer__contact_wide{display:none}
   .pims-footer__contact_phone{display:block}

@@ -1062,6 +1062,8 @@
   --pims-footer-warn-pad:16px;
   --pims-footer-bottom-gap:12px 32px;
   --pims-footer-bottom-links-gap:8px 32px;
+  --pims-footer-credit-gap:10px;                     /* «Разработка сайта» и логотип «Царицы» */
+  --pims-footer-credit-logo:20px;
   /* «Менеджер на связи» */
   --pims-fab-inset:16px;                             /* от края экрана */
   --pims-fab-gap:10px;
@@ -1502,7 +1504,7 @@
     --pims-menu-item-size:28px;
     --pims-menu-gap:20px;
     --pims-footer-pad-top:40px;
-    --pims-footer-pad-bottom:24px;
+    --pims-footer-pad-bottom:calc(24px + env(safe-area-inset-bottom,0px));   /* над полоской «домой» на айфоне */
     --pims-footer-cols:minmax(0,1fr);
     --pims-footer-row-gap:40px;
     --pims-footer-about-gap:16px;

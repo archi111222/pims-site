@@ -1,6 +1,6 @@
 """Сравнение с эталоном вне переведённого блока: всё, что не внутри блока, должно остаться на месте.
 Запуск: python execution/block_diff.py <страница|all> <ширина|all> --skip "header#hdr,div#mnav" [--th 2]
---skip — начала путей элементов блока (как в .tmp/etalon/*.json: «main#top>section#hm», «header#hdr»). Их содержимое не сравнивается.
+--skip — начала путей элементов блока (как в .tmp/etalon/*.json: «main#top>section#hm», «header#hdr»). Их содержимое не сравнивается. Без номера («main#top>footer») — любой номер тега.
 Ровный сдвиг по вертикали у всего, что ниже блока (блок стал выше или ниже), печатается одной строкой; всё остальное — списком.
 Номера у детей body без id (footer:12) заменяются порядковым номером тега — вставка новых элементов перед подвалом не ломает пути."""
 import argparse, collections, json, os, re, sys
@@ -32,7 +32,7 @@ def main():
     pages = ['index', 'master-klassy', 'arenda', 'kontakty'] if a.page == 'all' else [a.page]
     widths = [320, 390, 768, 1024, 1280, 1440, 1920] if a.width == 'all' else [int(a.width)]
     skip = [s for s in a.skip.split(',') if s]
-    inside = lambda k: any(k == s or k.startswith(s + '>') for s in skip)
+    inside = lambda k: any(k == s or k.startswith(s + '>') or re.match(re.escape(s) + r':\d+(>|$)', k) for s in skip)  # «main#top>footer» ловит и «footer:12»
     bad = 0
     with sync_playwright() as pw:
         b = pw.chromium.launch()

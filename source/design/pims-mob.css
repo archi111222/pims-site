@@ -48,9 +48,7 @@
   /* С чего начать */
 
   /* подвал */
-  html body .ftr-g{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:28px 16px!important}
-  html body .ftr-g>.ftr-about{grid-column:1/-1!important}
-  html body .ftr-g>div:last-child{grid-column:1/-1!important}
+
 }
 
 @media (max-width:1000px){
@@ -63,7 +61,7 @@
 
   html body .rvq-nav{padding-inline:var(--gut)!important}
   /* подвал */
-  html body .ftr-about{border-right:0!important;padding-right:0!important}
+  
   /* «С чего начать» — аренда: картинка не наезжает на текст */
 
 }
@@ -252,32 +250,13 @@
   /* меню */
 
   /* подвал */
-  html body .ftr .logo svg{width:92px!important;height:auto!important}
-  html body .ftr-g{grid-template-columns:minmax(0,1fr)!important;gap:36px!important}
-  html body .ftr-g>*{grid-column:1!important}
-  html body .ftr-g ul:not(.ftr-ct){display:grid!important;grid-template-columns:1fr 1fr!important;grid-auto-flow:column!important;grid-template-rows:repeat(2,auto)!important;gap:12px 16px!important}
-  html body .ftr-g>div:nth-child(2) ul{grid-template-rows:repeat(3,auto)!important}
-  html body .ftr-soc>div{gap:8px!important;flex-wrap:wrap}
-  html body .ftr-soc>div>a{height:48px!important;font-size:15px!important}
-  html body .ftr-soc .ftr-ic{width:48px!important;min-width:48px!important;padding:0!important;display:grid!important;place-items:center!important}
-  html body .ftr-soc .ftr-ic svg{width:22px;height:22px}
-  html body .ftr-legal{gap:24px!important}
-  html body .ftr-legal h5{font-size:11px!important;margin-bottom:8px!important}
-  html body .ftr-legal p{font-size:12px!important;line-height:1.5!important;margin:0 0 6px!important}
-}
-@media (max-width:1000px){
-  html body .ftr{padding-top:40px!important}
-  html body .ftr .logo{height:auto!important;align-self:start}
-  html body .ftr .logo svg{width:92px!important;height:32px!important}
-  html body .ftr-about{gap:16px!important}
-  html body .ftr-g ul:not(.ftr-ct){gap:10px 16px!important}
+
 }
 
 /* ===== 4 дек, круг 6 ===== */
 
-.m-only{display:none}
 @media (max-width:1000px){
-  .m-only{display:inline}.d-only{display:none}
+  
   /* заголовок обложки: 3 строки, «врача‑косметолога» целиком на второй */
   
   /* метки на карточках обложки — компактные, как «в рассрочку» */
@@ -306,25 +285,7 @@
   /* «С чего начать»: картинки в правом нижнем углу, крупно и обрезаны краем */
 
   /* подвал: плотнее, отступы внутри меньше, чем между разделами */
-  html body .ftr-g{gap:32px!important}
-  html body .ftr-g h4{margin:0 0 14px!important}
-  html body .ftr-g ul:not(.ftr-ct){gap:12px 16px!important;margin:0!important;padding:0!important}
-  html body .ftr-g ul li{margin:0!important;padding:0!important;line-height:1.3!important}
-  html body .ftr-g ul li a{font-size:15px!important;line-height:1.3!important}
-  html body .ftr-ct{gap:14px!important}
-  html body .ftr-legal{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:20px!important;padding-top:28px!important}
-  html body .ftr-legal>div{display:grid;gap:8px}
-  html body .ftr-legal h5{margin:0 0 2px!important}
-  html body .ftr-legal p{margin:0!important;max-width:34em}
-  html body .ftr-warn{font-size:13px!important;line-height:1.45!important;letter-spacing:.04em!important;padding:20px 0!important;margin:24px 0 0!important}
-  html body .ftr-low{display:grid!important;gap:10px!important;padding-top:20px!important}
-  html body .ftr-lg{display:grid!important;gap:8px!important}
-}
 
-@media (max-width:1000px){
-  
-  html body .ftr .ftr-ct{display:grid!important;gap:14px!important}
-  html body .ftr .ftr-ct li{margin:0!important}
 }
 
 /* узкие телефоны (iPhone SE первого поколения и подобные, 320 px) */
@@ -351,9 +312,7 @@
   /* аппарат в «С чего начать» — ниже */
 
   /* подвал: между разделами больше, внизу без пустоты */
-  html body .ftr-g{gap:40px!important}
-  html body .ftr{padding-bottom:24px!important}
-  html body .ftr-low{padding-bottom:0!important}
+
 }
 
 /* ===== 4 дек, круг 8 ===== */
@@ -365,11 +324,7 @@
   /* «С чего начать»: аппарат ещё ниже */
   
   /* подвал: Telegram, WhatsApp, MAX — в одну строку */
-  html body .ftr .ftr-ct{display:flex!important;flex-wrap:wrap!important;gap:14px 8px!important}
-  html body .ftr .ftr-ct>li{flex:1 1 100%}
-  html body .ftr .ftr-ct>li:nth-child(2),html body .ftr .ftr-ct>li:nth-child(3),html body .ftr .ftr-ct>li:nth-child(4){flex:0 0 auto!important;display:inline-flex!important;align-items:center!important;gap:8px!important;height:44px;padding:0 14px;border:1px solid rgba(255,255,255,.18);border-radius:999px}
-  html body .ftr .ftr-ct>li:nth-child(n+2):nth-child(-n+4) svg{width:16px!important;height:16px!important}
-  html body .ftr .ftr-ct>li:nth-child(n+2):nth-child(-n+4) a{font-size:15px!important}
+
 }
 
 /* ================= ПЛАНШЕТ 761–1000 px (4 дек) =================
@@ -379,7 +334,7 @@
   :root{--gut:32px;--m-edge:16px;--m-pad:16px;--m-h2:44px;--m-h3:26px;--m-num:44px;--sp:80px}
 
   /* без наложения блоков и «липких» шагов */
-  html body main>section,html body main>footer,html body .ftr{margin-top:0!important;visibility:visible!important}
+  html body main>section,html body main>footer{margin-top:0!important;visibility:visible!important}
   html body .stick{position:relative!important;top:auto!important}
   html body .stick::after{display:none!important}
   html body .stick>.wrap{transform:none!important}
@@ -411,10 +366,6 @@
   /* «С чего начать»: две карточки рядом */
 
   /* подвал: разделы в 2 колонки */
-  html body .ftr-g{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:40px 32px!important}
-  html body .ftr-g>.ftr-about{grid-column:1/-1!important}
-  html body .ftr-g>*{grid-column:auto!important}
-  html body .ftr-legal{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:24px 32px!important}
 
   /* окно «Менеджер на связи» и меню — как на телефоне */
 }
@@ -423,17 +374,8 @@
 
 }
 
-@media (min-width:761px) and (max-width:1000px){
-  html body .ftr .ftr-g>*:nth-child(n){grid-column:auto!important}
-  html body .ftr .ftr-g>.ftr-about{grid-column:1/-1!important}
-}
 /* подвал: Telegram — кнопкой, WhatsApp и MAX — круглыми значками */
-@media (max-width:1000px){
-  html body .ftr .ftr-ct>li:nth-child(3),html body .ftr .ftr-ct>li:nth-child(4){position:relative;width:44px!important;padding:0!important;justify-content:center!important}
-  html body .ftr .ftr-ct>li:nth-child(3) a,html body .ftr .ftr-ct>li:nth-child(4) a{font-size:0!important;position:static}
-  html body .ftr .ftr-ct>li:nth-child(3) a::after,html body .ftr .ftr-ct>li:nth-child(4) a::after{content:"";position:absolute;inset:0;border-radius:inherit}
-  html body .ftr .ftr-ct>li:nth-child(n+2):nth-child(-n+4) svg{width:18px!important;height:18px!important}
-}
+
 /* узкие телефоны 375 и меньше: всё на ступень мельче */
 @media (max-width:389px){
   :root{--m-body:15px;--m-sm:13px;--m-h2:min(30px,8.6vw);--m-h3:22px;--m-chev:18px}
@@ -443,10 +385,6 @@
 }
 @media (max-width:340px){
   :root{--m-h2:26px;--m-h3:21px}
-}
-@media (max-width:1000px){
-  html body .ftr .ftr-ct>li:nth-child(n+3):nth-child(-n+4){width:44px!important;padding:0!important;justify-content:center!important;position:relative}
-  html body .ftr .ftr-ct>li:nth-child(n+3):nth-child(-n+4) a{font-size:0!important}
 }
 
 /* ===== планшет, круг 2 (4 дек) ===== */
@@ -474,9 +412,7 @@
   /* «С чего начать»: заголовки размером H3+ */
 
   /* подвал: нижние ссылки в строку, юр. тексты без растяжки */
-  html body .ftr-legal>div{align-content:start!important;grid-template-rows:none!important}
-  html body .ftr-low{display:flex!important;flex-wrap:wrap!important;gap:10px 28px!important;align-items:center!important}
-  html body .ftr-lg{display:flex!important;flex-wrap:wrap!important;gap:10px 28px!important}
+
 }
 /* узкие телефоны: заголовок обложки не впритык */
 
@@ -509,7 +445,7 @@
   /* отзывы: текст покороче, отступ до стрелок больше */
 
   /* логотип «Царицы» в подвале */
-  html body .ftr-dev .ftr-car{display:inline-block!important;height:14px!important;width:auto!important;opacity:.7}
+  
 }
 @media (min-width:761px) and (max-width:1000px){
   
@@ -524,27 +460,7 @@
   /* «Остались вопросы»: короткий заголовок поменьше */
 
   /* подвал: соцсети справа от логотипа, 4 колонки, контакты компактно */
-  html body .ftr .ftr-g{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.3fr)!important;gap:32px 24px!important}
-  html body .ftr .ftr-g>.ftr-about{grid-column:1/-1!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:start!important;column-gap:24px}
-  html body .ftr .ftr-about>.ftr-soc{grid-column:2!important;grid-row:1/4!important;align-self:start!important}
-  html body .ftr .ftr-g ul:not(.ftr-ct){display:grid!important;grid-template-columns:1fr!important;grid-template-rows:none!important;grid-auto-flow:row!important;gap:10px!important}
-  html body .ftr .ftr-ct{gap:12px!important}
-  html body .ftr .ftr-ph{font-size:18px!important}
-  html body .ftr .ftr-ct>li:nth-child(2){padding:0 14px!important;height:40px!important}
-  html body .ftr .ftr-ct>li:nth-child(n+3):nth-child(-n+4){width:40px!important;height:40px!important}
-}
-@media (min-width:761px) and (max-width:1000px){
-  html body .ftr .ftr-g{grid-template-columns:minmax(0,.85fr) minmax(0,.9fr) minmax(0,1fr) minmax(0,1.75fr)!important;column-gap:20px!important}
-  html body .ftr .ftr-ct{gap:12px 6px!important}
-  html body .ftr .ftr-ct small{white-space:nowrap}
-}
-@media (min-width:761px) and (max-width:1000px){
-  html body .ftr .ftr-g{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr) minmax(0,1fr) minmax(0,1.6fr)!important}
-  html body .ftr .ftr-g h4{font-size:12px!important;letter-spacing:.06em!important;white-space:nowrap}
-  html body .ftr .ftr-g ul:not(.ftr-ct) li a{font-size:14px!important}
-}
-@media (min-width:761px) and (max-width:1000px){
-  html body .ftr .ftr-g h4 .ftr-h{font-size:13px!important;letter-spacing:.05em!important;gap:4px!important}
+
 }
 
 /* ============================================================
@@ -571,8 +487,7 @@
   /* «Возьмите в собственность»: текст сверху, ниже BeeLift, Dawei и Иван в ряд */
 
   /* подвал: логотип и описание строкой сверху, ниже 4 колонки */
-  html body .ftr-g{grid-template-columns:repeat(4,minmax(0,1fr))!important}
-  html body .ftr-about{grid-column:1 / -1!important;padding-right:0!important;border-right:0!important;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.12)}
+
   /* заголовок секции и подводка — две равные колонки, подводка в 3 строки */
   html body .sh{grid-template-columns:repeat(2,minmax(0,1fr))!important}
   html body .sh>.h2,html body .sh>h2{grid-column:1!important}
@@ -580,13 +495,10 @@
   /* «Как можно купить»: заголовок строкой, ниже 3 карточки в ряд */
 
   /* подвал: логотип, описание и соцсети в одну строку */
-  html body .ftr-about{display:flex!important;align-items:center!important;gap:20px 32px!important;flex-wrap:wrap}
-  html body .ftr-about>.ftr-soc{margin-left:auto}
-  html body .ftr-g{grid-template-columns:1fr 1fr .85fr 1.15fr!important}
+
 }
 @media (min-width:1200px) and (max-width:1439px){
   /* подвал: колонка контактов шире, чтобы мессенджеры вставали в одну строку */
-  html body .ftr-g{grid-template-columns:minmax(0,1.15fr) repeat(3,minmax(0,1fr)) minmax(0,1.25fr)!important}
 
 }
 
@@ -630,15 +542,7 @@ html body .mcar-nav>.mcar-d{order:-1;margin-right:auto}
   /* «С чего начать»: в аренде один аппарат, опущен вниз; текст в 3 строки */
 
   /* подвал: телефон, ниже Telegram кнопкой и WhatsApp, MAX значками в одну строку, ниже адрес */
-  html body .ftr .ftr-ct{display:flex!important;flex-wrap:wrap!important;gap:14px 8px!important}
-  html body .ftr .ftr-ct>li{flex:1 1 100%;margin:0!important}
-  html body .ftr .ftr-ct{column-gap:6px!important}
-  html body .ftr .ftr-ct>li:nth-child(n+2):nth-child(-n+4){flex:0 0 auto!important;display:inline-flex!important;align-items:center!important;gap:8px!important;height:40px;padding:0 14px;border:1px solid rgba(255,255,255,.18);border-radius:999px}
-  html body .ftr .ftr-ct>li:nth-child(n+3):nth-child(-n+4){position:relative;width:40px!important;padding:0!important;justify-content:center!important}
-  html body .ftr .ftr-ct>li:nth-child(n+3):nth-child(-n+4) a{font-size:0!important;position:static}
-  html body .ftr .ftr-ct>li:nth-child(n+3):nth-child(-n+4) a::after{content:"";position:absolute;inset:0;border-radius:inherit}
-  html body .ftr .ftr-ct>li:nth-child(n+2):nth-child(-n+4) svg{width:18px!important;height:18px!important;margin:0!important;color:#fff!important}
-  html body .ftr .ftr-ct>li:nth-child(2) a{font-size:15px!important}
+
 }
 @media (min-width:1001px) and (max-width:1199px){
   /* обложка: заголовок крупнее */
