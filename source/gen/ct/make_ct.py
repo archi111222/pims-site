@@ -31,7 +31,7 @@ c=_re.sub(r'\s*<div class="cphone".*?</div></div></div>\n','\n',c,count=1,flags=
 assert 'cphone' not in c
 c=c.replace('<button class="pims-contacts__callback" type="button" data-call><svg class="pims-icon pims-contacts__callback-icon" aria-hidden="true"><use href="#i-phone"/></svg>Обратный звонок</button>','')
 assert 'pims-contacts__callback' not in c
-c=c.replace('<section class="pims-home-contacts" id="contacts">','<section class="pims-home-contacts ct-pg" id="contacts">')
+c=c.replace('<section class="pims-home-contacts" id="contacts" data-pims-fab-stop>','<section class="pims-home-contacts ct-pg" id="contacts" data-pims-fab-stop>')
 BL=open(S+'ct/blocks.html',encoding='utf-8').read()
 k=s.index('</section>',s.index('id="cthero"'))+len('</section>\n')
 s=s[:k]+c+'\n'+BL+'\n'+s[k:]

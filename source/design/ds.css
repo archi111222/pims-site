@@ -1066,6 +1066,7 @@
   --pims-footer-credit-logo:20px;
   /* «Менеджер на связи» */
   --pims-fab-inset:16px;                             /* от края экрана */
+  --pims-fab-bottom:calc(var(--pims-fab-inset) + env(safe-area-inset-bottom,0px));   /* снизу — над полоской «домой» айфона */
   --pims-fab-gap:10px;
   --pims-fab-label-height:28px;
   --pims-fab-label-pad:12px;

@@ -1080,6 +1080,7 @@
   --pims-footer-credit-logo:20px;
   /* «Менеджер на связи» */
   --pims-fab-inset:16px;                             /* от края экрана */
+  --pims-fab-bottom:calc(var(--pims-fab-inset) + env(safe-area-inset-bottom,0px));   /* снизу — над полоской «домой» айфона */
   --pims-fab-gap:10px;
   --pims-fab-label-height:28px;
   --pims-fab-label-pad:12px;
@@ -2117,7 +2118,7 @@ html body .mdl-x:hover,html body .mdl .mdl-x.mdl-x:hover{background:var(--red)!i
 .mq-q summary i::before,.mq-q summary i::after{background:#fff!important}
 
 /* Аватар с кольцом — менеджер на связи */
-.ui-ava-ring,main .mq-mar>img,.fab>i{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--red)!important}
+.ui-ava-ring,main .mq-mar>img{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--red)!important}
 
 /* Иконка Telegram в плашке — чёрная */
 .ui-ic-tg,main .mq-ch-tg{background:var(--ink)!important;color:#fff!important;box-shadow:none!important}
@@ -2976,9 +2977,10 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
    Где: все страницы, правый нижний угол. _fixed — закреплён (на сайте); _hidden — спрятан, пока не прокрутили обложку.
    Элементы: __toggle (кнопка: __label + аватар pims-person__avatar с __badge), __pop (окошко, [hidden]): __head (pims-person _size_md + __close),
    кнопки (pims-btn _size_md: Telegram _color_red, WhatsApp, MAX, телефон _color_soft), ссылка «Заказать обратный звонок».
-   Скрипт: data-pims-fab (открыть, закрыть, Esc, щелчок мимо). Состояния кнопки — наведение, нажатие, фокус. */
+   Скрипт: data-pims-fab (открыть, закрыть, Esc, щелчок мимо; после выбора способа связи окошко закрывается); data-pims-fab="auto" — спрятан до 600 px прокрутки
+   и с блока, помеченного data-pims-fab-stop (контакты), до конца страницы. Состояния кнопки — наведение, нажатие, фокус. */
 .pims-fab{position:relative;z-index:var(--pims-z-fab);display:inline-grid;justify-items:end;transition:opacity var(--pims-duration-slow),transform var(--pims-duration-slow) var(--pims-easing)}
-.pims-fab_fixed{position:fixed;right:var(--pims-fab-inset);bottom:var(--pims-fab-inset)}
+.pims-fab_fixed{position:fixed;right:var(--pims-fab-inset);bottom:var(--pims-fab-bottom)}
 .pims-fab_hidden{opacity:0;pointer-events:none;transform:translateY(var(--pims-fab-hide-shift))}
 .pims-fab__toggle{display:flex;align-items:center;gap:var(--pims-fab-gap);margin:0;padding:0;border:0;border-radius:var(--pims-radius-pill);background:none;color:var(--pims-color-text);font:inherit;cursor:pointer;transition:transform var(--pims-duration-fast)}
 .pims-fab__toggle:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
@@ -3670,18 +3672,6 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 }
 
 /* окошко «Менеджер на связи» — на всех ширинах */
-.fab-pop{position:fixed;right:16px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:86;width:min(320px,calc(100vw - 32px));padding:12px;border-radius:24px;background:#fff;box-shadow:0 24px 60px -20px rgba(60,20,30,.35);display:grid;gap:8px;font-family:var(--text)}
-.fab-pop[hidden]{display:none}
-.fab-pop .fp-h{display:grid;grid-template-columns:48px 1fr 36px;gap:12px;align-items:center;padding:4px 4px 8px}
-.fab-pop .fp-h img{width:48px;height:48px;border-radius:50%;object-fit:cover}
-.fab-pop .fp-h b{display:block;font:600 16px/1.2 var(--text);color:var(--ink)}
-.fab-pop .fp-h small{display:block;font-size:12px;color:var(--ink-3);margin-top:2px}
-.fab-pop .fp-x{width:36px;height:36px;border-radius:50%;border:0;background:var(--bg,#F6F6F6);font-size:20px;line-height:1;cursor:pointer;color:var(--ink)}
-.fab-pop .fp-r{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.fab-pop .fp-b{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:999px;background:var(--bg,#F6F6F6);color:var(--ink);font:500 15px/1 var(--text);text-decoration:none}
-.fab-pop .fp-b svg{width:18px;height:18px}
-.fab-pop .fp-tg{background:var(--red);color:#fff}
-.fab-pop .fp-l{height:40px;border:0;background:none;font:500 14px/1 var(--text);color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 
 /* ===== 4 дек, круг 5 ===== */
 @media (max-width:1000px){
@@ -4856,30 +4846,6 @@ html body .mcar-nav>.mcar-d{order:-1;margin-right:auto}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 
-/* кнопка «Менеджер на связи»: открывает окошко со всеми способами связи */
-(function(){
-  function init(){
-    var fab=document.getElementById('fab');if(!fab||fab.dataset.pop)return;fab.dataset.pop='1';
-    var b=fab.querySelector('i b');if(b)b.innerHTML='<svg><use href="#i-chat"/></svg>';
-    var TG=fab.getAttribute('href')||'https://t.me/marina_pims';
-    var pop=document.createElement('div');pop.className='fab-pop';pop.hidden=true;pop.setAttribute('role','dialog');pop.setAttribute('aria-label','Связаться с менеджером');
-    pop.innerHTML='<div class="fp-h"><img src="../media/av-marina.jpg" alt=""><span><b>Марина</b><small>менеджер ПИМС · ежедневно, 10:00–20:00</small></span><button type="button" class="fp-x" aria-label="Закрыть">×</button></div>'+
-      '<a class="fp-b fp-tg" href="'+TG+'" target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg>Telegram</a>'+
-      '<div class="fp-r"><a class="fp-b" href="#" data-wa><svg><use href="#i-wa"/></svg>WhatsApp</a><a class="fp-b" href="#" data-max><svg><use href="#i-max"/></svg>MAX</a></div>'+
-      '<a class="fp-b" href="tel:+79811707828"><svg><use href="#i-phone"/></svg>+7 981 170-78-28</a>'+
-      '<button type="button" class="fp-l" data-call>Заказать обратный звонок</button>';
-    document.body.appendChild(pop);
-    function show(v){pop.hidden=!v;fab.classList.toggle('fab-on',v);fab.setAttribute('aria-expanded',v?'true':'false')}
-    fab.addEventListener('click',function(e){e.preventDefault();show(pop.hidden)});
-    pop.querySelector('.fp-x').addEventListener('click',function(){show(false)});
-    pop.addEventListener('click',function(e){if(e.target.closest('a,[data-call]'))setTimeout(function(){show(false)},0)});
-    document.addEventListener('click',function(e){if(!pop.hidden&&!pop.contains(e.target)&&!fab.contains(e.target))show(false)});
-    document.addEventListener('keydown',function(e){if(e.key==='Escape')show(false)});
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
-})();
-
-
 
 </script>
 <script id="pims-ui-js">
@@ -5050,7 +5016,7 @@ html body .mcar-nav>.mcar-d{order:-1;margin-right:auto}
     });
   }
 
-  /* ---------- «Менеджер на связи»: окошко; кнопка появляется после обложки (data-pims-fab="auto") ---------- */
+  /* ---------- «Менеджер на связи»: окошко; кнопка появляется после обложки и прячется с блока контактов (data-pims-fab="auto", data-pims-fab-stop) ---------- */
   function initFab(f) {
     var toggle = f.querySelector('[data-pims-fab-toggle]');
     var pop = f.querySelector('[data-pims-fab-pop]');
@@ -5061,10 +5027,12 @@ html body .mcar-nav>.mcar-d{order:-1;margin-right:auto}
     };
     toggle.addEventListener('click', function (e) { e.preventDefault(); set(pop.hidden); });
     f.querySelectorAll('[data-pims-fab-close]').forEach(function (c) { c.addEventListener('click', function () { set(false); toggle.focus(); }); });
+    pop.addEventListener('click', function (e) { if (e.target.closest('a, button:not([data-pims-fab-close])')) setTimeout(function () { set(false); }, 0); });
     document.addEventListener('click', function (e) { if (!pop.hidden && !f.contains(e.target)) set(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pop.hidden) { set(false); toggle.focus(); } });
     if (f.getAttribute('data-pims-fab') === 'auto') {
-      var upd = function () { f.classList.toggle('pims-fab_hidden', window.scrollY < 600); };
+      var stop = document.querySelector('[data-pims-fab-stop]');
+      var upd = function () { f.classList.toggle('pims-fab_hidden', window.scrollY < 600 || (!!stop && stop.getBoundingClientRect().top < window.innerHeight)); };
       window.addEventListener('scroll', upd, { passive: true });
       upd();
     }

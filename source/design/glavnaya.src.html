@@ -992,10 +992,7 @@ html:not(.pm-on) .phd>.pm{display:none}
 .seg button{height:28px;padding:0 10px;border-radius:var(--r-xs);color:rgba(255,255,255,.75);font:500 var(--fs-xs)/1 var(--text)}
 .seg button.on{background:#fff;color:var(--ink)}
 .proto.min .proto-b{display:none}
-.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:85;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 18px 0 7px;border-radius:var(--r-pill);background:var(--paper);box-shadow:var(--sh-md);font:500 var(--fs-sm)/1 var(--text);transition:transform .25s,opacity .25s}
-.fab i{width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center}
-.fab svg{width:16px;height:16px}
-.fab.hide{opacity:0;transform:translateY(12px);pointer-events:none}
+
 .rv-h{opacity:0;transform:translateY(24px)}
 .rv-s{transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
 
@@ -1161,8 +1158,7 @@ html:not(.pm-on) .phd>.pm{display:none}
   .mk-res{grid-template-columns:minmax(0,1fr)}
   .mk-sc{padding:24px 18px 0}
   .sm-p{padding:24px 20px}
-  .fab span{display:none}
-  .fab{padding:0 7px}
+
 }
 @media (max-width:380px){
   .cc-row{grid-template-columns:minmax(0,1fr)}
@@ -1824,11 +1820,7 @@ svg.ic{width:20px;height:20px;flex:none;display:block}
 /* меню: слева ссылки, справа картинка по наведению */
 
 /* плавающая кнопка: иконка Telegram + маленькая подсказка */
-.fab{height:auto;padding:0;background:none;box-shadow:none;gap:10px}
-.fab i{order:2;width:60px;height:60px;background:var(--ink);box-shadow:var(--sh-md);transition:background-color .2s}
-.fab svg{width:24px;height:24px}
-.fab span{order:1;height:28px;padding:0 12px;border-radius:var(--r-pill);background:var(--paper);box-shadow:var(--sh-sm);display:inline-flex;align-items:center;font:500 var(--fs-2xs)/1 var(--text);color:var(--ink-2)}
-.fab:hover i{background:var(--red)}
+
 /* контакты */
 
 .ct-m .r{max-width:26em}
@@ -2694,12 +2686,6 @@ html.hg-r .hero-gr{background:
 /* «Остались вопросы»: белая карточка, «Напишите — подскажем» красным; у карты обводка */
 
 /* кнопка «Менеджер на связи»: фото Марины, значок Telegram, салатовая подпись */
-.fab i{position:relative;background:var(--paper)!important;overflow:visible}
-.fab i img{width:100%;height:100%;border-radius:50%;object-fit:cover}
-.fab i b{position:absolute;right:-3px;bottom:-3px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 2px #fff;transition:background-color .2s}
-.fab i b svg{width:12px!important;height:12px!important}
-.fab:hover i b{background:var(--red)}
-.fab span{background:var(--lime)!important;color:var(--ink)!important;box-shadow:none!important}
 
 /* меню: чёрная кнопка закрытия, Марина и Telegram в кнопке, фото меняются при наведении */
 
@@ -3231,7 +3217,7 @@ html.mkcov-t .mkc-tag{left:auto!important;right:12px}
   </div>
 </section>
 
-<section class="pims-home-contacts" id="contacts">
+<section class="pims-home-contacts" id="contacts" data-pims-fab-stop>
   <div class="pims-wrap">
     <div class="pims-contacts">
       <div class="pims-contacts__card">
@@ -3377,7 +3363,16 @@ html.mkcov-t .mkc-tag{left:auto!important;right:12px}
   </div>
 </div>
 
-<a class="fab" id="fab" href="https://t.me/marina_pims" target="_blank" rel="noopener" aria-label="Менеджер на связи"><i><img src="media/av-marina.jpg" alt=""><b><svg><use href="#i-tg"/></svg></b></i><span>Менеджер на связи</span></a>
+<div class="pims-fab pims-fab_fixed pims-fab_hidden" data-pims-fab="auto">
+  <div class="pims-fab__pop" data-pims-fab-pop hidden role="dialog" aria-label="Менеджер на связи">
+    <div class="pims-fab__head"><div class="pims-person pims-person_size_md"><span class="pims-person__avatar"><img class="pims-person__photo" src="media/av-marina.jpg" alt=""></span><span class="pims-person__text"><b class="pims-person__name">Марина</b><span class="pims-person__role">менеджер ПИМС · ежедневно, 10:00–20:00</span></span></div><button class="pims-btn pims-btn_shape_round pims-btn_color_soft pims-fab__close" type="button" data-pims-fab-close aria-label="Закрыть"><svg class="pims-icon pims-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+    <a class="pims-btn pims-btn_size_md pims-btn_color_red" href="https://t.me/marina_pims" target="_blank" rel="noopener"><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-tg"/></svg>Telegram</a>
+    <div class="pims-fab__row"><a class="pims-btn pims-btn_size_md pims-btn_color_soft" href="#" data-wa><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a><a class="pims-btn pims-btn_size_md pims-btn_color_soft" href="#" data-max><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-max"/></svg>MAX</a></div>
+    <a class="pims-btn pims-btn_size_md pims-btn_color_soft" href="tel:+79811707828"><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-phone"/></svg>+7&nbsp;981&nbsp;170-78-28</a>
+    <button class="pims-link pims-fab__call" type="button" data-call>Заказать обратный звонок</button>
+  </div>
+  <button class="pims-fab__toggle" type="button" data-pims-fab-toggle aria-expanded="false"><span class="pims-fab__label">Менеджер на&nbsp;связи</span><span class="pims-person pims-fab__person"><span class="pims-person__avatar"><img class="pims-person__photo" src="media/av-marina.jpg" alt=""></span><span class="pims-fab__badge"><svg class="pims-icon" aria-hidden="true"><use href="#i-chat"/></svg></span></span></button>
+</div>
 
 <script>
 (function(){
@@ -3562,9 +3557,6 @@ document.addEventListener("click",function(e){var b=e.target.closest("[data-buy]
 /* nav */
 /* меню и шапка — компоненты pims-menu, pims-header (pims-ui.js); toggleNav закрывает меню перед окнами */
 function toggleNav(on){var m=$("#mnav");if(!m)return;m.hidden=!on;document.documentElement.style.overflow=on?"hidden":""}
-var fab=$("#fab"),ctSec=$("#contacts");
-function onScroll(){var r=ctSec.getBoundingClientRect();fab.classList.toggle("hide",window.scrollY<500||r.top<window.innerHeight)}
-window.addEventListener("scroll",onScroll,{passive:true});onScroll();
 
 /* reveal: плавное появление блоков при прокрутке */
 function revealInit(){if(!("IntersectionObserver" in window)||reduce)return;

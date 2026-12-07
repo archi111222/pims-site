@@ -218,18 +218,6 @@
 }
 
 /* окошко «Менеджер на связи» — на всех ширинах */
-.fab-pop{position:fixed;right:16px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:86;width:min(320px,calc(100vw - 32px));padding:12px;border-radius:24px;background:#fff;box-shadow:0 24px 60px -20px rgba(60,20,30,.35);display:grid;gap:8px;font-family:var(--text)}
-.fab-pop[hidden]{display:none}
-.fab-pop .fp-h{display:grid;grid-template-columns:48px 1fr 36px;gap:12px;align-items:center;padding:4px 4px 8px}
-.fab-pop .fp-h img{width:48px;height:48px;border-radius:50%;object-fit:cover}
-.fab-pop .fp-h b{display:block;font:600 16px/1.2 var(--text);color:var(--ink)}
-.fab-pop .fp-h small{display:block;font-size:12px;color:var(--ink-3);margin-top:2px}
-.fab-pop .fp-x{width:36px;height:36px;border-radius:50%;border:0;background:var(--bg,#F6F6F6);font-size:20px;line-height:1;cursor:pointer;color:var(--ink)}
-.fab-pop .fp-r{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.fab-pop .fp-b{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:999px;background:var(--bg,#F6F6F6);color:var(--ink);font:500 15px/1 var(--text);text-decoration:none}
-.fab-pop .fp-b svg{width:18px;height:18px}
-.fab-pop .fp-tg{background:var(--red);color:#fff}
-.fab-pop .fp-l{height:40px;border:0;background:none;font:500 14px/1 var(--text);color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 
 /* ===== 4 дек, круг 5 ===== */
 @media (max-width:1000px){

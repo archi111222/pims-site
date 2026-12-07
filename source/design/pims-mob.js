@@ -23,27 +23,3 @@
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 
-/* кнопка «Менеджер на связи»: открывает окошко со всеми способами связи */
-(function(){
-  function init(){
-    var fab=document.getElementById('fab');if(!fab||fab.dataset.pop)return;fab.dataset.pop='1';
-    var b=fab.querySelector('i b');if(b)b.innerHTML='<svg><use href="#i-chat"/></svg>';
-    var TG=fab.getAttribute('href')||'https://t.me/marina_pims';
-    var pop=document.createElement('div');pop.className='fab-pop';pop.hidden=true;pop.setAttribute('role','dialog');pop.setAttribute('aria-label','Связаться с менеджером');
-    pop.innerHTML='<div class="fp-h"><img src="media/av-marina.jpg" alt=""><span><b>Марина</b><small>менеджер ПИМС · ежедневно, 10:00–20:00</small></span><button type="button" class="fp-x" aria-label="Закрыть">×</button></div>'+
-      '<a class="fp-b fp-tg" href="'+TG+'" target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg>Telegram</a>'+
-      '<div class="fp-r"><a class="fp-b" href="#" data-wa><svg><use href="#i-wa"/></svg>WhatsApp</a><a class="fp-b" href="#" data-max><svg><use href="#i-max"/></svg>MAX</a></div>'+
-      '<a class="fp-b" href="tel:+79811707828"><svg><use href="#i-phone"/></svg>+7 981 170-78-28</a>'+
-      '<button type="button" class="fp-l" data-call>Заказать обратный звонок</button>';
-    document.body.appendChild(pop);
-    function show(v){pop.hidden=!v;fab.classList.toggle('fab-on',v);fab.setAttribute('aria-expanded',v?'true':'false')}
-    fab.addEventListener('click',function(e){e.preventDefault();show(pop.hidden)});
-    pop.querySelector('.fp-x').addEventListener('click',function(){show(false)});
-    pop.addEventListener('click',function(e){if(e.target.closest('a,[data-call]'))setTimeout(function(){show(false)},0)});
-    document.addEventListener('click',function(e){if(!pop.hidden&&!pop.contains(e.target)&&!fab.contains(e.target))show(false)});
-    document.addEventListener('keydown',function(e){if(e.key==='Escape')show(false)});
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
-})();
-
-

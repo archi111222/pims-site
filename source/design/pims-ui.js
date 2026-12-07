@@ -165,7 +165,7 @@
     });
   }
 
-  /* ---------- «Менеджер на связи»: окошко; кнопка появляется после обложки (data-pims-fab="auto") ---------- */
+  /* ---------- «Менеджер на связи»: окошко; кнопка появляется после обложки и прячется с блока контактов (data-pims-fab="auto", data-pims-fab-stop) ---------- */
   function initFab(f) {
     var toggle = f.querySelector('[data-pims-fab-toggle]');
     var pop = f.querySelector('[data-pims-fab-pop]');
@@ -176,10 +176,12 @@
     };
     toggle.addEventListener('click', function (e) { e.preventDefault(); set(pop.hidden); });
     f.querySelectorAll('[data-pims-fab-close]').forEach(function (c) { c.addEventListener('click', function () { set(false); toggle.focus(); }); });
+    pop.addEventListener('click', function (e) { if (e.target.closest('a, button:not([data-pims-fab-close])')) setTimeout(function () { set(false); }, 0); });
     document.addEventListener('click', function (e) { if (!pop.hidden && !f.contains(e.target)) set(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pop.hidden) { set(false); toggle.focus(); } });
     if (f.getAttribute('data-pims-fab') === 'auto') {
-      var upd = function () { f.classList.toggle('pims-fab_hidden', window.scrollY < 600); };
+      var stop = document.querySelector('[data-pims-fab-stop]');
+      var upd = function () { f.classList.toggle('pims-fab_hidden', window.scrollY < 600 || (!!stop && stop.getBoundingClientRect().top < window.innerHeight)); };
       window.addEventListener('scroll', upd, { passive: true });
       upd();
     }
