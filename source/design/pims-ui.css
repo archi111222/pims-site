@@ -1101,6 +1101,48 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 
 /* ========== БЛОКИ: раскладка секций из компонентов ========== */
 
+/* ---------- Блок: «Пространство для врачей-косметологов» pims-about ----------
+   Где: главная, «Мастер-классы», «Аренда» (#about).
+   Панель __panel: текст __text (__head: заголовок pims-text-h2 __title со словом __word — без переноса от ноутбука, __lead; основатели __founders: __photos с __photo, __names: __name, __role)
+   и видео-кнопка __video (ролик в окне по data-video; __media, подпись __play: __play-icon, __play-text, __play-note).
+   Ниже плашки с цифрами __stats: __stat (__num, __label с __long/__short, метка __chip: __chip-num, __chip-word, __chip-month).
+   Десктоп и ноутбук: текст слева, квадратное видео справа, 4 плашки; планшет: видео во всю высоту текста; телефон: друг под другом, плашки 2 × 2. */
+.pims-about{padding-block-end:var(--pims-space-section-end);background-color:var(--pims-color-bg-page)}
+.pims-about__in{display:flex;flex-direction:column;gap:var(--pims-about-gap)}
+.pims-about__panel{display:grid;grid-template-columns:var(--pims-about-panel-cols);gap:var(--pims-about-panel-gap);margin-inline:var(--pims-about-bleed);padding:var(--pims-about-panel-pad);border-radius:var(--pims-about-panel-radius);background-color:var(--pims-color-surface);box-shadow:var(--pims-shadow-card)}
+.pims-about__text{display:flex;flex-direction:column;justify-content:space-between;gap:var(--pims-about-text-gap);min-width:0;padding:var(--pims-about-text-pad)}
+.pims-about__head{display:grid;gap:var(--pims-about-head-gap)}
+.pims-about__title{margin:0}
+.pims-about__word{white-space:var(--pims-about-word-wrap)}
+.pims-about__lead{margin:0;font-family:var(--pims-text-family-body);font-size:var(--pims-text-lead-size);line-height:var(--pims-about-text-leading);color:var(--pims-color-text-secondary)}
+.pims-about__founders{display:flex;align-items:center;gap:var(--pims-about-founders-gap);padding-block-start:var(--pims-about-founders-pad);border-top:1px solid var(--pims-color-line)}
+.pims-about__photos{display:flex;flex:none;gap:var(--pims-about-photos-gap)}
+.pims-about__photo{display:block;width:var(--pims-about-photo);height:var(--pims-about-photo);border-radius:var(--pims-about-photo-radius);background-color:var(--pims-color-placeholder);object-fit:cover}
+.pims-about__names{display:grid;gap:var(--pims-about-names-gap);min-width:0;margin:0}
+.pims-about__name{font-family:var(--pims-text-family-body);font-weight:var(--pims-text-weight-semibold);font-size:var(--pims-about-name-size);line-height:var(--pims-about-name-leading)}
+.pims-about__role{font-size:var(--pims-about-role-size);line-height:var(--pims-about-text-leading);color:var(--pims-color-text-muted)}
+.pims-about__video{position:relative;display:block;align-self:var(--pims-about-video-align);width:100%;min-height:var(--pims-about-video-min);aspect-ratio:var(--pims-about-video-ratio);overflow:hidden;padding:0;border:0;border-radius:var(--pims-about-video-radius);background-color:var(--pims-color-surface-dark-2);color:var(--pims-color-text-inverse);font:inherit;text-align:left;cursor:pointer;--pims-about-zoom:1}
+.pims-about__video::after{content:"";position:absolute;inset:0;pointer-events:none;background:var(--pims-color-photo-shade)}
+.pims-about__video:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
+.pims-about__video:active{--pims-about-zoom:1}
+.pims-about__media{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;scale:var(--pims-about-zoom);transition:scale var(--pims-about-video-time) var(--pims-easing)}
+.pims-about__play{position:absolute;inset-inline:var(--pims-about-play-inset);bottom:var(--pims-about-play-inset);z-index:var(--pims-z-raised);display:flex;align-items:center;gap:var(--pims-about-play-gap);scale:var(--pims-about-zoom);transform-origin:0 50%;transition:scale var(--pims-duration-fast)}
+.pims-about__play-icon{display:grid;flex:none;place-items:center;width:var(--pims-about-play-size);height:var(--pims-about-play-size);border-radius:var(--pims-radius-pill);background-color:var(--pims-color-accent);box-shadow:var(--pims-shadow-play);--pims-icon-size:var(--pims-about-play-icon)}
+.pims-about__play-text{display:grid;gap:var(--pims-about-play-text-gap);min-width:0;font-family:var(--pims-text-family-body);font-weight:var(--pims-text-weight-semibold);font-size:var(--pims-about-play-title);line-height:var(--pims-leading-snug);text-shadow:var(--pims-shadow-on-photo)}
+.pims-about__play-note{font-weight:var(--pims-text-weight-regular);font-size:var(--pims-about-play-note);line-height:var(--pims-leading-caption);color:var(--pims-color-text-inverse-soft);white-space:var(--pims-about-play-note-wrap)}
+.pims-about__stats{display:grid;grid-template-columns:var(--pims-about-stats-cols);gap:var(--pims-about-stats-gap);margin-inline:var(--pims-about-bleed)}
+.pims-about__stat{position:relative;display:flex;flex-direction:column;gap:var(--pims-about-stat-gap);padding:var(--pims-about-stat-pad);border-radius:var(--pims-radius-card);background-color:var(--pims-color-surface);box-shadow:var(--pims-shadow-card)}
+.pims-about__num{font-family:var(--pims-text-family-head);font-weight:var(--pims-text-head-weight);font-size:var(--pims-about-num-size);line-height:var(--pims-about-num-leading);letter-spacing:var(--pims-about-num-tracking);font-variant-numeric:tabular-nums}
+.pims-about__label{font-size:var(--pims-about-label-size);line-height:var(--pims-about-label-leading);color:var(--pims-color-text-secondary)}
+.pims-about__long{display:var(--pims-about-long)}
+.pims-about__short{display:var(--pims-about-short)}
+.pims-about__chip{position:absolute;top:var(--pims-about-chip-top);right:var(--pims-about-chip-right);display:var(--pims-about-chip);gap:var(--pims-about-chip-gap);padding:var(--pims-about-chip-pad);border-radius:var(--pims-about-chip-radius);background-color:var(--pims-color-highlight);color:var(--pims-color-text);font-family:var(--pims-text-family-body);font-weight:var(--pims-text-weight-medium);font-size:var(--pims-about-chip-text);line-height:var(--pims-leading-snug);white-space:nowrap;rotate:var(--pims-about-chip-rotate)}
+.pims-about__chip-num{font-family:var(--pims-text-family-head);font-weight:var(--pims-text-head-weight);font-size:var(--pims-about-chip-num);line-height:var(--pims-leading-tight);letter-spacing:var(--pims-about-chip-tracking)}
+.pims-about__chip-word{display:var(--pims-about-chip-word)}
+@media (hover:hover){
+  .pims-about__video:hover{--pims-about-zoom:var(--pims-about-video-zoom)}
+}
+
 /* ---------- Блок: обложка главной pims-home-hero ----------
    Где: главная, первый экран (#hm). Высота — по содержимому.
    Рамка __frame (микс pims-inverse): красный фон — общий с обложками внутренних страниц (.hero-gr, переводится в шаге 5), свет за курсором __glow.
