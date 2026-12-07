@@ -471,6 +471,7 @@
   --pims-link-card-title-size-sm:20px;               /* _size_sm: «Покупка», «Препараты» в обложке */
   --pims-link-card-media-radius:16px;
   --pims-link-card-body-gap:6px;
+  --pims-link-card-radius:var(--pims-radius-card);   /* скругление; большие карточки «С чего начать» — как плашки */
   --pims-link-card-bg:var(--pims-color-surface);     /* заливка; блок может сменить её при наведении */
   --pims-link-card-media-bg:var(--pims-color-surface-dark-2);
   --pims-link-card-tag-left:var(--pims-media-inset); /* метка на фото — слева сверху; блок может поставить справа */
@@ -532,6 +533,42 @@
   --pims-about-chip-gap:3px;
   --pims-about-chip-tracking:-.03em;
   --pims-about-chip-word:block;                     /* «мастер-классов»; уже десктопа — только «в месяц» */
+  /* «С чего начать» */
+  --pims-home-start-cols:repeat(2,minmax(0,1fr));     /* две карточки; на телефоне друг под другом */
+  --pims-home-start-gap:var(--pims-space-sm);
+  --pims-home-start-kicker-gap:var(--pims-space-md);  /* от надзаголовка до карточек */
+  --pims-home-start-min:clamp(360px,27vw,430px);     /* высота карточки */
+  --pims-home-start-pad:clamp(28px,2.6vw,40px) var(--pims-space-lg) clamp(24px,2.4vw,34px) clamp(28px,2.6vw,40px);
+  --pims-home-start-body-gap:var(--pims-space-sm);
+  --pims-home-start-chips-gap:6px;
+  --pims-home-start-chips-max:54%;                   /* метки не заходят на картинку; на планшете и телефоне — во всю ширину */
+  --pims-home-start-chips-top:var(--pims-space-lg);  /* наименьший зазор над метками */
+  --pims-home-start-lift:-4px;                       /* наведение: карточка приподнимается; на планшете и телефоне — нет */
+  --pims-home-start-zoom:1.05;                       /* наведение: фото крупнее */
+  --pims-home-start-scale:1;
+  --pims-home-start-dev-lift:-8px;                   /* наведение: аппараты приподнимаются */
+  --pims-home-start-dev-y:0px;
+  --pims-home-start-pic-time:.8s;
+  /* красная «Ближайшие мастер-классы»: вырезанное фото справа снизу */
+  --pims-home-start-mk-text:50%;
+  --pims-home-start-mk-chips:row;                    /* метки в строку; на планшете и телефоне — столбиком */
+  --pims-home-start-mk-pic-w:60%;
+  --pims-home-start-mk-pic-h:84%;
+  --pims-home-start-mk-fit:contain;
+  --pims-home-start-mk-pos:right bottom;
+  /* светлая «Аренда аппаратов»: два аппарата справа; уже десктопа — один */
+  --pims-home-start-rent-title:7.5em;                /* «Аренда / аппаратов» в две строки */
+  --pims-home-start-rent-text:46%;
+  --pims-home-start-rent-pic-inset:0px 0px 0px auto;
+  --pims-home-start-rent-pic-w:56%;
+  --pims-home-start-rent-pic-h:auto;
+  --pims-home-start-dev-inset:15% auto auto 68%;
+  --pims-home-start-dev-w:auto;
+  --pims-home-start-dev-h:104%;
+  --pims-home-start-dev-x:-50%;
+  --pims-home-start-dev-fit:contain;
+  --pims-home-start-dev-pos:right top;
+  --pims-home-start-dev-back:block;                  /* второй аппарат; уже десктопа скрыт */
   /* «Остались вопросы? Напишите Марине» на главной */
   --pims-home-contacts-accent:inline;               /* «Напишите Марине»; на планшете скрыто, как было */
   --pims-home-contacts-tg-pre:inline;               /* «Написать в»; на телефоне — просто «Telegram» */
@@ -1108,6 +1145,16 @@
     --pims-home-preps-actions:inline-grid;
     --pims-home-preps-actions-flow:row;
 
+    --pims-home-start-mk-text:62%;
+    --pims-home-start-rent-text:62%;
+    --pims-home-start-rent-pic-inset:46% -2% auto auto;
+    --pims-home-start-rent-pic-w:38%;
+    --pims-home-start-rent-pic-h:130%;
+    --pims-home-start-dev-inset:0px 0px auto auto;
+    --pims-home-start-dev-w:100%;
+    --pims-home-start-dev-h:100%;
+    --pims-home-start-dev-x:0%;
+    --pims-home-start-dev-back:none;
   }
 }
 
@@ -1348,6 +1395,31 @@
     --pims-way-card-pad:var(--pims-space-md);
     --pims-way-main-pad:24px 16px 16px;
     --pims-home-contacts-accent:none;
+    --pims-home-start-gap:var(--pims-space-md);
+    --pims-home-start-min:360px;
+    --pims-home-start-pad:var(--pims-space-xl) var(--pims-space-md) var(--pims-space-md);
+    --pims-home-start-body-gap:10px;
+    --pims-home-start-lift:0px;
+    --pims-home-start-zoom:1;
+    --pims-home-start-dev-lift:0px;
+    --pims-home-start-mk-text:58%;
+    --pims-home-start-mk-chips:column;
+    --pims-home-start-mk-pic-w:54%;
+    --pims-home-start-mk-pic-h:220px;
+    --pims-home-start-chips-max:100%;
+    --pims-home-start-mk-fit:cover;
+    --pims-home-start-mk-pos:30% 30%;
+    --pims-home-start-rent-text:76%;
+    --pims-home-start-rent-pic-inset:auto 0px 0px auto;
+    --pims-home-start-rent-pic-w:44%;
+    --pims-home-start-rent-pic-h:52%;
+    --pims-home-start-dev-inset:0px;
+    --pims-home-start-dev-w:100%;
+    --pims-home-start-dev-h:100%;
+    --pims-home-start-dev-x:0%;
+    --pims-home-start-dev-fit:cover;
+    --pims-home-start-dev-pos:50% 0%;
+    --pims-home-start-dev-back:none;
   }
 }
 
@@ -1651,6 +1723,33 @@
     --pims-way-long:none;
     --pims-way-slider-ratio:4 / 5;
     --pims-home-contacts-tg-pre:none;
+    --pims-home-start-gap:var(--pims-space-xs);
+    --pims-home-start-min:340px;
+    --pims-home-start-pad:var(--pims-space-xl) var(--pims-space-md) var(--pims-space-md);
+    --pims-home-start-body-gap:10px;
+    --pims-home-start-lift:0px;
+    --pims-home-start-zoom:1;
+    --pims-home-start-dev-lift:0px;
+    --pims-home-start-mk-text:max(58%,180px);          /* на 320 текст в две строки, как было */
+    --pims-home-start-mk-chips:column;
+    --pims-home-start-mk-pic-w:54%;
+    --pims-home-start-mk-pic-h:220px;
+    --pims-home-start-chips-max:100%;
+    --pims-home-start-mk-fit:cover;
+    --pims-home-start-mk-pos:30% 30%;
+    --pims-home-start-rent-text:76%;
+    --pims-home-start-rent-pic-inset:auto 0px 0px auto;
+    --pims-home-start-rent-pic-w:44%;
+    --pims-home-start-rent-pic-h:52%;
+    --pims-home-start-dev-inset:0px;
+    --pims-home-start-dev-w:100%;
+    --pims-home-start-dev-h:100%;
+    --pims-home-start-dev-x:0%;
+    --pims-home-start-dev-fit:cover;
+    --pims-home-start-dev-pos:50% 0%;
+    --pims-home-start-dev-back:none;
+    --pims-home-start-cols:minmax(0,1fr);
+    --pims-home-start-rent-title:none;                 /* на телефоне «Аренда аппаратов» в строку, как было */
   }
 }
 

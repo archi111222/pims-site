@@ -46,7 +46,6 @@
   html body .ct2-ph{min-height:420px}
 
   /* С чего начать */
-  html body .end2{grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
 
   /* подвал */
   html body .ftr-g{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:28px 16px!important}
@@ -66,9 +65,7 @@
   /* подвал */
   html body .ftr-about{border-right:0!important;padding-right:0!important}
   /* «С чего начать» — аренда: картинка не наезжает на текст */
-  html body .end2 .ec{min-height:380px!important}
-  html body .ec-pink .ec-dv{width:58%!important;right:-8%!important;left:auto!important;top:auto!important;bottom:-4%!important;height:62%!important}
-  html body .ec-pink .ec-tx{width:auto!important;right:20px!important}
+
 }
 
 @media (max-width:1000px){
@@ -166,7 +163,7 @@
   /* между блоками — один отступ 64px, без двойных */
   html body main>.sec{padding-top:0!important}
   /* розовые подложки блоков: скругление как у карточек, заголовок ближе к верху */
-  html body .pan{border-radius:var(--r-xl)!important;padding-top:32px!important;padding-bottom:32px!important}
+  
   /* лиды под заголовками секций — как текст в «Пространстве» */
   html body .sh .sh-r.lead-t,html body .sh .lead-t,html body .sh-r.lead-t{font-size:var(--m-body)!important;line-height:1.5!important;color:var(--ink-2,#5F5959)!important}
   /* основатели — с отступом, не внахлёст */
@@ -219,37 +216,7 @@
   html body .ct2-ph>svg{top:var(--m-edge)!important;left:var(--m-edge)!important;right:var(--m-edge)!important;width:calc(100% - 2 * var(--m-edge))!important;height:280px!important;bottom:auto!important;border-radius:calc(var(--r-xl) - var(--m-edge));background:#FFF4F1}
 
   /* «С чего начать» */
-  html body .end2{margin-inline:calc(var(--m-edge) - var(--gut))!important;gap:var(--m-edge)!important}
-  html body .end2 .ec{display:flex!important;flex-direction:column!important;min-height:300px!important;height:auto!important;padding:24px var(--m-pad) var(--m-pad)!important;overflow:hidden!important;border-radius:var(--r-xl)!important}
-  html body .end2 .ec-tx{position:relative!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;width:auto!important;z-index:2;gap:10px!important;transform:none!important}
-  html body .end2 .ec-t{font-size:var(--m-h2)!important;line-height:1.08!important}
-  html body .end2 .ec-p{font-size:var(--m-sm)!important;line-height:1.45!important;max-width:60%!important}
-  html body .end2 .ec-p br{display:none}
-  html body .end2 .ec-ch{position:relative!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;margin-top:auto!important;padding-top:20px;z-index:2;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:6px!important;width:auto!important;transform:none!important}
-  html body .end2 .ec-im{position:absolute!important;right:0!important;bottom:0!important;left:auto!important;top:auto!important;width:50%!important;height:66%!important;z-index:1;transform:none!important}
-  html body .end2 .ec-im img{position:absolute!important;inset:auto 0 0 auto!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:right bottom!important;transform:none!important}
-  html body .end2 .ec-pink .ec-im .d2{display:none!important}
-  html body .end2 .ec-pink .ec-im{width:46%!important;height:72%!important;right:-4px!important}
-}
-@media (max-width:1000px){
-  html body .end2 .ec-tx{align-self:stretch!important;justify-self:stretch!important;padding:0!important;margin:0!important;grid-template-columns:minmax(0,1fr)!important}
-  html body .end2 .ec-ch{align-self:stretch!important}
-  html body .end2 .ec{min-height:320px!important}
-  
-}
-@media (max-width:1000px){
-  html body #start .end2 .ec .ec-tx{position:relative!important;inset:auto!important;width:auto!important;max-width:none!important;padding:0!important;margin:0!important;align-self:stretch!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
-  html body #start .end2 .ec .ec-t{width:auto!important;max-width:none!important}
-  html body #start .end2 .ec .ec-p{width:auto!important;max-width:58%!important}
-  html body #start .end2 .ec .ec-ch{inset:auto!important;width:auto!important;max-width:none!important}
-  html body #start .end2 .ec .ec-im{inset:auto 0 0 auto!important;width:50%!important;height:66%!important}
-  html body #start .end2 .ec-pink .ec-im{width:44%!important;height:74%!important}
-  html body #start .end2 .ec .ec-im img{inset:auto 0 0 auto!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:contain!important;object-position:right bottom!important}
-  html body #start .end2 .ec .ec-im img.d2{display:none!important}
-}
-@media (max-width:1000px){
-  html body #start .end2 .ec-red .ec-im{width:56%!important;height:76%!important}
-  
+
 }
 
 /* окошко «Менеджер на связи» — на всех ширинах */
@@ -281,12 +248,6 @@
   /* карта: ровные поля у адреса */
 
   /* «С чего начать»: картинки крупнее, аппарат без колёс; при нажатии ничего не прыгает */
-  html body #start .end2 .ec:hover,html body #start .end2 .ec:active{transform:none!important}
-  html body #start .end2 .ec:hover .ec-im img,html body #start .end2 .ec:active .ec-im img{transform:none!important}
-  html body #start .end2 .ec-red .ec-im{width:66%!important;height:88%!important;right:-6px!important}
-  html body #start .end2 .ec-pink .ec-im{width:52%!important;height:92%!important;bottom:-30%!important;right:-6px!important}
-  html body #start .end2 .ec-pink .ec-im img{object-position:right top!important}
-  html body #start .end2 .ec-pink .ec-p{max-width:54%!important}
 
   /* меню */
 
@@ -343,12 +304,6 @@
   /* карта: поля одинаковые — 8 px вокруг карты, текст в 16 px от края карточки */
 
   /* «С чего начать»: картинки в правом нижнем углу, крупно и обрезаны краем */
-  html body #start .end2 .ec{min-height:340px!important}
-  html body #start .end2 .ec-red .ec-im{width:54%!important;height:58%!important;right:0!important;bottom:0!important}
-  html body #start .end2 .ec-red .ec-im img{object-fit:cover!important;object-position:30% 30%!important}
-  html body #start .end2 .ec-pink .ec-p{max-width:76%!important}
-  html body #start .end2 .ec-pink .ec-im{width:42%!important;height:54%!important;right:0!important;bottom:0!important}
-  html body #start .end2 .ec-pink .ec-im img{object-fit:cover!important;object-position:50% 0!important}
 
   /* подвал: плотнее, отступы внутри меньше, чем между разделами */
   html body .ftr-g{gap:32px!important}
@@ -377,7 +332,6 @@
 
   html body .mkh-sp small{font-size:11px!important}
 
-  html body #start .end2 .ec .ec-p{max-width:66%!important}
 }
 
 /* ===== 4 дек, круг 7 ===== */
@@ -393,10 +347,8 @@
   /* «Остались вопросы»: кнопки ближе к Марине, круглые кнопки — круглые */
 
   /* шевроны после заголовков — одинаково везде: 0,5 em, зазор 0,22 em, по центру строки */
-  html body #start .ec-t svg{width:.5em!important;height:.5em!important;margin-left:.22em!important;vertical-align:.02em!important}
-  
+
   /* аппарат в «С чего начать» — ниже */
-  html body #start .end2 .ec-pink .ec-im{height:46%!important}
 
   /* подвал: между разделами больше, внизу без пустоты */
   html body .ftr-g{gap:40px!important}
@@ -411,25 +363,13 @@
   /* «Арендуйте» в шагах: слайд с аппаратом выше, аппарат помещается целиком */
 
   /* «С чего начать»: аппарат ещё ниже */
-  html body #start .end2 .ec-pink .ec-im{height:40%!important}
+  
   /* подвал: Telegram, WhatsApp, MAX — в одну строку */
   html body .ftr .ftr-ct{display:flex!important;flex-wrap:wrap!important;gap:14px 8px!important}
   html body .ftr .ftr-ct>li{flex:1 1 100%}
   html body .ftr .ftr-ct>li:nth-child(2),html body .ftr .ftr-ct>li:nth-child(3),html body .ftr .ftr-ct>li:nth-child(4){flex:0 0 auto!important;display:inline-flex!important;align-items:center!important;gap:8px!important;height:44px;padding:0 14px;border:1px solid rgba(255,255,255,.18);border-radius:999px}
   html body .ftr .ftr-ct>li:nth-child(n+2):nth-child(-n+4) svg{width:16px!important;height:16px!important}
   html body .ftr .ftr-ct>li:nth-child(n+2):nth-child(-n+4) a{font-size:15px!important}
-}
-@media (max-width:1000px){
-  html body #start .end2 .ec-pink .ec-im{height:34%!important;width:40%!important}
-}
-@media (max-width:1000px){
-  html body #start .end2 .ec.ec-pink .ec-im.ec-dv{height:38%!important;width:40%!important;top:auto!important;bottom:0!important}
-}
-@media (max-width:1000px){
-  html body #start .end2 .ec.ec-pink .ec-im.ec-dv{min-height:0!important;max-height:none!important;aspect-ratio:auto!important}
-}
-@media (max-width:1000px){
-  html body #start .end2 .ec.ec-pink .ec-im.ec-dv{height:52%!important;width:44%!important}
 }
 
 /* ================= ПЛАНШЕТ 761–1000 px (4 дек) =================
@@ -469,8 +409,6 @@
   html body .ct2-ph>svg{height:300px!important}
 
   /* «С чего начать»: две карточки рядом */
-  html body .end2{display:grid!important;grid-template-columns:1fr 1fr!important}
-  html body #start .end2 .ec{min-height:400px!important}
 
   /* подвал: разделы в 2 колонки */
   html body .ftr-g{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:40px 32px!important}
@@ -482,7 +420,6 @@
 }
 @media (min-width:761px) and (max-width:1000px){
   /* сбросить «одна колонка» телефона у детей сеток */
-  html body .end2>*{grid-column:auto!important;grid-row:auto!important}
 
 }
 
@@ -515,7 +452,6 @@
 /* ===== планшет, круг 2 (4 дек) ===== */
 @media (min-width:761px) and (max-width:1000px){
   /* одна сетка: края карточек = край заголовков (32 px от экрана) */
-  html body .end2{margin-inline:0!important}
 
   /* обложка: без «красного пятна» под текстом */
   
@@ -536,8 +472,6 @@
   html body .ct2-ph>svg{height:210px!important}
 
   /* «С чего начать»: заголовки размером H3+ */
-  html body #start .end2 .ec .ec-t{font-size:32px!important}
-  html body #start .end2 .ec{min-height:360px!important}
 
   /* подвал: нижние ссылки в строку, юр. тексты без растяжки */
   html body .ftr-legal>div{align-content:start!important;grid-template-rows:none!important}
@@ -694,13 +628,7 @@ html body .mcar-nav>.mcar-d{order:-1;margin-right:auto}
   /* «Остались вопросы»: текст и адрес мельче */
 
   /* «С чего начать»: в аренде один аппарат, опущен вниз; текст в 3 строки */
-  html body #start .end2 .ec-pink .ec-im img.d2{display:none!important}
-  html body #start .end2 .ec-pink .ec-p{max-width:16em!important;text-wrap:balance!important}
-  html body #start .end2 .ec-pink .ec-tx{width:100%!important;max-width:none!important}
-  html body #start .end2 .ec-pink .ec-t{max-width:7.5em!important}
-  html body #start .end2 .ec-pink .ec-tx{position:relative;z-index:2}
-  html body #start .end2 .ec-pink .ec-im{top:46%!important;bottom:auto!important;height:130%!important;width:38%!important;right:-2%!important}
-  html body #start .end2 .ec-pink .ec-im img.d1{position:absolute!important;inset:0 0 auto auto!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:right top!important;transform:none!important}
+
   /* подвал: телефон, ниже Telegram кнопкой и WhatsApp, MAX значками в одну строку, ниже адрес */
   html body .ftr .ftr-ct{display:flex!important;flex-wrap:wrap!important;gap:14px 8px!important}
   html body .ftr .ftr-ct>li{flex:1 1 100%;margin:0!important}
