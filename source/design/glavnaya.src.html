@@ -3733,7 +3733,7 @@ html.mkcov-t .mkc-tag{left:auto!important;right:12px}
 </div>
 
 <div class="proto min" id="proto">
-  <button class="proto-h" id="protoH">Главная · дизайн v0.60<i id="protoI">открыть</i></button>
+  <button class="proto-h" id="protoH">Главная · дизайн v0.61<i id="protoI">открыть</i></button>
   <div class="proto-b">
     <div class="proto-r"><span>Фото и видео<small class="proto-sm">временно, из Telegram ПИМС</small></span><div class="seg" data-k="vis"><button data-v="on" class="on">показать</button><button data-v="off">заглушки</button></div></div>
     <div class="proto-r"><span>Фото команды</span><div class="seg" data-k="tm2"><button data-v="on">показать</button><button data-v="off" class="on">скрыть</button></div></div>
@@ -4464,7 +4464,7 @@ var OFFERS={"1":["Главное для врача-косметолога","в �
 var st={offer:"1",model:"off",pm:"off",ct:"off",ft:"vo",al:"c",hbtn:"off",hg:"r",ga:"on",fw:"6",hacc:"2",gl:"on",bf:"on",vis:"on",mkbg:"pink",cv:"b",hv:"lime",ss:"on",pal:"c",mkcov:"t",tm2:"off",min:true};
 try{var sv=JSON.parse(localStorage.getItem("pims-home-v21")||"{}");for(var k in sv)st[k]=sv[k]}catch(e){}
 if(["r","rl","ph"].indexOf(st.hg)<0)st.hg="rl";
-function apply(){var o=OFFERS[st.offer]||OFFERS["1"];var a1=esc(typoText(o[0])),a2=esc(typoText(o[1]));function ww(t,k){return t.split(" ").map(function(w,i){return '<span class="pims-home-hero__word" style="--pims-home-hero-word-index:'+(k+i)+'">'+w+'</span>'}).join(" ")}
+function apply(){var o=OFFERS[st.offer]||OFFERS["1"];var a1=esc(typoText(o[0])),a2=esc(typoText(o[1]));function ww(t,k){return t.split(" ").map(function(w,i){if(/^для врача-косметолога$/.test(w))w='для <span class="pims-home-hero__nowrap">врача‑косметолога</span>';return '<span class="pims-home-hero__word" style="--pims-home-hero-word-index:'+(k+i)+'">'+w+'</span>'}).join(" ")}
   $("#offer").innerHTML=ww(a1,0)+'<br>'+ww(a2,a1.split(" ").length);$("#offerS").textContent=typoText(o[2]);
   var h=document.documentElement;h.classList.toggle("pm-on",st.pm==="on");h.classList.toggle("ct-off",st.ct==="off");h.classList.toggle("f-inter",st.ft==="inter");["r","rl","m"].forEach(function(v){h.classList.toggle("hg-"+v,st.hg===v)});h.classList.toggle("hg-lt",st.hg==="rl");h.classList.toggle("ga",st.ga==="on");h.classList.toggle("fw-5",st.fw==="5");h.classList.toggle("bf-off",st.bf==="off");h.classList.toggle("vis-off",st.vis==="off");h.classList.toggle("mkbg-red",st.mkbg==="red");h.classList.toggle("cv-a",st.cv==="a");h.classList.toggle("hv-lime",st.hv!=="black");h.classList.toggle("ss-off",st.ss==="off");["w","c","r"].forEach(function(p){h.classList.toggle("pal-"+p,st.pal===p)});h.classList.toggle("mkcov-t",st.mkcov!=="f");h.classList.toggle("team-off",st.tm2!=="on");h.classList.toggle("cv-g",st.cv==="g");h.classList.toggle("mkbg-none",st.mkbg==="none");if(window.VISV)VISV();$("#model").hidden=st.model!=="on";
   $("#proto").classList.toggle("min",!!st.min);$("#protoI").textContent=st.min?"открыть":"свернуть";

@@ -46,16 +46,6 @@
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 
-/* заголовок обложки на телефоне: «Главное для / врача‑косметолога / в одном месте» */
-(function(){
-  var mq=window.matchMedia('(max-width:760px)');
-  function fix(){var o=document.getElementById('offer');if(!o)return;
-    [].forEach.call(o.querySelectorAll('.hw'),function(h){if(h.dataset.mfix)return;var t=h.textContent;
-      if(/^для\u00a0врача-косметолога$/.test(t)){h.dataset.mfix='1';h.innerHTML='для <span class="m-nw">врача\u2011косметолога</span>'}})}
-  function init(){var o=document.getElementById('offer');if(!o)return;fix();new MutationObserver(fix).observe(o,{childList:true,subtree:true})}
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
-})();
-
 /* описания аппаратов в шагах на телефоне — короче: без «лица и тела» */
 (function(){
   var mq=window.matchMedia('(max-width:1000px)');

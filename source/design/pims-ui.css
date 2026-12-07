@@ -1162,6 +1162,7 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 .pims-home-hero__brand{display:var(--pims-home-hero-brand)}
 .pims-home-hero__title{margin:0;font-family:var(--pims-text-family-head);font-weight:var(--pims-text-head-weight);font-size:var(--pims-text-h1-size);line-height:var(--pims-text-h1-leading);letter-spacing:var(--pims-home-hero-title-tracking)}
 .pims-home-hero__word{display:var(--pims-home-hero-word-display);animation:pims-home-hero-word var(--pims-home-hero-word-time) var(--pims-easing) backwards;animation-delay:calc(var(--pims-home-hero-word-delay) + var(--pims-home-hero-word-index) * var(--pims-home-hero-word-step))}
+.pims-home-hero__nowrap{white-space:nowrap}  /* «врача‑косметолога» не рвётся по дефису */
 .pims-home-hero__lead{margin:0;max-width:var(--pims-home-hero-lead-max);font-family:var(--pims-text-family-head);font-weight:var(--pims-text-head-weight);font-size:var(--pims-home-hero-lead-size);line-height:var(--pims-home-hero-lead-leading);letter-spacing:var(--pims-home-hero-lead-tracking);text-wrap:balance;color:var(--pims-color-text-inverse-strong)}
 .pims-home-hero__rise{animation:pims-home-hero-rise var(--pims-home-hero-rise-time) var(--pims-easing) backwards;animation-delay:calc(var(--pims-home-hero-rise-index) * var(--pims-home-hero-rise-step))}
 .pims-home-hero__nav{display:flex;flex-wrap:wrap;gap:var(--pims-home-hero-nav-gap)}

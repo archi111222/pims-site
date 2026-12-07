@@ -2540,6 +2540,7 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 .pims-home-hero__brand{display:var(--pims-home-hero-brand)}
 .pims-home-hero__title{margin:0;font-family:var(--pims-text-family-head);font-weight:var(--pims-text-head-weight);font-size:var(--pims-text-h1-size);line-height:var(--pims-text-h1-leading);letter-spacing:var(--pims-home-hero-title-tracking)}
 .pims-home-hero__word{display:var(--pims-home-hero-word-display);animation:pims-home-hero-word var(--pims-home-hero-word-time) var(--pims-easing) backwards;animation-delay:calc(var(--pims-home-hero-word-delay) + var(--pims-home-hero-word-index) * var(--pims-home-hero-word-step))}
+.pims-home-hero__nowrap{white-space:nowrap}  /* «врача‑косметолога» не рвётся по дефису */
 .pims-home-hero__lead{margin:0;max-width:var(--pims-home-hero-lead-max);font-family:var(--pims-text-family-head);font-weight:var(--pims-text-head-weight);font-size:var(--pims-home-hero-lead-size);line-height:var(--pims-home-hero-lead-leading);letter-spacing:var(--pims-home-hero-lead-tracking);text-wrap:balance;color:var(--pims-color-text-inverse-strong)}
 .pims-home-hero__rise{animation:pims-home-hero-rise var(--pims-home-hero-rise-time) var(--pims-easing) backwards;animation-delay:calc(var(--pims-home-hero-rise-index) * var(--pims-home-hero-rise-step))}
 .pims-home-hero__nav{display:flex;flex-wrap:wrap;gap:var(--pims-home-hero-nav-gap)}
@@ -3011,7 +3012,6 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 .m-only{display:none}
 @media (max-width:1000px){
   .m-only{display:inline}.d-only{display:none}
-  html body .m-nw{white-space:nowrap}
   /* заголовок обложки: 3 строки, «врача‑косметолога» целиком на второй */
   
   /* метки на карточках обложки — компактные, как «в рассрочку» */
@@ -4454,16 +4454,6 @@ html body .mcar-nav>.mcar-d{order:-1;margin-right:auto}
     document.addEventListener('click',function(e){if(!pop.hidden&&!pop.contains(e.target)&&!fab.contains(e.target))show(false)});
     document.addEventListener('keydown',function(e){if(e.key==='Escape')show(false)});
   }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
-})();
-
-/* заголовок обложки на телефоне: «Главное для / врача‑косметолога / в одном месте» */
-(function(){
-  var mq=window.matchMedia('(max-width:760px)');
-  function fix(){var o=document.getElementById('offer');if(!o)return;
-    [].forEach.call(o.querySelectorAll('.hw'),function(h){if(h.dataset.mfix)return;var t=h.textContent;
-      if(/^для\u00a0врача-косметолога$/.test(t)){h.dataset.mfix='1';h.innerHTML='для <span class="m-nw">врача\u2011косметолога</span>'}})}
-  function init(){var o=document.getElementById('offer');if(!o)return;fix();new MutationObserver(fix).observe(o,{childList:true,subtree:true})}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 

@@ -431,7 +431,6 @@
 .m-only{display:none}
 @media (max-width:1000px){
   .m-only{display:inline}.d-only{display:none}
-  html body .m-nw{white-space:nowrap}
   /* заголовок обложки: 3 строки, «врача‑косметолога» целиком на второй */
   
   /* метки на карточках обложки — компактные, как «в рассрочку» */
