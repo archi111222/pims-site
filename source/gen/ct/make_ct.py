@@ -7,20 +7,15 @@ s=open(D+'glavnaya.src.html',encoding='utf-8').read()
 def rr(a,b,n=1):
     global s
     c=s.count(a); assert c==n,(c,a[:120]); s=s.replace(a,b)
-s=re.sub(r'Главная · дизайн v0\.\d+','Контакты · дизайн v0.8',s)
+s=re.sub(r'Главная · дизайн v0\.\d+','Контакты · дизайн v0.9',s)
 s=re.sub(r'<title>[^<]*</title>','<title>ПИМС — Контакты</title>',s,count=1)
-rr('''        <a href="#top" class="on">Главная</a>
-        <a href="https://claude.ai/artifact/MgEtoEobnKeekMLqn8AYn1" target="_blank" rel="noopener">Мастер-классы</a>
-        <a href="https://claude.ai/artifact/URE4EdpPvRcacf6s7UaLmV" target="_blank" rel="noopener">Аренда</a>''',
-'''        <a href="https://claude.ai/artifact/BTTAFfknzxJcR5ME3dqsDj" target="_blank" rel="noopener">Главная</a>
-        <a href="https://claude.ai/artifact/MgEtoEobnKeekMLqn8AYn1" target="_blank" rel="noopener">Мастер-классы</a>
-        <a href="https://claude.ai/artifact/URE4EdpPvRcacf6s7UaLmV" target="_blank" rel="noopener">Аренда</a>''')
-m=re.search(r'<nav class="pnav" id="pnav"[^>]*>.*?</nav>',s,flags=re.S)
-s=s.replace(m.group(0),'''<nav class="pnav" id="pnav" aria-label="Разделы страницы">
-        <a href="#top">Адрес</a>
-        <a href="#contacts">Связаться</a>
-        <a href="#requisites">Реквизиты</a>
-      </nav>''')
+# шапка и меню (компоненты pims-header, pims-menu): шапка появляется после прокрутки, текущая страница — своя
+rr('<header class="pims-header pims-header_fixed" id="hdr" data-pims-header>','<header class="pims-header pims-header_fixed pims-header_after-hero" id="hdr" data-pims-header>')
+rr('<a class="pims-header__link pims-header__link_current" href="#top" aria-current="page">Главная</a>','<a class="pims-header__link" href="https://claude.ai/artifact/BTTAFfknzxJcR5ME3dqsDj">Главная</a>')
+rr('<a class="pims-menu__item pims-menu__item_current" href="#top" aria-current="page" data-pims-modal-close data-pims-menu-photo="0">Главная</a>','<a class="pims-menu__item" href="https://claude.ai/artifact/BTTAFfknzxJcR5ME3dqsDj" data-pims-modal-close data-pims-menu-photo="0">Главная</a>')
+rr('<a class="pims-menu__item" href="kontakty.html" data-pims-modal-close data-pims-menu-photo="4">Контакты</a>','<a class="pims-menu__item pims-menu__item_current" href="#top" aria-current="page" data-pims-modal-close data-pims-menu-photo="4">Контакты</a>')
+m=re.search(r'<nav class="pims-header__sections" id="pnav"[^>]*>.*?</nav>',s,flags=re.S)
+s=s.replace(m.group(0),'<nav class="pims-header__sections" id="pnav" aria-label="Разделы страницы">\n        <a class="pims-header__link" href="#top">Адрес</a>\n        <a class="pims-header__link" href="#contacts">Связаться</a>\n        <a class="pims-header__link" href="#requisites">Реквизиты</a>\n      </nav>')
 for sid in ['hm','about','mk','atm','rent','buy','preps-b','way','reviews','start']:
     m=re.search(r'<section class="([^"]*)"( id="%s")'%re.escape(sid),s); assert m,sid
     s=s.replace(m.group(0),'<section class="%s mk-off"%s'%(m.group(1),m.group(2)),1)

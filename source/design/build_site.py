@@ -19,7 +19,7 @@ for src,out in PAGES.items():
         s=s.replace('https://claude.ai/artifact/'+i,f)
     if out!='index.html':
         # логотип и «ПИМС» в подвале ведут на главную
-        s=s.replace('href="#top" class="logo"','href="index.html" class="logo"').replace('href="#top" class="mk3-lg2"','href="index.html" class="mk3-lg2"').replace('<a class="ftr-h" href="#top">','<a class="ftr-h" href="index.html">')
+        s=s.replace('href="#top" class="logo"','href="index.html" class="logo"').replace('href="#top" class="pims-header__logo"','href="index.html" class="pims-header__logo"').replace('href="#top" class="pims-menu__logo"','href="index.html" class="pims-menu__logo"').replace('href="#top" class="mk3-lg2"','href="index.html" class="mk3-lg2"').replace('<a class="ftr-h" href="#top">','<a class="ftr-h" href="index.html">')
     if out=='index.html': s=re.sub(r'<title>[^<]*</title>','<title>ПИМС — Главная</title>',s,count=1)
     # панель прототипа (бейдж версии + настройки) на опубликованном сайте скрыта;
     # версия страницы остаётся в <meta name="pims-version"> — видна в коде страницы

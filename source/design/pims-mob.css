@@ -13,11 +13,6 @@
   .rv-h{opacity:1!important;transform:none!important;filter:none!important}
 
   /* ---------- шапка ---------- */
-  .hdr-in{height:60px!important;gap:10px!important;flex-wrap:nowrap!important;padding-top:0!important}
-  .hdr .logo svg{width:92px!important;height:auto!important}
-  .pnav,.hdr-ph{display:none!important}
-  .hdr-r{margin-left:auto!important;gap:6px!important}
-  .hdr-r .ico:not(:first-of-type){display:none!important}
 
   /* ---------- первый экран главной ---------- */
   .hm-top{display:flex!important;flex-direction:column!important;align-items:flex-start!important;text-align:left!important;gap:14px}
@@ -27,8 +22,7 @@
 
 @media (max-width:1000px){
   /* шапка: оставляем Telegram и бургер */
-  html body .hdr-r .ico{display:none!important}
-  html body .hdr-r .ico:nth-child(2){display:inline-grid!important}
+
   html body .sh{display:grid!important;grid-template-columns:minmax(0,1fr)!important}
   html body .sh>*{grid-column:1!important;grid-row:auto!important;justify-self:stretch!important;width:auto!important;max-width:none!important}
   html body .h2 .nw{white-space:normal!important}
@@ -130,8 +124,6 @@
 }
 
 @media (max-width:1000px){
-  /* меню */
-  html body .mn-ct,html body [class*="mn-"] a[href^="tel"]{white-space:nowrap}
   /* окна-шторки: «Покупка» и «Заказать звонок» — в одну колонку */
   html body .cbm{grid-template-columns:minmax(0,1fr)!important;max-height:calc(100dvh - 24px);overflow-y:auto!important;padding:10px!important}
   html body .cbm>.cbm-ph,html body .cbm>.cbm-im{grid-column:1!important;grid-row:1!important;position:relative!important;left:auto!important;height:200px!important;min-height:0!important;width:auto!important;border-radius:var(--r-lg)!important;overflow:hidden}
@@ -155,28 +147,15 @@
   html body .mk-bar .dw-cta-b .btn{width:auto!important;min-width:0!important;max-width:none!important}
   html body .mk-bar .dw-cta-b .btn:nth-child(3){grid-column:1/-1}
   /* меню */
-  html body .mnav-l{display:flex!important;flex-direction:column;gap:20px;height:100%}
-  html body .mnav nav a{font-size:28px!important}
-  html body .mn-ct{display:grid!important;grid-template-columns:minmax(0,1fr) 56px 56px!important;gap:8px!important;align-items:center}
-  html body .mn-ct .mn-tg{width:auto!important;min-width:0!important;padding:0 16px!important}
-  html body .mn-ct .mn-mgr{grid-column:1/-1;margin-top:8px}
-  html body .mn-cl{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
-  html body .mn-cl .mn-call{width:100%!important}
-  html body .mnav-r{display:none!important}
+
 }
 
 /* ===== обложка главной, телефон — v2 (4 дек) ===== */
 @media (max-width:1000px){
   /* обложка и шапка — во всю ширину, без полей сверху и по бокам */
-  html body .hdr{padding:0!important}
-  html body .hdr-fr{border-radius:0!important}
-  html body .hdr-in{height:64px!important}
+
   html body .hero{padding:0!important}
   html body .hero-in{border-radius:0 0 var(--r-xl) var(--r-xl)!important;min-height:0!important}
-  html body .hdr-r .ico,html body .burger{width:46px!important;height:46px!important;transform:none!important}
-  html body .hdr-r .ico svg{width:22px!important;height:22px!important}
-  html body .burger span{transform:scale(1.15)}
-  html body .burger{display:inline-flex!important}
 
   html body .hm-g{padding-top:84px!important;padding-bottom:16px!important;gap:28px!important}
   html body .hm-top{gap:12px!important}
@@ -514,15 +493,6 @@
   html body #start .end2 .ec-pink .ec-p{max-width:54%!important}
 
   /* меню */
-  html body .mn-ct{grid-template-columns:minmax(0,1fr) 52px 52px!important}
-  html body .mn-ct .mn-mgr{order:-1;grid-column:1/-1!important;margin:0 0 4px!important;display:flex!important;align-items:center;gap:12px}
-  html body .mn-ct .mn-mgr img{width:48px!important;height:48px!important}
-  html body .mn-ct .mn-mgr b{font-size:16px!important}
-  html body .mn-ct .mn-tg{height:52px!important;justify-content:center!important}
-  html body .mn-ct .mn-ic{width:52px!important;height:52px!important}
-  html body .mn-cl{grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:12px!important;padding-top:16px;border-top:1px solid var(--line,#EAE6E6)}
-  html body .mn-cl .mn-call{width:auto!important;height:44px!important;padding:0 16px!important;font-size:14px!important}
-  html body .mn-cl .mn-ph{font-size:20px!important}
 
   /* подвал */
   html body .ftr .logo svg{width:92px!important;height:auto!important}
@@ -752,7 +722,6 @@
   html body .stk{--stk-gap:var(--m-edge)!important;gap:var(--m-edge)!important}
 
   /* шапка */
-  html body .hdr-in{height:72px!important}
 
   /* обложка */
   html body .hm-g{padding-top:104px!important;padding-bottom:var(--m-edge)!important;gap:36px!important}
@@ -849,8 +818,7 @@
 /* узкие телефоны 375 и меньше: всё на ступень мельче */
 @media (max-width:389px){
   :root{--m-body:15px;--m-sm:13px;--m-h2:min(30px,8.6vw);--m-h3:22px;--m-chev:18px}
-  html body .hdr-r .ico,html body .hdr-r .burger{width:42px!important;height:42px!important}
-  html body .hdr-r .ico svg,html body .hdr-r .burger svg{width:20px!important;height:20px!important}
+
   html body .mcar-b{width:40px!important;height:40px!important}
   html body #rent .rf .rf-i{width:30px!important;height:30px!important;border-radius:9px!important}
   html body #rent .rf .rf-i svg{width:15px!important;height:15px!important}
@@ -886,9 +854,6 @@
 @media (max-width:340px){
   html body #way .way-hd .h2{font-size:23px!important}
   html body #way .way-hd .h2 .acc{white-space:nowrap}
-}
-@media (min-width:761px) and (max-width:1000px){
-  html body .mnav{grid-template-columns:minmax(0,1fr)!important;width:min(460px,calc(100vw - 24px))!important;left:auto!important;right:12px!important}
 }
 
 /* ===== планшет, круг 2 (4 дек) ===== */
@@ -1175,19 +1140,7 @@ html body .mcar-nav>.mcar-d{order:-1;margin-right:auto}
 }
 @media (min-width:1001px) and (max-width:1279px){
   /* меню — компактное окно, как на планшете; большое меню с фото — от 1280 */
-  html body .mnav{grid-template-columns:minmax(0,1fr)!important;width:min(460px,calc(100vw - 24px))!important;left:auto!important;right:12px!important}
-  html body .mnav-r{display:none!important}
-  html body .mnav-l{display:flex!important;flex-direction:column;gap:20px;height:100%}
-  html body .mnav nav a{font-size:28px!important}
-  html body .mn-ct{display:grid!important;grid-template-columns:minmax(0,1fr) 52px 52px!important;gap:8px!important;align-items:center}
-  html body .mn-ct .mn-mgr{order:-1;grid-column:1/-1!important;margin:0 0 4px!important;display:flex!important;align-items:center;gap:12px}
-  html body .mn-ct .mn-mgr img{width:48px!important;height:48px!important}
-  html body .mn-ct .mn-mgr b{font-size:16px!important}
-  html body .mn-ct .mn-tg{width:auto!important;min-width:0!important;padding:0 16px!important;height:52px!important;justify-content:center!important}
-  html body .mn-ct .mn-ic{width:52px!important;height:52px!important}
-  html body .mn-cl{grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:12px!important;padding-top:16px;border-top:1px solid var(--line,#EAE6E6)}
-  html body .mn-cl .mn-call{width:auto!important;height:44px!important;padding:0 16px!important;font-size:14px!important}
-  html body .mn-cl .mn-ph{font-size:20px!important}
+
 }
 
 @media (max-width:760px){

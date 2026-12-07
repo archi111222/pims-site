@@ -112,13 +112,9 @@ html.mkx-l .mkh2 .btn-ghost.btn-vid{box-shadow:0 10px 24px -14px rgba(60,30,20,.
 html.mkx-l .mkh-vc2{background:rgba(255,255,255,.66);border-color:rgba(255,255,255,.8);color:var(--ink);box-shadow:0 16px 40px -26px rgba(60,30,20,.4)}
 html.mkx-l .mkh-vt2 span{color:var(--ink-2)}
 html.mkx-l .mkh-vt2 b em{color:var(--red)}
-html.mkx-l .hdr:not(.sc){color:var(--ink)}
-html.mkx-l .hdr:not(.sc) .ico{background:rgba(255,255,255,.7);color:var(--ink)}
-html.mkx-l .hdr:not(.sc) .ico:hover{background:var(--ink);color:#fff}
-html.mkx-l .hdr:not(.sc) .nav a.on{background:rgba(255,255,255,.75)}
+
 html.mkx-d .mkh2 .hero-in::after{background:linear-gradient(90deg,rgba(48,32,28,.78) 0%,rgba(48,32,28,.6) 30%,rgba(48,32,28,.22) 50%,rgba(48,32,28,0) 64%),linear-gradient(to top,rgba(48,32,28,.35) 0%,rgba(48,32,28,0) 30%)!important}
-html.mkx-d .hdr:not(.sc){color:#fff}
-html.mkx-l .hdr:not(.sc) .logo-s{--lg-b:var(--red-brand);--lg-f:#fff}
+
 html.mkx-l .mkh2 .hero-h1::before{background:var(--red)!important;display:block!important}
 /* v0.7 — фото отдельной карточкой справа, текст слева на чистом фоне, весь заголовок чёрный */
 .mkh2 .hero-in{background:#F4EFEA!important;color:var(--ink)}
@@ -156,8 +152,7 @@ html.mkx-l .mkh2 .hero-h1::before{background:var(--red)!important;display:block!
 .mkh2 .hero-t br{display:inline!important}
 @media (min-width:1921px){.mkh2 .hero-t{font-size:62px!important}}
 /* v0.10 — меню в карточке; шапка появляется только при прокрутке; текст 55%, фото 45%; текст по сетке */
-.hdr:not(.sc){opacity:0;pointer-events:none;transform:translateY(-8px)}
-.hdr{transition:opacity .3s,transform .3s,padding .35s,color .35s}
+
 .mkh2{--gl:max(var(--gut), (100vw - 1720px) / 2 + var(--gut))}
 .mkh2 .mkh-bg{top:0!important;height:100%!important;width:calc(45% - 6px)!important;object-position:78% 50%!important}
 .mkh2 .hero-g{top:0!important;width:calc(55% - 6px)!important;padding:clamp(22px,2vw,32px) clamp(32px,3.4vw,64px) clamp(28px,2.6vw,48px) calc(var(--gl) - 12px)!important}
@@ -173,10 +168,8 @@ html.mkx-l .mkh2 .hero-h1::before{background:var(--red)!important;display:block!
 .mkh-nav a:hover{opacity:1}
 .mkh-nav a.on{opacity:1;background:var(--bg)}
 .mkh-ic{display:flex;gap:8px;flex:none}
-.mkh-ic .ico{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--ink);transition:background-color .2s,color .2s}
-.mkh-ic .ico:hover{background:var(--ink);color:#fff}
-.mkh-ic .ico svg{width:18px;height:18px}
-@media (max-width:1439px){.mkh-nav a{font-size:13px;padding:0 8px}.mkh-ic .ico{width:36px;height:36px}}
+
+@media (max-width:1439px){.mkh-nav a{font-size:13px;padding:0 8px}}
 @media (max-width:1300px){.mkh-nav a[data-buy]{display:none}}
 .mkh2 .mkh-bg{object-position:68% 50%!important}
 .mkh-nb{min-width:0}

@@ -122,12 +122,29 @@
 
   /* ---------- шапка: светлая после прокрутки, прячется при прокрутке вниз ---------- */
   function initHeader(h) {
-    var last = window.scrollY;
+    var last = window.scrollY, hide = h.getAttribute('data-pims-header') === 'hide';
+    var links = Array.prototype.slice.call(h.querySelectorAll('.pims-header__sections a[href^="#"]'));
+    var cur = -2;
+    function spy() {
+      // текущий раздел страницы — последний, чей верх выше линии в 150 px от верха экрана
+      var y = window.scrollY + 150, k = -1;
+      links.forEach(function (a, i) {
+        var sec = document.querySelector(a.getAttribute('href'));
+        if (sec && sec.offsetParent !== null && sec.getBoundingClientRect().top + window.scrollY <= y) k = i;
+      });
+      if (k === cur) return;
+      cur = k;
+      links.forEach(function (a, i) {
+        a.classList.toggle('pims-header__link_current', i === k);
+        if (i === k) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+    }
     function upd() {
       var y = window.scrollY;
-      h.classList.toggle('pims-header_scrolled', y > 10);
-      h.classList.toggle('pims-header_hidden', y > 200 && y > last);
+      h.classList.toggle('pims-header_scrolled', y > 40);
+      if (hide) h.classList.toggle('pims-header_hidden', y > 200 && y > last);
       last = y;
+      if (links.length) spy();
     }
     window.addEventListener('scroll', upd, { passive: true });
     upd();

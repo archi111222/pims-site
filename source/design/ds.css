@@ -160,6 +160,7 @@
   --pims-duration-slow:var(--pims-motion-slow);             /* раскрытие FAQ, появление окна */
   --pims-easing:var(--pims-motion-ease-out);                /* плавное замедление в конце движения */
   --pims-opacity-visible:1;                                  /* полностью видно (выбранное, при наведении) */
+  --pims-order-after:1;                                     /* поставить после остальных (вторая строка шапки) */
   --pims-leading-tight:1;                                   /* строка в одну линию: кнопки, метки, значения */
   /* цвета по ролям */
   --pims-color-text:var(--pims-color-ink-900);                 /* основной текст */
@@ -489,9 +490,19 @@
   --pims-header-link-color:var(--pims-color-text-inverse);
   --pims-header-link-current:var(--pims-color-glass);
   --pims-header-phone-gap:4px;
+  --pims-header-height-scrolled:64px;                /* светлая шапка после прокрутки — во всю ширину, ниже (планшет — 72) */
+  --pims-header-actions-offset:16px;                 /* от ссылок до телефона и кружков */
+  --pims-header-section-height:36px;                 /* ссылки разделов страницы в светлой шапке */
+  --pims-header-section-pad:12px;
+  --pims-header-sections-row:8px;                    /* ноутбук до 1279: разделы второй строкой, отступ снизу */
+  --pims-header-wrap-top:9px;                        /* … и сверху над первой строкой */
+  --pims-header-wrap-gap:6px;                        /* между первой строкой и разделами */
+  --pims-header-phone-end:6px;                       /* от телефона до кружков — 14 вместе с промежутком */
+  --pims-header-hours-size:12px;                     /* «ежедневно, 10:00–20:00» */
   --pims-header-logo-bg:var(--pims-color-white);     /* логотип на красной обложке — белый; после прокрутки — красный */
   --pims-header-logo-fg:var(--pims-color-accent);
-  --pims-header-nav-gap:4px;
+  --pims-header-nav-gap:2px;
+  --pims-header-burger-icon:22px;                    /* три полоски бургера (на телефоне и планшете — длиннее) */
   --pims-header-actions-gap:8px;
   /* меню */
   --pims-menu-inset:12px;                            /* от края экрана до окна меню; телефон — на весь экран */
@@ -504,12 +515,19 @@
   --pims-menu-item-pad:10px;
   --pims-menu-item-tracking:-.035em;
   --pims-menu-dot:8px;                               /* точка у текущей страницы */
+  --pims-menu-main-pad:4px 8px 8px;                  /* поля колонки меню внутри окна (телефон — без них) */
+  --pims-menu-item-size-lg:32px;                     /* большое меню с фото (с 1280) */
+  --pims-menu-gap-lg:24px;
+  --pims-menu-logo-width:113px;                      /* логотип в меню — всегда крупный */
+  --pims-menu-logo-height:40px;
+  --pims-menu-call-pad:16px;                         /* «Заказать звонок» — уже, чтобы стоять в строку с номером */
   --pims-menu-item-gap:12px;
-  --pims-menu-contact-gap:16px;
+  --pims-menu-contact-gap:8px;
   --pims-menu-call-pad:16px;
   --pims-menu-height:auto;                           /* на телефоне — во весь экран */
   --pims-menu-max-height:calc(100dvh - 2 * var(--pims-menu-inset));
-  --pims-person-avatar-md:48px;                      /* человек средний: меню, окошко «Менеджер на связи», «Не нашли ответ?» */
+  --pims-person-avatar-md:48px;                      /* человек средний: окошко «Менеджер на связи», «Не нашли ответ?» */
+  --pims-menu-avatar:58px;                           /* Марина в меню — фото 46 в кольце, как было (48 + кольцо) */
   /* подвал */
   --pims-footer-pad-top:80px;
   --pims-footer-pad-bottom:64px;
@@ -653,6 +671,10 @@
     --pims-modal-radius-bottom:24px;
     --pims-header-inset:0px;
     --pims-header-height:72px;
+    --pims-header-height-scrolled:72px;
+    --pims-logo-width:92px;
+    --pims-logo-height:32px;
+    --pims-header-burger-icon:25px;
     --pims-header-radius:0px;
     --pims-header-gap:10px;
     --pims-menu-radius:20px;
@@ -734,6 +756,8 @@
     --pims-logo-height:32px;
     --pims-header-inset:0px;
     --pims-header-height:64px;
+    --pims-header-burger-icon:25px;
+    --pims-menu-main-pad:0px;
     --pims-header-radius:0px;
     --pims-header-gap:10px;
     --pims-menu-inset:0px;

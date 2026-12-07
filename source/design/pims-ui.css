@@ -276,20 +276,7 @@ html body .hm .hero-h1::before{display:none}
 /* стрелки в карточках «Мастер-классы» и «Аренда аппаратов» — меньше и красные */
 html body .hd-big .hd-go{color:var(--red)!important}
 html body .hd-big .hd-go svg.ic{width:15px!important;height:15px!important}
-/* закрытие меню — ровный крестик, как у окон */
-html body .mnav-x{position:relative;font-size:0!important;width:44px;height:44px;border-radius:50%}
-.mnav-x::before,.mnav-x::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:2px;border-radius:2px;background:#fff;transform:translate(-50%,-50%) rotate(45deg)}
-.mnav-x::after{transform:translate(-50%,-50%) rotate(-45deg)}
-/* меню: Telegram → WhatsApp → Марина */
-html body .mnav .mn-tg{justify-content:center;gap:10px;padding:0 22px}
-html body .mnav .mn-tg>svg{width:18px;height:18px;margin:0}
-.mnav .mn-ct{align-items:center;flex-wrap:wrap}
-.mnav .mn-ct .btn{flex:0 1 auto}
-.mn-mgr{display:flex;align-items:center;gap:10px;margin-left:6px}
-.mn-mgr img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none}
-.mn-mgr>span{display:grid;gap:2px}
-.mn-mgr b{font:600 var(--fs-sm)/1.2 var(--text)}
-.mn-mgr small{font:400 var(--fs-xs)/1.2 var(--text);color:var(--ink-3)}
+
 /* «Ближайшие мастер-классы»: лид в 3 строки */
 html body #mk .sh>.sh-r.lead-t{justify-self:end;width:min(560px,100%)!important;max-width:560px!important}
 /* «Как можно купить»: красным только 12 мес. */
@@ -314,7 +301,7 @@ html body .by-cn-c:nth-child(2) .by-cn-n{color:var(--red)!important}
 /* подвал: логотип крупнее, описание в 2 строки */
 html body .ftr-about .logo-s{width:158px;height:56px}
 html body .ftr-about p{font-size:var(--fs-sm)!important;line-height:1.45;max-width:none!important}
-.mnav .mn-mgr{flex-basis:100%;margin:8px 0 0 0}
+
 html body .cbm-ph2{height:470px;align-self:center;grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
 .cbm-lk{cursor:pointer;position:relative;padding-right:28px!important;transition:color .2s}
 .cbm-lk::after{content:"";position:absolute;right:6px;top:50%;width:8px;height:8px;border-top:2px solid var(--red);border-right:2px solid var(--red);transform:translateY(-50%) rotate(45deg)}
@@ -353,8 +340,7 @@ html body #formats .sh::after{display:none!important}
 /* окно спикера: стаж — плашкой на фото */
 .mq-spm-l{position:relative}
 .mq-spm-exp{position:absolute;left:28px;top:28px;z-index:2}
-/* меню: обводка у аватарки Марины */
-.mn-mgr img{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--red)}
+
 /* обложки «Мастер-классов» и «Аренды»: больше красного по центру, кольца медленнее и мягче */
 html.m3bg .mk3-bg{background:radial-gradient(38% 46% at 55% 52%,rgba(255,5,0,.9) 0%,rgba(255,5,0,.55) 45%,rgba(255,5,0,0) 100%),var(--coral-hero)!important}
 html.m3bg .mk3-bg .us-w i{animation-duration:16s!important;animation-timing-function:cubic-bezier(.37,0,.63,1)!important;animation-delay:calc(var(--k) * -2.66s)!important;border-color:rgba(255,255,255,.5)!important}
@@ -860,6 +846,7 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
    Ноутбук, десктоп, планшет — по центру; телефон — выезжает снизу во всю ширину. Скрипт: data-pims-modal-open, data-pims-modal-close, Esc, щелчок по затемнению. */
 .pims-modal{position:fixed;inset:0;z-index:var(--pims-z-modal);display:grid;align-items:var(--pims-modal-align);justify-items:center;padding:var(--pims-modal-pad);background-color:var(--pims-color-overlay);-webkit-backdrop-filter:blur(var(--pims-modal-blur));backdrop-filter:blur(var(--pims-modal-blur))}
 .pims-modal[hidden]{display:none}
+.pims-modal__dialog:focus{outline:none}
 .pims-modal__dialog{position:relative;box-sizing:border-box;display:grid;width:100%;max-width:var(--pims-modal-width);max-height:var(--pims-modal-max-height);overflow:hidden;padding:var(--pims-modal-inner);border-radius:var(--pims-modal-radius) var(--pims-modal-radius) var(--pims-modal-radius-bottom) var(--pims-modal-radius-bottom);background-color:var(--pims-color-bg-page);color:var(--pims-color-text);--pims-field-bg:var(--pims-color-surface);--pims-field-border:var(--pims-color-line-strong)}
 .pims-modal_size_lg .pims-modal__dialog{max-width:var(--pims-modal-width-lg)}
 .pims-modal__close{position:absolute;top:var(--pims-modal-close-inset);right:var(--pims-modal-close-inset);z-index:var(--pims-z-raised)}
@@ -867,7 +854,8 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 
 /* ---------- Организм: шапка pims-header ----------
    Где: все страницы. Состояния: на красной обложке (прозрачная, белый текст) | _scrolled — после прокрутки светлая с размытием | _hidden — спрятана при прокрутке вниз.
-   _fixed — закреплена сверху (на сайте); без него — обычный блок (кит). Скрипт ставит _scrolled и _hidden по data-pims-header.
+   _fixed — закреплена сверху (на сайте); без него — обычный блок (кит). _after-hero — наверху не видна, появляется после прокрутки (внутренние страницы: у обложки своя строка ссылок).
+   Скрипт (data-pims-header) ставит _scrolled с 40 px прокрутки и подсвечивает текущий раздел в __sections; data-pims-header="hide" — ещё и прячет при прокрутке вниз.
    Элементы: __bar, __in (+ pims-wrap), __logo (__logo-img), __menu (кнопка «Меню»), __spacer, __nav (страницы сайта), __sections (разделы страницы), __link (_current),
    __actions, __phone (__number, __hours), __btn (+ pims-btn _shape_round _color_ghost; _wide — только от 1001), __burger.
    Что видно: телефон и планшет — логотип, Telegram, бургер; ноутбук до 1279 — + телефон, WhatsApp, MAX; с 1280 — + ссылки на страницы, бургера нет,
@@ -875,7 +863,8 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 .pims-header{position:relative;z-index:var(--pims-z-header);padding:var(--pims-header-inset) var(--pims-header-inset) 0;color:var(--pims-header-fg);transition:transform var(--pims-duration-slow) var(--pims-easing)}
 .pims-header_fixed{position:fixed;top:0;right:0;left:0}
 .pims-header_hidden{transform:translateY(-100%)}
-.pims-header_scrolled{--pims-header-fg:var(--pims-color-text);--pims-header-link-color:var(--pims-color-text-secondary);--pims-header-link-opacity:1;--pims-header-link-current:var(--pims-color-surface);--pims-btn-ghost-bg:var(--pims-color-surface);--pims-btn-ghost-fg:var(--pims-color-text);--pims-focus-color:var(--pims-color-accent);--pims-header-logo-bg:var(--pims-color-accent);--pims-header-logo-fg:var(--pims-color-text-inverse)}
+.pims-header_after-hero{opacity:var(--pims-header-reveal,0);visibility:var(--pims-header-visibility,hidden)}
+.pims-header_scrolled{--pims-header-inset:0px;--pims-header-height:var(--pims-header-height-scrolled);--pims-header-reveal:var(--pims-opacity-visible);--pims-header-visibility:visible;--pims-header-fg:var(--pims-color-text);--pims-header-link-color:var(--pims-color-text-secondary);--pims-header-link-opacity:1;--pims-header-link-current:var(--pims-color-surface);--pims-btn-ghost-bg:var(--pims-color-surface);--pims-btn-ghost-fg:var(--pims-color-text);--pims-focus-color:var(--pims-color-accent);--pims-header-logo-bg:var(--pims-color-accent);--pims-header-logo-fg:var(--pims-color-text-inverse)}
 .pims-header__bar{border-radius:var(--pims-header-radius) var(--pims-header-radius) 0 0;transition:background-color var(--pims-duration-fast)}
 .pims-header_scrolled .pims-header__bar{border-radius:0;background-color:var(--pims-color-bar);box-shadow:0 1px 0 var(--pims-color-line);-webkit-backdrop-filter:blur(var(--pims-header-blur));backdrop-filter:blur(var(--pims-header-blur))}
 .pims-header__in{display:flex;align-items:center;gap:var(--pims-header-gap);height:var(--pims-header-height)}
@@ -884,7 +873,7 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 .pims-header__logo-img{display:block;width:var(--pims-logo-width);height:var(--pims-logo-height)}
 .pims-header__spacer{flex:1;min-width:0}
 .pims-header__nav,.pims-header__sections{display:flex;flex-wrap:nowrap;align-items:center;gap:var(--pims-header-nav-gap);min-width:0}
-.pims-header__sections{display:none}
+.pims-header__sections{display:none;--pims-header-link-height:var(--pims-header-section-height);--pims-header-link-pad:var(--pims-header-section-pad)}
 .pims-header__link{display:flex;align-items:center;height:var(--pims-header-link-height);padding:0 var(--pims-header-link-pad);border-radius:var(--pims-radius-pill);color:var(--pims-header-link-color);font-family:var(--pims-text-family-body);font-weight:var(--pims-text-weight-medium);font-size:var(--pims-tab-text);line-height:var(--pims-leading-tight);white-space:nowrap;text-decoration:none;opacity:var(--pims-header-link-opacity);transition:opacity var(--pims-duration-fast),background-color var(--pims-duration-fast),color var(--pims-duration-fast)}
 .pims-header__link:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
 .pims-header__link:active{opacity:var(--pims-header-link-opacity)}
@@ -893,13 +882,14 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 .pims-header__menu:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
 .pims-header__menu:active{transform:translateY(var(--pims-btn-press))}
 .pims-header__menu:disabled{opacity:var(--pims-disabled-opacity);pointer-events:none}
-.pims-header__actions{display:flex;flex:none;align-items:center;gap:var(--pims-header-actions-gap)}
-.pims-header__phone{display:none;gap:var(--pims-header-phone-gap);padding-inline-end:var(--pims-header-actions-gap);border-radius:var(--pims-radius-small);color:var(--pims-header-fg);text-decoration:none}
+.pims-header__actions{display:flex;flex:none;align-items:center;gap:var(--pims-header-actions-gap);padding-inline-start:var(--pims-header-actions-offset)}
+.pims-header__phone{display:none;gap:var(--pims-header-phone-gap);padding-inline-end:var(--pims-header-phone-end);border-radius:var(--pims-radius-small);color:var(--pims-header-fg);text-decoration:none}
 .pims-header__phone:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
 .pims-header__number{font-family:var(--pims-text-family-body);font-weight:var(--pims-text-weight-medium);font-size:var(--pims-text-body-size);line-height:var(--pims-leading-tight);white-space:nowrap}
-.pims-header__hours{font-family:var(--pims-text-family-body);font-size:var(--pims-text-eyebrow-size);line-height:var(--pims-leading-tight);white-space:nowrap;opacity:var(--pims-header-link-opacity)}
+.pims-header__hours{font-family:var(--pims-text-family-body);font-weight:var(--pims-text-weight-medium);font-size:var(--pims-header-hours-size);line-height:var(--pims-leading-tight);white-space:nowrap;opacity:var(--pims-header-link-opacity)}
 .pims-header__btn{--pims-btn-round-size:var(--pims-header-btn-size)}
 .pims-header__btn_wide{display:none}
+.pims-header__burger{--pims-icon-size:var(--pims-header-burger-icon)}
 .pims-header__nav{display:none}
 @media (hover:hover){
   .pims-header__link:hover{background-color:var(--pims-header-link-current);opacity:var(--pims-opacity-visible)}
@@ -911,6 +901,13 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
   .pims-header__btn_wide{display:inline-flex}
   .pims-header_scrolled .pims-header__phone{display:none}
 }
+@media (min-width:1001px) and (max-width:1279px){
+  .pims-header_scrolled .pims-header__in{flex-wrap:wrap;row-gap:var(--pims-header-wrap-gap);height:auto;padding-block:var(--pims-header-wrap-top) var(--pims-header-sections-row)}
+  .pims-header_scrolled .pims-header__sections{display:flex;flex-basis:100%;order:var(--pims-order-after)}
+}
+@media (min-width:1440px){
+  .pims-header_scrolled .pims-header__phone{display:grid}
+}
 @media (min-width:1280px){
   .pims-header__nav{display:flex}
   .pims-header__burger{display:none}
@@ -921,22 +918,27 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 
 /* ---------- Организм: меню pims-menu ----------
    Где: все страницы — открывается бургером или «Меню». Каркас окна: затемнение, Esc, щелчок мимо (скрипт как у pims-modal: data-pims-modal).
-   Элементы: __panel, __main, __top (__close), __list, __item (_current — красная точка), __contact (pims-person _size_md + pims-msg _size_row _fill), __call (__number, __hours + кнопка),
+   Элементы: __panel, __main, __top (__logo, __logo-img, __close), __call-btn — «Заказать звонок» поуже до 1279, __tg-label — подпись Telegram одним куском (без зазора кнопки внутри), в ней __tg-pre — «Написать в» (на телефоне скрыто), __list, __item (_current — красная точка), __contact (pims-person _size_md + pims-msg _size_row _fill), __call (__number, __hours + кнопка),
    __photo (__img, _active) — только с 1280, меняется при наведении на пункт (data-pims-menu-photo).
    Телефон — на весь экран; планшет и ноутбук до 1279 — окно справа; с 1280 — окно слева с фото. */
 .pims-menu{position:fixed;inset:0;z-index:var(--pims-z-menu);display:grid;align-items:start;justify-items:end;padding:var(--pims-menu-inset);background-color:var(--pims-color-overlay);-webkit-backdrop-filter:blur(var(--pims-modal-blur));backdrop-filter:blur(var(--pims-modal-blur))}
 .pims-menu[hidden]{display:none}
+.pims-menu__panel:focus{outline:none}
 .pims-menu__panel{box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--pims-menu-gap);width:var(--pims-menu-width);max-width:100%;height:var(--pims-menu-height);max-height:var(--pims-menu-max-height);overflow:auto;padding:var(--pims-menu-pad);border-radius:var(--pims-menu-radius);background-color:var(--pims-color-bg-page);box-shadow:var(--pims-shadow-overlay);color:var(--pims-color-text)}
-.pims-menu__main{display:flex;flex-direction:column;gap:var(--pims-menu-gap);min-width:0}
+.pims-menu__main{display:flex;flex-direction:column;gap:var(--pims-menu-gap);min-width:0;padding:var(--pims-menu-main-pad)}
 .pims-menu__top{display:flex;align-items:center;justify-content:space-between}
+.pims-menu__logo{display:flex;border-radius:var(--pims-radius-small);text-decoration:none}
+.pims-menu__logo:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
+.pims-menu__logo-img{display:block;width:var(--pims-menu-logo-width);height:var(--pims-menu-logo-height)}
 .pims-menu__list{display:grid}
 .pims-menu__item{display:flex;align-items:center;gap:var(--pims-menu-item-gap);padding-block:var(--pims-menu-item-pad);border-bottom:1px solid var(--pims-color-line);color:var(--pims-color-text);font-family:var(--pims-text-family-head);font-weight:var(--pims-text-head-weight);font-size:var(--pims-menu-item-size);line-height:var(--pims-link-card-title-leading);letter-spacing:var(--pims-menu-item-tracking);text-decoration:none;transition:color var(--pims-duration-fast)}
 .pims-menu__item:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
 .pims-menu__item:active{color:var(--pims-color-accent-hover)}
 .pims-menu__item_current::after{content:"";flex:none;width:var(--pims-menu-dot);height:var(--pims-menu-dot);border-radius:var(--pims-radius-pill);background-color:var(--pims-color-accent)}
-.pims-menu__contact{display:grid;gap:var(--pims-menu-contact-gap)}
+.pims-menu__contact{display:grid;gap:var(--pims-menu-contact-gap);--pims-person-avatar:var(--pims-menu-avatar)}
+.pims-menu__call-btn{flex:none}
 .pims-menu__call{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--pims-menu-item-gap);padding-block-start:var(--pims-menu-call-pad);border-top:1px solid var(--pims-color-line)}
-.pims-menu__phone{display:grid;gap:var(--pims-date-gap);border-radius:var(--pims-radius-small);color:var(--pims-color-text);text-decoration:none}
+.pims-menu__phone{display:grid;gap:var(--pims-date-gap);min-width:0;border-radius:var(--pims-radius-small);color:var(--pims-color-text);text-decoration:none}
 .pims-menu__phone:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
 .pims-menu__number{font-family:var(--pims-text-family-head);font-weight:var(--pims-text-head-weight);font-size:var(--pims-kv-value-size);line-height:var(--pims-leading-tight);letter-spacing:var(--pims-kv-value-tracking);white-space:nowrap}
 .pims-menu__hours{font-family:var(--pims-text-family-body);font-size:var(--pims-text-caption-size);line-height:var(--pims-text-caption-leading);color:var(--pims-color-text-muted)}
@@ -946,12 +948,16 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 @media (hover:hover){
   .pims-menu__item:hover{color:var(--pims-color-accent)}
 }
+@media (max-width:1279px){
+  .pims-menu__call-btn{--pims-btn-pad-md:var(--pims-menu-call-pad);--pims-btn-text-md:var(--pims-tab-text)}
+}
 @media (max-width:760px){
+  .pims-menu__tg-pre{display:none}
   .pims-menu{padding:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
   .pims-menu__panel{box-shadow:none}
 }
 @media (min-width:1280px){
-  .pims-menu{justify-items:start}
+  .pims-menu{justify-items:start;--pims-menu-item-size:var(--pims-menu-item-size-lg);--pims-menu-gap:var(--pims-menu-gap-lg)}
   .pims-menu__panel{grid-template-columns:var(--pims-menu-width) var(--pims-menu-photo);width:auto}
   .pims-menu__photo{display:block}
 }
@@ -959,11 +965,13 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 /* ---------- Организм: подвал pims-footer ----------
    Где: все страницы. Тёмный (+ pims-inverse). Элементы: __top, __about (__logo-img, __tagline, __social: __social-title, __social-row, __social-link, __social-icon),
    __col, __title (ссылка с красным шевроном), __links, __contacts, __contact (__contact-icon; _wide — Telegram, WhatsApp, MAX строками с планшета; _phone — на телефоне вместо них pims-msg: Telegram плашкой и круги, решение 12), __legal (__legal-title, __legal-text), __warning, __bottom (__bottom-links).
-   Десктоп: логотип и 4 колонки в ряд; ноутбук и планшет: логотип строкой сверху, ниже 4 колонки; телефон: друг под другом, ссылки в 2 колонки.
+   __logo, __logo-img — логотип. Десктоп: логотип и 4 колонки в ряд; ноутбук и планшет: логотип строкой сверху, ниже 4 колонки; телефон: друг под другом, ссылки в 2 колонки.
    Места под «Менеджер на связи» внизу нет (решение 13). */
 .pims-footer{padding:var(--pims-footer-pad-top) 0 var(--pims-footer-pad-bottom);background-color:var(--pims-color-surface-dark);color:var(--pims-color-text-inverse);font-family:var(--pims-text-family-body);--pims-chevron-color:var(--pims-color-accent)}
 .pims-footer__top{display:grid;grid-template-columns:var(--pims-footer-cols);column-gap:var(--pims-footer-col-gap);row-gap:var(--pims-footer-row-gap);padding-block-end:var(--pims-footer-top-pad)}
 .pims-footer__about{display:grid;align-content:start;justify-items:start;gap:var(--pims-footer-about-gap);grid-column:var(--pims-footer-about-span)}
+.pims-footer__logo{display:flex;border-radius:var(--pims-radius-small);text-decoration:none}
+.pims-footer__logo:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
 .pims-footer__logo-img{display:block;width:var(--pims-logo-width);height:var(--pims-logo-height)}
 .pims-footer__tagline{margin:0;font-size:var(--pims-footer-small);line-height:var(--pims-text-card-leading);color:var(--pims-color-text-inverse-muted)}
 .pims-footer__social{display:grid;gap:var(--pims-footer-social-gap)}

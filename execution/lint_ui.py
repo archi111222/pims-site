@@ -24,7 +24,7 @@ PSEUDO = r'(?::{1,2}[a-z-]+(?:\([^)]*\))?|\[[a-z-]+(?:="[^"]*")?\])*'
 ONE = re.compile(r'^\.(' + NAME + ')' + PSEUDO + '$')
 MEDIA_OK = re.compile(r'^\((hover:hover|max-width:(760|1000|1439)px|min-width:(761|1001|1440)px|prefers-reduced-motion:reduce)\)( and \((max|min)-width:(760|1000|1439|761|1001|1440)px\))?$')
 # исключение: граница 1280 у шапки и меню (решение 4 дек: «компактное меню до 1279, большое с 1280»)
-MEDIA_1280 = re.compile(r'^\((min-width:1280px|max-width:1279px)\)$')
+MEDIA_1280 = re.compile(r'^(\(min-width:1001px\)and)?\((min-width:1280px|max-width:1279px)\)$')
 MEDIA_1280_BLOCKS = ('pims-header', 'pims-menu')
 NUM = re.compile(r'(?<![\w#.-])(-?\d*\.?\d+)(px|em|rem|vw|vh|s|ms|deg|%|fr)?(?![\w-])')
 
