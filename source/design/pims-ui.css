@@ -69,7 +69,7 @@
 /* ---------- 2. Компоненты ---------- */
 
 /* Текст */
-.t-sec,main .sh .h2,main .mq-fq-l .h2,main .mq-ld-c .h2,main .way-hd .h2,main .ct-hd .h2{font:var(--fw-h) var(--fs-sec)/var(--lh-tight) var(--head)!important;letter-spacing:var(--ls-sec)!important}
+.t-sec,main .sh .h2,main .mq-fq-l .h2,main .mq-ld-c .h2,main .ct-hd .h2{font:var(--fw-h) var(--fs-sec)/var(--lh-tight) var(--head)!important;letter-spacing:var(--ls-sec)!important}
 .t-h3{font:var(--fw-h) var(--fs-h3)/var(--lh-head) var(--head);letter-spacing:-.03em}
 .t-h4{font:var(--fw-h) var(--fs-h4)/1.12 var(--head);letter-spacing:-.02em}
 .t-h6{font:500 var(--fs-h6)/1.25 var(--head);letter-spacing:-.01em}
@@ -143,7 +143,7 @@ html body .mdl-x:hover,html body .mdl .mdl-x.mdl-x:hover{background:var(--red)!i
 .mq-abm .mq-abn-sq i{background:var(--lime)!important;animation:none!important}
 
 /* ---------- 3. Привязка старых блоков к системе (сильнее блочных правил) ---------- */
-html body main #way .way-hd .h2{font-size:var(--fs-sec)!important;line-height:var(--lh-tight)!important;letter-spacing:var(--ls-sec)!important}
+
 html body main .ct-ms .btn{height:var(--btn-l)!important}
 html.m3bg body main .mk3-b,html body main .mk3-b{box-shadow:none!important}
 
@@ -463,8 +463,7 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
   .mq-s-c p,.mq-s-pl span{white-space:normal!important;text-overflow:clip!important;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.3}
 }
 @media (max-width:1440px) and (min-width:1001px){.mq-s-c p{min-height:2.6em}}
-@media (max-width:1440px) and (min-width:1001px){.dvs-nav .dvs-c{display:none!important}.dvs-nm{flex:1 1 auto;min-width:0}}
-@media (max-width:1440px) and (min-width:1001px){.dvs-nm span{font-size:12px}}
+
 /* подвал: логотип скромнее */
 html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 /* «Мастер-классы»: расписание — 3 колонки на ноутбуках */
@@ -1108,6 +1107,58 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 .pims-actions{display:flex;flex-direction:var(--pims-actions-direction);flex-wrap:wrap;align-items:stretch;gap:var(--pims-actions-gap)}
 
 /* ========== БЛОКИ: раскладка секций из компонентов ========== */
+
+/* ---------- Блок: «Учитесь / Арендуйте / Зарабатывайте» pims-way ----------
+   Где: главная, «Мастер-классы», «Аренда» (#way). Красная панель __panel (переливающийся фон — общий .hero-gr, переводится в шаге 5), заголовок pims-section-head слева (решение 7).
+   Ступени __stack из карточек __card (номер --pims-way-index в разметке): __main (__head: крупное слово-ссылка __word с шевроном, __text; __body: список __facts с __fact (_accent, _total), подпись __calc, ссылка __more) и справа __media (видео или фото __media-img)
+   или слайдер аппаратов __slider (скрипт: __slides с __slide, полоса __bar: __name, __desc, «Подробнее» __bar-more, стрелки; метка __mode).
+   Ноутбук и десктоп: карточки прилипают под шапкой и наезжают друг на друга, нижняя темнеет (скрипт ставит --pims-way-dim); телефон: заголовок, фото, список, ссылка. */
+.pims-way{padding-block-end:var(--pims-space-section-end);background:linear-gradient(to bottom,transparent 50%,var(--pims-color-bg-page) 50%)}
+.pims-way__panel{position:relative;overflow:clip;padding:var(--pims-way-pad);border-radius:var(--pims-section-panel-radius);background-color:var(--pims-color-plate);color:var(--pims-color-text-inverse)}
+.pims-way__in{position:relative;z-index:var(--pims-z-raised);display:flex;flex-direction:column;gap:var(--pims-space-section-head)}
+.pims-way__head-wrap{--pims-color-text:var(--pims-color-text-inverse);--pims-color-text-lead:var(--pims-color-text-inverse-soft)}
+.pims-way__lead{max-width:var(--pims-way-lead-max)}
+.pims-way__stack{display:grid;gap:var(--pims-way-stack-gap)}
+.pims-way__card{position:var(--pims-way-card-position);top:calc(var(--pims-way-card-top) + var(--pims-way-index) * var(--pims-way-card-step));display:var(--pims-way-card-display);flex-direction:column;grid-template-columns:var(--pims-way-card-cols);gap:var(--pims-way-card-gap);height:var(--pims-way-card-height);min-height:var(--pims-way-card-min);overflow:hidden;padding:var(--pims-way-card-pad);border-radius:var(--pims-radius-panel);background-color:var(--pims-color-surface);box-shadow:var(--pims-shadow-stacked);color:var(--pims-color-text);transform-origin:50% 0}
+.pims-way__card::after{content:"";position:absolute;inset:0;z-index:var(--pims-z-raised);border-radius:inherit;background-color:var(--pims-color-stack-dim);opacity:var(--pims-way-dim);pointer-events:none}
+.pims-way__main{display:var(--pims-way-main);flex-direction:column;justify-content:space-between;gap:var(--pims-way-main-gap);min-width:0;padding:var(--pims-way-main-pad)}
+.pims-way__head{display:grid;gap:var(--pims-way-head-gap);padding:var(--pims-way-head-pad)}
+.pims-way__word{margin:0;font-family:var(--pims-text-family-head);font-weight:var(--pims-text-head-weight);font-size:var(--pims-way-word-size);line-height:var(--pims-way-word-leading);letter-spacing:var(--pims-way-word-tracking)}
+.pims-way__word-link{color:inherit;text-decoration:none;--pims-chevron-color:var(--pims-color-accent)}
+.pims-way__word-link:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
+.pims-way__text{max-width:var(--pims-way-text-max);margin:0;font-size:var(--pims-way-text-size);line-height:var(--pims-text-card-leading);color:var(--pims-color-text-secondary)}
+.pims-way__body{display:flex;flex-direction:column;order:var(--pims-way-body-order);padding:var(--pims-way-body-pad)}
+.pims-way__facts{display:grid;max-width:var(--pims-way-list-max);margin:0;padding:0;list-style:none}
+.pims-way__fact{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--pims-way-row-gap-y) var(--pims-way-row-gap);padding:var(--pims-way-row-pad);border-bottom:1px solid var(--pims-color-line);font-size:var(--pims-way-row-label);line-height:var(--pims-leading-caption);color:var(--pims-color-text-muted)}
+.pims-way__long{display:var(--pims-way-long)}
+.pims-way__value{font-weight:var(--pims-text-weight-medium);font-size:var(--pims-way-row-value);color:var(--pims-color-text)}
+.pims-way__fact_accent{align-items:center;padding:var(--pims-way-row-accent-pad);border:0;border-radius:var(--pims-way-row-accent-radius);background-color:var(--pims-color-row-accent);font-weight:var(--pims-text-weight-medium);color:var(--pims-color-text)}
+.pims-way__value_accent{font-family:var(--pims-text-family-head);font-weight:var(--pims-text-head-weight);font-size:var(--pims-way-row-accent-value);line-height:var(--pims-leading-snug);color:var(--pims-color-accent)}
+.pims-way__value_total{font-size:var(--pims-way-row-total-value)}
+.pims-way__calc{margin:0;padding-block-end:var(--pims-way-calc-gap);font-size:var(--pims-text-card-size);font-weight:var(--pims-text-weight-medium);line-height:var(--pims-leading-caption);color:var(--pims-color-text-secondary)}
+.pims-way__more{display:inline-flex;align-self:flex-start;align-items:center;padding:var(--pims-way-more-pad);border-bottom:1px solid var(--pims-color-line-strong);color:var(--pims-color-text);font-family:var(--pims-text-family-head);font-weight:var(--pims-text-head-weight);font-size:var(--pims-way-more-size);line-height:var(--pims-leading-snug);letter-spacing:var(--pims-kv-value-tracking);text-decoration:none}
+.pims-way__more:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
+.pims-way__more-row{padding-block-start:var(--pims-way-more-top)}
+.pims-way__media{position:relative;order:var(--pims-way-media-order);min-height:0;aspect-ratio:var(--pims-way-media-ratio);overflow:hidden;border-radius:var(--pims-way-media-radius);background-color:var(--pims-color-surface-dark-2)}
+.pims-way__media-img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.pims-way__slider{position:relative;order:var(--pims-way-media-order);min-height:0;aspect-ratio:var(--pims-way-slider-ratio);overflow:hidden;border-radius:var(--pims-way-media-radius);background-color:var(--pims-color-row-accent)}
+.pims-way__slides{position:absolute;inset:0;display:flex;overflow:auto hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+.pims-way__slides::-webkit-scrollbar{display:none}
+.pims-way__slide{position:relative;flex:0 0 100%;margin:0;padding:0;border:0;background-color:var(--pims-color-bg-page);cursor:pointer;scroll-snap-align:start}
+.pims-way__slide:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset-inset)}
+.pims-way__slide-img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.pims-way__mode{position:absolute;top:var(--pims-way-mode-inset);left:var(--pims-way-mode-inset)}
+.pims-way__bar{position:absolute;inset:auto var(--pims-way-bar-inset) var(--pims-way-bar-inset);display:flex;align-items:center;justify-content:space-between;gap:var(--pims-way-bar-gap);padding:var(--pims-way-bar-pad);border-radius:var(--pims-way-bar-radius);background-color:var(--pims-color-surface);box-shadow:var(--pims-shadow-floating-bar)}
+.pims-way__bar-text{display:grid;gap:var(--pims-way-bar-text-gap);min-width:0;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.pims-way__name{font-weight:var(--pims-text-weight-semibold);font-size:var(--pims-way-bar-name);line-height:var(--pims-leading-snug)}
+.pims-way__desc{overflow:hidden;font-size:var(--pims-way-bar-desc);line-height:var(--pims-leading-caption);color:var(--pims-color-text-muted);white-space:nowrap;text-overflow:ellipsis}
+.pims-way__nav{display:flex;flex:none;align-items:center;gap:var(--pims-way-nav-gap)}
+.pims-way__bar-more{display:var(--pims-way-bar-more)}
+.pims-way__arrow{--pims-btn-round-size:var(--pims-way-arrow)}
+@media (hover:hover){
+  .pims-way__word-link:hover{--pims-chevron-shift:var(--pims-chevron-shift-hover)}
+  .pims-way__more:hover{border-color:var(--pims-color-text);--pims-chevron-shift:var(--pims-chevron-shift-hover)}
+}
 
 /* ---------- Блок: «Препараты» pims-home-preps ----------
    Где: главная, «Мастер-классы», «Аренда» (#preps-b). Белая панель __panel: текст __text (__intro: заголовок pims-text-h2, __lead; кнопки __actions:

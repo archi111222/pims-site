@@ -46,13 +46,6 @@
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 
-/* описания аппаратов в шагах на телефоне — короче: без «лица и тела» */
-(function(){
-  var mq=window.matchMedia('(max-width:1000px)');
-  function fix(){if(!mq.matches)return;[].forEach.call(document.querySelectorAll('.dvs-nm span'),function(s){var t=s.textContent,n=t.replace(/[\s\u00a0]+лица[\s\u00a0]+и[\s\u00a0]+тела$/,'');if(n!==t)s.textContent=n})}
-  function init(){fix();var b=document.querySelector('.dvs-nm');if(b)new MutationObserver(fix).observe(b,{childList:true,subtree:true,characterData:true})}
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
-})();
 
 /* планшет: карта в контактах занимает место над адресом */
 (function(){

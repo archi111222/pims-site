@@ -45,6 +45,9 @@
   --pims-color-white-a92:rgba(255,255,255,.92);
   --pims-color-rose-a42:rgba(255,214,228,.42);
   --pims-color-steel-100:#F0F1F4;
+  --pims-color-coral-500:#FF5A4C;
+  --pims-color-rose-100:#FFEEEB;
+  --pims-color-wine-900:#3A0010;
   --pims-gradient-brand:linear-gradient(100deg,#FF0500 0%,#FF3A6B 55%,#E888D1 100%);
   --pims-gradient-button:linear-gradient(100deg,#FF0500 0%,#FF0500 20%,#FF2D6A 45%,#FF5C9A 60%,#FF2D6A 75%,#FF0500 100%);
   --pims-gradient-text:linear-gradient(95deg,#FF0500 0%,#FF1F55 55%,#FF4D8A 100%);
@@ -123,6 +126,8 @@
   --pims-shadow-tile:0 6px 18px -12px rgba(140,20,55,.2);
   --pims-shadow-tile-soft:0 12px 30px -22px rgba(110,30,60,.25);
   --pims-shadow-drop-ink-soft:drop-shadow(0 16px 20px rgba(28,25,25,.14));
+  --pims-shadow-stack:0 -24px 60px -34px rgba(90,0,20,.2);
+  --pims-shadow-tile-pop:0 10px 30px -18px rgba(28,25,25,.16);
   --pims-shadow-chip:0 6px 16px -8px rgba(28,25,25,.3);
   /* движение */
   --pims-motion-fast:.2s;
@@ -259,6 +264,12 @@
   --pims-color-plate-glow-2:var(--pims-gradient-glow-coral);
   --pims-line-outline:var(--pims-color-line-strong);           /* контур панели «Как можно купить» */
   --pims-color-haze:var(--pims-gradient-haze-coral);           /* светло-розовая подложка иллюстраций */
+  --pims-color-plate:var(--pims-color-coral-500);            /* красная панель секции под переливающимся фоном */
+  --pims-color-row-accent:var(--pims-color-rose-100);         /* выделенная строка в карточке-ступени */
+  --pims-color-stack-dim:var(--pims-color-wine-900);         /* затемнение карточки под следующей */
+  --pims-shadow-stacked:var(--pims-shadow-stack);            /* карточка-ступень наезжает на предыдущую */
+  --pims-shadow-floating-bar:var(--pims-shadow-tile-pop);     /* белая полоса поверх фото */
+  --pims-header-live:64px;                                     /* высота шапки сейчас — ставит скрипт */
   --pims-z-behind:-1;                                          /* подложка под содержимым детали */
   /* фокус с клавиатуры: обводка 2 px с зазором 2 px; на тёмных и красных подложках — белая (микс .pims-inverse ниже) */
   --pims-focus-width:2px;
@@ -521,6 +532,62 @@
   --pims-about-chip-gap:3px;
   --pims-about-chip-tracking:-.03em;
   --pims-about-chip-word:block;                     /* «мастер-классов»; уже десктопа — только «в месяц» */
+  /* «Учитесь / Арендуйте / Зарабатывайте» */
+  --pims-way-pad:clamp(80px,7vw,120px) 0px clamp(48px,4vw,72px);  /* красная панель */
+  --pims-way-lead-max:612px;
+  --pims-way-stack-gap:22vh;                         /* между ступенями: при прокрутке каждая прилипает и наезжает на предыдущую */
+  --pims-way-card-position:sticky;                   /* на планшете и телефоне — обычная колонка */
+  --pims-way-card-top:calc(var(--pims-header-live) + 6px);   /* +24 у первой ступени, дальше по 18 (номер × шаг) */
+  --pims-way-card-step:18px;                         /* каждая следующая прилипает чуть ниже */
+  --pims-way-card-height:min(660px,calc(100vh - var(--pims-header-live) - 80px));
+  --pims-way-card-min:460px;
+  --pims-way-card-display:grid;
+  --pims-way-card-cols:minmax(0,1.25fr) minmax(0,1fr);
+  --pims-way-card-gap:var(--pims-space-sm);
+  --pims-way-card-pad:var(--pims-space-sm);
+  --pims-way-index:1;                                /* номер ступени — в разметке */
+  --pims-way-dim:0;                                  /* затемнение — ставит скрипт */
+  --pims-way-main:flex;                              /* на телефоне части карточки идут по очереди с фото */
+  --pims-way-main-pad:36px 44px 40px;
+  --pims-way-main-gap:18px;
+  --pims-way-head-pad:0px;
+  --pims-way-body-pad:0px;
+  --pims-way-head-gap:28px;
+  --pims-way-media-order:0;
+  --pims-way-body-order:0;
+  --pims-way-media-ratio:auto;
+  --pims-way-slider-ratio:auto;
+  --pims-way-media-radius:var(--pims-radius-xl);
+  --pims-way-word-leading:.95;
+  --pims-way-word-tracking:-.05em;
+  --pims-way-text-size:var(--pims-font-size-lg);
+  --pims-way-text-max:540px;
+  --pims-way-list-max:560px;
+  --pims-way-row-pad:10px 0px;
+  --pims-way-row-gap:16px;
+  --pims-way-row-gap-y:4px;
+  --pims-way-row-label:var(--pims-font-size-md);
+  --pims-way-row-value:var(--pims-font-size-md);
+  --pims-way-row-accent-pad:16px 18px;
+  --pims-way-row-accent-radius:14px;
+  --pims-way-row-accent-value:20px;
+  --pims-way-row-total-value:24px;
+  --pims-way-calc-gap:10px;
+  --pims-way-more-size:20px;                          /* «Расписание мастер-классов ›» */
+  --pims-way-more-pad:6px 0px;
+  --pims-way-more-top:20px;
+  --pims-way-bar-inset:14px;                          /* полоса слайдера аппаратов */
+  --pims-way-bar-pad:10px 10px 10px 18px;
+  --pims-way-bar-radius:16px;
+  --pims-way-bar-gap:14px;
+  --pims-way-bar-name:var(--pims-font-size-md);
+  --pims-way-bar-desc:var(--pims-font-size-3xs);
+  --pims-way-bar-more:inline-flex;                    /* «Подробнее» в полосе; на планшете и телефоне скрыто */
+  --pims-way-arrow:46px;
+  --pims-way-long:inline;                            /* «, участие слушателем», «в ПИМС»; на телефоне скрыто */
+  --pims-way-mode-inset:16px;
+  --pims-way-bar-text-gap:3px;
+  --pims-way-nav-gap:6px;
   /* «Препараты» */
   --pims-home-preps-cols:minmax(0,1fr) minmax(0,1.05fr);   /* текст + иллюстрация; на телефоне друг под другом */
   --pims-home-preps-gap:3vw;
@@ -1036,6 +1103,7 @@
     --pims-home-buy-media-ratio:27 / 25;
     --pims-home-preps-actions:inline-grid;
     --pims-home-preps-actions-flow:row;
+
   }
 }
 
@@ -1243,6 +1311,38 @@
     --pims-home-preps-ill-height:240px;
     --pims-home-preps-ill-min:0px;
     --pims-home-preps-ill-align:center;
+    --pims-way-pad:var(--pims-space-2xl) 0px;
+    --pims-way-stack-gap:var(--pims-space-md);
+    --pims-way-card-position:relative;
+    --pims-way-card-top:0px;
+    --pims-way-card-step:0px;
+    --pims-way-card-height:auto;
+    --pims-way-card-min:472px;
+    --pims-way-long:none;
+    --pims-way-card-gap:var(--pims-space-md);
+    --pims-way-main-gap:var(--pims-space-md);
+    --pims-way-head-gap:10px;
+    --pims-way-media-radius:var(--pims-radius-lg);
+    --pims-way-word-leading:1;
+    --pims-way-word-tracking:-.02em;
+    --pims-way-text-size:var(--pims-font-size-xs);
+    --pims-way-text-max:420px;
+    --pims-way-row-label:var(--pims-font-size-xs);
+    --pims-way-row-value:var(--pims-font-size-sm);
+    --pims-way-row-gap:12px;
+    --pims-way-row-accent-pad:14px 16px;
+    --pims-way-row-accent-value:17px;
+    --pims-way-row-total-value:15px;
+    --pims-way-more-size:var(--pims-font-size-md);
+    --pims-way-more-pad:4px 0px;
+    --pims-way-more-top:16px;
+    --pims-way-bar-gap:8px;
+    --pims-way-bar-name:var(--pims-font-size-xs);
+    --pims-way-bar-desc:var(--pims-font-size-4xs);
+    --pims-way-bar-more:none;
+    --pims-way-card-cols:minmax(0,1fr) minmax(0,1fr);
+    --pims-way-card-pad:var(--pims-space-md);
+    --pims-way-main-pad:24px 16px 16px;
   }
 }
 
@@ -1506,6 +1606,45 @@
     --pims-home-preps-pad:var(--pims-space-xs);
     --pims-home-preps-text-pad:16px 8px 8px;
     --pims-home-preps-text-justify:flex-start;
+    --pims-way-pad:var(--pims-space-2xl) 0px;
+    --pims-way-stack-gap:var(--pims-space-md);
+    --pims-way-card-position:relative;
+    --pims-way-card-top:0px;
+    --pims-way-card-step:0px;
+    --pims-way-card-height:auto;
+    --pims-way-card-min:0px;
+    --pims-way-card-gap:var(--pims-space-md);
+    --pims-way-main-gap:var(--pims-space-md);
+    --pims-way-head-gap:10px;
+    --pims-way-media-radius:var(--pims-radius-lg);
+    --pims-way-word-leading:1;
+    --pims-way-word-tracking:-.02em;
+    --pims-way-text-size:var(--pims-font-size-xs);
+    --pims-way-text-max:420px;
+    --pims-way-row-label:var(--pims-font-size-xs);
+    --pims-way-row-value:var(--pims-font-size-sm);
+    --pims-way-row-gap:12px;
+    --pims-way-row-accent-pad:14px 16px;
+    --pims-way-row-accent-value:17px;
+    --pims-way-row-total-value:15px;
+    --pims-way-more-size:var(--pims-font-size-md);
+    --pims-way-more-pad:4px 0px;
+    --pims-way-more-top:16px;
+    --pims-way-bar-gap:8px;
+    --pims-way-bar-name:var(--pims-font-size-xs);
+    --pims-way-bar-desc:var(--pims-font-size-4xs);
+    --pims-way-bar-more:none;
+    --pims-way-card-display:flex;
+    --pims-way-card-pad:var(--pims-space-xs);
+    --pims-way-main:contents;
+    --pims-way-main-pad:0px;
+    --pims-way-head-pad:16px 8px 0px;
+    --pims-way-body-pad:0px 8px 8px;
+    --pims-way-media-order:1;
+    --pims-way-body-order:2;
+    --pims-way-media-ratio:4 / 3;
+    --pims-way-long:none;
+    --pims-way-slider-ratio:4 / 5;
   }
 }
 
