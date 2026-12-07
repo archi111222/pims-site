@@ -94,7 +94,6 @@
   /* обложка и шапка — во всю ширину, без полей сверху и по бокам */
 
   html body .hero{padding:0!important}
-  html body .hero-in{border-radius:0 0 var(--r-xl) var(--r-xl)!important;min-height:0!important}
 
   /* плитки: две большие карточки как на десктопе, две маленькие — тем же видом, поменьше */
 
@@ -168,7 +167,7 @@
 
 /* ===== 4 дек, круг 3 ===== */
 @media (max-width:1000px){
-  .m-hide{display:none}
+  
   /* обложка: надзаголовок в 2 строки, под текстом — плотнее красный, чтобы читалось */
 
   /* ленты: «Аренда» снова листается по карточкам */
@@ -410,9 +409,9 @@
 @media (max-width:1000px){ :root{--fs-sec:var(--m-h2)!important} }
 
 /* ===== круг 3 телефон+планшет (4 дек, вечер) ===== */
-.xs-only{display:none}
+
 @media (max-width:389px){
-  .xs-only{display:inline}.xs-hide{display:none}
+  
   /* без стикера «10–12 в месяц» */
   
   /* плитка «Все аппараты и цены»: прайс целиком, меньше */

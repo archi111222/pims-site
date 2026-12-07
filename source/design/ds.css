@@ -270,6 +270,7 @@
   --pims-shadow-stacked:var(--pims-shadow-stack);            /* карточка-ступень наезжает на предыдущую */
   --pims-shadow-floating-bar:var(--pims-shadow-tile-pop);     /* белая полоса поверх фото */
   --pims-header-live:64px;                                     /* высота шапки сейчас — ставит скрипт */
+  --pims-turn:360deg;                                          /* полный оборот (вращение в анимациях) */
   --pims-z-behind:-1;                                          /* подложка под содержимым детали */
   /* фокус с клавиатуры: обводка 2 px с зазором 2 px; на тёмных и красных подложках — белая (микс .pims-inverse ниже) */
   --pims-focus-width:2px;
@@ -361,6 +362,7 @@
   /* заголовок секции с подводкой */
   --pims-section-head-cols:3;                        /* колонок: заголовок занимает 2, подводка 1 */
   --pims-section-head-title-span:2;
+  --pims-section-head-lead-span:1;                   /* подводка — колонок; блок может дать больше */
   --pims-section-head-gap-x:var(--pims-space-sm);    /* между заголовком и подводкой по горизонтали */
   --pims-section-head-gap-y:var(--pims-space-sm);    /* между заголовком и подводкой по вертикали */
   --pims-section-head-lead-max:560px;                /* ширина подводки на телефоне и планшете */
@@ -586,7 +588,16 @@
   --pims-home-contacts-accent:inline;               /* «Напишите Марине»; на планшете скрыто, как было */
   --pims-home-contacts-tg-pre:inline;               /* «Написать в»; на телефоне — просто «Telegram» */
   --pims-home-contacts-walk:2.4s;                   /* бегущий пунктир и прыгающая метка на карте */
+  --pims-home-contacts-dash:-22;                     /* шаг бегущего пунктира на схеме (длина штриха + промежуток) */
+  --pims-home-contacts-pin-jump:-6px;                /* метка подпрыгивает */
+  --pims-home-mk-day-scale:1.1;                      /* день в календаре телефона подпрыгивает */
+  /* «Ближайшие мастер-классы»: заголовок 3/5, подводка 2/5 — подводка в 3 ровные строки (опись, 1280); на планшете и телефоне друг под другом */
+  --pims-home-mk-head-cols:5;
+  --pims-home-mk-head-span:3;
+  --pims-home-mk-head-lead-span:2;
   /* «Учитесь / Арендуйте / Зарабатывайте» */
+  --pims-way-title-size:var(--pims-text-h2-size);   /* заголовок: на телефоне не шире строки «в одном пространстве» */
+  --pims-way-title-mid:inline;                       /* «и аренда аппаратов»: на телефоне и планшете — своей строкой (3 строки, adaptiv.md) */
   --pims-way-pad:clamp(80px,7vw,120px) 0px clamp(48px,4vw,72px);  /* красная панель */
   --pims-way-lead-max:612px;
   --pims-way-stack-gap:22vh;                         /* между ступенями: при прокрутке каждая прилипает и наезжает на предыдущую */
@@ -684,6 +695,9 @@
   --pims-home-buy-body-pad:16px 12px 10px;
   --pims-home-buy-body-gap:6px;
   --pims-home-buy-name:21.6px;
+  --pims-home-buy-glow-a:translate3d(45%,35%,0) scale(1.25);    /* блики на плашке покупки плывут */
+  --pims-home-buy-glow-b:translate3d(-40%,-30%,0) scale(.85);
+  --pims-home-buy-option-cols:3;                     /* «Как можно купить» на планшете — три в ряд */
   --pims-home-buy-price:20px;
   --pims-home-buy-price-gap:4px;
   --pims-home-buy-glow-a:90%;                        /* блики плашки */
@@ -780,6 +794,11 @@
   --pims-home-rent-unit-gap:2px;
   --pims-home-rent-row-radius:10px;
   --pims-home-rent-row-name:12px;
+  --pims-home-rent-drive:2px;                        /* значки преимуществ: машинка едет, руль крутится, карта переворачивается */
+  --pims-home-rent-drive-back:-2px;
+  --pims-home-rent-steer:24deg;
+  --pims-home-rent-steer-back:-24deg;
+  --pims-home-rent-pay-flip:translateY(-3px) rotate(-8deg);
   --pims-home-rent-row-price:13px;
   --pims-home-rent-row-unit:9.5px;
   --pims-home-rent-row-time:10s;
@@ -878,6 +897,9 @@
   --pims-home-hero-card-lift:-3px;                   /* карточка при наведении приподнимается */
   --pims-home-hero-lift:0;                           /* 1 — при наведении: картинки приподнимаются */
   --pims-home-hero-zoom:1.04;                        /* видео при наведении */
+  --pims-home-hero-rise-shift:22px;                  /* карточки обложки выезжают снизу */
+  --pims-home-hero-word-from:translateY(.5em) rotate(2deg);   /* слова заголовка появляются */
+  --pims-home-hero-word-blur:12px;
   --pims-home-hero-video-scale:1;
   --pims-home-hero-pic-time:.6s;
   --pims-home-hero-lift-main:-6px;
@@ -1171,6 +1193,9 @@
     --pims-home-start-dev-h:100%;
     --pims-home-start-dev-x:0%;
     --pims-home-start-dev-back:none;
+    --pims-home-mk-head-cols:2;                       /* на ноутбуке заголовок и подводка пополам */
+    --pims-home-mk-head-span:1;
+    --pims-home-mk-head-lead-span:1;
   }
 }
 
@@ -1442,6 +1467,10 @@
     --pims-photo-modal-pics-min:0px;
     --pims-photo-modal-pics-flow:column;
     --pims-photo-modal-pad:18px var(--pims-space-xs) var(--pims-space-xs);
+    --pims-way-title-mid:block;
+    --pims-home-mk-head-cols:1;
+    --pims-home-mk-head-span:1;
+    --pims-home-mk-head-lead-span:1;
   }
 }
 
@@ -1778,6 +1807,11 @@
     --pims-photo-modal-pics-min:0px;
     --pims-photo-modal-pics-flow:column;
     --pims-photo-modal-pad:18px var(--pims-space-xs) var(--pims-space-xs);
+    --pims-way-title-mid:block;
+    --pims-way-title-size:min(var(--pims-text-h2-size),8.6vw);
+    --pims-home-mk-head-cols:1;
+    --pims-home-mk-head-span:1;
+    --pims-home-mk-head-lead-span:1;
   }
 }
 

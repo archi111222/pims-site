@@ -2,11 +2,7 @@
 .mk-off{display:none!important}
 /* обложка */
 .mkh2 .mkh-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 30%}
-.mkh2 .hero-in{background:#211B1C}
-.mkh2 .hero-in::after{background:linear-gradient(90deg,rgba(22,16,17,.92) 0%,rgba(22,16,17,.82) 36%,rgba(22,16,17,.3) 64%,rgba(22,16,17,.08) 82%),linear-gradient(to top,rgba(22,16,17,.78) 0%,rgba(22,16,17,0) 44%)}
-.mkh2 .hero-in::before{height:200px;background:linear-gradient(to bottom,rgba(22,16,17,.55),rgba(22,16,17,0))}
-.mkh2 .hero-t{max-width:13.2em}
-.mkh2 .hero-t .g{color:rgba(255,255,255,.58)}
+
 .mkh2 .hero-s{color:rgba(255,255,255,.78);max-width:28em}
 .mkh2 .hero-g{grid-template-columns:minmax(0,1fr) minmax(0,300px)!important;column-gap:clamp(32px,4vw,80px)}
 .mkh2 .hero-c{grid-column:1}
@@ -66,11 +62,11 @@
 @media (min-width:1101px) and (max-width:1439px){.mkh2 .mkh-pr b{font-size:16px!important}}
 
 /* v0.2 — фото справа, текст слева; видео квадратом без подписей */
-.mkh2 .hero-in{background:#1E1819}
+
 .mkh2 .mkh-bg{left:auto;right:0;width:58%;object-position:60% 40%;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 38%);mask-image:linear-gradient(90deg,transparent 0%,#000 38%)}
-.mkh2 .hero-in::after{background:linear-gradient(to top,rgba(30,24,25,.75) 0%,rgba(30,24,25,0) 34%),linear-gradient(90deg,rgba(30,24,25,.5) 30%,rgba(30,24,25,0) 60%)!important}
+
 .mkh2 .hero-top{width:auto!important;max-width:none!important;position:relative;z-index:3}
-.mkh2 .hero-t{white-space:nowrap;max-width:none!important;font-size:clamp(44px,4vw,76px)}
+
 .mkh2 .hero-c{min-width:0}
 .mkh2 .hero-g{grid-template-columns:minmax(0,1fr) minmax(0,clamp(220px,19vw,300px))!important}
 .mkh-vc{padding:6px!important;gap:0!important;border-radius:22px!important}
@@ -78,11 +74,9 @@
 
 /* v0.3 — фото на всю ширину без чёрной плашки; видео под кнопками */
 .mkh2 .mkh-bg{left:0!important;right:0!important;width:100%!important;-webkit-mask-image:none!important;mask-image:none!important;object-position:70% 35%!important}
-.mkh2 .hero-in::after{background:linear-gradient(90deg,rgba(25,19,20,.62) 0%,rgba(25,19,20,.38) 38%,rgba(25,19,20,0) 62%),linear-gradient(to top,rgba(25,19,20,.45) 0%,rgba(25,19,20,0) 30%)!important}
-.mkh2 .hero-in::before{height:160px;background:linear-gradient(to bottom,rgba(25,19,20,.35),rgba(25,19,20,0))!important}
+
 .mkh2 .hero-g{grid-template-columns:minmax(0,1fr)!important}
-.mkh2 .hero-t{text-shadow:0 2px 24px rgba(0,0,0,.25)}
-.mkh2 .hero-t .g{color:rgba(255,255,255,.72)}
+
 .mkh-vc2{display:flex;align-items:center;gap:20px;width:min(620px,100%);padding:8px 24px 8px 8px;border-radius:22px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);color:#fff}
 .mkh-vc2 .mkh-vw{flex:none;width:clamp(170px,14vw,220px);aspect-ratio:16/10!important;border-radius:15px}
 .mkh-vc2 .mkh-pl{width:40px;height:40px;right:10px;bottom:10px}
@@ -94,42 +88,30 @@
 
 /* v0.4 — обработанное фото */
 .mkh2 .mkh-bg{object-position:62% 40%!important}
-.mkh2 .hero-in::after{background:linear-gradient(90deg,rgba(40,28,26,.5) 0%,rgba(40,28,26,.28) 34%,rgba(40,28,26,0) 56%),linear-gradient(to top,rgba(40,28,26,.4) 0%,rgba(40,28,26,0) 30%)!important}
+
 .mkh2 .hero-s{margin-top:4px}
 /* v0.5 — широкое фото, сцена справа */
 .mkh2 .mkh-bg{object-position:42% 50%!important}
-.mkh2 .hero-in{background:#E9E1DA}
-.mkh2 .hero-in::after{background:linear-gradient(90deg,rgba(52,36,32,.62) 0%,rgba(52,36,32,.42) 30%,rgba(52,36,32,.12) 50%,rgba(52,36,32,0) 62%),linear-gradient(to top,rgba(52,36,32,.3) 0%,rgba(52,36,32,0) 28%)!important}
+
 /* v0.6 — текст на обложке: светлая вуаль + тёмный текст (mkx-l) или тёплая тень + белый (mkx-d) */
-html.mkx-l .mkh2 .hero-in::after{background:linear-gradient(90deg,rgba(247,241,236,.96) 0%,rgba(247,241,236,.9) 28%,rgba(247,241,236,.62) 44%,rgba(247,241,236,.18) 58%,rgba(247,241,236,0) 68%)!important}
-html.mkx-l .mkh2 .hero-in::before{background:linear-gradient(to bottom,rgba(247,241,236,.7),rgba(247,241,236,0))!important}
-html.mkx-l .mkh2 .hero-in{color:var(--ink)}
-html.mkx-l .mkh2 .hero-h1{color:var(--ink-2)!important}
-html.mkx-l .mkh2 .hero-t{text-shadow:none}
-html.mkx-l .mkh2 .hero-t .g{color:rgba(28,25,25,.42)}
+
 html.mkx-l .mkh2 .hero-s{color:var(--ink-2)}
 html.mkx-l .mkh2 .btn-ghost.btn-vid{box-shadow:0 10px 24px -14px rgba(60,30,20,.35)}
 html.mkx-l .mkh-vc2{background:rgba(255,255,255,.66);border-color:rgba(255,255,255,.8);color:var(--ink);box-shadow:0 16px 40px -26px rgba(60,30,20,.4)}
 html.mkx-l .mkh-vt2 span{color:var(--ink-2)}
 html.mkx-l .mkh-vt2 b em{color:var(--red)}
 
-html.mkx-d .mkh2 .hero-in::after{background:linear-gradient(90deg,rgba(48,32,28,.78) 0%,rgba(48,32,28,.6) 30%,rgba(48,32,28,.22) 50%,rgba(48,32,28,0) 64%),linear-gradient(to top,rgba(48,32,28,.35) 0%,rgba(48,32,28,0) 30%)!important}
-
-html.mkx-l .mkh2 .hero-h1::before{background:var(--red)!important;display:block!important}
 /* v0.7 — фото отдельной карточкой справа, текст слева на чистом фоне, весь заголовок чёрный */
-.mkh2 .hero-in{background:#F4EFEA!important;color:var(--ink)}
-.mkh2 .hero-in::after,.mkh2 .hero-in::before{display:none!important}
+
 .mkh2 .mkh-bg{top:12px!important;bottom:12px!important;left:auto!important;right:12px!important;width:calc(55% - 12px)!important;height:auto!important;border-radius:28px;object-fit:cover;object-position:74% 50%!important}
 .mkh2 .hero-g{grid-template-columns:minmax(0,calc(45% - 40px))!important}
 .mkh2 .hero-c{gap:32px}
-.mkh2 .hero-t{white-space:normal!important;font-size:clamp(40px,3.5vw,66px)!important;text-wrap:balance;max-width:none!important}
-.mkh2 .hero-t br{display:none}
-.mkh2 .hero-t .g{color:var(--ink)!important}
+
 .mkh2 .hero-s{max-width:32em}
 .mkh-vc2{width:100%!important;max-width:600px}
 .mkh2 .mkh-bg{height:calc(100% - 24px)!important;width:calc(54% - 12px)!important}
 .mkh2 .hero-c{max-width:calc(46vw - 72px - max(var(--gut), (100vw - 1720px) / 2 + var(--gut)))}
-.mkh2 .hero-t{font-size:clamp(38px,3.3vw,62px)!important}
+
 .mkh2 .hero-cta{flex-wrap:nowrap}
 .mkh-vc2{max-width:none!important}
 .mkh2 .mkh-bg{top:88px!important;height:calc(100% - 100px)!important}
@@ -137,7 +119,7 @@ html.mkx-l .mkh2 .hero-h1::before{background:var(--red)!important;display:block!
 .mkh2 .hero-cta .btn{flex:none}
 @media (max-width:1399px){.mkh2 .mkh-bg{width:calc(49% - 12px)!important}.mkh2 .hero-c{max-width:calc(51vw - 64px - var(--gut))}.mkh2 .hero-cta{gap:10px}.mkh-vc2 .mkh-vw{width:160px}}
 /* v0.8 — бенто: карточка с текстом + карточка с фото, без общей подложки */
-.mkh2 .hero-in{background:transparent!important;border-radius:0!important;overflow:visible!important}
+
 .mkh2 .mkh-bg{top:76px!important;bottom:0!important;height:calc(100% - 76px)!important;right:0!important;width:calc(54% - 6px)!important;border-radius:var(--r-xl)!important}
 .mkh2 .hero-g{position:absolute!important;left:0;top:76px;bottom:0;width:calc(46% - 6px);max-width:none!important;margin:0!important;padding:clamp(32px,3.4vw,64px)!important;background:var(--paper);border-radius:var(--r-xl);display:flex!important;box-sizing:border-box}
 .mkh2 .hero-c{max-width:none!important;width:100%;justify-content:space-between}
@@ -148,9 +130,7 @@ html.mkx-l .mkh2 .hero-h1::before{background:var(--red)!important;display:block!
 /* v0.9 — 50/50, заголовок ровно в 3 строки */
 .mkh2 .mkh-bg{width:calc(50% - 6px)!important}
 .mkh2 .hero-g{width:calc(50% - 6px)!important;padding:clamp(32px,3vw,60px)!important}
-.mkh2 .hero-t{white-space:nowrap!important;font-size:calc((50vw - 6px - 2 * clamp(32px,3vw,60px) - 12px) / 14.9)!important;max-width:none!important}
-.mkh2 .hero-t br{display:inline!important}
-@media (min-width:1921px){.mkh2 .hero-t{font-size:62px!important}}
+
 /* v0.10 — меню в карточке; шапка появляется только при прокрутке; текст 55%, фото 45%; текст по сетке */
 
 .mkh2{--gl:max(var(--gut), (100vw - 1720px) / 2 + var(--gut))}
@@ -159,8 +139,7 @@ html.mkx-l .mkh2 .hero-h1::before{background:var(--red)!important;display:block!
 .mkh2 .hero-c{justify-content:flex-start!important;gap:0!important}
 .mkh2 .hero-top{margin-top:auto}
 .mkh2 .hero-bot{margin-top:auto;padding-top:28px}
-.mkh2 .hero-t{font-size:calc((55vw - 18px - var(--gl) - clamp(32px,3.4vw,64px)) / 14.9)!important;line-height:1.02!important}
-@media (min-width:1921px){.mkh2 .hero-t{font-size:72px!important}}
+
 .mkh-nb{display:flex;align-items:center;gap:clamp(12px,1.4vw,28px);width:100%}
 .mkh-lg{flex:none;display:block}
 .mkh-nav{display:flex;flex-wrap:nowrap;gap:2px;margin-left:auto}
@@ -186,14 +165,11 @@ html.mkx-l .mkh2 .hero-h1::before{background:var(--red)!important;display:block!
 /* v0.12 — фото шире (50/50), заголовок крупнее, перенос по словам */
 .mkh2 .mkh-bg,.mkh2 .mkh-vc3{width:calc(50% - 6px)!important}
 .mkh2 .hero-g{width:calc(50% - 6px)!important}
-.mkh2 .hero-t{white-space:normal!important;font-size:clamp(46px,4.5vw,86px)!important;line-height:1!important;text-wrap:balance}
-.mkh2 .hero-t br{display:none!important}
+
 .mkh2 .mkh-bg{object-position:60% 40%!important}
-.mkh2 .hero-t .g{white-space:normal!important}
-.mkh2 .hero-t{font-size:clamp(46px,4.4vw,80px)!important}
+
 .mkh-ic{display:none!important}
-.mkh2 .hero-t{white-space:nowrap!important;text-wrap:nowrap;font-size:min(80px,calc((50vw - 18px - var(--gl) - clamp(32px,3.4vw,64px)) / 10.9))!important;line-height:1!important}
-.mkh2 .hero-t br{display:inline!important}
+
 @media (max-width:1599px){.mkh-nav a[data-buy]{display:none}}
 /* v0.13 — фото слева, текст справа */
 .mkh3{padding:12px 12px 0;margin-bottom:var(--sp)}

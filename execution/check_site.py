@@ -9,7 +9,7 @@ TRIGGERS = ['[data-dev]', '[data-call]', '[data-dawei]', '[data-buy]', '[data-ca
 report = []
 
 def visible_modals(p):
-    return p.evaluate("""()=>[...document.querySelectorAll('.mdl')].filter(m=>!m.hidden&&getComputedStyle(m).display!=='none').map(m=>m.id)""")
+    return p.evaluate("""()=>[...document.querySelectorAll('.mdl,.pims-modal')].filter(m=>!m.hidden&&getComputedStyle(m).display!=='none').map(m=>m.id)""")
 
 with sync_playwright() as pw:
     br = pw.chromium.launch()
@@ -52,7 +52,7 @@ with sync_playwright() as pw:
                     p.keyboard.press('Escape'); p.wait_for_timeout(300)
                     if visible_modals(p):
                         modals[t] = f'{opened} не закрылось по Esc'
-                        x = p.query_selector('.mdl:not([hidden]) [data-x]')
+                        x = p.query_selector('.mdl:not([hidden]) [data-x], .pims-modal:not([hidden]) [data-pims-modal-close]')
                         if x: x.click(); p.wait_for_timeout(300)
                 except Exception as e:
                     modals[t] = 'ошибка: ' + str(e)[:80]

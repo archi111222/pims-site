@@ -1,6 +1,6 @@
 """Проверка компонентов pims- в source/design/pims-ui.css (раздел «КОМПОНЕНТЫ pims-») по ds/components-pravila.md и ds/tokens-pravila.md.
 Запуск: python execution/lint_ui.py  → список нарушений; код выхода 1, если они есть.
-Проверяет: селекторы — один класс БЭМ с префиксом pims- (или «модификатор блока → его элемент»); нет !important; нет чисел кроме 0, 1px, % и 1fr;
+Проверяет: селекторы — один класс БЭМ с префиксом pims- (или «модификатор блока → его элемент»); нет !important; нет чисел кроме 0, 1px, % и 1fr (и в @keyframes, и в переменных, которые ставит блок);
 нет внешних отступов (margin только 0, у pims-wrap — auto по бокам); медиазапросы только на границах 760/1000/1439, (hover:hover), reduced-motion;
 все var(--pims-…) определены в ds.css; компоненты не берут примитивы; у нажимаемых компонентов есть наведение, нажатие, фокус и неактивное."""
 import os, re, sys
@@ -97,7 +97,12 @@ def main():
             for v in re.findall(r'var\((--[a-z0-9-]+)', val):
                 if v not in defined: errs.append(f'{sel}: токен {v} не определён')
                 elif PRIMITIVE.match(v): errs.append(f'{sel}: примитив {v} в компоненте')
-            if prop.startswith('--'): continue
+            if prop.startswith('--'):
+                # переменная, которую ставит блок или компонент, — тоже без прибитых чисел (кроме 0, 1 — признак «включено», %)
+                for n, u in NUM.findall(re.sub(r'var\([^)]*\)', '', val)):
+                    if float(n) == 0 or u == '%' or (n, u) in [('1', ''), ('1', 'px'), ('1', 'fr')]: continue
+                    errs.append(f'{sel}: число {n}{u} в {prop}')
+                continue
             if prop.startswith('margin'):
                 # допустимо: 0; auto по бокам у контейнера; вынос ленты к краям экрана токеном --pims-…-bleed
                 if not (re.fullmatch(r'0(px)?', val) or (prop == 'margin-inline' and val == 'auto' and sel == '.pims-wrap')
@@ -109,6 +114,14 @@ def main():
                 if float(n) == 0 or u == '%' or (n, u) in [('1', 'px'), ('1', 'fr')]: continue
                 if (n, u) == ('1', '') and prop in ('flex', 'flex-grow', 'flex-shrink'): continue  # пропорция раскладки, как 1fr
                 errs.append(f'{sel}: число {n}{u} в {prop}')
+    # анимации: внутри @keyframes тоже только токены (0, 1px и проценты — можно)
+    for name, inner in re.findall(r'@keyframes\s+([\w-]+)\s*\{((?:[^{}]*\{[^}]*\})*)[^}]*\}', comp):
+        for body in re.findall(r'\{([^}]*)\}', inner):
+            for decl in [d.strip() for d in body.split(';') if d.strip() and ':' in d]:
+                prop, val = [x.strip() for x in decl.split(':', 1)]
+                for n, u in NUM.findall(re.sub(r'var\([^)]*\)', '', val)):
+                    if float(n) == 0 or u == '%' or (n, u) == ('1', 'px'): continue
+                    errs.append(f'@keyframes {name}: число {n}{u} в {prop}')
     for k, st in seen_states.items():
         miss = INTERACTIVE[k] - st
         if miss: errs.append(f'{k}: нет состояний {", ".join(sorted(miss))}')

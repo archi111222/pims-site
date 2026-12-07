@@ -16,10 +16,9 @@ html:not(.m3bg) .ar-facts span{color:var(--ink-2)}
 #rent .ar-rbar .ui-tabs button em{font-style:normal;font-weight:400;color:var(--ink-3);margin-left:6px}
 #rent .ar-rbar .ui-tabs button.on em{color:rgba(255,255,255,.6)}
 #rent .ar-rbar .ui-tabs button:not(.on):hover{background:var(--pink-2)}
-#rent .ar-rd{max-width:46ch;margin:0;font:400 var(--fs-sm)/var(--lh-small) var(--text);color:var(--ink-2)}
+
 #rent .ar-rft{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:20px}
 #rent .ar-rft p{margin:0;font:400 var(--fs-xs)/1.4 var(--text);color:var(--ink-3)}
-#rent .ar-rft .gl-nav{display:flex;gap:8px;margin:0}
 
 button.ar-prt{border:0;text-align:left;cursor:pointer;font:inherit;color:inherit}
 
@@ -169,7 +168,6 @@ button.ar-prt{border:0;text-align:left;cursor:pointer;font:inherit;color:inherit
 
 /* каталог — сетка 4 колонки, без ленты */
 #rent .sh{align-items:end}
-#rent .ar-rd{max-width:none!important;width:min(100%,600px);justify-self:end;text-wrap:balance}
 
 #rent .ar-rft{justify-content:flex-start}
 
@@ -221,7 +219,6 @@ button.ar-prt{border:0;text-align:left;cursor:pointer;font:inherit;color:inherit
 .ar-gd{z-index:2}
 .ar-gd-pdf{position:absolute;right:18px;top:18px;padding:5px 9px;border-radius:6px;background:var(--red);color:#fff;font:700 11px/1 var(--text);letter-spacing:.06em}
 html body #rent .sh{grid-template-columns:minmax(0,1fr) minmax(0,500px)!important}
-html body #rent .sh .ar-rd{max-width:100%!important;width:500px!important;flex:none!important;justify-self:end;margin-left:auto}
 
 /* ===== v0.3 ===== */
 /* обложка: видео + плашки, из которых понятно, что это аренда */
@@ -241,7 +238,6 @@ html body #rent .sh .ar-rd{max-width:100%!important;width:500px!important;flex:n
 /* каталог: заголовок слева, текст справа на одной линии */
 html body #rent .sh{display:flex!important;align-items:flex-end!important;justify-content:space-between!important;gap:40px!important}
 html body #rent .sh .h2{flex:0 1 auto;max-width:62%}
-html body #rent .sh .ar-rd{width:480px!important;flex:none!important;margin:0!important}
 
 /* подбор: одна высота на всех шагах, Марина — крупнее */
 .ar-mg-r{height:500px;min-height:0!important;align-content:stretch}
