@@ -28,6 +28,8 @@ def main():
     kit = open(os.path.join(ROOT, 'proverka', 'kit.html'), encoding='utf-8').read()
     # классы — с живой страницы, после скриптов (точки ленты, «открыт» у FAQ ставит pims-ui.js); плюс исходник кита
     used = set(re.findall(r'pims-[a-z0-9_-]+', ' '.join(re.findall(r'class="([^"]+)"', kit))))
+    # плюс классы, описанные текстом в <code> (положение на сайте: _fixed, _hidden — в ките их не показать на месте)
+    used |= set(re.findall(r'pims-[a-z0-9_-]+', ' '.join(re.findall(r'<code[^>]*>(.*?)</code>', kit))))
     with sync_playwright() as pw:
         br = pw.chromium.launch(); pg = br.new_page(viewport={'width': 1280, 'height': 900})
         pg.goto(B + 'proverka/kit.html', wait_until='load'); pg.wait_for_timeout(500)

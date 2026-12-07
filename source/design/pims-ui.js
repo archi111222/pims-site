@@ -1,6 +1,8 @@
 /* ПИМС — поведение компонентов pims- (ds/components-pravila.md: скрипты цепляются за data-атрибуты, классы меняют только состояние).
    Лента: data-pims-ribbon (+ -viewport, -prev, -next, -dots). FAQ: data-pims-faq. Вкладки и манипулы: data-pims-tabs.
-   Окно: data-pims-modal-open="id", data-pims-modal-close. Подключает build.py на все страницы и в кит. */
+   Окно и меню: data-pims-modal-open="id", data-pims-modal-close; фото меню — data-pims-menu-photo / data-pims-menu-img.
+   Шапка: data-pims-header (светлая после прокрутки, прячется вниз). «Менеджер на связи»: data-pims-fab (="auto" — появляется после обложки).
+   Подключает build.py на все страницы и в кит. */
 (function () {
   'use strict';
 
@@ -118,10 +120,59 @@
     if (open) closeModal(open);
   });
 
+  /* ---------- шапка: светлая после прокрутки, прячется при прокрутке вниз ---------- */
+  function initHeader(h) {
+    var last = window.scrollY;
+    function upd() {
+      var y = window.scrollY;
+      h.classList.toggle('pims-header_scrolled', y > 10);
+      h.classList.toggle('pims-header_hidden', y > 200 && y > last);
+      last = y;
+    }
+    window.addEventListener('scroll', upd, { passive: true });
+    upd();
+  }
+
+  /* ---------- меню: фото справа меняется при наведении на пункт ---------- */
+  function initMenu(m) {
+    var imgs = m.querySelectorAll('[data-pims-menu-img]');
+    m.querySelectorAll('[data-pims-menu-photo]').forEach(function (it) {
+      var show = function () {
+        var n = it.getAttribute('data-pims-menu-photo');
+        imgs.forEach(function (img) { img.classList.toggle('pims-menu__img_active', img.getAttribute('data-pims-menu-img') === n); });
+      };
+      it.addEventListener('mouseenter', show);
+      it.addEventListener('focus', show);
+    });
+  }
+
+  /* ---------- «Менеджер на связи»: окошко; кнопка появляется после обложки (data-pims-fab="auto") ---------- */
+  function initFab(f) {
+    var toggle = f.querySelector('[data-pims-fab-toggle]');
+    var pop = f.querySelector('[data-pims-fab-pop]');
+    if (!toggle || !pop) return;
+    var set = function (open) {
+      pop.hidden = !open;
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    toggle.addEventListener('click', function (e) { e.preventDefault(); set(pop.hidden); });
+    f.querySelectorAll('[data-pims-fab-close]').forEach(function (c) { c.addEventListener('click', function () { set(false); toggle.focus(); }); });
+    document.addEventListener('click', function (e) { if (!pop.hidden && !f.contains(e.target)) set(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pop.hidden) { set(false); toggle.focus(); } });
+    if (f.getAttribute('data-pims-fab') === 'auto') {
+      var upd = function () { f.classList.toggle('pims-fab_hidden', window.scrollY < 600); };
+      window.addEventListener('scroll', upd, { passive: true });
+      upd();
+    }
+  }
+
   function init() {
     document.querySelectorAll('[data-pims-ribbon]').forEach(initRibbon);
     document.querySelectorAll('[data-pims-faq]').forEach(initFaq);
     document.querySelectorAll('[data-pims-tabs]').forEach(initTabs);
+    document.querySelectorAll('[data-pims-header]').forEach(initHeader);
+    document.querySelectorAll('[data-pims-menu]').forEach(initMenu);
+    document.querySelectorAll('[data-pims-fab]').forEach(initFab);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();

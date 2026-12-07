@@ -14,12 +14,18 @@ MARK = 'КОМПОНЕНТЫ pims-'
 ALL4 = {'hover', 'active', 'focus', 'disabled'}
 INTERACTIVE = {'pims-btn': ALL4, 'pims-link': ALL4 - {'disabled'}, 'pims-field__input': {'hover', 'focus', 'disabled'}, 'pims-field__check': {'focus', 'disabled'},
                'pims-ribbon__dot': {'hover', 'active', 'focus'}, 'pims-device-card__hp': ALL4, 'pims-speaker-card__more': {'hover', 'active', 'focus'},
-               'pims-link-card': {'hover', 'active', 'focus'}, 'pims-faq__q': {'hover', 'active', 'focus'}, 'pims-tabs__tab': ALL4, 'pims-hero-nav__item': {'hover', 'active', 'focus'}}
-PRIMITIVE = re.compile(r'--pims-(color-(red|pink|lime|ink|white)-[a-z0-9]+|gradient-[a-z-]+|font-[a-z-]+|space-(\d?xs|sm|md|lg|\d?xl)|radius-(sm|md|lg|\d?xl|full)|shadow-(sm|md|lg|soft|glow|pop)|motion-[a-z-]+)$')
+               'pims-link-card': {'hover', 'active', 'focus'}, 'pims-faq__q': {'hover', 'active', 'focus'}, 'pims-tabs__tab': ALL4, 'pims-hero-nav__item': {'hover', 'active', 'focus'},
+               'pims-header__link': {'hover', 'active', 'focus'}, 'pims-header__menu': ALL4, 'pims-menu__item': {'hover', 'active', 'focus'},
+               'pims-footer__social-link': {'hover', 'active', 'focus'}, 'pims-fab__toggle': {'hover', 'active', 'focus'},
+               'pims-contacts__callback': {'hover', 'active', 'focus'}, 'pims-contacts__map-link': {'hover', 'active', 'focus'}, 'pims-contacts__address': {'hover', 'active', 'focus'}}
+PRIMITIVE = re.compile(r'--pims-(color-(red|pink|lime|ink|ink50|white|black|wine|steel|rose)(-[a-z0-9]+)?|gradient-[a-z-]+|font-[a-z-]+|space-(\d?xs|sm|md|lg|\d?xl)|radius-(sm|md|lg|\d?xl|full)|shadow-(sm|md|lg|soft|glow|pop)|motion-[a-z-]+)$')
 NAME = r'pims-[a-z0-9]+(?:-[a-z0-9]+)*(?:__[a-z0-9]+(?:-[a-z0-9]+)*)?(?:_[a-z0-9]+(?:-[a-z0-9]+)*){0,2}'
 PSEUDO = r'(?::{1,2}[a-z-]+(?:\([^)]*\))?|\[[a-z-]+(?:="[^"]*")?\])*'
 ONE = re.compile(r'^\.(' + NAME + ')' + PSEUDO + '$')
 MEDIA_OK = re.compile(r'^\((hover:hover|max-width:(760|1000|1439)px|min-width:(761|1001|1440)px|prefers-reduced-motion:reduce)\)( and \((max|min)-width:(760|1000|1439|761|1001|1440)px\))?$')
+# исключение: граница 1280 у шапки и меню (решение 4 дек: «компактное меню до 1279, большое с 1280»)
+MEDIA_1280 = re.compile(r'^\((min-width:1280px|max-width:1279px)\)$')
+MEDIA_1280_BLOCKS = ('pims-header', 'pims-menu')
 NUM = re.compile(r'(?<![\w#.-])(-?\d*\.?\d+)(px|em|rem|vw|vh|s|ms|deg|%|fr)?(?![\w-])')
 
 def blocks(css):
@@ -63,7 +69,8 @@ def main():
     seen_states = {k: set() for k in INTERACTIVE}
     classes = set()
     for media, sel, body in blocks(comp):
-        if media and not MEDIA_OK.match(media.replace(' ', '').replace('and', ' and ').replace('  ', ' ')):
+        m_ok = media and MEDIA_1280.match(media.replace(' ', '')) and all(x.strip().startswith(tuple('.' + k for k in MEDIA_1280_BLOCKS)) for x in sel.split(','))
+        if media and not m_ok and not MEDIA_OK.match(media.replace(' ', '').replace('and', ' and ').replace('  ', ' ')):
             errs.append(f'медиазапрос не на границе: @media {media}')
         for s in [x.strip() for x in sel.split(',')]:
             parts = s.split()

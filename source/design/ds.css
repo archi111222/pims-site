@@ -30,6 +30,11 @@
   --pims-color-white-a85:rgba(255,255,255,.85);
   --pims-color-white-a26:rgba(255,255,255,.26);
   --pims-color-white-a40:rgba(255,255,255,.4);
+  --pims-color-white-a60:rgba(255,255,255,.6);
+  --pims-color-white-a45:rgba(255,255,255,.45);
+  --pims-color-white-a30:rgba(255,255,255,.3);
+  --pims-color-ink50-a92:rgba(246,246,246,.92);
+  --pims-color-rose-50:#FFF4F1;
   --pims-color-ink-a06:rgba(28,25,25,.06);
   --pims-color-white-a94:rgba(255,255,255,.94);
   --pims-color-black-a55:rgba(14,14,14,.55);
@@ -94,6 +99,8 @@
   --pims-shadow-soft:0 12px 40px -20px rgba(110,30,60,.14);
   --pims-shadow-glow:0 16px 40px -24px rgba(200,0,40,.26);
   --pims-shadow-pop:0 8px 18px -12px rgba(28,25,25,.35);
+  --pims-shadow-float:0 24px 60px -20px rgba(60,20,30,.35);
+  --pims-shadow-chip:0 6px 16px -8px rgba(28,25,25,.3);
   /* движение */
   --pims-motion-fast:.2s;
   --pims-motion-ease-out:cubic-bezier(.2,.7,.2,1);
@@ -152,6 +159,7 @@
   --pims-duration-fast:var(--pims-motion-fast);             /* наведение и нажатие */
   --pims-duration-slow:var(--pims-motion-slow);             /* раскрытие FAQ, появление окна */
   --pims-easing:var(--pims-motion-ease-out);                /* плавное замедление в конце движения */
+  --pims-opacity-visible:1;                                  /* полностью видно (выбранное, при наведении) */
   --pims-leading-tight:1;                                   /* строка в одну линию: кнопки, метки, значения */
   /* цвета по ролям */
   --pims-color-text:var(--pims-color-ink-900);                 /* основной текст */
@@ -188,6 +196,15 @@
   --pims-shadow-card:var(--pims-shadow-soft);                  /* тень белых карточек */
   --pims-shadow-accent:var(--pims-shadow-glow);                /* тень красных карточек */
   --pims-shadow-raised:var(--pims-shadow-pop);                 /* выбранная манипула */
+  --pims-shadow-overlay:var(--pims-shadow-lg);                 /* меню поверх страницы */
+  --pims-shadow-floating:var(--pims-shadow-float);             /* окошко «Менеджер на связи» */
+  --pims-shadow-badge:var(--pims-shadow-chip);                 /* белая плашка поверх карты */
+  --pims-color-text-inverse-muted:var(--pims-color-white-a60); /* описание в подвале */
+  --pims-color-text-inverse-faint:var(--pims-color-white-a45); /* заголовки колонок и реквизиты в подвале */
+  --pims-color-text-inverse-ghost:var(--pims-color-white-a30); /* подзаголовки реквизитов, «Имеются противопоказания» */
+  --pims-color-line-inverse:var(--pims-color-white-a10);       /* разделители на тёмном */
+  --pims-color-bar:var(--pims-color-ink50-a92);                /* шапка после прокрутки */
+  --pims-color-map:var(--pims-color-rose-50);                  /* подложка карты в контактах */
   /* фокус с клавиатуры: обводка 2 px с зазором 2 px; на тёмных и красных подложках — белая (микс .pims-inverse ниже) */
   --pims-focus-width:2px;
   --pims-focus-offset:2px;
@@ -195,6 +212,9 @@
   --pims-focus-color-inverse:var(--pims-color-white);
   --pims-focus-offset-inset:-4px;                              /* обводка внутрь — там, где снаружи её обрежет край (вопрос FAQ) */
   --pims-z-raised:1;                                           /* деталь поверх соседей внутри компонента */
+  --pims-z-header:60;                                          /* шапка */
+  --pims-z-menu:80;                                            /* меню */
+  --pims-z-fab:85;                                             /* «Менеджер на связи» */
   /* скругления по ролям */
   --pims-radius-card:var(--pims-radius-xl);    /* карточки: мастер-класс, аппарат, отзыв, обложка, покупка */
   --pims-radius-panel:var(--pims-radius-2xl);  /* большие плашки: контакты, «Учитесь…», «С чего начать» */
@@ -448,6 +468,115 @@
   --pims-modal-align:center;                         /* на телефоне — к низу экрана */
   --pims-modal-max-height:calc(100dvh - 48px);
   --pims-z-modal:1000;
+  /* «прозрачная» кнопка: цвета берёт из места — на красной обложке стекло, в светлой шапке белая */
+  --pims-btn-ghost-bg:var(--pims-color-glass);
+  --pims-btn-ghost-fg:var(--pims-color-text-inverse);
+  --pims-btn-soft-bg:var(--pims-color-bg-page);      /* серая кнопка: WhatsApp, MAX, телефон в окошке «Менеджер на связи» */
+  /* логотип */
+  --pims-logo-width:113px;
+  --pims-logo-height:40px;
+  /* шапка */
+  --pims-header-inset:12px;                          /* от края экрана до шапки (на телефоне и планшете — вплотную) */
+  --pims-header-height:84px;
+  --pims-header-radius:32px;                         /* скругление сверху */
+  --pims-header-gap:20px;
+  --pims-header-link-height:40px;
+  --pims-header-link-pad:14px;
+  --pims-header-link-opacity:.72;                    /* невыбранная ссылка на красной обложке */
+  --pims-header-menu-radius:12px;                    /* кнопка «Меню» */
+  --pims-header-blur:14px;                           /* размытие под светлой шапкой */
+  --pims-header-fg:var(--pims-color-text-inverse);   /* текст шапки; после прокрутки — тёмный */
+  --pims-header-link-color:var(--pims-color-text-inverse);
+  --pims-header-link-current:var(--pims-color-glass);
+  --pims-header-phone-gap:4px;
+  --pims-header-logo-bg:var(--pims-color-white);     /* логотип на красной обложке — белый; после прокрутки — красный */
+  --pims-header-logo-fg:var(--pims-color-accent);
+  --pims-header-nav-gap:4px;
+  --pims-header-actions-gap:8px;
+  /* меню */
+  --pims-menu-inset:12px;                            /* от края экрана до окна меню; телефон — на весь экран */
+  --pims-menu-width:460px;
+  --pims-menu-photo:416px;                           /* фото справа, с 1280 */
+  --pims-menu-pad:20px;
+  --pims-menu-radius:24px;
+  --pims-menu-gap:24px;
+  --pims-menu-item-size:32px;
+  --pims-menu-item-pad:10px;
+  --pims-menu-item-tracking:-.035em;
+  --pims-menu-dot:8px;                               /* точка у текущей страницы */
+  --pims-menu-item-gap:12px;
+  --pims-menu-contact-gap:16px;
+  --pims-menu-call-pad:16px;
+  --pims-menu-height:auto;                           /* на телефоне — во весь экран */
+  --pims-menu-max-height:calc(100dvh - 2 * var(--pims-menu-inset));
+  --pims-person-avatar-md:48px;                      /* человек средний: меню, окошко «Менеджер на связи», «Не нашли ответ?» */
+  /* подвал */
+  --pims-footer-pad-top:80px;
+  --pims-footer-pad-bottom:64px;
+  --pims-footer-cols:minmax(0,1.4fr) repeat(3,minmax(0,1fr)) minmax(0,1.15fr);
+  --pims-footer-about-span:auto;                     /* на ноутбуке и планшете — отдельной строкой над колонками */
+  --pims-footer-row-gap:32px;
+  --pims-footer-col-gap:28px;
+  --pims-footer-about-gap:18px;
+  --pims-footer-links-cols:minmax(0,1fr);            /* на телефоне ссылки в две колонки */
+  --pims-footer-links-gap:12px;
+  --pims-footer-title-size:12px;
+  --pims-footer-title-tracking:.06em;
+  --pims-footer-small:13px;                          /* описание, реквизиты, нижняя строка */
+  --pims-footer-legal-cols:minmax(0,1fr) minmax(0,2.3fr);
+  --pims-footer-section-pad:24px;
+  --pims-footer-warn-size:16px;
+  --pims-footer-warn-tracking:.06em;
+  --pims-footer-warn-align:center;
+  --pims-footer-social:36px;
+  --pims-footer-icon:16px;
+  --pims-footer-top-pad:40px;                        /* от колонок до реквизитов */
+  --pims-footer-social-gap:10px;
+  --pims-footer-social-row-gap:8px;
+  --pims-footer-col-inner-gap:16px;
+  --pims-footer-contact-gap:10px;
+  --pims-footer-legal-gap:20px 32px;
+  --pims-footer-legal-block-gap:8px;
+  --pims-footer-warn-pad:16px;
+  --pims-footer-bottom-gap:12px 32px;
+  --pims-footer-bottom-links-gap:8px 32px;
+  /* «Менеджер на связи» */
+  --pims-fab-inset:16px;                             /* от края экрана */
+  --pims-fab-gap:10px;
+  --pims-fab-label-height:28px;
+  --pims-fab-label-pad:12px;
+  --pims-fab-label-text:12px;
+  --pims-fab-badge:24px;                             /* кружок с чатом на аватаре */
+  --pims-fab-pop-width:320px;
+  --pims-fab-pop-gap:8px;
+  --pims-fab-pop-pad:12px;
+  --pims-fab-pop-radius:24px;
+  --pims-fab-pop-offset:12px;                        /* от кружка до окошка */
+  --pims-fab-close:36px;
+  --pims-fab-hide-shift:16px;                        /* спрятанный кнопка уезжает вниз */
+  --pims-fab-pop-max:calc(100vw - 2 * var(--pims-fab-inset));
+  --pims-fab-head-gap:12px;
+  --pims-fab-head-pad:4px 4px 8px;
+  --pims-fab-row-cols:repeat(2,minmax(0,1fr));      /* WhatsApp и MAX рядом */
+  --pims-fab-call-pad:12px;
+  --pims-fab-lift:-2px;                              /* приподнимается при наведении */
+  --pims-link-underline-offset:3px;
+  /* блок контактов */
+  --pims-contacts-cols:minmax(0,1.05fr) minmax(0,1fr);
+  --pims-contacts-gap:12px;
+  --pims-contacts-card-gap:28px;
+  --pims-contacts-phone-size:24px;
+  --pims-contacts-map-min:260px;                     /* высота карты на телефоне */
+  --pims-contacts-addr-pad:16px 20px;
+  --pims-contacts-addr-radius:20px;
+  --pims-contacts-addr-title:18px;
+  --pims-contacts-inset:var(--pims-space-md);        /* от края карты до метки и ссылки «Яндекс Карты» */
+  --pims-contacts-phone-gap:16px 28px;
+  --pims-contacts-phone-pad:20px;
+  --pims-contacts-callback-gap:8px;
+  --pims-contacts-addr-gap:6px;
+  --pims-contacts-addr-inset:12px;               /* адрес поверх карты, от краёв */
+  --pims-contacts-map-pad:8px;
   /* квиз «подбор аппарата» */
   --pims-quiz-title-size:var(--pims-font-size-5xl);  /* заголовок шага */
 }
@@ -465,6 +594,11 @@
     --pims-person-avatar:62px;
     --pims-grid-cols-4:3;
     --pims-ribbon-item:max(300px,calc((100% - 2 * var(--pims-space-card-gap)) / 3));
+    --pims-footer-pad-top:64px;
+    --pims-footer-cols:repeat(3,minmax(0,1fr)) minmax(0,1.3fr);
+    --pims-footer-about-span:1 / -1;
+    --pims-menu-item-size:28px;
+    --pims-menu-gap:20px;
   }
 }
 
@@ -517,6 +651,18 @@
     --pims-lead-cols:minmax(0,1fr);
     --pims-modal-radius:24px;
     --pims-modal-radius-bottom:24px;
+    --pims-header-inset:0px;
+    --pims-header-height:72px;
+    --pims-header-radius:0px;
+    --pims-header-gap:10px;
+    --pims-menu-radius:20px;
+    --pims-menu-item-size:28px;
+    --pims-menu-gap:20px;
+    --pims-footer-pad-top:40px;
+    --pims-footer-pad-bottom:24px;
+    --pims-footer-cols:repeat(3,minmax(0,1fr)) minmax(0,1.3fr);
+    --pims-footer-about-span:1 / -1;
+    --pims-footer-col-gap:20px;
   }
 }
 
@@ -584,6 +730,34 @@
     --pims-modal-radius-bottom:0px;
     --pims-modal-align:end;
     --pims-modal-max-height:88dvh;
+    --pims-logo-width:92px;
+    --pims-logo-height:32px;
+    --pims-header-inset:0px;
+    --pims-header-height:64px;
+    --pims-header-radius:0px;
+    --pims-header-gap:10px;
+    --pims-menu-inset:0px;
+    --pims-menu-width:100%;
+    --pims-menu-pad:16px;
+    --pims-menu-radius:0px;
+    --pims-menu-item-size:28px;
+    --pims-menu-gap:20px;
+    --pims-footer-pad-top:40px;
+    --pims-footer-pad-bottom:24px;
+    --pims-footer-cols:minmax(0,1fr);
+    --pims-footer-row-gap:40px;
+    --pims-footer-about-gap:16px;
+    --pims-footer-links-cols:repeat(2,minmax(0,1fr));
+    --pims-footer-small:12px;
+    --pims-footer-legal-cols:minmax(0,1fr);
+    --pims-footer-warn-size:13px;
+    --pims-footer-warn-tracking:.04em;
+    --pims-footer-warn-align:start;
+    --pims-contacts-cols:minmax(0,1fr);
+    --pims-contacts-addr-pad:16px 8px 8px;
+    --pims-menu-height:100dvh;
+    --pims-menu-max-height:none;
+    --pims-footer-warn-pad:20px;
   }
 }
 
