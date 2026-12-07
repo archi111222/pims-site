@@ -38,9 +38,6 @@
   /* «Возьмите в собственность» */
 
   /* Препараты */
-  html body .prb2{grid-template-columns:minmax(0,1fr)!important;gap:16px!important}
-  html body .prb2>*{grid-column:1!important;grid-row:auto!important}
-  html body .prb2-r{min-height:200px}
 
   /* «Учитесь → Арендуйте → Зарабатывайте» */
   html body .way-hd{grid-template-columns:minmax(0,1fr)!important}
@@ -157,7 +154,7 @@
   /* обложка: надзаголовок без «ПИМС» (логотип уже рядом), заголовок ближе к подзаголовку */
 
   /* карточки — на 8px от края экрана */
-  html body .prb2,html body .ct2{margin-inline:calc(var(--m-edge) - var(--gut))!important}
+  html body .ct2{margin-inline:calc(var(--m-edge) - var(--gut))!important}
 
   /* «ПИМС — пространство для врачей-косметологов» */
 
@@ -217,12 +214,6 @@
   /* «Как можно купить» — заголовок сверху, варианты листаются */
 
   /* Препараты: поля как у остальных карточек, кнопка менеджера — значком рядом */
-  html body .prb2{padding:var(--m-edge)!important}
-  html body .prb2-l{padding:16px var(--m-edge) 8px!important}
-  html body .prb2-l .btn-row{flex-wrap:nowrap!important;gap:8px!important}
-  html body .prb2-l .btn-row .btn-ink{flex:1 1 auto!important;width:auto!important;min-width:0!important;justify-content:center!important}
-  html body .prb2-l .btn-row .btn-out{flex:none!important;width:56px!important;min-width:0!important;padding:0!important;font-size:0!important;gap:0!important;justify-content:center!important}
-  html body .prb2-l .btn-row .btn-out svg{width:20px!important;height:20px!important}
 
   /* «В одном пространстве»: по левому краю, текст по стилю */
   html body .way-hd{text-align:left!important;padding-inline:0!important;justify-items:start!important;margin-bottom:24px!important;gap:12px!important}
@@ -253,8 +244,6 @@
   /* «Арендуйте» — условия маленькими плашками, листаются */
 
   /* Препараты: текст и кнопки ближе */
-  html body .prb2-l{gap:16px!important;justify-content:flex-start!important}
-  html body .prb2-l .btn-row{margin:0!important;padding:0!important;align-items:center!important}
 
   /* «В одном пространстве»: слова шагов — размером заголовка секции */
   html body #way .stk-w{font-size:var(--m-h2)!important}
@@ -463,9 +452,7 @@
 @media (max-width:340px){
 
   html body .mkh-sp small{font-size:11px!important}
-  html body .prb2-l .btn-row .btn-ink{padding:0 14px!important;font-size:14px!important}
-  html body .prb2-l .btn-row .btn-out{width:48px!important}
-  
+
   html body .ct2-ph .map-y{font-size:0!important;gap:0!important;width:40px!important;padding:0!important;justify-content:center!important}
   html body .ct2-ph .ct2-tag{font-size:12px!important}
   html body .ct2-adr b{font-size:18px!important}
@@ -559,8 +546,6 @@
   /* «Возьмите в собственность»: BeeLift и Dawei рядом, варианты покупки в ряд */
 
   /* препараты: текст слева, картинка справа */
-  html body .prb2{display:grid!important;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)!important;align-items:stretch!important;gap:var(--m-edge)!important}
-  html body .prb2-l{padding:24px var(--m-edge) var(--m-edge)!important;justify-content:center!important}
 
   /* «В одном пространстве»: шаг — текст слева, фото справа */
   html body #way .stk-c{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:stretch!important;gap:var(--m-edge)!important}
@@ -591,10 +576,10 @@
 }
 @media (min-width:761px) and (max-width:1000px){
   /* сбросить «одна колонка» телефона у детей сеток */
-  html body .prb2>*,html body #way .stk-c>*,html body .ct2>*,html body .end2>*{grid-column:auto!important;grid-row:auto!important}
+  html body #way .stk-c>*,html body .ct2>*,html body .end2>*{grid-column:auto!important;grid-row:auto!important}
 
   html body #way .stk-ph,html body #way .stk-c .dvs{min-height:440px!important}
-  html body .prb2-r,html body .prb2>*:last-child{min-height:300px}
+  
 }
 @media (min-width:761px) and (max-width:1000px){
   
@@ -621,8 +606,7 @@
   html body .ct-lead{font-size:13px!important}
   html body #way .stk-mi li.hl{padding:12px 12px!important}
   html body #way .stk-mi li.hl>b{font-size:15px!important}
-  html body .prb2-l .btn-row .btn-ink,html body .prb2-l .btn-row .btn-out{height:52px!important}
-  html body .prb2-l .btn-row .btn-out{width:52px!important}
+
 }
 @media (max-width:340px){
   :root{--m-h2:26px;--m-h3:21px}
@@ -650,7 +634,7 @@
 /* ===== планшет, круг 2 (4 дек) ===== */
 @media (min-width:761px) and (max-width:1000px){
   /* одна сетка: края карточек = край заголовков (32 px от экрана) */
-  html body .prb2,html body .ct2,html body .end2,html body #way .stk-c{margin-inline:0!important}
+  html body .ct2,html body .end2,html body #way .stk-c{margin-inline:0!important}
 
   /* обложка: без «красного пятна» под текстом */
   
@@ -663,8 +647,6 @@
   /* «Попробуйте BeeLift»: кнопка справа от текста */
 
   /* препараты: картинка ниже, текст по центру */
-  html body .prb2{align-items:center!important}
-  html body .prb2-r{height:240px!important;min-height:0!important;align-self:center}
 
   /* шаги: условия и ссылка прижаты к низу */
   html body #way .stk-mid{margin-top:auto!important}

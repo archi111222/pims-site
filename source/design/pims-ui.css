@@ -69,7 +69,7 @@
 /* ---------- 2. Компоненты ---------- */
 
 /* Текст */
-.t-sec,main .sh .h2,main .mq-fq-l .h2,main .mq-ld-c .h2,main .way-hd .h2,main .prb2-l .h2,main .ct-hd .h2{font:var(--fw-h) var(--fs-sec)/var(--lh-tight) var(--head)!important;letter-spacing:var(--ls-sec)!important}
+.t-sec,main .sh .h2,main .mq-fq-l .h2,main .mq-ld-c .h2,main .way-hd .h2,main .ct-hd .h2{font:var(--fw-h) var(--fs-sec)/var(--lh-tight) var(--head)!important;letter-spacing:var(--ls-sec)!important}
 .t-h3{font:var(--fw-h) var(--fs-h3)/var(--lh-head) var(--head);letter-spacing:-.03em}
 .t-h4{font:var(--fw-h) var(--fs-h4)/1.12 var(--head);letter-spacing:-.02em}
 .t-h6{font:500 var(--fs-h6)/1.25 var(--head);letter-spacing:-.01em}
@@ -1108,6 +1108,22 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 .pims-actions{display:flex;flex-direction:var(--pims-actions-direction);flex-wrap:wrap;align-items:stretch;gap:var(--pims-actions-gap)}
 
 /* ========== БЛОКИ: раскладка секций из компонентов ========== */
+
+/* ---------- Блок: «Препараты» pims-home-preps ----------
+   Где: главная, «Мастер-классы», «Аренда» (#preps-b). Белая панель __panel: текст __text (__intro: заголовок pims-text-h2, __lead; кнопки __actions:
+   «Смотреть препараты» — окно каталога по data-cat, «Заказать через менеджера» __order с подписью __order-label) и иллюстрация __ill (__art).
+   Ноутбук (опись): кнопки столбиком одной ширины; планшет и телефон: «Заказать» — круглая кнопка со значком Telegram; на телефоне всё друг под другом. */
+.pims-home-preps{padding-block-end:var(--pims-space-section-end)}
+.pims-home-preps__panel{display:grid;grid-template-columns:var(--pims-home-preps-cols);gap:var(--pims-home-preps-gap);margin-inline:var(--pims-about-bleed);padding:var(--pims-home-preps-pad);border-radius:var(--pims-radius-panel);background-color:var(--pims-color-surface);box-shadow:var(--pims-shadow-card)}
+.pims-home-preps__text{display:flex;flex-direction:column;justify-content:var(--pims-home-preps-text-justify);align-items:flex-start;gap:var(--pims-home-preps-text-gap);min-width:0;padding:var(--pims-home-preps-text-pad)}
+.pims-home-preps__intro{display:grid;gap:var(--pims-home-preps-text-gap)}
+.pims-home-preps__title{margin:0}
+.pims-home-preps__lead{max-width:var(--pims-home-preps-text-max);margin:0;color:var(--pims-color-text-secondary)}
+.pims-home-preps__actions{display:var(--pims-home-preps-actions);flex-flow:var(--pims-home-preps-actions-flow) wrap;align-items:center;gap:var(--pims-home-preps-actions-gap);padding-block-start:var(--pims-home-preps-actions-top)}
+.pims-home-preps__order{width:var(--pims-home-preps-order-width);--pims-btn-pad-lg:var(--pims-home-preps-order-pad)}
+.pims-home-preps__order-label{display:var(--pims-home-preps-order-label)}
+.pims-home-preps__ill{position:relative;align-self:var(--pims-home-preps-ill-align);height:var(--pims-home-preps-ill-height);min-height:var(--pims-home-preps-ill-min);overflow:hidden;border-radius:var(--pims-radius-card);background:var(--pims-color-haze)}
+.pims-home-preps__art{position:absolute;inset:var(--pims-home-preps-ill-inset);width:var(--pims-home-preps-ill-width);height:var(--pims-home-preps-ill-art-height)}
 
 /* ---------- Блок: «Возьмите аппарат в собственность» pims-home-buy ----------
    Где: главная, «Мастер-классы», «Аренда» (#buy; на «Аренде» генератор убирает «Как можно купить»).
