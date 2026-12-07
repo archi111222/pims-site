@@ -136,15 +136,6 @@
 }
 
 /* стрелки и точки под лентами — только на телефоне */
-.mcar-nav{display:none}
-@media (max-width:1000px){
-  html body .mcar-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:-12px}
-  html body .mcar-b{width:44px;height:44px;border-radius:50%;border:0;display:grid;place-items:center;background:var(--ink,#1C1919);color:#fff;cursor:pointer;flex:none;transition:opacity .2s,background .2s}
-  html body .mcar-b:disabled{background:#fff;color:var(--ink,#1C1919);opacity:.45;cursor:default}
-  html body .mcar-d{display:flex;gap:6px;align-items:center}
-  html body .mcar-d i{width:6px;height:6px;border-radius:3px;background:rgba(28,25,25,.22);transition:width .25s,background .25s;cursor:pointer}
-  html body .mcar-d i.on{width:20px;background:var(--red,#FF0500)}
-}
 
 /* ===== 4 дек, круг 2: «Пространство», «Ближайшие мастер-классы», «Как проходят», «Арендуйте» ===== */
 @media (max-width:1000px){
@@ -324,9 +315,7 @@
   /* «Пространство»: текст слева, видео справа; цифры в ряд */
 
   /* ленты мастер-классов и аренды → сетка 2 колонки, без стрелок */
-  
-  html body #mk .mcar-nav,html body #rent .mcar-nav{display:none!important}
-  
+
   /* условия аренды — в ряд, без прокрутки */
 
   /* «Возьмите в собственность»: BeeLift и Dawei рядом, варианты покупки в ряд */
@@ -357,8 +346,6 @@
 /* узкие телефоны 375 и меньше: всё на ступень мельче */
 @media (max-width:389px){
   :root{--m-body:15px;--m-sm:13px;--m-h2:min(30px,8.6vw);--m-h3:22px;--m-chev:18px}
-
-  html body .mcar-b{width:40px!important;height:40px!important}
 
 }
 @media (max-width:340px){
@@ -449,12 +436,6 @@
 @media (min-width:1001px) and (max-width:1439px){
   /* ленты: 3 карточки на 1200+, 2,4 карточки уже; лента выходит к краю экрана */
 
-  html body #mk .mcar-nav,html body #rent .mcar-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:0}
-  html body #mk .mcar-b,html body #rent .mcar-b{width:44px;height:44px;border-radius:50%;border:0;display:grid;place-items:center;background:var(--ink,#1C1919);color:#fff;cursor:pointer;flex:none;transition:opacity .2s,background .2s}
-  html body #mk .mcar-b:disabled,html body #rent .mcar-b:disabled{background:#fff;color:var(--ink,#1C1919);opacity:.45;cursor:default}
-  html body #mk .mcar-d,html body #rent .mcar-d{display:flex;gap:6px;align-items:center}
-  html body #mk .mcar-d i,html body #rent .mcar-d i{width:6px;height:6px;border-radius:3px;background:rgba(28,25,25,.22);transition:width .25s,background .25s;cursor:pointer}
-  html body #mk .mcar-d i.on,html body #rent .mcar-d i.on{width:20px;background:var(--red,#FF0500)}
   /* кнопки в карточках мастер-классов и аренды — в одну строку, поровну */
 
 }
@@ -486,8 +467,7 @@
 /* все ширины: шеврон сразу после названия карточки обложки */
 
 /* все ширины: у лент точки слева, обе стрелки справа рядом */
-html body .mcar-nav{justify-content:flex-start!important;gap:8px!important}
-html body .mcar-nav>.mcar-d{order:-1;margin-right:auto}
+
 /* «Остались вопросы»: короткая подпись только на телефоне и планшете */
 
 @media (max-width:1000px){

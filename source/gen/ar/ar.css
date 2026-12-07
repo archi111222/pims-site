@@ -12,13 +12,13 @@ html:not(.m3bg) .ar-facts span{color:var(--ink-2)}
 
 /* каталог: заголовок, фильтр, лента, стрелки */
 #rent .ar-rbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin:0 0 20px}
-#rent .ar-rbar .ui-tabs button{background:#fff}
-#rent .ar-rbar .ui-tabs button em{font-style:normal;font-weight:400;color:var(--ink-3);margin-left:6px}
-#rent .ar-rbar .ui-tabs button.on em{color:rgba(255,255,255,.6)}
-#rent .ar-rbar .ui-tabs button:not(.on):hover{background:var(--pink-2)}
 
-#rent .ar-rft{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:20px}
-#rent .ar-rft p{margin:0;font:400 var(--fs-xs)/1.4 var(--text);color:var(--ink-3)}
+
+
+
+
+
+
 
 button.ar-prt{border:0;text-align:left;cursor:pointer;font:inherit;color:inherit}
 
@@ -167,9 +167,9 @@ button.ar-prt{border:0;text-align:left;cursor:pointer;font:inherit;color:inherit
 .ar-bt2 button.on small{color:rgba(255,255,255,.6)}
 
 /* каталог — сетка 4 колонки, без ленты */
-#rent .sh{align-items:end}
 
-#rent .ar-rft{justify-content:flex-start}
+
+
 
 /* подбор аппарата: отступ, градиент, иконки и фото */
 #quiz{padding-top:var(--sp)!important}
@@ -218,7 +218,7 @@ button.ar-prt{border:0;text-align:left;cursor:pointer;font:inherit;color:inherit
 .ar-gd-pg.p2{transform:rotate(-12deg) translate(-8%,4%);background:rgba(255,255,255,.35)}
 .ar-gd{z-index:2}
 .ar-gd-pdf{position:absolute;right:18px;top:18px;padding:5px 9px;border-radius:6px;background:var(--red);color:#fff;font:700 11px/1 var(--text);letter-spacing:.06em}
-html body #rent .sh{grid-template-columns:minmax(0,1fr) minmax(0,500px)!important}
+
 
 /* ===== v0.3 ===== */
 /* обложка: видео + плашки, из которых понятно, что это аренда */
@@ -236,8 +236,8 @@ html body #rent .sh{grid-template-columns:minmax(0,1fr) minmax(0,500px)!importan
 .ar-ov-ic svg{width:24px;height:24px}
 
 /* каталог: заголовок слева, текст справа на одной линии */
-html body #rent .sh{display:flex!important;align-items:flex-end!important;justify-content:space-between!important;gap:40px!important}
-html body #rent .sh .h2{flex:0 1 auto;max-width:62%}
+
+
 
 /* подбор: одна высота на всех шагах, Марина — крупнее */
 .ar-mg-r{height:500px;min-height:0!important;align-content:stretch}
