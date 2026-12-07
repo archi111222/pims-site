@@ -26,7 +26,13 @@ def main():
     lint = subprocess.run([sys.executable, os.path.join(ROOT, 'execution', 'lint_ui.py')], capture_output=True, text=True, encoding='utf-8')
     classes = open(os.path.join(ROOT, '.tmp', 'ui_classes.txt'), encoding='utf-8').read().split()
     kit = open(os.path.join(ROOT, 'proverka', 'kit.html'), encoding='utf-8').read()
+    # классы — с живой страницы, после скриптов (точки ленты, «открыт» у FAQ ставит pims-ui.js); плюс исходник кита
     used = set(re.findall(r'pims-[a-z0-9_-]+', ' '.join(re.findall(r'class="([^"]+)"', kit))))
+    with sync_playwright() as pw:
+        br = pw.chromium.launch(); pg = br.new_page(viewport={'width': 1280, 'height': 900})
+        pg.goto(B + 'proverka/kit.html', wait_until='load'); pg.wait_for_timeout(500)
+        used |= set(pg.evaluate("()=>[...document.querySelectorAll('[class*=pims-]')].flatMap(e=>[...e.classList]).filter(c=>c.startsWith('pims-'))"))
+        br.close()
     miss = [c for c in classes if c not in used]
     print(f'1) покрытие: классов в pims-ui.css {len(classes)}, нет в ките {len(miss)}', *miss)
     errs += [f'нет в ките: {c}' for c in miss]

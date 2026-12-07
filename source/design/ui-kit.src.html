@@ -64,6 +64,10 @@ a{color:inherit}
 .kit-st-s{grid-column:3;grid-row:2;font-size:12px;font-weight:600;white-space:nowrap;justify-self:end}
 .kit-st_done .kit-st-s{color:var(--pims-color-text)}
 .kit-st-name a{color:inherit;text-decoration:underline;text-decoration-color:var(--pims-color-line-strong);text-underline-offset:3px}
+.kit-wide{margin-top:var(--pims-space-section-head)}
+.kit-gap{margin-top:var(--pims-space-section)}
+.kit-preview-note{position:absolute;inset:auto 0 16px;text-align:center;font-size:12px;color:var(--pims-color-text-inverse-soft)}
+.kit-modal-in{display:grid;gap:16px;padding:32px 16px 16px}
 .kit-foot{padding-block:var(--pims-space-section);font-size:13px;color:var(--pims-color-text-muted)}
 @media (min-width:1001px){.kit-grid_2{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
@@ -73,7 +77,7 @@ a{color:inherit}
     <span class="kit-logo">ПИМС</span>
     <span class="kit-title">Кит компонентов</span>
     <nav class="kit-nav" aria-label="Разделы кита">
-      <a href="#status">Состав</a><a href="#tokens">Токены</a><a href="#atoms">Атомы</a><a href="#molecules">Молекулы</a><a href="#layouts">Раскладки</a>
+      <a href="#status">Состав</a><a href="#tokens">Токены</a><a href="#atoms">Атомы</a><a href="#molecules">Молекулы</a><a href="#organisms">Организмы</a><a href="#layouts">Раскладки</a>
     </nav>
     <span class="kit-range">Сейчас: <b id="kitRange">—</b></span>
   </div>
@@ -261,10 +265,10 @@ a{color:inherit}
         <span>Где: карточки обложки, «С чего начать», концы лент, крупные слова «Учитесь…», ссылки.</span>
       </div>
       <div class="kit-demo">
-        <div><span class="kit-row-label">После заголовка карточки (H3)</span><h3 class="pims-text-h3"><a class="pims-link" href="#chevron">Мастер‑классы<svg class="pims-chevron"><use href="#i-chev-r"/></svg></a></h3></div>
-        <div><span class="kit-row-label">После крупного слова</span><div style="font:var(--pims-text-head-weight) var(--pims-way-word-size)/1 var(--pims-text-family-head);letter-spacing:-.05em"><a class="pims-link" href="#chevron">Учитесь<svg class="pims-chevron"><use href="#i-chev-r"/></svg></a></div></div>
-        <div><span class="kit-row-label">Длинный заголовок — шеврон держится за последнее слово</span><h3 class="pims-text-h3" style="max-width:260px"><a class="pims-link" href="#chevron">Все аппараты и&nbsp;цены на&nbsp;аренду<svg class="pims-chevron"><use href="#i-chev-r"/></svg></a></h3></div>
-        <div><span class="kit-row-label">Вниз</span><h3 class="pims-text-h3"><a class="pims-link" href="#chevron">Покупка аппаратов<svg class="pims-chevron pims-chevron_dir_down"><use href="#i-chev-r"/></svg></a></h3></div>
+        <div><span class="kit-row-label">После заголовка карточки (H3)</span><h3 class="pims-text-h3"><a class="pims-link" href="#chevron">Мастер‑классы&#8288;<svg class="pims-chevron"><use href="#i-chev-r"/></svg></a></h3></div>
+        <div><span class="kit-row-label">После крупного слова</span><div style="font:var(--pims-text-head-weight) var(--pims-way-word-size)/1 var(--pims-text-family-head);letter-spacing:-.05em"><a class="pims-link" href="#chevron">Учитесь&#8288;<svg class="pims-chevron"><use href="#i-chev-r"/></svg></a></div></div>
+        <div><span class="kit-row-label">Длинный заголовок — шеврон держится за последнее слово</span><h3 class="pims-text-h3" style="max-width:260px"><a class="pims-link" href="#chevron">Все аппараты и&nbsp;цены на&nbsp;аренду&#8288;<svg class="pims-chevron"><use href="#i-chev-r"/></svg></a></h3></div>
+        <div><span class="kit-row-label">Вниз</span><h3 class="pims-text-h3"><a class="pims-link" href="#chevron">Покупка аппаратов&#8288;<svg class="pims-chevron pims-chevron_dir_down"><use href="#i-chev-r"/></svg></a></h3></div>
       </div>
     </article>
 
@@ -272,10 +276,10 @@ a{color:inherit}
       <h3 class="pims-text-h3">Ссылка <code class="kit-code">pims-link</code></h3>
       <div class="kit-meta"><span>Шрифт и цвет берёт у места: ставится внутрь заголовка или абзаца, а не смешивается с <code>pims-text-…</code> на одном элементе. <code>_strong</code> — жирная. Наведение: красная (на тёмном — белая) и шеврон сдвигается.</span><span>Где: «Всё расписание», ссылки блока «Учитесь…», ссылки подвала, ссылки в согласии.</span></div>
       <div class="kit-demo">
-        <div class="kit-row"><span class="kit-row-label">Жирная со стрелкой</span><p class="pims-text-body"><a class="pims-link pims-link_strong" href="#link">Всё расписание мастер‑классов<svg class="pims-chevron pims-chevron_size_sm"><use href="#i-chev-r"/></svg></a></p></div>
+        <div class="kit-row"><span class="kit-row-label">Жирная со стрелкой</span><p class="pims-text-body"><a class="pims-link pims-link_strong" href="#link">Всё расписание мастер‑классов&#8288;<svg class="pims-chevron pims-chevron_size_sm"><use href="#i-chev-r"/></svg></a></p></div>
         <div class="kit-row"><span class="kit-row-label">Обычная</span><p class="pims-text-body"><a class="pims-link" href="#link">Политика конфиденциальности</a></p></div>
       </div>
-      <div class="kit-demo kit-demo_dark pims-inverse"><div class="kit-row"><span class="kit-row-label">На тёмном (подвал)</span><p class="pims-text-body" style="color:var(--pims-color-text-inverse-soft)"><a class="pims-link" href="#link">Аренда аппаратов</a></p><p class="pims-text-body"><a class="pims-link pims-link_strong" href="#link">Все аппараты и&nbsp;цены<svg class="pims-chevron pims-chevron_size_sm"><use href="#i-chev-r"/></svg></a></p></div></div>
+      <div class="kit-demo kit-demo_dark pims-inverse"><div class="kit-row"><span class="kit-row-label">На тёмном (подвал)</span><p class="pims-text-body" style="color:var(--pims-color-text-inverse-soft)"><a class="pims-link" href="#link">Аренда аппаратов</a></p><p class="pims-text-body"><a class="pims-link pims-link_strong" href="#link">Все аппараты и&nbsp;цены&#8288;<svg class="pims-chevron pims-chevron_size_sm"><use href="#i-chev-r"/></svg></a></p></div></div>
     </article>
 
     <article class="kit-card" id="field">
@@ -342,6 +346,306 @@ a{color:inherit}
       <div class="kit-demo kit-demo_dark pims-inverse"><span class="kit-row-label">На тёмном (шапка на обложке, подвал)</span>
         <div class="pims-msg"><a class="pims-btn pims-btn_shape_round pims-btn_color_ghost" href="#msg" aria-label="Telegram"><svg class="pims-icon pims-msg__icon"><use href="#i-tg"/></svg></a><a class="pims-btn pims-btn_shape_round pims-btn_color_ghost" href="#msg" aria-label="WhatsApp"><svg class="pims-icon pims-msg__icon"><use href="#i-wa"/></svg></a><a class="pims-btn pims-btn_shape_round pims-btn_color_ghost" href="#msg" aria-label="MAX"><svg class="pims-icon pims-msg__icon"><use href="#i-max"/></svg></a></div></div>
     </article>
+  </div>
+</section>
+
+<!-- ================= ОРГАНИЗМЫ ================= -->
+<section class="kit-level pims-section pims-wrap" id="organisms">
+  <div class="pims-section-head">
+    <h2 class="pims-section-head__title pims-text-h2">Организмы</h2>
+    <p class="pims-section-head__lead pims-text-lead">Самостоятельные части страниц: лента, карточки, карточка-ссылка, FAQ, вкладки, плитки обложки, лид-магнит, окно. Всё живое: листайте, нажимайте, проходите по Tab.</p>
+  </div>
+  <div class="kit-grid">
+
+    <article class="kit-card" id="ribbon">
+      <h3 class="pims-text-h3">Лента <code class="kit-code">pims-ribbon</code> и карточка мастер-класса <code class="kit-code">pims-mk-card</code></h3>
+      <div class="kit-meta">
+        <span>Лента: карточки шириной <span class="kit-v" data-tok="--pims-ribbon-item" data-kind="raw"></span>, промежуток <span class="kit-v" data-tok="--pims-space-card-gap"></span>, выходит к краям экрана; точки слева, стрелки <span class="kit-v" data-tok="--pims-ribbon-arrow-size"></span> справа, от карточек до стрелок <span class="kit-v" data-tok="--pims-ribbon-nav-gap"></span>. <code>_grid_desktop</code> — с 1440 все в один ряд без стрелок; <code>_grid_tablet</code> — на планшете сетка в 2 колонки.</span>
+        <span>Карточка: фото 16:10 с датой и меткой, заголовок, описание, спикер (<code>pims-person_size_sm</code>), две кнопки — в строку от ноутбука, столбиком на телефоне и планшете. Последняя карточка ленты — <code>pims-link-card_accent</code>.</span>
+        <span>Где: главная — «Ближайшие мастер-классы»; «Мастер-классы» — расписание (там сетка <code>pims-grid</code>). Стрелки отзывов и спикеров — такие же (решение 4).</span>
+      </div>
+    </article>
+  </div>
+  <div class="pims-ribbon pims-ribbon_grid_tablet pims-ribbon_grid_desktop kit-wide" data-pims-ribbon id="mk-card">
+    <div class="pims-ribbon__viewport" data-pims-ribbon-viewport>
+      <div class="pims-ribbon__track">
+        <div class="pims-ribbon__item">
+          <article class="pims-mk-card">
+            <div class="pims-mk-card__media"><img class="pims-mk-card__photo" src="media/mkc-inmode.jpg" alt=""><span class="pims-mk-card__date"><b class="pims-mk-card__day">3.11</b><span class="pims-mk-card__weekday">вт</span></span></div>
+            <div class="pims-mk-card__body">
+              <h3 class="pims-mk-card__title pims-text-h3">Morpheus8 + Lumecca</h3>
+              <p class="pims-mk-card__text pims-text-card">Игольчатый RF-лифтинг и&nbsp;фотоомоложение</p>
+              <div class="pims-mk-card__speaker pims-person pims-person_size_sm"><span class="pims-person__avatar"><img class="pims-person__photo" src="media/av-kolke.jpg" alt=""></span><span class="pims-person__text"><b class="pims-person__name">Алёна Кольке</b><span class="pims-person__role">Пластический хирург, косметолог</span></span></div>
+              <div class="pims-mk-card__actions"><a class="pims-btn pims-btn_size_md pims-btn_color_red" href="#ribbon">Записаться</a><button class="pims-btn pims-btn_size_md pims-btn_color_outline" type="button">Подробнее</button></div>
+            </div>
+          </article>
+        </div>
+        <div class="pims-ribbon__item">
+          <article class="pims-mk-card">
+            <div class="pims-mk-card__media"><img class="pims-mk-card__photo" src="media/mkc-vol.jpg" alt=""><span class="pims-mk-card__date"><b class="pims-mk-card__day">6.11</b><span class="pims-mk-card__weekday">пт</span></span><span class="pims-mk-card__tags"><span class="pims-chip pims-chip_color_dark">Новинка</span></span></div>
+            <div class="pims-mk-card__body">
+              <h3 class="pims-mk-card__title pims-text-h3">Volnewmer</h3>
+              <p class="pims-mk-card__text pims-text-card">Монополярный RF-лифтинг</p>
+              <div class="pims-mk-card__speaker pims-person pims-person_size_sm"><span class="pims-person__avatar"><img class="pims-person__photo" src="media/av-pono.jpg" alt=""></span><span class="pims-person__text"><b class="pims-person__name">Екатерина Пономарёва</b><span class="pims-person__role">Косметолог, дерматолог</span></span></div>
+              <div class="pims-mk-card__actions"><a class="pims-btn pims-btn_size_md pims-btn_color_red" href="#ribbon">Записаться</a><button class="pims-btn pims-btn_size_md pims-btn_color_outline" type="button">Подробнее</button></div>
+            </div>
+          </article>
+        </div>
+        <div class="pims-ribbon__item">
+          <article class="pims-mk-card">
+            <div class="pims-mk-card__media"><img class="pims-mk-card__photo" src="media/mkc-prep2.jpg" alt=""><span class="pims-mk-card__date"><b class="pims-mk-card__day">12.11</b><span class="pims-mk-card__weekday">чт</span></span></div>
+            <div class="pims-mk-card__body">
+              <h3 class="pims-mk-card__title pims-text-h3">Полимолочная кислота Exo-Clarity</h3>
+              <p class="pims-mk-card__text pims-text-card">Коллагеностимуляция: техники введения и&nbsp;работа с&nbsp;зонами</p>
+              <div class="pims-mk-card__speaker pims-person pims-person_size_sm"><span class="pims-person__avatar"><span class="pims-person__initials">ОА</span></span><span class="pims-person__text"><b class="pims-person__name">Оюна Анганова</b><span class="pims-person__role">Приглашённый спикер</span></span></div>
+              <div class="pims-mk-card__actions"><a class="pims-btn pims-btn_size_md pims-btn_color_red" href="#ribbon">Записаться</a><button class="pims-btn pims-btn_size_md pims-btn_color_outline" type="button">Подробнее</button></div>
+            </div>
+          </article>
+        </div>
+        <div class="pims-ribbon__item">
+          <a class="pims-link-card pims-link-card_accent" href="#ribbon"><span class="pims-link-card__body"><span class="pims-link-card__title">Всё расписание&#8288;<svg class="pims-chevron"><use href="#i-chev-r"/></svg></span><span class="pims-link-card__text pims-text-card">10–12 тем каждый месяц&nbsp;— все даты и&nbsp;спикеры</span></span></a>
+        </div>
+      </div>
+    </div>
+    <div class="pims-ribbon__nav">
+      <div class="pims-ribbon__dots" data-pims-ribbon-dots></div>
+      <div class="pims-ribbon__arrows">
+        <button class="pims-btn pims-btn_shape_round pims-btn_color_dark pims-ribbon__arrow" type="button" data-pims-ribbon-prev aria-label="Назад"><svg class="pims-icon pims-btn__icon"><use href="#i-chev-l"/></svg></button>
+        <button class="pims-btn pims-btn_shape_round pims-btn_color_dark pims-ribbon__arrow" type="button" data-pims-ribbon-next aria-label="Вперёд"><svg class="pims-icon pims-btn__icon"><use href="#i-chev-r"/></svg></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="kit-grid kit-gap">
+    <article class="kit-card" id="device-card">
+      <h3 class="pims-text-h3">Карточка аппарата <code class="kit-code">pims-device-card</code></h3>
+      <div class="kit-meta"><span>Фото 4:3 с переключателем манипул (<code>__hp</code>, выбранная — <code>_selected</code>), заголовок, описание, цены строками <code>pims-kv</code>, две кнопки. Манипулы переключаются — попробуйте.</span><span>Где: главная — аренда; «Аренда» — каталог. Здесь — лента с <code>_grid_tablet</code>: на планшете сетка в 2 колонки.</span></div>
+    </article>
+  </div>
+  <div class="pims-ribbon pims-ribbon_grid_tablet kit-wide" data-pims-ribbon>
+    <div class="pims-ribbon__viewport" data-pims-ribbon-viewport>
+      <div class="pims-ribbon__track">
+        <div class="pims-ribbon__item">
+          <article class="pims-device-card">
+            <div class="pims-device-card__media"><img class="pims-device-card__photo" src="media/rc-inm3.jpg" alt="Аппарат InMode">
+              <div class="pims-device-card__hps" role="group" aria-label="Манипула" data-pims-tabs="pims-device-card__hp_selected">
+                <button class="pims-device-card__hp pims-device-card__hp_selected" type="button" aria-pressed="true"><img class="pims-device-card__hp-img" src="media/hp-m8.webp" alt=""><span>Morpheus8</span></button>
+                <button class="pims-device-card__hp" type="button" aria-pressed="false"><img class="pims-device-card__hp-img" src="media/hp-lum.webp" alt=""><span>Lumecca</span></button>
+              </div>
+            </div>
+            <div class="pims-device-card__body">
+              <h3 class="pims-device-card__title pims-text-h3">InMode</h3>
+              <p class="pims-device-card__text pims-text-card">Игольчатый RF-лифтинг лица и&nbsp;тела</p>
+              <div class="pims-device-card__prices"><div class="pims-kv"><span class="pims-kv__label">Посуточно</span><b class="pims-kv__value">от&nbsp;30&nbsp;000&nbsp;₽</b></div><div class="pims-kv"><span class="pims-kv__label">Почасово</span><b class="pims-kv__value">7&nbsp;500&nbsp;₽</b></div></div>
+            </div>
+            <div class="pims-device-card__actions"><a class="pims-btn pims-btn_size_md pims-btn_color_red" href="#device-card">Арендовать</a><button class="pims-btn pims-btn_size_md pims-btn_color_outline" type="button">Подробнее</button></div>
+          </article>
+        </div>
+        <div class="pims-ribbon__item">
+          <article class="pims-device-card">
+            <div class="pims-device-card__media"><img class="pims-device-card__photo" src="media/rc-bee.jpg" alt="Аппарат BeeLift"></div>
+            <div class="pims-device-card__body">
+              <h3 class="pims-device-card__title pims-text-h3">BeeLift</h3>
+              <p class="pims-device-card__text pims-text-card">Микротоки и&nbsp;лифтинг без&nbsp;инъекций</p>
+              <div class="pims-device-card__prices"><div class="pims-kv"><span class="pims-kv__label">Посуточно</span><b class="pims-kv__value">от&nbsp;8&nbsp;000&nbsp;₽</b></div></div>
+            </div>
+            <div class="pims-device-card__actions"><a class="pims-btn pims-btn_size_md pims-btn_color_red" href="#device-card">Арендовать</a><button class="pims-btn pims-btn_size_md pims-btn_color_outline" type="button">Подробнее</button></div>
+          </article>
+        </div>
+        <div class="pims-ribbon__item">
+          <article class="pims-device-card">
+            <div class="pims-device-card__media"><img class="pims-device-card__photo" src="media/rc-vol.jpg" alt="Аппарат Volnewmer"></div>
+            <div class="pims-device-card__body">
+              <h3 class="pims-device-card__title pims-text-h3">Volnewmer</h3>
+              <p class="pims-device-card__text pims-text-card">Монополярный RF-лифтинг</p>
+              <div class="pims-device-card__prices"><div class="pims-kv"><span class="pims-kv__label">Посуточно</span><b class="pims-kv__value">от&nbsp;20&nbsp;000&nbsp;₽</b></div></div>
+            </div>
+            <div class="pims-device-card__actions"><a class="pims-btn pims-btn_size_md pims-btn_color_red" href="#device-card">Арендовать</a><button class="pims-btn pims-btn_size_md pims-btn_color_outline" type="button">Подробнее</button></div>
+          </article>
+        </div>
+        <div class="pims-ribbon__item">
+          <a class="pims-link-card pims-link-card_accent" href="#device-card"><span class="pims-link-card__body"><span class="pims-link-card__title">Все аппараты и&nbsp;цены&#8288;<svg class="pims-chevron"><use href="#i-chev-r"/></svg></span><span class="pims-link-card__text pims-text-card">Каталог аренды: условия, доставка, тест-драйв</span></span></a>
+        </div>
+      </div>
+    </div>
+    <div class="pims-ribbon__nav">
+      <div class="pims-ribbon__dots" data-pims-ribbon-dots></div>
+      <div class="pims-ribbon__arrows">
+        <button class="pims-btn pims-btn_shape_round pims-btn_color_dark pims-ribbon__arrow" type="button" data-pims-ribbon-prev aria-label="Назад"><svg class="pims-icon pims-btn__icon"><use href="#i-chev-l"/></svg></button>
+        <button class="pims-btn pims-btn_shape_round pims-btn_color_dark pims-ribbon__arrow" type="button" data-pims-ribbon-next aria-label="Вперёд"><svg class="pims-icon pims-btn__icon"><use href="#i-chev-r"/></svg></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="kit-grid kit-gap">
+    <article class="kit-card" id="review-card">
+      <h3 class="pims-text-h3">Карточка отзыва <code class="kit-code">pims-review-card</code></h3>
+      <div class="kit-meta"><span>Звёзды, текст отзыва не длиннее <span class="kit-v" data-tok="--pims-review-lines" data-kind="raw"></span> строк, автор. Всегда в ленте, стрелки как у всех лент (решение 4).</span><span>Где: главная и «Мастер-классы» — «Что говорят врачи»; «Аренда» — отзывы (пока заглушки, решение 8).</span></div>
+    </article>
+  </div>
+  <div class="pims-ribbon kit-wide" data-pims-ribbon>
+    <div class="pims-ribbon__viewport" data-pims-ribbon-viewport>
+      <div class="pims-ribbon__track">
+        <div class="pims-ribbon__item"><figure class="pims-review-card"><span class="pims-review-card__stars" aria-label="5 из 5"><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><blockquote class="pims-review-card__quote pims-text-card">Очень интересная подача материала, глубокие академические знания и&nbsp;внимательное отношение к&nbsp;каждому обучающемуся.</blockquote><figcaption class="pims-review-card__author"><span class="pims-review-card__avatar"><svg class="pims-icon"><use href="#i-chat"/></svg></span><span class="pims-review-card__who"><b class="pims-review-card__name">Имя врача</b><span class="pims-review-card__role">врач-косметолог, клиника</span></span></figcaption></figure></div>
+        <div class="pims-ribbon__item"><figure class="pims-review-card"><span class="pims-review-card__stars" aria-label="5 из 5"><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><blockquote class="pims-review-card__quote pims-text-card">Практика на&nbsp;своей модели&nbsp;— лучшее, что может быть: спикер рядом, разбираешь каждый шаг на&nbsp;живом пациенте.</blockquote><figcaption class="pims-review-card__author"><span class="pims-review-card__avatar"><svg class="pims-icon"><use href="#i-chat"/></svg></span><span class="pims-review-card__who"><b class="pims-review-card__name">Имя врача</b><span class="pims-review-card__role">врач-дерматолог</span></span></figcaption></figure></div>
+        <div class="pims-ribbon__item"><figure class="pims-review-card"><span class="pims-review-card__stars" aria-label="5 из 5"><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><blockquote class="pims-review-card__quote pims-text-card">Удобно, что аппарат можно сразу взять в&nbsp;аренду и&nbsp;закрепить навык в&nbsp;своём кабинете.</blockquote><figcaption class="pims-review-card__author"><span class="pims-review-card__avatar"><svg class="pims-icon"><use href="#i-chat"/></svg></span><span class="pims-review-card__who"><b class="pims-review-card__name">Имя врача</b><span class="pims-review-card__role">косметолог, частная практика</span></span></figcaption></figure></div>
+        <div class="pims-ribbon__item"><figure class="pims-review-card"><span class="pims-review-card__stars" aria-label="5 из 5"><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><blockquote class="pims-review-card__quote pims-text-card">Чёткие параметры, понятная теория и&nbsp;много практики. Длинный отзыв обрезается после пятой строки, чтобы карточки были одной высоты, даже если врач написал очень много.</blockquote><figcaption class="pims-review-card__author"><span class="pims-review-card__avatar"><svg class="pims-icon"><use href="#i-chat"/></svg></span><span class="pims-review-card__who"><b class="pims-review-card__name">Имя врача</b><span class="pims-review-card__role">врач-косметолог</span></span></figcaption></figure></div>
+      </div>
+    </div>
+    <div class="pims-ribbon__nav">
+      <div class="pims-ribbon__dots" data-pims-ribbon-dots></div>
+      <div class="pims-ribbon__arrows">
+        <button class="pims-btn pims-btn_shape_round pims-btn_color_dark pims-ribbon__arrow" type="button" data-pims-ribbon-prev aria-label="Назад"><svg class="pims-icon pims-btn__icon"><use href="#i-chev-l"/></svg></button>
+        <button class="pims-btn pims-btn_shape_round pims-btn_color_dark pims-ribbon__arrow" type="button" data-pims-ribbon-next aria-label="Вперёд"><svg class="pims-icon pims-btn__icon"><use href="#i-chev-r"/></svg></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="kit-grid kit-gap">
+    <article class="kit-card" id="speaker-card">
+      <h3 class="pims-text-h3">Карточка спикера <code class="kit-code">pims-speaker-card</code></h3>
+      <div class="kit-meta"><span>Фото 4:5 с меткой опыта и плашкой «имя — должность», текст, «О спикере» со стрелкой. На телефоне больше не сжимается — стоит в ленте.</span><span>Где: «Мастер-классы» — «Мастер-классы ведут практикующие врачи» (9 карточек).</span></div>
+    </article>
+  </div>
+  <div class="pims-ribbon kit-wide" data-pims-ribbon>
+    <div class="pims-ribbon__viewport" data-pims-ribbon-viewport>
+      <div class="pims-ribbon__track">
+        <div class="pims-ribbon__item"><article class="pims-speaker-card"><div class="pims-speaker-card__media"><img class="pims-speaker-card__photo" src="media/sp-kolke.jpg" alt=""><span class="pims-speaker-card__exp pims-chip pims-chip_color_lime">12&nbsp;лет практики</span><span class="pims-speaker-card__plate"><b class="pims-speaker-card__name">Алёна Кольке</b><span class="pims-speaker-card__role">Пластический хирург, косметолог</span></span></div><div class="pims-speaker-card__body"><p class="pims-speaker-card__text pims-text-card">Мастер-классы по&nbsp;InMode и&nbsp;инъекциям</p><button class="pims-speaker-card__more" type="button">О&nbsp;спикере<span class="pims-speaker-card__go"><svg class="pims-icon"><use href="#i-chev-r"/></svg></span></button></div></article></div>
+        <div class="pims-ribbon__item"><article class="pims-speaker-card"><div class="pims-speaker-card__media"><img class="pims-speaker-card__photo" src="media/sp-pono.jpg" alt=""><span class="pims-speaker-card__exp pims-chip pims-chip_color_lime">10&nbsp;лет практики</span><span class="pims-speaker-card__plate"><b class="pims-speaker-card__name">Екатерина Пономарёва</b><span class="pims-speaker-card__role">Косметолог, дерматолог</span></span></div><div class="pims-speaker-card__body"><p class="pims-speaker-card__text pims-text-card">Мастер-классы по&nbsp;Volnewmer</p><button class="pims-speaker-card__more" type="button">О&nbsp;спикере<span class="pims-speaker-card__go"><svg class="pims-icon"><use href="#i-chev-r"/></svg></span></button></div></article></div>
+        <div class="pims-ribbon__item"><article class="pims-speaker-card"><div class="pims-speaker-card__media"><img class="pims-speaker-card__photo" src="media/sp-filat.jpg" alt=""><span class="pims-speaker-card__exp pims-chip pims-chip_color_lime">8&nbsp;лет практики</span><span class="pims-speaker-card__plate"><b class="pims-speaker-card__name">Имя Фамилия</b><span class="pims-speaker-card__role">Врач-косметолог</span></span></div><div class="pims-speaker-card__body"><p class="pims-speaker-card__text pims-text-card">SMAS-лифтинг Ultraformer III</p><button class="pims-speaker-card__more" type="button">О&nbsp;спикере<span class="pims-speaker-card__go"><svg class="pims-icon"><use href="#i-chev-r"/></svg></span></button></div></article></div>
+        <div class="pims-ribbon__item"><article class="pims-speaker-card"><div class="pims-speaker-card__media"><img class="pims-speaker-card__photo" src="media/sp-bend.jpg" alt=""><span class="pims-speaker-card__exp pims-chip pims-chip_color_lime">9&nbsp;лет практики</span><span class="pims-speaker-card__plate"><b class="pims-speaker-card__name">Имя Фамилия</b><span class="pims-speaker-card__role">Врач-дерматовенеролог</span></span></div><div class="pims-speaker-card__body"><p class="pims-speaker-card__text pims-text-card">Нити и&nbsp;коллагеностимуляторы</p><button class="pims-speaker-card__more" type="button">О&nbsp;спикере<span class="pims-speaker-card__go"><svg class="pims-icon"><use href="#i-chev-r"/></svg></span></button></div></article></div>
+      </div>
+    </div>
+    <div class="pims-ribbon__nav">
+      <div class="pims-ribbon__dots" data-pims-ribbon-dots></div>
+      <div class="pims-ribbon__arrows">
+        <button class="pims-btn pims-btn_shape_round pims-btn_color_dark pims-ribbon__arrow" type="button" data-pims-ribbon-prev aria-label="Назад"><svg class="pims-icon pims-btn__icon"><use href="#i-chev-l"/></svg></button>
+        <button class="pims-btn pims-btn_shape_round pims-btn_color_dark pims-ribbon__arrow" type="button" data-pims-ribbon-next aria-label="Вперёд"><svg class="pims-icon pims-btn__icon"><use href="#i-chev-r"/></svg></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="kit-grid kit-gap">
+    <article class="kit-card" id="link-card">
+      <h3 class="pims-text-h3">Карточка-ссылка <code class="kit-code">pims-link-card</code></h3>
+      <div class="kit-meta"><span>Вся карточка — ссылка. Заголовок с красным шевроном, при наведении шеврон сдвигается. Белая · <code>_accent</code> (красная плашка) · <code>_glass</code> (стекло на красной обложке). Заголовок <span class="kit-v" data-tok="--pims-link-card-title-size"></span>, <code>_size_sm</code> <span class="kit-v" data-tok="--pims-link-card-title-size-sm"></span>, <code>_size_lg</code> — как H2.</span><span>Где: карточки направлений в обложке главной, «С чего начать», последние карточки лент, маленькие «Покупка» и «Препараты». Как картинка лежит внутри — решает блок.</span></div>
+      <div class="kit-demo">
+        <div class="pims-grid pims-grid_cols_2">
+          <a class="pims-link-card" href="#link-card"><span class="pims-link-card__media"><img class="pims-link-card__photo" src="media/hero-mk-v.jpg" alt=""><span class="pims-link-card__tag pims-chip pims-chip_size_sm pims-chip_color_lime">С&nbsp;моделью&nbsp;— 0&nbsp;₽</span></span><span class="pims-link-card__body"><span class="pims-link-card__title">Мастер‑классы&#8288;<svg class="pims-chevron"><use href="#i-chev-r"/></svg></span><span class="pims-link-card__text pims-text-card">Теория со&nbsp;спикером и&nbsp;практика на&nbsp;своей модели</span></span></a>
+          <a class="pims-link-card" href="#link-card"><span class="pims-link-card__media"><img class="pims-link-card__photo" src="media/hero-rent-v.jpg" alt=""></span><span class="pims-link-card__body"><span class="pims-link-card__title">Аренда аппаратов&#8288;<svg class="pims-chevron"><use href="#i-chev-r"/></svg></span><span class="pims-link-card__text pims-text-card">Аппарат и&nbsp;кабинет на&nbsp;день или&nbsp;на&nbsp;час</span></span></a>
+        </div>
+      </div>
+      <div class="kit-demo kit-demo_red pims-inverse">
+        <div class="pims-grid pims-grid_cols_2">
+          <a class="pims-link-card pims-link-card_glass pims-link-card_size_sm" href="#link-card"><span class="pims-link-card__media"><img class="pims-link-card__photo" src="media/hero-buy.jpg" alt=""></span><span class="pims-link-card__body"><span class="pims-link-card__title">Покупка аппаратов&#8288;<svg class="pims-chevron"><use href="#i-chev-r"/></svg></span><span class="pims-link-card__text pims-text-card">BeeLift и&nbsp;карманный Dawei</span></span></a>
+          <a class="pims-link-card pims-link-card_glass pims-link-card_size_sm" href="#link-card"><span class="pims-link-card__media"><img class="pims-link-card__photo" src="media/hero-prep.jpg" alt=""></span><span class="pims-link-card__body"><span class="pims-link-card__title">Препараты&#8288;<svg class="pims-chevron"><use href="#i-chev-r"/></svg></span><span class="pims-link-card__text pims-text-card">Через менеджера</span></span></a>
+        </div>
+      </div>
+      <div class="kit-demo">
+        <a class="pims-link-card pims-link-card_accent pims-link-card_size_lg" href="#link-card"><span class="pims-link-card__body"><span class="pims-link-card__title">Ближайшие мастер‑классы&#8288;<svg class="pims-chevron"><use href="#i-chev-r"/></svg></span><span class="pims-link-card__text pims-text-card">Расписание на&nbsp;месяц&nbsp;— запишитесь у&nbsp;менеджера</span></span></a>
+      </div>
+    </article>
+
+    <article class="kit-card" id="faq">
+      <h3 class="pims-text-h3">FAQ <code class="kit-code">pims-faq</code></h3>
+      <div class="kit-meta"><span>Вопросы — <code>&lt;details&gt;</code>: открываются без скрипта, скрипт только ставит <code>__item_open</code>, чтобы плюс стал минусом. Наведение — значок красный. Ноутбук и десктоп: слева заголовок и «Не нашли ответ?», справа вопросы; телефон и планшет — заголовок, вопросы, «Не нашли ответ?».</span><span>Где: «Мастер-классы», «Аренда».</span></div>
+      <div class="kit-demo">
+        <div class="pims-faq" data-pims-faq>
+          <div class="pims-faq__head"><h2 class="pims-text-h2">Частые вопросы <span class="pims-text-accent">перед записью</span></h2><p class="pims-text-lead" style="color:var(--pims-color-text-secondary)">Собрали то, что врачи спрашивают чаще всего.</p></div>
+          <div class="pims-faq__list">
+            <details class="pims-faq__item" open><summary class="pims-faq__q">Как проходит мастер-класс?<span class="pims-faq__icon" aria-hidden="true"></span></summary><div class="pims-faq__a pims-text-body">Начало в&nbsp;10:00. До&nbsp;13:00&nbsp;— теория, в&nbsp;13:00 кофе и&nbsp;лёгкий обед, с&nbsp;13:30&nbsp;— практика: каждый врач работает со своей моделью, спикер рядом.</div></details>
+            <details class="pims-faq__item"><summary class="pims-faq__q">Нужно ли приводить свою модель?<span class="pims-faq__icon" aria-hidden="true"></span></summary><div class="pims-faq__a pims-text-body">Можно прийти со своей моделью&nbsp;— тогда участие бесплатное, модель оплачивает только процедуру.</div></details>
+            <details class="pims-faq__item"><summary class="pims-faq__q">Выдаёте ли вы сертификат?<span class="pims-faq__icon" aria-hidden="true"></span></summary><div class="pims-faq__a pims-text-body">Да, после мастер-класса каждый участник получает именной сертификат.</div></details>
+          </div>
+          <div class="pims-faq__ask"><div class="pims-person"><span class="pims-person__avatar"><img class="pims-person__photo" src="media/av-marina.jpg" alt=""></span><span class="pims-person__text"><b class="pims-person__name">Не нашли ответ?</b><span class="pims-person__role">Напишите менеджеру</span></span></div><a class="pims-btn pims-btn_color_dark" href="#faq">Написать</a></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="kit-card" id="tabs">
+      <h3 class="pims-text-h3">Вкладки и фильтр <code class="kit-code">pims-tabs</code></h3>
+      <div class="kit-meta"><span>Вкладка <span class="kit-v" data-tok="--pims-tab-height"></span>, выбранная — тёмная. Число — <code>__count</code>, значок — <code>__icon</code>. <code>_fill</code> — во всю ширину, невыбранные серые, высота <span class="kit-v" data-tok="--pims-tab-fill-height"></span>. На телефоне — одна строка с прокруткой.</span><span>Где: «Мастер-классы» — фильтр расписания, форматы обучения; вкладки в окне мастер-класса.</span></div>
+      <div class="kit-demo">
+        <div class="pims-tabs" role="group" aria-label="Тема" data-pims-tabs>
+          <button class="pims-tabs__tab pims-tabs__tab_selected" type="button" aria-pressed="true">Все<span class="pims-tabs__count">8</span></button>
+          <button class="pims-tabs__tab" type="button" aria-pressed="false">InMode<span class="pims-tabs__count">2</span></button>
+          <button class="pims-tabs__tab" type="button" aria-pressed="false">SMAS-лифтинг<span class="pims-tabs__count">1</span></button>
+          <button class="pims-tabs__tab" type="button" aria-pressed="false">Volnewmer<span class="pims-tabs__count">3</span></button>
+          <button class="pims-tabs__tab" type="button" aria-pressed="false">Инъекции и&nbsp;нити<span class="pims-tabs__count">2</span></button>
+          <button class="pims-tabs__tab" type="button" disabled>Скоро</button>
+        </div>
+      </div>
+      <div class="kit-demo kit-demo_white">
+        <div class="pims-tabs pims-tabs_fill" role="tablist" aria-label="Формат обучения" data-pims-tabs>
+          <button class="pims-tabs__tab pims-tabs__tab_selected" type="button" role="tab" aria-selected="true"><svg class="pims-icon pims-tabs__icon"><use href="#i-cert"/></svg>Индивидуально</button>
+          <button class="pims-tabs__tab" type="button" role="tab" aria-selected="false"><svg class="pims-icon pims-tabs__icon"><use href="#i-cal"/></svg>Рабочий день</button>
+          <button class="pims-tabs__tab" type="button" role="tab" aria-selected="false"><svg class="pims-icon pims-tabs__icon"><use href="#i-truck"/></svg>Выездной</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="kit-card" id="hero-nav">
+      <h3 class="pims-text-h3">Плитки-навигация обложки <code class="kit-code">pims-hero-nav</code></h3>
+      <div class="kit-meta"><span>Стеклянные плитки на красной обложке: миниатюра или крупное значение, заголовок, подпись, стрелка. На ноутбуке, десктопе и планшете — в ряд, на телефоне — лентой с прокруткой (решение 9).</span><span>Где: обложки «Мастер-классов», «Аренды», «Контактов».</span></div>
+      <div class="kit-demo kit-demo_red pims-inverse">
+        <nav class="pims-hero-nav" aria-label="Ближайшее">
+          <a class="pims-hero-nav__item" href="#hero-nav"><span class="pims-hero-nav__thumb"><img class="pims-hero-nav__img" src="media/dv-inmode3.webp" alt=""></span><span class="pims-hero-nav__text"><b class="pims-hero-nav__title">Morpheus8 + Lumecca</b><span class="pims-hero-nav__caption"><i class="pims-hero-nav__live" aria-hidden="true"></i>Ближайший · 3&nbsp;ноября</span></span><svg class="pims-icon pims-hero-nav__go"><use href="#i-chev-r"/></svg></a>
+          <a class="pims-hero-nav__item" href="#hero-nav"><span class="pims-hero-nav__value">0&nbsp;₽</span><span class="pims-hero-nav__text"><b class="pims-hero-nav__title">Обучение с&nbsp;моделью</b><span class="pims-hero-nav__caption">Модель оплачивает только процедуру</span></span><svg class="pims-icon pims-hero-nav__go"><use href="#i-chev-r"/></svg></a>
+        </nav>
+      </div>
+    </article>
+
+    <article class="kit-card" id="lead">
+      <h3 class="pims-text-h3">Лид-магнит <code class="kit-code">pims-lead</code></h3>
+      <div class="kit-meta"><span>Белая плашка: слева текст со списком и кнопками, справа красное превью (что в нём — решает блок: брошюра, страницы гайда). На телефоне превью под текстом.</span><span>Где: «Мастер-классы» — «Заберите рабочие параметры спикеров», «Аренда» — «Сколько можно заработать на аренде».</span></div>
+      <div class="kit-demo">
+        <div class="pims-lead">
+          <div class="pims-lead__content">
+            <span class="pims-chip pims-chip_color_lime">Шпаргалка для&nbsp;практики</span>
+            <h2 class="pims-lead__title pims-text-h2">Заберите рабочие параметры спикеров</h2>
+            <p class="pims-lead__text pims-text-lead">Брошюра, по&nbsp;которой спикеры работают на&nbsp;мастер‑классах.</p>
+            <ul class="pims-lead__list pims-text-body"><li class="pims-lead__item">Параметры Morpheus8 для&nbsp;лица, шеи и&nbsp;тела</li><li class="pims-lead__item">Параметры Lumecca по&nbsp;типам задач</li><li class="pims-lead__item">Параметры Ultraformer III по&nbsp;зонам</li><li class="pims-lead__item">Уход за&nbsp;пациентом после процедур</li></ul>
+            <p class="pims-lead__note pims-text-lead">Пришлём в&nbsp;мессенджер&nbsp;— бесплатно.</p>
+            <div class="pims-actions"><a class="pims-btn pims-btn_color_red" href="#lead"><svg class="pims-icon pims-btn__icon"><use href="#i-tg"/></svg>Забрать в&nbsp;Telegram</a><a class="pims-btn pims-btn_color_outline" href="#lead"><svg class="pims-icon pims-btn__icon"><use href="#i-wa"/></svg>Забрать в&nbsp;WhatsApp</a></div>
+          </div>
+          <div class="pims-lead__preview"><span class="kit-preview-note">превью — наполняет блок</span></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="kit-card" id="modal">
+      <h3 class="pims-text-h3">Окно <code class="kit-code">pims-modal</code></h3>
+      <div class="kit-meta"><span>Каркас: затемнение с размытием, окно <span class="kit-v" data-tok="--pims-modal-width"></span> (<code>_size_lg</code> — <span class="kit-v" data-tok="--pims-modal-width-lg"></span>), крестик, прокрутка внутри. На телефоне окно выезжает снизу во всю ширину. Закрывается крестиком, Esc и щелчком по затемнению.</span><span>Где: все окна сайта — аппарат, мастер-класс, Dawei, абонемент, прайс, «Заказать звонок». Содержимое окон — блоки (шаг 4).</span></div>
+      <div class="kit-demo"><div class="pims-actions"><button class="pims-btn pims-btn_color_dark" type="button" data-pims-modal-open="kitModal">Открыть окно</button><button class="pims-btn pims-btn_color_outline" type="button" data-pims-modal-open="kitModalLg">Открыть широкое окно</button></div></div>
+    </article>
+  </div>
+
+  <div class="pims-modal" id="kitModal" data-pims-modal hidden>
+    <div class="pims-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="kitModalT">
+      <button class="pims-modal__close pims-btn pims-btn_shape_round pims-btn_color_dark" type="button" data-pims-modal-close aria-label="Закрыть"><svg class="pims-icon pims-btn__icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <div class="pims-modal__body">
+        <div class="kit-modal-in">
+          <h2 class="pims-text-h3-lg" id="kitModalT">Заказать звонок</h2>
+          <p class="pims-text-body" style="color:var(--pims-color-text-secondary)">Марина перезвонит в&nbsp;течение 15&nbsp;минут в&nbsp;рабочее время.</p>
+          <label class="pims-field"><span class="pims-field__label">Телефон</span><input class="pims-field__input" type="tel" placeholder="+7 (___) ___-__-__"></label>
+          <label class="pims-field pims-field_type_check"><input class="pims-field__check" type="checkbox"><span class="pims-field__text">Соглашаюсь с&nbsp;политикой конфиденциальности</span></label>
+          <div class="pims-actions"><button class="pims-btn pims-btn_color_red" type="button">Жду звонка</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pims-modal pims-modal_size_lg" id="kitModalLg" data-pims-modal hidden>
+    <div class="pims-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="kitModalLgT">
+      <button class="pims-modal__close pims-btn pims-btn_shape_round pims-btn_color_dark" type="button" data-pims-modal-close aria-label="Закрыть"><svg class="pims-icon pims-btn__icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <div class="pims-modal__body">
+        <div class="kit-modal-in">
+          <h2 class="pims-text-h2" id="kitModalLgT">InMode</h2>
+          <p class="pims-text-body" style="color:var(--pims-color-text-secondary)">Широкое окно — для аппарата и мастер-класса. Содержимое здесь для примера, длинное, чтобы было видно прокрутку внутри окна.</p>
+          <div class="pims-grid pims-grid_cols_2"><div class="kit-ph" style="min-height:320px">фото аппарата</div><div><div class="pims-kv"><span class="pims-kv__label">Посуточно</span><b class="pims-kv__value">от&nbsp;30&nbsp;000&nbsp;₽</b></div><div class="pims-kv"><span class="pims-kv__label">Почасово</span><b class="pims-kv__value">7&nbsp;500&nbsp;₽</b></div><div class="pims-kv"><span class="pims-kv__label">Доставка по&nbsp;Петербургу</span><b class="pims-kv__value">бесплатно</b></div></div></div>
+          <div class="kit-ph" style="min-height:600px">длинное содержимое — прокрутите внутри окна</div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 

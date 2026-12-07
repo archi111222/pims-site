@@ -10,8 +10,12 @@ UI = os.environ.get('PIMS_UI') or os.path.join(ROOT, 'source', 'design', 'pims-u
 DS = os.path.join(ROOT, 'source', 'design', 'ds.css')
 MARK = 'КОМПОНЕНТЫ pims-'
 # нажимаемые блоки или элементы: (что проверяем, где ищем состояния)
-INTERACTIVE = {'pims-btn': 'pims-btn', 'pims-link': 'pims-link', 'pims-field__input': 'pims-field__input', 'pims-field__check': 'pims-field__check'}
-PRIMITIVE = re.compile(r'--pims-(color-(red|pink|lime|ink|white)-[a-z0-9]+|gradient-[a-z-]+|font-[a-z-]+|space-(\d?xs|sm|md|lg|\d?xl)|radius-(sm|md|lg|\d?xl|full)|shadow-[a-z]+|motion-[a-z-]+)$')
+# нажимаемые детали и какие состояния у них обязательны (наведение — только внутри @media (hover:hover))
+ALL4 = {'hover', 'active', 'focus', 'disabled'}
+INTERACTIVE = {'pims-btn': ALL4, 'pims-link': ALL4 - {'disabled'}, 'pims-field__input': {'hover', 'focus', 'disabled'}, 'pims-field__check': {'focus', 'disabled'},
+               'pims-ribbon__dot': {'hover', 'active', 'focus'}, 'pims-device-card__hp': ALL4, 'pims-speaker-card__more': {'hover', 'active', 'focus'},
+               'pims-link-card': {'hover', 'active', 'focus'}, 'pims-faq__q': {'hover', 'active', 'focus'}, 'pims-tabs__tab': ALL4, 'pims-hero-nav__item': {'hover', 'active', 'focus'}}
+PRIMITIVE = re.compile(r'--pims-(color-(red|pink|lime|ink|white)-[a-z0-9]+|gradient-[a-z-]+|font-[a-z-]+|space-(\d?xs|sm|md|lg|\d?xl)|radius-(sm|md|lg|\d?xl|full)|shadow-(sm|md|lg|soft|glow|pop)|motion-[a-z-]+)$')
 NAME = r'pims-[a-z0-9]+(?:-[a-z0-9]+)*(?:__[a-z0-9]+(?:-[a-z0-9]+)*)?(?:_[a-z0-9]+(?:-[a-z0-9]+)*){0,2}'
 PSEUDO = r'(?::{1,2}[a-z-]+(?:\([^)]*\))?|\[[a-z-]+(?:="[^"]*")?\])*'
 ONE = re.compile(r'^\.(' + NAME + ')' + PSEUDO + '$')
@@ -68,7 +72,9 @@ def main():
             elif len(parts) == 2 and all(ONE.match(p) for p in parts):
                 a = ONE.match(parts[0]).group(1); b = ONE.match(parts[1]).group(1)
                 blk = a.split('__')[0].split('_')[0]
-                ok = '_' in a[len(blk):] and '__' not in a and b.startswith(blk + '__')
+                # модификатор блока или элемента меняет элемент того же блока (.pims-faq__item_open .pims-faq__icon)
+                rest = a[len(blk):]
+                ok = b.startswith(blk + '__') and re.search(r'(^|__[a-z0-9-]+)_[a-z0-9]', rest) is not None
             if not ok: errs.append(f'селектор не по БЭМ: {s}')
             for p in parts:
                 m = ONE.match(p)
@@ -86,18 +92,18 @@ def main():
                 elif PRIMITIVE.match(v): errs.append(f'{sel}: примитив {v} в компоненте')
             if prop.startswith('--'): continue
             if prop.startswith('margin'):
-                if not (re.fullmatch(r'0(px)?', val) or (prop == 'margin-inline' and val == 'auto' and sel == '.pims-wrap')):
+                # допустимо: 0; auto по бокам у контейнера; вынос ленты к краям экрана токеном --pims-…-bleed
+                if not (re.fullmatch(r'0(px)?', val) or (prop == 'margin-inline' and val == 'auto' and sel == '.pims-wrap')
+                        or re.fullmatch(r'var\(--pims-[a-z-]+-bleed\)', val)):
                     errs.append(f'{sel}: внешний отступ {prop}:{val}')
             clean = re.sub(r'var\([^)]*\)', '', val)
             for n, u in NUM.findall(clean):
                 u = u or ''
                 if float(n) == 0 or u == '%' or (n, u) in [('1', 'px'), ('1', 'fr')]: continue
+                if (n, u) == ('1', '') and prop in ('flex', 'flex-grow', 'flex-shrink'): continue  # пропорция раскладки, как 1fr
                 errs.append(f'{sel}: число {n}{u} в {prop}')
     for k, st in seen_states.items():
-        miss = {'hover', 'active', 'focus', 'disabled'} - st
-        if k == 'pims-link': miss.discard('disabled')
-        if k == 'pims-field__input' or k == 'pims-field__check': miss.discard('active')
-        if k == 'pims-field__check': miss.discard('hover')
+        miss = INTERACTIVE[k] - st
         if miss: errs.append(f'{k}: нет состояний {", ".join(sorted(miss))}')
     for e in errs: print('  ✗', e)
     print(f'классов pims-: {len(classes)}, нарушений: {len(errs)}')

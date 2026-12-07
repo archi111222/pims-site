@@ -28,6 +28,14 @@
   --pims-color-white-a10:rgba(255,255,255,.1);
   --pims-color-white-a14:rgba(255,255,255,.14);
   --pims-color-white-a85:rgba(255,255,255,.85);
+  --pims-color-white-a26:rgba(255,255,255,.26);
+  --pims-color-white-a40:rgba(255,255,255,.4);
+  --pims-color-ink-a06:rgba(28,25,25,.06);
+  --pims-color-white-a94:rgba(255,255,255,.94);
+  --pims-color-black-a55:rgba(14,14,14,.55);
+  --pims-color-wine-a16:rgba(120,0,28,.16);
+  --pims-color-wine-a22:rgba(120,0,10,.22);
+  --pims-color-steel-100:#F0F1F4;
   --pims-gradient-brand:linear-gradient(100deg,#FF0500 0%,#FF3A6B 55%,#E888D1 100%);
   --pims-gradient-button:linear-gradient(100deg,#FF0500 0%,#FF0500 20%,#FF2D6A 45%,#FF5C9A 60%,#FF2D6A 75%,#FF0500 100%);
   --pims-gradient-text:linear-gradient(95deg,#FF0500 0%,#FF1F55 55%,#FF4D8A 100%);
@@ -36,6 +44,7 @@
   --pims-gradient-haze:radial-gradient(60% 80% at 0% 0%,#FDE1E4 0%,rgba(253,225,228,0) 70%),radial-gradient(55% 75% at 100% 8%,#F3D6FB 0%,rgba(243,214,251,0) 70%),radial-gradient(60% 70% at 88% 100%,#F7C7D9 0%,rgba(247,199,217,0) 70%),radial-gradient(55% 65% at 10% 100%,#FBDDE8 0%,rgba(251,221,232,0) 70%),#FFF5F7;
   --pims-gradient-accent:linear-gradient(100deg,#FF0500 0%,#FF1F55 50%,#FF0500 100%);
   --pims-gradient-ring:linear-gradient(135deg,#FF0500,#FF4D7A);
+  --pims-gradient-plate-red:radial-gradient(70% 90% at 25% 15%,#FF0500 0%,rgba(255,5,0,.85) 35%,rgba(255,5,0,0) 75%),radial-gradient(55% 70% at 100% 20%,#FF9B99 0%,rgba(255,155,153,0) 72%),radial-gradient(60% 70% at 85% 100%,#FFB3A6 0%,rgba(255,179,166,0) 72%),radial-gradient(50% 60% at 0% 100%,#FF3A2E 0%,rgba(255,58,46,0) 72%),#FF5A4C;
   --pims-gradient-coral:radial-gradient(62% 78% at 90% 4%,#FF0500 0%,rgba(255,5,0,.78) 34%,rgba(255,5,0,0) 78%),radial-gradient(58% 70% at 4% 104%,#FF8A80 0%,rgba(255,138,128,0) 74%),#FF5A4C;
   /* шрифты */
   --pims-font-head:"Vela Sans","Onest",system-ui,sans-serif;
@@ -82,10 +91,14 @@
   --pims-shadow-sm:0 1px 4px rgba(28,25,25,.08);
   --pims-shadow-md:0 16px 40px -20px rgba(28,25,25,.28);
   --pims-shadow-lg:0 30px 80px -24px rgba(28,25,25,.32);
+  --pims-shadow-soft:0 12px 40px -20px rgba(110,30,60,.14);
+  --pims-shadow-glow:0 16px 40px -24px rgba(200,0,40,.26);
+  --pims-shadow-pop:0 8px 18px -12px rgba(28,25,25,.35);
   /* движение */
   --pims-motion-fast:.2s;
   --pims-motion-ease-out:cubic-bezier(.2,.7,.2,1);
   --pims-motion-flow:5s;
+  --pims-motion-slow:.35s;
 
   /* ---------- 2. Смысловые ---------- */
   /* раскладка и отступы */
@@ -137,6 +150,8 @@
   --pims-text-weight-semibold:var(--pims-font-weight-semibold);/* имена, жирные ссылки, надзаголовок */
   --pims-text-accent-fill:var(--pims-gradient-text);        /* акцентное слово в заголовке */
   --pims-duration-fast:var(--pims-motion-fast);             /* наведение и нажатие */
+  --pims-duration-slow:var(--pims-motion-slow);             /* раскрытие FAQ, появление окна */
+  --pims-easing:var(--pims-motion-ease-out);                /* плавное замедление в конце движения */
   --pims-leading-tight:1;                                   /* строка в одну линию: кнопки, метки, значения */
   /* цвета по ролям */
   --pims-color-text:var(--pims-color-ink-900);                 /* основной текст */
@@ -163,11 +178,23 @@
   --pims-color-glass:var(--pims-color-white-a14);              /* полупрозрачная заливка на тёмном: кружки мессенджеров в шапке */
   --pims-color-glass-soft:var(--pims-color-white-a10);         /* метка на тёмном */
   --pims-color-field:var(--pims-color-ink-50);                 /* фон поля ввода */
+  --pims-color-plate-accent:var(--pims-gradient-plate-red);    /* красная плашка: «С чего начать», последние карточки лент */
+  --pims-color-glass-line:var(--pims-color-white-a26);         /* рамка стеклянной плитки на красном */
+  --pims-color-glass-hover:var(--pims-color-white-a26);        /* стеклянная плитка при наведении */
+  --pims-color-glass-strong:var(--pims-color-white-a94);       /* плашка с именем поверх фото */
+  --pims-color-glass-wine:var(--pims-color-wine-a16);          /* тёмное стекло на красном: маленькие карточки обложки */
+  --pims-color-glass-wine-strong:var(--pims-color-wine-a22);   /* квадрат «0 ₽» в плитке обложки */
+  --pims-color-overlay:var(--pims-color-black-a55);            /* затемнение под окном */
+  --pims-shadow-card:var(--pims-shadow-soft);                  /* тень белых карточек */
+  --pims-shadow-accent:var(--pims-shadow-glow);                /* тень красных карточек */
+  --pims-shadow-raised:var(--pims-shadow-pop);                 /* выбранная манипула */
   /* фокус с клавиатуры: обводка 2 px с зазором 2 px; на тёмных и красных подложках — белая (микс .pims-inverse ниже) */
   --pims-focus-width:2px;
   --pims-focus-offset:2px;
   --pims-focus-color:var(--pims-color-accent);
   --pims-focus-color-inverse:var(--pims-color-white);
+  --pims-focus-offset-inset:-4px;                              /* обводка внутрь — там, где снаружи её обрежет край (вопрос FAQ) */
+  --pims-z-raised:1;                                           /* деталь поверх соседей внутри компонента */
   /* скругления по ролям */
   --pims-radius-card:var(--pims-radius-xl);    /* карточки: мастер-класс, аппарат, отзыв, обложка, покупка */
   --pims-radius-panel:var(--pims-radius-2xl);  /* большие плашки: контакты, «Учитесь…», «С чего начать» */
@@ -241,6 +268,8 @@
   --pims-field-height:54px;                          /* поле ввода: окно «Заказать звонок», форма «Контактов» */
   --pims-field-pad:var(--pims-space-md);             /* поле внутри */
   --pims-field-gap:6px;                              /* от подписи до поля */
+  --pims-field-bg:var(--pims-color-field);           /* фон поля: серое на белом; в окне (серый фон) — белое с рамкой */
+  --pims-field-border:transparent;
   --pims-field-check:18px;                           /* квадрат галочки согласия */
   --pims-field-check-gap:var(--pims-space-sm);       /* от галочки до текста */
   /* заголовок секции с подводкой */
@@ -270,6 +299,155 @@
   --pims-split-gap:var(--pims-space-5xl);            /* между текстом и картинкой */
   --pims-actions-gap:10px;                           /* между кнопками в ряду */
   --pims-actions-direction:row;                      /* ряд кнопок: в строку, на телефоне столбиком */
+  /* кнопки внутри карточек мастер-класса и аппарата */
+  --pims-card-actions-cols:minmax(0,1.12fr) minmax(0,1fr);   /* две кнопки в строку; на телефоне и планшете — столбиком */
+  --pims-card-actions-gap:var(--pims-space-xs);
+  /* лента */
+  --pims-ribbon-item:calc((100% - 2.5 * var(--pims-space-card-gap)) / 3.5); /* ширина карточки: 3,5 в окне */
+  --pims-ribbon-bleed:calc(var(--pims-layout-gutter) * -1);  /* лента выходит к краям экрана */
+  --pims-ribbon-top-room:4px;                        /* запас сверху под тень */
+  --pims-ribbon-tablet-cols:2;                       /* _grid_tablet: колонок на планшете */
+  /* фото с плашками: метки и дата в углу */
+  --pims-media-inset:var(--pims-space-sm);           /* от края фото до метки, даты */
+  /* дата мастер-класса на фото */
+  --pims-date-radius:10px;
+  --pims-date-gap:7px;
+  --pims-date-value-size:20px;
+  --pims-date-value-tracking:-.03em;
+  --pims-date-day-size:11.5px;
+  --pims-date-day-tracking:.06em;
+  /* карточка мастер-класса */
+  --pims-mk-card-ratio:16 / 10;                      /* фото */
+  --pims-mk-card-pad:18px 20px 20px;                 /* поля текста: сверху, по бокам, снизу */
+  --pims-mk-card-gap:6px;                            /* между заголовком и описанием */
+  --pims-mk-card-block-gap:var(--pims-space-md);     /* до спикера и до кнопок */
+  /* человек маленький (спикер в карточке мастер-класса) */
+  --pims-person-avatar-sm:34px;
+  --pims-person-ring-sm:2px;
+  --pims-person-gap-sm:10px;
+  --pims-person-role-size-sm:13px;
+  --pims-person-initials-size:11px;                 /* инициалы вместо фото */
+  /* карточка аппарата */
+  --pims-device-card-pad:var(--pims-space-xs);       /* от края карточки до фото и кнопок */
+  --pims-device-media-ratio:4 / 3;
+  --pims-device-media-radius:18px;
+  --pims-device-media-bg:var(--pims-color-steel-100);
+  --pims-device-body-pad:16px 12px 0;
+  --pims-device-hp-width:34%;                        /* колонка переключателя манипул */
+  --pims-device-hp-inset:10px;
+  --pims-device-hp-gap:var(--pims-space-xs);
+  --pims-device-hp-radius:14px;
+  --pims-device-hp-pad:10px 6px;
+  --pims-device-hp-img:64px;
+  --pims-device-hp-text:12px;
+  --pims-device-hp-label-gap:6px;                    /* от картинки манипулы до подписи */
+  --pims-device-hp-bg:var(--pims-color-white-a40);   /* невыбранная манипула */
+  --pims-device-hp-line:var(--pims-color-ink-a06);
+  --pims-device-hp-ring:1.5px;                       /* рамка выбранной */
+  --pims-device-hp-dim:.4;                           /* картинка невыбранной */
+  --pims-device-hp-dim-selected:1;                   /* картинка выбранной — без приглушения */
+  --pims-device-prices-gap:10px;                     /* от описания до цен */
+  --pims-device-actions-inset:4px;                   /* кнопки чуть уже фото */
+  /* карточка отзыва */
+  --pims-review-pad:22px 24px;
+  --pims-review-gap:14px;
+  --pims-review-star:16px;
+  --pims-review-star-gap:3px;
+  --pims-review-lines:5;                             /* текст не длиннее 5 строк */
+  --pims-review-avatar:44px;
+  /* карточка спикера */
+  --pims-speaker-inset:var(--pims-space-xs);         /* от края карточки до фото */
+  --pims-speaker-ratio:4 / 5;
+  --pims-speaker-body-pad:14px 10px 10px;
+  --pims-speaker-plate-pad:12px 14px;
+  --pims-speaker-plate-radius:14px;
+  --pims-speaker-role-size:12.5px;
+  --pims-speaker-go:32px;                            /* кружок со стрелкой «О спикере» */
+  --pims-speaker-gap:var(--pims-space-sm);           /* от текста до «О спикере» */
+  --pims-speaker-plate-gap:3px;
+  --pims-speaker-name-leading:1.25;
+  /* карточка-ссылка */
+  --pims-link-card-pad:10px;
+  --pims-link-card-ratio:2 / 1;
+  --pims-link-card-body-pad:14px 10px 8px;
+  --pims-link-card-title-size:32px;
+  --pims-link-card-title-tracking:-.02em;
+  --pims-link-card-title-leading:1.1;
+  --pims-link-card-title-size-sm:20px;               /* _size_sm: «Покупка», «Препараты» в обложке */
+  --pims-link-card-media-radius:16px;
+  --pims-link-card-body-gap:6px;
+  --pims-chevron-color:currentColor;                 /* цвет шеврона; карточка-ссылка делает его красным */
+  /* FAQ */
+  --pims-faq-cols:minmax(0,.74fr) minmax(0,1fr);     /* заголовок и «Спросите Марину» слева, вопросы справа */
+  --pims-faq-areas:"head list" "ask list";
+  --pims-faq-gap:72px;
+  --pims-faq-list-gap:var(--pims-space-xs);
+  --pims-faq-q-pad:22px 24px;
+  --pims-faq-q-size:20px;
+  --pims-faq-q-leading:1.3;
+  --pims-faq-q-tracking:-.015em;
+  --pims-faq-icon:36px;
+  --pims-faq-icon-bar:12px;                          /* длина чёрточки плюса */
+  --pims-faq-a-max:660px;
+  --pims-faq-a-pad:24px;                             /* поля ответа */
+  --pims-faq-row-gap:32px;                           /* от заголовка до вопросов, до «Спросите Марину» */
+  --pims-faq-head-gap:20px;                          /* между заголовком и подводкой */
+  --pims-faq-q-gap:20px;                             /* от текста вопроса до значка */
+  --pims-faq-bar:2px;                                /* толщина чёрточки плюса */
+  --pims-faq-plus-angle:90deg;
+  --pims-faq-icon-bg:var(--pims-color-surface-dark); /* значок плюса; при наведении — красный */
+  --pims-faq-ask-pad:10px;
+  --pims-faq-ask-radius:var(--pims-radius-pill);     /* «Спросите Марину»: таблетка; на телефоне — карточка */
+  /* вкладки и фильтр */
+  --pims-tabs-gap:10px;
+  --pims-tabs-wrap:wrap;                             /* на телефоне — одна строка с прокруткой */
+  --pims-tab-height:44px;
+  --pims-tab-pad:22px;
+  --pims-tab-fill-height:52px;                       /* _fill: вкладки во всю ширину («Форматы») */
+  --pims-tab-fill-pad:18px;
+  --pims-tab-icon:20px;
+  --pims-tab-text:14px;
+  --pims-tab-bg:var(--pims-color-surface);           /* невыбранная вкладка; _fill — серая */
+  --pims-tabs-fill-gap:6px;
+  --pims-tabs-fill-cols:minmax(0,1fr);               /* _fill: равные колонки; на телефоне — по ширине текста с прокруткой */
+  /* плитки-навигация обложки */
+  --pims-hero-nav-item:minmax(0,1fr);                /* ширина плитки; на телефоне — лентой */
+  --pims-hero-nav-overflow:visible;
+  --pims-hero-nav-radius:22px;
+  --pims-hero-nav-thumb:104px;
+  --pims-hero-nav-title-size:18px;
+  --pims-hero-nav-value-size:37px;                   /* «0 ₽» */
+  --pims-hero-nav-live:8px;                          /* точка «ближайший» */
+  --pims-hero-nav-gap:12px;                          /* между плитками */
+  --pims-hero-nav-pad:8px 20px 8px 8px;
+  --pims-hero-nav-item-gap:16px;                     /* от миниатюры до текста */
+  --pims-hero-nav-thumb-h:96px;
+  --pims-hero-nav-text-gap:8px;
+  --pims-hero-nav-title-leading:1.2;
+  --pims-hero-nav-title-tracking:-.01em;
+  --pims-hero-nav-go:24px;                           /* стрелка справа */
+  /* лид-магнит */
+  --pims-lead-cols:minmax(0,1.35fr) minmax(0,1fr);   /* текст + превью; на телефоне друг под другом */
+  --pims-lead-inset:var(--pims-space-sm);            /* от края плашки до красного превью */
+  --pims-lead-gap:20px;
+  --pims-lead-bullet:26px;                           /* отступ под кружок в списке */
+  --pims-lead-dot:16px;                              /* лаймовый кружок пункта */
+  --pims-lead-dot-top:3px;
+  --pims-lead-list-gap:14px;
+  --pims-lead-cols-gap:var(--pims-space-xl);
+  --pims-lead-preview-min:280px;                     /* высота красного превью на телефоне */
+  /* окно */
+  --pims-modal-width:820px;
+  --pims-modal-width-lg:1280px;                      /* окно аппарата, мастер-класса */
+  --pims-modal-pad:var(--pims-space-xl);             /* от края экрана до окна */
+  --pims-modal-radius:32px;
+  --pims-modal-radius-bottom:32px;                   /* на телефоне окно выезжает снизу — низ без скругления */
+  --pims-modal-inner:var(--pims-space-sm);           /* поле внутри окна */
+  --pims-modal-close-inset:14px;
+  --pims-modal-blur:6px;
+  --pims-modal-align:center;                         /* на телефоне — к низу экрана */
+  --pims-modal-max-height:calc(100dvh - 48px);
+  --pims-z-modal:1000;
   /* квиз «подбор аппарата» */
   --pims-quiz-title-size:var(--pims-font-size-5xl);  /* заголовок шага */
 }
@@ -286,6 +464,7 @@
     --pims-section-head-gap-y:18px;
     --pims-person-avatar:62px;
     --pims-grid-cols-4:3;
+    --pims-ribbon-item:max(300px,calc((100% - 2 * var(--pims-space-card-gap)) / 3));
   }
 }
 
@@ -317,6 +496,27 @@
     --pims-grid-cols-4:2;
     --pims-grid-cols-3:2;
     --pims-split-gap:var(--pims-space-2xl);
+    --pims-card-actions-cols:minmax(0,1fr);
+    --pims-ribbon-item:44%;
+    --pims-mk-card-pad:16px 12px 12px;
+    --pims-link-card-pad:8px;
+    --pims-link-card-ratio:16 / 9;
+    --pims-link-card-body-pad:12px 8px 6px;
+    --pims-link-card-title-size:26px;
+    --pims-link-card-title-size-sm:16px;
+    --pims-link-card-media-radius:14px;
+    --pims-faq-ask-radius:var(--pims-radius-card);
+    --pims-person-role-size-sm:12px;
+    --pims-faq-cols:minmax(0,1fr);
+    --pims-faq-areas:"head" "list" "ask";
+    --pims-faq-gap:var(--pims-space-2xl);
+    --pims-tab-fill-height:48px;
+    --pims-tab-fill-pad:12px;
+    --pims-hero-nav-title-size:17px;
+    --pims-hero-nav-value-size:32px;
+    --pims-lead-cols:minmax(0,1fr);
+    --pims-modal-radius:24px;
+    --pims-modal-radius-bottom:24px;
   }
 }
 
@@ -356,6 +556,34 @@
     --pims-split-cols:1;
     --pims-split-gap:var(--pims-space-md);
     --pims-actions-direction:column;
+    --pims-card-actions-cols:minmax(0,1fr);
+    --pims-ribbon-item:84%;
+    --pims-mk-card-pad:16px 12px 12px;
+    --pims-link-card-pad:8px;
+    --pims-link-card-ratio:16 / 9;
+    --pims-link-card-body-pad:12px 8px 6px;
+    --pims-link-card-title-size:22px;
+    --pims-link-card-title-size-sm:13.5px;
+    --pims-link-card-media-radius:14px;
+    --pims-faq-ask-radius:var(--pims-radius-card);
+    --pims-person-role-size-sm:12px;
+    --pims-faq-cols:minmax(0,1fr);
+    --pims-faq-areas:"head" "list" "ask";
+    --pims-faq-gap:var(--pims-space-2xl);
+    --pims-tabs-wrap:nowrap;
+    --pims-tabs-fill-cols:max-content;
+    --pims-tab-fill-height:48px;
+    --pims-tab-fill-pad:12px;
+    --pims-hero-nav-item:84%;
+    --pims-hero-nav-overflow:auto;
+    --pims-hero-nav-title-size:17px;
+    --pims-hero-nav-value-size:32px;
+    --pims-lead-cols:minmax(0,1fr);
+    --pims-modal-pad:0px;
+    --pims-modal-radius:20px;
+    --pims-modal-radius-bottom:0px;
+    --pims-modal-align:end;
+    --pims-modal-max-height:88dvh;
   }
 }
 

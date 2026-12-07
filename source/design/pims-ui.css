@@ -527,6 +527,7 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 .pims-btn:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
 .pims-btn:active{transform:translateY(var(--pims-btn-press))}
 .pims-btn:disabled,.pims-btn_disabled,.pims-btn[aria-disabled="true"]{opacity:var(--pims-disabled-opacity);pointer-events:none;cursor:default}
+.pims-btn_color_dark:disabled,.pims-btn_color_dark[aria-disabled="true"]{background-color:var(--pims-color-surface);color:var(--pims-color-text)}
 .pims-btn__icon{--pims-icon-size:var(--pims-btn-icon)}
 .pims-btn_size_md{height:var(--pims-btn-height-md);padding:0 var(--pims-btn-pad-md);font-size:var(--pims-btn-text-md)}
 .pims-btn_shape_round{width:var(--pims-btn-round-size);height:var(--pims-btn-round-size);padding:0}
@@ -547,20 +548,21 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 /* ---------- Атом: метка pims-chip ----------
    Где: обложки, карточки мастер-классов и аппаратов, бейджи «Тест-драйв», «−50%», опыт спикеров, лид-магниты.
    Размер: _size_sm 23 (на фото) | обычная 32 | _size_lg 36 (фильтр, обложки).
-   Цвет: обычная белая | _color_lime | _color_red | _color_grey | _color_inverse (на тёмном). Не нажимается — состояний нет. */
+   Цвет: обычная белая | _color_lime | _color_red | _color_grey | _color_dark («Новинка») | _color_inverse (на тёмном). Не нажимается — состояний нет. */
 .pims-chip{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--pims-chip-gap);height:var(--pims-chip-height-md);padding:0 var(--pims-chip-pad-md);border-radius:var(--pims-radius-pill);background-color:var(--pims-color-surface);color:var(--pims-color-text);font-family:var(--pims-text-family-body);font-weight:var(--pims-chip-weight-md);font-size:var(--pims-chip-text-md);line-height:var(--pims-leading-tight);white-space:nowrap}
 .pims-chip_size_sm{height:var(--pims-chip-height-sm);padding:0 var(--pims-chip-pad-sm);font-weight:var(--pims-chip-weight-sm);font-size:var(--pims-chip-text-sm)}
 .pims-chip_size_lg{height:var(--pims-chip-height-lg);padding:0 var(--pims-chip-pad-lg);font-weight:var(--pims-chip-weight-lg);font-size:var(--pims-chip-text-lg)}
 .pims-chip_color_lime{background-color:var(--pims-color-highlight)}
 .pims-chip_color_red{background-color:var(--pims-color-accent);color:var(--pims-color-text-inverse)}
 .pims-chip_color_grey{background-color:var(--pims-color-bg-page);color:var(--pims-color-text-secondary)}
+.pims-chip_color_dark{background-color:var(--pims-color-surface-dark);color:var(--pims-color-text-inverse)}
 .pims-chip_color_inverse{background-color:var(--pims-color-glass-soft);color:var(--pims-color-text-inverse-soft)}
 
 /* ---------- Атом: шеврон pims-chevron ----------
    Где: после заголовков карточек-ссылок (обложка, «С чего начать», концы лент), после крупных слов «Учитесь…», в ссылках.
-   <svg class="pims-chevron"><use href="#i-chev-r"/></svg> сразу после последнего слова. Размер и зазор — в долях текста; зазор входит в сам шеврон.
-   Варианты: обычный (после заголовка) | _size_sm (в ссылке) | _dir_down (вниз). Сдвиг при наведении включает родитель: --pims-chevron-shift. */
-.pims-chevron{box-sizing:content-box;display:inline-block;flex:none;width:var(--pims-chevron-size);height:var(--pims-chevron-size);padding-inline-start:var(--pims-chevron-gap);vertical-align:middle;color:inherit;transform:translateX(var(--pims-chevron-shift));transition:transform var(--pims-duration-fast)}
+   <svg class="pims-chevron"><use href="#i-chev-r"/></svg> сразу после последнего слова, перед ним знак-соединитель &#8288; — шеврон не отрывается от слова при переносе. Размер и зазор — в долях текста; зазор входит в сам шеврон.
+   Варианты: обычный (после заголовка) | _size_sm (в ссылке) | _dir_down (вниз). Сдвиг при наведении включает родитель: --pims-chevron-shift; цвет — --pims-chevron-color (по умолчанию цвет текста). */
+.pims-chevron{box-sizing:content-box;display:inline-block;flex:none;width:var(--pims-chevron-size);height:var(--pims-chevron-size);padding-inline-start:var(--pims-chevron-gap);vertical-align:middle;color:var(--pims-chevron-color);transform:translateX(var(--pims-chevron-shift));transition:transform var(--pims-duration-fast)}
 .pims-chevron_size_sm{width:var(--pims-chevron-size-sm);height:var(--pims-chevron-size-sm);padding-inline-start:var(--pims-chevron-gap-sm)}
 .pims-chevron_dir_down{transform:translateY(var(--pims-chevron-shift)) rotate(var(--pims-chevron-down-angle))}
 
@@ -579,10 +581,10 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 /* ---------- Атом: поле pims-field ----------
    Где: окно «Заказать звонок», форма на «Контактах».
    Элементы: __label (подпись), __input; для галочки согласия — _type_check с __check и __text.
-   Состояния: наведение, фокус (рамка + обводка), _invalid (ошибка), неактивное. */
+   Состояния: наведение, фокус (рамка + обводка), _invalid (ошибка), неактивное. Фон и рамку задаёт подложка: на белом — серое поле, в окне — белое с рамкой (--pims-field-bg, --pims-field-border). */
 .pims-field{display:grid;gap:var(--pims-field-gap);font-family:var(--pims-text-family-body)}
 .pims-field__label{font-size:var(--pims-text-card-size);line-height:var(--pims-text-card-leading);color:var(--pims-color-text-secondary)}
-.pims-field__input{box-sizing:border-box;width:100%;height:var(--pims-field-height);margin:0;padding:0 var(--pims-field-pad);border:1px solid transparent;border-radius:var(--pims-radius-small);background-color:var(--pims-color-field);color:var(--pims-color-text);font-family:var(--pims-text-family-body);font-weight:var(--pims-text-weight-medium);font-size:var(--pims-text-body-size);line-height:var(--pims-leading-tight);-webkit-appearance:none;appearance:none;outline:none;transition:border-color var(--pims-duration-fast)}
+.pims-field__input{box-sizing:border-box;width:100%;height:var(--pims-field-height);margin:0;padding:0 var(--pims-field-pad);border:1px solid var(--pims-field-border);border-radius:var(--pims-radius-small);background-color:var(--pims-field-bg);color:var(--pims-color-text);font-family:var(--pims-text-family-body);font-weight:var(--pims-text-weight-medium);font-size:var(--pims-text-body-size);line-height:var(--pims-leading-tight);-webkit-appearance:none;appearance:none;outline:none;transition:border-color var(--pims-duration-fast)}
 .pims-field__input::placeholder{color:var(--pims-color-text-muted)}
 .pims-field__input:focus{border-color:var(--pims-color-text)}
 .pims-field__input:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
@@ -621,13 +623,239 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 
 /* ---------- Молекула: человек с подписью pims-person ----------
    Где: контакты («Марина / менеджер ПИМС»), меню, окошко «Менеджер на связи», FAQ «Спросите Марину».
-   Элементы: __avatar (кольцо), __photo, __text, __name, __role. */
+   Элементы: __avatar (кольцо), __photo или __initials (нет фото), __text, __name, __role. _size_sm — спикер в карточке мастер-класса: аватар 34 без кольца. */
 .pims-person{display:flex;align-items:center;gap:var(--pims-person-gap)}
 .pims-person__avatar{box-sizing:border-box;flex:none;width:var(--pims-person-avatar);height:var(--pims-person-avatar);padding:var(--pims-person-ring);border-radius:var(--pims-radius-pill);background:var(--pims-person-ring-color)}
 .pims-person__photo{box-sizing:border-box;display:block;width:100%;height:100%;border:var(--pims-person-ring) solid var(--pims-color-surface);border-radius:var(--pims-radius-pill);object-fit:cover}
 .pims-person__text{display:grid;min-width:0}
 .pims-person__name{font-family:var(--pims-text-family-body);font-weight:var(--pims-text-weight-semibold);font-size:var(--pims-text-body-size);line-height:var(--pims-person-name-leading);color:var(--pims-color-text)}
+.pims-person__initials{box-sizing:border-box;display:grid;place-items:center;width:100%;height:100%;border:var(--pims-person-ring) solid var(--pims-color-surface);border-radius:var(--pims-radius-pill);background-color:var(--pims-color-accent-soft);color:var(--pims-color-accent);font-family:var(--pims-text-family-body);font-weight:var(--pims-text-weight-semibold);font-size:var(--pims-person-initials-size);line-height:var(--pims-leading-tight)}
+.pims-person_size_sm{gap:var(--pims-person-gap-sm);--pims-person-avatar:var(--pims-person-avatar-sm);--pims-person-ring:var(--pims-person-ring-sm);--pims-person-ring-color:transparent}
+.pims-person_size_sm .pims-person__name{font-weight:var(--pims-text-weight-medium);font-size:var(--pims-text-card-size)}
+.pims-person_size_sm .pims-person__role{font-size:var(--pims-person-role-size-sm)}
 .pims-person__role{font-family:var(--pims-text-family-body);font-size:var(--pims-text-caption-size);line-height:var(--pims-text-caption-leading);color:var(--pims-color-text-muted)}
+
+/* ---------- Организм: лента pims-ribbon ----------
+   Где: главная — мастер-классы, аренда; «Аренда» — каталог; отзывы и спикеры — на всех ширинах; покупка — на телефоне.
+   Элементы: __viewport (прокрутка, выходит к краям экрана), __track, __item, __nav, __dots, __dot (_active), __arrows, __arrow (+ pims-btn _shape_round _color_dark).
+   _grid_tablet — на планшете сетка в 2 колонки; _grid_desktop — с 1440 все карточки в один ряд, без стрелок.
+   Скрипт: pims-ui.js, атрибуты data-pims-ribbon, data-pims-ribbon-viewport, -prev, -next, -dots. Состояния точек и стрелок — наведение, нажатие, фокус. */
+.pims-ribbon{display:grid;min-width:0}
+.pims-ribbon__viewport{margin-inline:var(--pims-ribbon-bleed);padding:var(--pims-ribbon-top-room) var(--pims-layout-gutter) var(--pims-ribbon-nav-gap);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pims-layout-gutter);scrollbar-width:none}
+.pims-ribbon__viewport::-webkit-scrollbar{display:none}
+.pims-ribbon__track{display:grid;grid-auto-flow:column;grid-auto-columns:var(--pims-ribbon-item);gap:var(--pims-space-card-gap)}
+.pims-ribbon__item{display:grid;min-width:0;scroll-snap-align:start}
+.pims-ribbon__nav{display:flex;align-items:center;justify-content:space-between;gap:var(--pims-ribbon-arrow-gap)}
+.pims-ribbon__dots{display:flex;align-items:center;gap:var(--pims-ribbon-dot-gap)}
+.pims-ribbon__dot{box-sizing:border-box;color:inherit;font:inherit;width:var(--pims-ribbon-dot-size);height:var(--pims-ribbon-dot-size);margin:0;padding:0;border:0;border-radius:var(--pims-radius-pill);background-color:var(--pims-ribbon-dot-color);cursor:pointer;transition:width var(--pims-duration-fast),background-color var(--pims-duration-fast)}
+.pims-ribbon__dot:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
+.pims-ribbon__dot:active{background-color:var(--pims-color-text-secondary)}
+.pims-ribbon__dot_active{width:var(--pims-ribbon-dot-active-width);background-color:var(--pims-ribbon-dot-active-color)}
+.pims-ribbon__arrows{display:flex;gap:var(--pims-ribbon-arrow-gap)}
+.pims-ribbon__arrow{--pims-btn-round-size:var(--pims-ribbon-arrow-size)}
+@media (hover:hover){
+  .pims-ribbon__dot:hover:not(.pims-ribbon__dot_active){background-color:var(--pims-color-text-muted)}
+}
+@media (min-width:761px) and (max-width:1000px){
+  .pims-ribbon_grid_tablet .pims-ribbon__viewport{margin-inline:0;padding:0;overflow:visible}
+  .pims-ribbon_grid_tablet .pims-ribbon__track{grid-auto-flow:row;grid-template-columns:repeat(var(--pims-ribbon-tablet-cols),minmax(0,1fr))}
+  .pims-ribbon_grid_tablet .pims-ribbon__nav{display:none}
+}
+@media (min-width:1440px){
+  .pims-ribbon_grid_desktop .pims-ribbon__viewport{margin-inline:0;padding:0;overflow:visible}
+  .pims-ribbon_grid_desktop .pims-ribbon__track{grid-auto-columns:minmax(0,1fr)}
+  .pims-ribbon_grid_desktop .pims-ribbon__nav{display:none}
+}
+
+/* ---------- Организм: карточка мастер-класса pims-mk-card ----------
+   Где: главная — лента «Ближайшие мастер-классы»; «Мастер-классы» — расписание. Одна разметка на обе страницы.
+   Элементы: __media (фото 16:10) с __photo, __date (__day, __weekday) и __tags; __body: __title (+ pims-text-h3), __text (+ pims-text-card),
+   __speaker (pims-person _size_sm), __actions (две pims-btn _size_md: в строку от ноутбука, столбиком на телефоне и планшете). */
+.pims-mk-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;border-radius:var(--pims-radius-card);background-color:var(--pims-color-surface);box-shadow:var(--pims-shadow-card);color:var(--pims-color-text)}
+.pims-mk-card__media{position:relative;aspect-ratio:var(--pims-mk-card-ratio);overflow:hidden;background-color:var(--pims-color-surface-dark-2)}
+.pims-mk-card__photo{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.pims-mk-card__date{position:absolute;top:var(--pims-media-inset);left:var(--pims-media-inset);display:flex;align-items:center;gap:var(--pims-date-gap);height:var(--pims-chip-height-lg);padding:0 var(--pims-chip-pad-lg);border-radius:var(--pims-date-radius);background-color:var(--pims-color-highlight);color:var(--pims-color-text)}
+.pims-mk-card__day{font-family:var(--pims-text-family-head);font-weight:var(--pims-text-weight-medium);font-size:var(--pims-date-value-size);line-height:var(--pims-leading-tight);letter-spacing:var(--pims-date-value-tracking)}
+.pims-mk-card__weekday{font-family:var(--pims-text-family-body);font-weight:var(--pims-text-weight-semibold);font-size:var(--pims-date-day-size);line-height:var(--pims-leading-tight);letter-spacing:var(--pims-date-day-tracking);text-transform:uppercase;color:var(--pims-color-text-lead)}
+.pims-mk-card__tags{position:absolute;top:var(--pims-media-inset);right:var(--pims-media-inset);display:flex;gap:var(--pims-chip-gap)}
+.pims-mk-card__body{display:flex;flex:1;flex-direction:column;gap:var(--pims-mk-card-gap);padding:var(--pims-mk-card-pad)}
+.pims-mk-card__title{margin:0}
+.pims-mk-card__text{flex:1;margin:0;color:var(--pims-color-text-secondary)}
+.pims-mk-card__speaker{padding-block-start:var(--pims-mk-card-block-gap)}
+.pims-mk-card__actions{display:grid;grid-template-columns:var(--pims-card-actions-cols);gap:var(--pims-card-actions-gap);padding-block-start:var(--pims-mk-card-block-gap)}
+
+/* ---------- Организм: карточка аппарата pims-device-card ----------
+   Где: главная — лента аренды; «Аренда» — каталог.
+   Элементы: __media (4:3) с __photo и __hps — переключатель манипул: __hp (_selected) с __hp-img и __hp-label;
+   __body: __title, __text, __prices (строки pims-kv); __actions. Состояния манипулы — наведение, нажатие, фокус, выбранная. */
+.pims-device-card{display:flex;flex-direction:column;min-width:0;padding:var(--pims-device-card-pad);border-radius:var(--pims-radius-card);background-color:var(--pims-color-surface);box-shadow:var(--pims-shadow-card);color:var(--pims-color-text)}
+.pims-device-card__media{display:flex;aspect-ratio:var(--pims-device-media-ratio);overflow:hidden;border-radius:var(--pims-device-media-radius);background-color:var(--pims-device-media-bg)}
+.pims-device-card__photo{display:block;flex:1;min-width:0;height:100%;object-fit:cover}
+.pims-device-card__hps{display:grid;flex:none;grid-auto-rows:minmax(0,1fr);width:var(--pims-device-hp-width);gap:var(--pims-device-hp-gap);padding:var(--pims-device-hp-inset);padding-inline-start:0}
+.pims-device-card__hp{box-sizing:border-box;display:grid;justify-items:center;align-content:center;gap:var(--pims-device-hp-label-gap);min-height:0;margin:0;padding:var(--pims-device-hp-pad);border:0;border-radius:var(--pims-device-hp-radius);background-color:var(--pims-device-hp-bg);box-shadow:inset 0 0 0 1px var(--pims-device-hp-line);color:var(--pims-color-text-secondary);font-family:var(--pims-text-family-body);font-weight:var(--pims-text-weight-medium);font-size:var(--pims-device-hp-text);line-height:var(--pims-leading-tight);cursor:pointer;transition:background-color var(--pims-duration-fast),transform var(--pims-duration-fast)}
+.pims-device-card__hp:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
+.pims-device-card__hp:active{transform:translateY(var(--pims-btn-press))}
+.pims-device-card__hp:disabled{opacity:var(--pims-disabled-opacity);pointer-events:none}
+.pims-device-card__hp_selected{background-color:var(--pims-color-surface);box-shadow:inset 0 0 0 var(--pims-device-hp-ring) var(--pims-color-text),var(--pims-shadow-raised);color:var(--pims-color-text);font-weight:var(--pims-text-weight-semibold)}
+.pims-device-card__hp-img{display:block;max-width:100%;height:var(--pims-device-hp-img);min-height:0;object-fit:contain;opacity:var(--pims-device-hp-dim)}
+.pims-device-card__hp_selected .pims-device-card__hp-img{opacity:var(--pims-device-hp-dim-selected)}
+.pims-device-card__body{display:flex;flex:1;flex-direction:column;gap:var(--pims-card-actions-gap);padding:var(--pims-device-body-pad)}
+.pims-device-card__title{margin:0}
+.pims-device-card__text{margin:0;color:var(--pims-color-text-secondary)}
+.pims-device-card__prices{flex:1;padding-block-start:var(--pims-device-prices-gap);border-top:1px solid var(--pims-color-line)}
+.pims-device-card__actions{display:grid;grid-template-columns:var(--pims-card-actions-cols);gap:var(--pims-card-actions-gap);padding:var(--pims-mk-card-block-gap) var(--pims-device-actions-inset) var(--pims-device-actions-inset)}
+@media (hover:hover){
+  .pims-device-card__hp:hover{background-color:var(--pims-color-surface)}
+}
+
+/* ---------- Организм: карточка отзыва pims-review-card ----------
+   Где: главная и «Мастер-классы» — «Что говорят врачи»; «Аренда» — отзывы (пока заглушки). Всегда в ленте.
+   Элементы: __stars (__star), __quote (+ pims-text-card, не длиннее 5 строк), __author: __avatar, __name, __role. */
+.pims-review-card{display:flex;flex-direction:column;gap:var(--pims-review-gap);min-width:0;margin:0;padding:var(--pims-review-pad);border-radius:var(--pims-radius-card);background-color:var(--pims-color-surface);box-shadow:var(--pims-shadow-card);color:var(--pims-color-text)}
+.pims-review-card__stars{display:flex;gap:var(--pims-review-star-gap);color:var(--pims-color-accent)}
+.pims-review-card__star{display:block;flex:none;width:var(--pims-review-star);height:var(--pims-review-star);fill:currentColor}
+.pims-review-card__quote{display:-webkit-box;flex:1;margin:0;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:var(--pims-review-lines);quotes:none}
+.pims-review-card__author{display:flex;align-items:center;gap:var(--pims-person-gap);padding-block-start:var(--pims-review-gap);border-top:1px solid var(--pims-color-line)}
+.pims-review-card__avatar{display:grid;flex:none;place-items:center;width:var(--pims-review-avatar);height:var(--pims-review-avatar);border-radius:var(--pims-radius-pill);background-color:var(--pims-color-bg-page);color:var(--pims-color-text-muted);--pims-icon-size:var(--pims-btn-icon)}
+.pims-review-card__who{display:grid;min-width:0}
+.pims-review-card__name{font-family:var(--pims-text-family-body);font-weight:var(--pims-text-weight-semibold);font-size:var(--pims-text-card-size);line-height:var(--pims-person-name-leading)}
+.pims-review-card__role{font-family:var(--pims-text-family-body);font-size:var(--pims-text-caption-size);line-height:var(--pims-text-caption-leading);color:var(--pims-color-text-muted)}
+
+/* ---------- Организм: карточка спикера pims-speaker-card ----------
+   Где: «Мастер-классы» — «Мастер-классы ведут практикующие врачи» (9 карточек), в ленте.
+   Элементы: __media (4:5) с __photo, __exp (pims-chip _color_lime) и __plate (__name, __role); __body: __text (+ pims-text-card), __more со стрелкой __go.
+   Состояния «О спикере» — наведение, нажатие, фокус. */
+.pims-speaker-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;padding:var(--pims-speaker-inset) var(--pims-speaker-inset) 0;border-radius:var(--pims-radius-panel);background-color:var(--pims-color-surface);color:var(--pims-color-text)}
+.pims-speaker-card__media{position:relative;aspect-ratio:var(--pims-speaker-ratio);overflow:hidden;border-radius:calc(var(--pims-radius-panel) - var(--pims-speaker-inset));background-color:var(--pims-color-bg-page)}
+.pims-speaker-card__photo{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.pims-speaker-card__exp{position:absolute;top:var(--pims-media-inset);left:var(--pims-media-inset)}
+.pims-speaker-card__plate{position:absolute;right:var(--pims-speaker-inset);bottom:var(--pims-speaker-inset);left:var(--pims-speaker-inset);display:grid;gap:var(--pims-speaker-plate-gap);padding:var(--pims-speaker-plate-pad);border-radius:var(--pims-speaker-plate-radius);background-color:var(--pims-color-glass-strong)}
+.pims-speaker-card__name{font-family:var(--pims-text-family-body);font-weight:var(--pims-text-weight-semibold);font-size:var(--pims-text-body-size);line-height:var(--pims-speaker-name-leading)}
+.pims-speaker-card__role{overflow:hidden;font-family:var(--pims-text-family-body);font-size:var(--pims-speaker-role-size);line-height:var(--pims-text-caption-leading);white-space:nowrap;text-overflow:ellipsis;color:var(--pims-color-text-secondary)}
+.pims-speaker-card__body{display:flex;flex:1;flex-direction:column;gap:var(--pims-speaker-gap);padding:var(--pims-speaker-body-pad)}
+.pims-speaker-card__text{flex:1;margin:0}
+.pims-speaker-card__more{display:flex;align-items:center;justify-content:space-between;margin:0;padding:var(--pims-speaker-gap) 0 0;border:0;border-top:1px solid var(--pims-color-line);border-radius:0;background:none;color:var(--pims-color-text-secondary);font-family:var(--pims-text-family-body);font-weight:var(--pims-text-weight-medium);font-size:var(--pims-text-card-size);line-height:var(--pims-text-card-leading);text-align:start;text-decoration:none;cursor:pointer;transition:color var(--pims-duration-fast)}
+.pims-speaker-card__more:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
+.pims-speaker-card__more:active{color:var(--pims-color-text)}
+.pims-speaker-card__go{display:grid;flex:none;place-items:center;width:var(--pims-speaker-go);height:var(--pims-speaker-go);border-radius:var(--pims-radius-pill);background-color:var(--pims-color-bg-page);color:var(--pims-color-text);transform:translateX(var(--pims-chevron-shift));transition:transform var(--pims-duration-fast);--pims-icon-size:var(--pims-btn-icon)}
+@media (hover:hover){
+  .pims-speaker-card__more:hover{color:var(--pims-color-text);--pims-chevron-shift:var(--pims-chevron-shift-hover)}
+}
+
+/* ---------- Организм: карточка-ссылка pims-link-card ----------
+   Где: карточки направлений в обложке главной, «С чего начать», последние карточки лент («Всё расписание», «Все аппараты и цены»), маленькие «Покупка» и «Препараты».
+   Элементы: __media (__photo, __tag), __body: __title (шеврон pims-chevron внутри — красный), __text.
+   Цвет: белая | _accent (красная плашка) | _glass (тёмное стекло на красной обложке). Заголовок: обычный | _size_sm | _size_lg (размер H2).
+   Состояния: наведение (шеврон сдвигается), нажатие, фокус. Расположение картинки внутри — дело блока. */
+.pims-link-card{position:relative;display:flex;flex-direction:column;min-width:0;overflow:hidden;padding:var(--pims-link-card-pad);border-radius:var(--pims-radius-card);background-color:var(--pims-color-surface);color:var(--pims-color-text);text-decoration:none;cursor:pointer;transition:transform var(--pims-duration-fast);--pims-chevron-color:var(--pims-color-accent)}
+.pims-link-card:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
+.pims-link-card:active{transform:translateY(var(--pims-btn-press))}
+.pims-link-card__media{position:relative;aspect-ratio:var(--pims-link-card-ratio);overflow:hidden;border-radius:var(--pims-link-card-media-radius);background-color:var(--pims-color-surface-dark-2)}
+.pims-link-card__photo{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.pims-link-card__tag{position:absolute;top:var(--pims-media-inset);left:var(--pims-media-inset)}
+.pims-link-card__body{display:grid;gap:var(--pims-link-card-body-gap);padding:var(--pims-link-card-body-pad)}
+.pims-link-card__title{margin:0;font-family:var(--pims-text-family-head);font-weight:var(--pims-text-head-weight);font-size:var(--pims-link-card-title-size);line-height:var(--pims-link-card-title-leading);letter-spacing:var(--pims-link-card-title-tracking);text-wrap:balance}
+.pims-link-card__text{margin:0;color:var(--pims-color-text-secondary)}
+.pims-link-card_accent{background:var(--pims-color-plate-accent);box-shadow:var(--pims-shadow-accent);color:var(--pims-color-text-inverse);--pims-chevron-color:currentColor;--pims-focus-color:var(--pims-focus-color-inverse)}
+.pims-link-card_glass{background-color:var(--pims-color-glass-wine);box-shadow:inset 0 0 0 1px var(--pims-color-glass-line);color:var(--pims-color-text-inverse);--pims-chevron-color:currentColor}
+.pims-link-card_accent .pims-link-card__text{color:var(--pims-color-text-inverse-soft)}
+.pims-link-card_glass .pims-link-card__text{color:var(--pims-color-text-inverse-soft)}
+.pims-link-card_glass .pims-link-card__media{background-color:var(--pims-color-glass)}
+.pims-link-card_size_sm .pims-link-card__title{font-size:var(--pims-link-card-title-size-sm)}
+.pims-link-card_size_lg .pims-link-card__title{font-size:var(--pims-text-h2-size);line-height:var(--pims-text-h2-leading);letter-spacing:var(--pims-text-h2-tracking)}
+@media (hover:hover){
+  .pims-link-card:hover{--pims-chevron-shift:var(--pims-chevron-shift-hover)}
+}
+
+/* ---------- Организм: FAQ pims-faq ----------
+   Где: «Мастер-классы», «Аренда» — частые вопросы.
+   Элементы: __head (заголовок и подводка), __list, __item (<details>, _open ставит скрипт), __q (<summary>) с __icon, __a; __ask — «Не нашли ответ?» (pims-person + pims-btn).
+   Ноутбук и десктоп: слева заголовок и «Спросите Марину», справа вопросы. Телефон и планшет: заголовок, вопросы, «Спросите Марину».
+   Состояния вопроса — наведение (значок красный), нажатие, фокус, открыт. */
+.pims-faq{display:grid;grid-template-columns:var(--pims-faq-cols);grid-template-areas:var(--pims-faq-areas);grid-template-rows:auto minmax(0,1fr);column-gap:var(--pims-faq-gap);row-gap:var(--pims-faq-row-gap);align-items:start}
+.pims-faq__head{display:grid;gap:var(--pims-faq-head-gap);grid-area:head}
+.pims-faq__list{display:grid;gap:var(--pims-faq-list-gap);grid-area:list}
+.pims-faq__ask{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--pims-person-gap);grid-area:ask;padding:var(--pims-faq-ask-pad);border-radius:var(--pims-faq-ask-radius);background-color:var(--pims-color-surface)}
+.pims-faq__item{overflow:hidden;border-radius:var(--pims-radius-card);background-color:var(--pims-color-surface)}
+.pims-faq__q{display:flex;align-items:center;justify-content:space-between;gap:var(--pims-faq-q-gap);padding:var(--pims-faq-q-pad);list-style:none;color:var(--pims-color-text);font-family:var(--pims-text-family-head);font-weight:var(--pims-text-head-weight);font-size:var(--pims-faq-q-size);line-height:var(--pims-faq-q-leading);letter-spacing:var(--pims-faq-q-tracking);cursor:pointer}
+.pims-faq__q::-webkit-details-marker{display:none}
+.pims-faq__q:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset-inset);border-radius:var(--pims-radius-card)}
+.pims-faq__q:active{--pims-faq-icon-bg:var(--pims-color-accent-hover)}
+.pims-faq__icon{position:relative;flex:none;width:var(--pims-faq-icon);height:var(--pims-faq-icon);border-radius:var(--pims-radius-pill);background-color:var(--pims-faq-icon-bg);transition:background-color var(--pims-duration-fast)}
+.pims-faq__icon::before,.pims-faq__icon::after{content:"";position:absolute;top:50%;left:50%;width:var(--pims-faq-icon-bar);height:var(--pims-faq-bar);border-radius:var(--pims-radius-pill);background-color:var(--pims-color-text-inverse);transform:translate(-50%,-50%);transition:transform var(--pims-duration-slow) var(--pims-easing)}
+.pims-faq__icon::after{transform:translate(-50%,-50%) rotate(var(--pims-faq-plus-angle))}
+.pims-faq__item_open .pims-faq__icon::after{transform:translate(-50%,-50%)}
+.pims-faq__a{max-width:var(--pims-faq-a-max);padding:0 var(--pims-faq-a-pad) var(--pims-faq-a-pad);color:var(--pims-color-text-secondary)}
+@media (hover:hover){
+  .pims-faq__q:hover{--pims-faq-icon-bg:var(--pims-color-accent)}
+}
+
+/* ---------- Организм: вкладки и фильтр pims-tabs ----------
+   Где: «Мастер-классы» — фильтр расписания (с числом __count), форматы обучения (_fill, со значком __icon); вкладки в окне мастер-класса.
+   __tab (_selected). _fill — вкладки во всю ширину, невыбранные серые. На телефоне одна строка с прокруткой.
+   Состояния: наведение, нажатие, фокус, неактивная, выбранная. Скрипт: data-pims-tabs. */
+.pims-tabs{display:flex;flex-wrap:var(--pims-tabs-wrap);gap:var(--pims-tabs-gap);overflow-x:auto;scrollbar-width:none}
+.pims-tabs::-webkit-scrollbar{display:none}
+.pims-tabs__tab{box-sizing:border-box;display:inline-flex;flex:none;align-items:center;justify-content:center;gap:var(--pims-chip-gap);height:var(--pims-tab-height);margin:0;padding:0 var(--pims-tab-pad);border:0;border-radius:var(--pims-radius-pill);background-color:var(--pims-tab-bg);color:var(--pims-color-text);font-family:var(--pims-text-family-body);font-weight:var(--pims-text-weight-medium);font-size:var(--pims-tab-text);line-height:var(--pims-leading-tight);white-space:nowrap;cursor:pointer;transition:background-color var(--pims-duration-fast),color var(--pims-duration-fast),transform var(--pims-duration-fast)}
+.pims-tabs__tab:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
+.pims-tabs__tab:active{transform:translateY(var(--pims-btn-press))}
+.pims-tabs__tab:disabled{opacity:var(--pims-disabled-opacity);pointer-events:none}
+.pims-tabs__tab_selected{background-color:var(--pims-color-surface-dark);color:var(--pims-color-text-inverse)}
+.pims-tabs__count{font-size:var(--pims-chip-text-md);color:var(--pims-color-text-muted)}
+.pims-tabs__icon{color:var(--pims-color-text-muted);--pims-icon-size:var(--pims-tab-icon)}
+.pims-tabs__tab_selected .pims-tabs__count{color:var(--pims-color-text-inverse-soft)}
+.pims-tabs__tab_selected .pims-tabs__icon{color:inherit}
+.pims-tabs_fill{display:grid;grid-auto-flow:column;grid-auto-columns:var(--pims-tabs-fill-cols);gap:var(--pims-tabs-fill-gap);--pims-tab-bg:var(--pims-color-bg-page);--pims-tab-height:var(--pims-tab-fill-height);--pims-tab-pad:var(--pims-tab-fill-pad)}
+@media (hover:hover){
+  .pims-tabs__tab:hover:not(.pims-tabs__tab_selected){background-color:var(--pims-color-accent-soft-hover)}
+}
+
+/* ---------- Организм: плитки-навигация обложки pims-hero-nav ----------
+   Где: обложки «Мастер-классов», «Аренды», «Контактов» — стеклянные плитки внизу (ближайший мастер-класс, «0 ₽ с моделью»).
+   __item: __thumb (картинка __img) или __value («0 ₽»), __text (__title, __caption с точкой __live), стрелка __go.
+   Ноутбук, десктоп, планшет — в ряд; телефон — лентой с прокруткой (решение 9). Только на красной обложке (+ pims-inverse).
+   Состояния: наведение, нажатие, фокус. */
+.pims-hero-nav{display:grid;grid-auto-flow:column;grid-auto-columns:var(--pims-hero-nav-item);gap:var(--pims-hero-nav-gap);overflow-x:var(--pims-hero-nav-overflow);scroll-snap-type:x mandatory;scrollbar-width:none;color:var(--pims-color-text-inverse)}
+.pims-hero-nav::-webkit-scrollbar{display:none}
+.pims-hero-nav__item{box-sizing:border-box;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:var(--pims-hero-nav-item-gap);min-width:0;padding:var(--pims-hero-nav-pad);border:1px solid var(--pims-color-glass-line);border-radius:var(--pims-hero-nav-radius);background-color:var(--pims-color-glass);color:inherit;text-decoration:none;scroll-snap-align:start;cursor:pointer;transition:background-color var(--pims-duration-fast),transform var(--pims-duration-fast)}
+.pims-hero-nav__item:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
+.pims-hero-nav__item:active{transform:translateY(var(--pims-btn-press))}
+.pims-hero-nav__thumb{display:grid;place-items:center;width:var(--pims-hero-nav-thumb);height:var(--pims-hero-nav-thumb-h);overflow:hidden;border-radius:var(--pims-radius-inner);background-color:var(--pims-color-accent-soft)}
+.pims-hero-nav__img{display:block;width:100%;height:100%;object-fit:contain}
+.pims-hero-nav__value{display:grid;place-items:center;width:var(--pims-hero-nav-thumb);height:var(--pims-hero-nav-thumb-h);border-radius:var(--pims-radius-inner);background-color:var(--pims-color-glass-wine-strong);color:var(--pims-color-highlight);font-family:var(--pims-text-family-head);font-weight:var(--pims-text-head-weight);font-size:var(--pims-hero-nav-value-size);line-height:var(--pims-leading-tight);letter-spacing:var(--pims-text-h1-tracking)}
+.pims-hero-nav__text{display:grid;gap:var(--pims-hero-nav-text-gap);min-width:0}
+.pims-hero-nav__title{font-family:var(--pims-text-family-head);font-weight:var(--pims-text-weight-medium);font-size:var(--pims-hero-nav-title-size);line-height:var(--pims-hero-nav-title-leading);letter-spacing:var(--pims-hero-nav-title-tracking)}
+.pims-hero-nav__caption{display:flex;flex-wrap:wrap;align-items:center;gap:var(--pims-hero-nav-text-gap);font-family:var(--pims-text-family-body);font-size:var(--pims-text-card-size);line-height:var(--pims-text-card-leading);color:var(--pims-color-text-inverse-soft)}
+.pims-hero-nav__live{flex:none;width:var(--pims-hero-nav-live);height:var(--pims-hero-nav-live);border-radius:var(--pims-radius-pill);background-color:var(--pims-color-highlight)}
+.pims-hero-nav__go{transform:translateX(var(--pims-chevron-shift));transition:transform var(--pims-duration-fast);--pims-icon-size:var(--pims-hero-nav-go)}
+@media (hover:hover){
+  .pims-hero-nav__item:hover{background-color:var(--pims-color-glass-hover);--pims-chevron-shift:var(--pims-chevron-shift-hover)}
+}
+
+/* ---------- Организм: лид-магнит pims-lead ----------
+   Где: «Мастер-классы» — «Заберите рабочие параметры спикеров», «Аренда» — «Сколько можно заработать на аренде».
+   Элементы: __content (метка, __title + pims-text-h2, __text + pims-text-lead, __list с __item, __note, кнопки pims-actions), __preview — красное превью, его наполнение — дело блока.
+   Текст и превью рядом; на телефоне друг под другом. */
+.pims-lead{display:grid;grid-template-columns:var(--pims-lead-cols);gap:var(--pims-lead-cols-gap);overflow:hidden;padding:var(--pims-lead-inset);border-radius:var(--pims-radius-panel);background-color:var(--pims-color-surface);color:var(--pims-color-text)}
+.pims-lead__content{display:grid;align-content:start;justify-items:start;gap:var(--pims-lead-gap);padding:calc(var(--pims-space-panel-pad) - var(--pims-lead-inset))}
+.pims-lead__title{margin:0}
+.pims-lead__text{margin:0;color:var(--pims-color-text-secondary)}
+.pims-lead__list{display:grid;gap:var(--pims-lead-list-gap);margin:0;padding:0;list-style:none}
+.pims-lead__item{position:relative;padding-inline-start:var(--pims-lead-bullet)}
+.pims-lead__item::before{content:"";position:absolute;top:var(--pims-lead-dot-top);left:0;width:var(--pims-lead-dot);height:var(--pims-lead-dot);border-radius:var(--pims-radius-pill);background-color:var(--pims-color-highlight)}
+.pims-lead__note{margin:0;font-weight:var(--pims-text-weight-semibold);color:var(--pims-color-text-secondary)}
+.pims-lead__preview{position:relative;min-height:var(--pims-lead-preview-min);overflow:hidden;border-radius:calc(var(--pims-radius-panel) - var(--pims-lead-inset));background:var(--pims-color-plate-accent)}
+
+/* ---------- Организм: окно pims-modal ----------
+   Где: все окна сайта — аппарат, мастер-класс, Dawei, абонемент, прайс, «Заказать звонок». Здесь только каркас; содержимое — блок окна.
+   Элементы: __dialog (_size_lg у блока — широкое окно), __close (+ pims-btn _shape_round _color_dark), __body (прокрутка).
+   Ноутбук, десктоп, планшет — по центру; телефон — выезжает снизу во всю ширину. Скрипт: data-pims-modal-open, data-pims-modal-close, Esc, щелчок по затемнению. */
+.pims-modal{position:fixed;inset:0;z-index:var(--pims-z-modal);display:grid;align-items:var(--pims-modal-align);justify-items:center;padding:var(--pims-modal-pad);background-color:var(--pims-color-overlay);-webkit-backdrop-filter:blur(var(--pims-modal-blur));backdrop-filter:blur(var(--pims-modal-blur))}
+.pims-modal[hidden]{display:none}
+.pims-modal__dialog{position:relative;box-sizing:border-box;display:grid;width:100%;max-width:var(--pims-modal-width);max-height:var(--pims-modal-max-height);overflow:hidden;padding:var(--pims-modal-inner);border-radius:var(--pims-modal-radius) var(--pims-modal-radius) var(--pims-modal-radius-bottom) var(--pims-modal-radius-bottom);background-color:var(--pims-color-bg-page);color:var(--pims-color-text);--pims-field-bg:var(--pims-color-surface);--pims-field-border:var(--pims-color-line-strong)}
+.pims-modal_size_lg .pims-modal__dialog{max-width:var(--pims-modal-width-lg)}
+.pims-modal__close{position:absolute;top:var(--pims-modal-close-inset);right:var(--pims-modal-close-inset);z-index:var(--pims-z-raised)}
+.pims-modal__body{min-height:0;overflow:auto;overscroll-behavior:contain}
 
 /* ---------- Раскладка: контейнер pims-wrap ----------
    Где: каждая секция. Поля от края экрана и ширина контента 1624; дальше поля растут. */
