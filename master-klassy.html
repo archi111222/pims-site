@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta charset="utf-8">
 <title>ПИМС — Мастер-классы</title>
-<meta name="pims-version" content="Мастер-классы · дизайн v0.62">
+<meta name="pims-version" content="Мастер-классы · дизайн v0.63">
 <meta name="description" content="Прототип главной страницы ПИМС">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2180,8 +2180,7 @@ html.sch-list .mk:hover{transform:none;box-shadow:none}
 .drag.dragging{cursor:grabbing;scroll-snap-type:none!important;scroll-behavior:auto!important}
 .drag.dragging *{pointer-events:none}
 .drag img{-webkit-user-drag:none}
-.rvw-c{flex:0 0 clamp(300px,26vw,420px);scroll-snap-align:start;min-height:260px}
-.rvw-c q{font-size:var(--fs-lead)}
+
 .rvw-wait span{text-wrap:balance;max-width:14em}
 .rvw-wait{border:1px dashed var(--line-2);border-radius:var(--r-lg);display:grid;place-items:center;padding:24px;text-align:center;color:var(--ink-3);font-size:var(--fs-body)}
 .mq-h{font:600 var(--fs-h5)/1.2 var(--head);letter-spacing:var(--ls-h4);margin-bottom:18px}
@@ -3525,7 +3524,7 @@ html.ct-off .ctg{display:none}
 .mkh-sp small{font-size:var(--fs-xs);line-height:1.3;color:var(--ink-3)}
 .mkh-ac{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .mkh-ac .btn{margin:0}
-#rvTr .rvw-c{flex:0 0 clamp(300px,26vw,420px)}
+
 .big2{margin-top:12px;display:flex;align-items:stretch;height:clamp(72px,7vw,96px);border-radius:var(--r-pill);background:var(--red);overflow:hidden}
 .big2 a{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:14px;color:#fff;font:var(--fw-h) var(--fs-h4)/1 var(--head);letter-spacing:-.01em;transition:background-color .2s}
 .big2 a:hover{background:var(--red-d)}
@@ -4411,15 +4410,8 @@ html.cv-g .cta-v .cv-2:hover{background:var(--pink-2);color:var(--red)}
 /* ---------- «В одном пространстве» ---------- */
 
 /* ---------- отзывы: бегущая лента ---------- */
-.rvq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.rvq-t{display:flex;gap:12px;width:max-content;animation:rvq 70s linear infinite}
-.rvq:hover .rvq-t{animation-play-state:paused}
+
 @keyframes rvq{to{transform:translateX(calc(-50% - 6px))}}
-@media (prefers-reduced-motion:reduce){.rvq-t{animation:none}.rvq{overflow-x:auto}}
-.rvq-c{flex:none;width:clamp(280px,22vw,360px);background:var(--paper);border-radius:var(--r-lg);padding:22px 24px;display:flex;flex-direction:column;gap:14px;margin:0}
-.rvq-s{display:flex;gap:3px}
-.rvq-s svg{width:16px;height:16px;fill:var(--red)}
-.rvq-c q{quotes:none;font-size:var(--fs-body);line-height:1.5;color:var(--ink)}
 
 /* ---------- контакты ---------- */
 .ct2-c{gap:36px!important}
@@ -4506,11 +4498,6 @@ html.cv-g .cta-v .cv-2:hover{background:var(--pink-2);color:var(--red)}
 /* «В одном пространстве»: наложение шагов снова работает, «Зарабатывайте» как остальные */
 
 /* отзывы: лента листается */
-.rvq{overflow-x:auto!important;scrollbar-width:none;cursor:grab}
-.rvq::-webkit-scrollbar{display:none}
-.rvq.dragging{cursor:grabbing}
-.rvq-t{animation:none!important}
-.rvq-c{width:auto}
 
 /* контакты */
 .ct-mapc .ct2-adr{padding:10px 18px 10px 10px!important;gap:14px!important;left:12px!important;right:12px!important;bottom:12px!important}
@@ -4559,7 +4546,7 @@ html.cv-g .cta-v .cv-2:hover{background:var(--pink-2);color:var(--red)}
 @media (prefers-reduced-motion:reduce){.rv-h{opacity:1!important;transform:none!important;filter:none}}
 
 /* карточки: лёгкая тень, при наведении приподнимаются */
-#mk .mkc,.rvq-c{box-shadow:var(--sh-card)}
+#mk .mkc{box-shadow:var(--sh-card)}
 #mk .mkc:hover{transform:translateY(-4px);box-shadow:var(--sh-card-h);outline:1px solid rgba(225,84,118,.35)!important;outline-offset:-1px}
 #mk .mkc{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s ease,outline-color .3s ease}
 
@@ -4771,8 +4758,6 @@ html.hg-r .hero-gr{background:
 .ccp .cc-ty{display:inline-flex;gap:4px;padding:10px 11px}
 .ccp .cc-mr{display:block}
 /* горизонтальные ленты не перехватывают вертикальную прокрутку страницы */
-.rvq{overflow-y:hidden!important}
-.rvq{padding-block:28px;margin-block:-28px}
 
 /* ===== v0.26 ===== */
 /* контакты: без разделителя под Мариной; телефон с перепиской выше и крупнее, без красного */
@@ -4997,7 +4982,7 @@ html.mkbg-none #schedule .mkh{background:var(--haze)}
 #schedule .mkh .cta-v{margin-top:20px}
 #schedule .mkh.mkc{padding:0!important;gap:0;cursor:pointer;display:flex;flex-direction:column}
 #schedule .mkc .cta-v{margin-top:16px;gap:6px}
-#schedule .mkc,.rvq-c{box-shadow:var(--sh-card)}
+#schedule .mkc{box-shadow:var(--sh-card)}
 #schedule .mkc:hover{transform:translateY(-4px);box-shadow:var(--sh-card-h);outline:1px solid rgba(225,84,118,.35)!important;outline-offset:-1px}
 #schedule .mkc{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s ease,outline-color .3s ease}
 .cta-v,#schedule .mkc .cta-v{gap:4px!important}
@@ -6636,11 +6621,7 @@ html body .cbm-ph2{height:470px;align-self:center;grid-template-rows:minmax(0,1f
 html body .ftr-about p{font-size:13px!important;white-space:nowrap}
 
 /* отзывы: слайдер со стрелками, листается мышью */
-html body #rvq{overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important;padding:0!important;margin:0!important;cursor:auto}
-html body #rvq .rvq-t{width:auto!important;display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;scroll-snap-type:x proximity;padding:28px var(--rvq-p,24px);margin-block:-28px;scroll-padding-inline:var(--rvq-p,24px);cursor:grab}
-html body #rvq .rvq-t::-webkit-scrollbar{display:none}
-html body #rvq .rvq-t.dragging{cursor:grabbing;scroll-snap-type:none}
-html body #rvq .rvq-c{width:380px!important;flex:0 0 380px;scroll-snap-align:start;user-select:none}
+
 .rvq-nav{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
 /* Иван: телефон — ссылка, фото выше */
 
@@ -7440,6 +7421,11 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 
 /* ========== БЛОКИ: раскладка секций из компонентов ========== */
 
+/* ---------- Блок: «Что говорят врачи» pims-home-reviews ----------
+   Где: главная, «Мастер-классы» (#reviews). Заголовок pims-section-head и лента pims-ribbon с карточками pims-review-card; стрелки снизу справа, точки слева (решение 4). */
+.pims-home-reviews{padding-block-end:var(--pims-space-section-end)}
+.pims-home-reviews__in{display:flex;flex-direction:column;gap:var(--pims-space-section-head)}
+
 /* ---------- Блок: «Учитесь / Арендуйте / Зарабатывайте» pims-way ----------
    Где: главная, «Мастер-классы», «Аренда» (#way). Красная панель __panel (переливающийся фон — общий .hero-gr, переводится в шаге 5), заголовок pims-section-head слева (решение 7).
    Ступени __stack из карточек __card (номер --pims-way-index в разметке): __main (__head: крупное слово-ссылка __word с шевроном, __text; __body: список __facts с __fact (_accent, _total), подпись __calc, ссылка __more) и справа __media (видео или фото __media-img)
@@ -7835,8 +7821,7 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
   /* путь: Учитесь / Арендуйте / Зарабатывайте */
 
   /* отзывы: карточки на ширину экрана, листаются */
-  html body .rvq-t{padding-inline:var(--gut)!important;gap:10px!important;scroll-padding-inline:var(--gut)}
-  html body .rvq-c{flex:0 0 86%!important;width:86%!important;max-width:none!important}
+
   html body .rvq-nav{padding-inline:var(--gut)!important}
   /* подвал */
   html body .ftr-about{border-right:0!important;padding-right:0!important}
@@ -7987,9 +7972,6 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 
   /* отзывы: стрелки и точки как у остальных лент */
   html body .rvq-nav{display:none!important}
-  html body #rvq .mcar-nav{padding-inline:var(--gut);margin-top:4px}
-  html body .rvq-t{scroll-snap-type:x mandatory!important;padding-bottom:28px!important}
-  html body .rvq-c{scroll-snap-align:start}
 
   /* «Остались вопросы» */
   html body .ct2-c{padding:24px var(--m-pad) var(--m-pad)!important}
@@ -8132,8 +8114,6 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 
   /* «Как можно купить»: заголовок стоит на месте, листаются только варианты */
 
-  html body .rvq-t{overscroll-behavior-x:contain}
-
   /* «Остались вопросы»: текст в 3 строки */
   html body .ct-lead br{display:none}
   /* карта: поля одинаковые — 8 px вокруг карты, текст в 16 px от края карточки */
@@ -8269,7 +8249,6 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
   /* «В одном пространстве»: шаг — текст слева, фото справа */
 
   /* отзывы — карточки уже, листаются */
-  html body .rvq-c{flex-basis:44%!important;width:44%!important}
 
   /* «Остались вопросы»: контакты и карта рядом */
   html body .ct2{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:var(--m-edge)!important;align-items:stretch!important}
@@ -8384,8 +8363,7 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 }
 @media (max-width:1000px){
   /* отзывы: текст покороче, отступ до стрелок больше */
-  html body .rvq-c p,html body .rvq-c q,html body .rvq-c blockquote{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
-  html body #rvq .mcar-nav{margin-top:20px!important}
+
   /* логотип «Царицы» в подвале */
   html body .ftr-dev .ftr-car{display:inline-block!important;height:14px!important;width:auto!important;opacity:.7}
 }
@@ -8497,11 +8475,9 @@ html body .mcar-nav>.mcar-d{order:-1;margin-right:auto}
 }
 @media (max-width:760px){
   /* отзывы: текст мельче */
-  html body .rvq q{font-size:14px!important;line-height:1.45!important}
+  
 }
-@media (max-width:374px){
-  html body .rvq q{font-size:13px!important}
-}
+
 @media (max-width:340px){
   /* «Мастер-классы / и аренда аппаратов / в одном пространстве» — как H2 на 320 */
   
@@ -8637,7 +8613,7 @@ html body .mcar-nav>.mcar-d{order:-1;margin-right:auto}
 </div>
 
 <div class="proto min" id="proto">
-  <button class="proto-h" id="protoH">Мастер-классы · дизайн v0.62<i id="protoI">открыть</i></button>
+  <button class="proto-h" id="protoH">Мастер-классы · дизайн v0.63<i id="protoI">открыть</i></button>
   <div class="proto-b">
     <div class="proto-r"><span>Фото и видео<small class="proto-sm">временно, из Telegram ПИМС</small></span><div class="seg" data-k="vis"><button data-v="on" class="on">показать</button><button data-v="off">заглушки</button></div></div>
     <div class="proto-r"><span>Доп. блоки с Главной</span><div class="seg" data-k="mkhm"><button data-v="off" class="on">скрыть</button><button data-v="on">показать</button></div></div>
@@ -8880,14 +8856,29 @@ html body .mcar-nav>.mcar-d{order:-1;margin-right:auto}
   </div>
 </section>
 
-<section class="sec" id="reviews">
-  <div class="wrap">
-    <div class="sh">
-      <h2 class="h2">Что говорят <span class="acc">врачи</span></h2>
-      <p class="sh-r lead-t">Слова благодарности после мастер-классов и работы на аппаратах ПИМС.<span class="pm">отзывы из чата — с согласия авторов; нужны ещё отзывы об аренде</span></p>
+<section class="pims-home-reviews" id="reviews">
+  <div class="pims-wrap pims-home-reviews__in">
+    <div class="pims-section-head">
+      <h2 class="pims-section-head__title pims-text-h2">Что говорят <span class="pims-text-accent">врачи</span></h2>
+      <p class="pims-section-head__lead pims-text-lead">Слова благодарности после мастер-классов и работы на аппаратах ПИМС.<span class="pm">отзывы из чата — с согласия авторов; нужны ещё отзывы об аренде</span></p>
+    </div>
+    <div class="pims-ribbon" data-pims-ribbon>
+      <div class="pims-ribbon__viewport" data-pims-ribbon-viewport><div class="pims-ribbon__track">
+        <div class="pims-ribbon__item"><figure class="pims-review-card"><span class="pims-review-card__stars" aria-label="5 из 5"><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><blockquote class="pims-review-card__quote pims-text-card">Очень интересная подача материала, глубокие академические знания и внимательное отношение к каждому обучающемуся.</blockquote><figcaption class="pims-review-card__author"><span class="pims-review-card__avatar"><svg class="pims-icon" aria-hidden="true"><use href="#i-chat"/></svg></span><span class="pims-review-card__who"><b class="pims-review-card__name">Имя врача</b><span class="pims-review-card__role">врач-косметолог, клиника</span></span></figcaption></figure></div>
+        <div class="pims-ribbon__item"><figure class="pims-review-card"><span class="pims-review-card__stars" aria-label="5 из 5"><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><blockquote class="pims-review-card__quote pims-text-card">Самое качественное, основательное обучение по Ultraformer, которое стимулирует практиковать уверенно.</blockquote><figcaption class="pims-review-card__author"><span class="pims-review-card__avatar"><svg class="pims-icon" aria-hidden="true"><use href="#i-chat"/></svg></span><span class="pims-review-card__who"><b class="pims-review-card__name">Имя врача</b><span class="pims-review-card__role">врач-косметолог, клиника</span></span></figcaption></figure></div>
+        <div class="pims-ribbon__item"><figure class="pims-review-card"><span class="pims-review-card__stars" aria-label="5 из 5"><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><blockquote class="pims-review-card__quote pims-text-card">Потрясающий тренер… всегда очень хорошая лёгкая атмосфера, при этом профессионализм и энтузиазм вдохновляет.</blockquote><figcaption class="pims-review-card__author"><span class="pims-review-card__avatar"><svg class="pims-icon" aria-hidden="true"><use href="#i-chat"/></svg></span><span class="pims-review-card__who"><b class="pims-review-card__name">Имя врача</b><span class="pims-review-card__role">врач-косметолог, клиника</span></span></figcaption></figure></div>
+        <div class="pims-ribbon__item"><figure class="pims-review-card"><span class="pims-review-card__stars" aria-label="5 из 5"><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><blockquote class="pims-review-card__quote pims-text-card">Очень доступно и щедро делитесь знаниями, наработками, опытом… Вы отличный преподаватель.</blockquote><figcaption class="pims-review-card__author"><span class="pims-review-card__avatar"><svg class="pims-icon" aria-hidden="true"><use href="#i-chat"/></svg></span><span class="pims-review-card__who"><b class="pims-review-card__name">Имя врача</b><span class="pims-review-card__role">врач-косметолог, клиника</span></span></figcaption></figure></div>
+        <div class="pims-ribbon__item"><figure class="pims-review-card"><span class="pims-review-card__stars" aria-label="5 из 5"><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><blockquote class="pims-review-card__quote pims-text-card">Огромная благодарность организаторам за высокий уровень организации. Отдельная благодарность за невероятно вкусный кофе и лёгкий обед.</blockquote><figcaption class="pims-review-card__author"><span class="pims-review-card__avatar"><svg class="pims-icon" aria-hidden="true"><use href="#i-chat"/></svg></span><span class="pims-review-card__who"><b class="pims-review-card__name">Имя врача</b><span class="pims-review-card__role">врач-косметолог, клиника</span></span></figcaption></figure></div>
+      </div></div>
+      <div class="pims-ribbon__nav">
+        <div class="pims-ribbon__dots" data-pims-ribbon-dots></div>
+        <div class="pims-ribbon__arrows">
+          <button class="pims-btn pims-btn_shape_round pims-btn_color_dark pims-ribbon__arrow" type="button" data-pims-ribbon-prev aria-label="Назад"><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-chev-l"/></svg></button>
+          <button class="pims-btn pims-btn_shape_round pims-btn_color_dark pims-ribbon__arrow" type="button" data-pims-ribbon-next aria-label="Вперёд"><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-chev-r"/></svg></button>
+        </div>
+      </div>
     </div>
   </div>
-  <div class="rvq" id="rvq"><div class="rvq-t"><figure class="rvq-c"><span class="rvq-s" aria-label="5 из 5"><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><q>Очень интересная подача материала, глубокие академические знания и внимательное отношение к каждому обучающемуся.</q><figcaption class="rvq-a"><i aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></i><span><b>Имя врача</b><small>врач-косметолог, клиника</small></span></figcaption></figure><figure class="rvq-c"><span class="rvq-s" aria-label="5 из 5"><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><q>Самое качественное, основательное обучение по Ultraformer, которое стимулирует практиковать уверенно.</q><figcaption class="rvq-a"><i aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></i><span><b>Имя врача</b><small>врач-косметолог, клиника</small></span></figcaption></figure><figure class="rvq-c"><span class="rvq-s" aria-label="5 из 5"><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><q>Потрясающий тренер… всегда очень хорошая лёгкая атмосфера, при этом профессионализм и энтузиазм вдохновляет.</q><figcaption class="rvq-a"><i aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></i><span><b>Имя врача</b><small>врач-косметолог, клиника</small></span></figcaption></figure><figure class="rvq-c"><span class="rvq-s" aria-label="5 из 5"><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><q>Очень доступно и щедро делитесь знаниями, наработками, опытом… Вы отличный преподаватель.</q><figcaption class="rvq-a"><i aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></i><span><b>Имя врача</b><small>врач-косметолог, клиника</small></span></figcaption></figure><figure class="rvq-c"><span class="rvq-s" aria-label="5 из 5"><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><q>Огромная благодарность организаторам за высокий уровень организации. Отдельная благодарность за невероятно вкусный кофе и лёгкий обед.</q><figcaption class="rvq-a"><i aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></i><span><b>Имя врача</b><small>врач-косметолог, клиника</small></span></figcaption></figure><figure class="rvq-c" aria-hidden="true"><span class="rvq-s" aria-label="5 из 5"><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><q>Очень интересная подача материала, глубокие академические знания и внимательное отношение к каждому обучающемуся.</q><figcaption class="rvq-a"><i aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></i><span><b>Имя врача</b><small>врач-косметолог, клиника</small></span></figcaption></figure><figure class="rvq-c" aria-hidden="true"><span class="rvq-s" aria-label="5 из 5"><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><q>Самое качественное, основательное обучение по Ultraformer, которое стимулирует практиковать уверенно.</q><figcaption class="rvq-a"><i aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></i><span><b>Имя врача</b><small>врач-косметолог, клиника</small></span></figcaption></figure><figure class="rvq-c" aria-hidden="true"><span class="rvq-s" aria-label="5 из 5"><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><q>Потрясающий тренер… всегда очень хорошая лёгкая атмосфера, при этом профессионализм и энтузиазм вдохновляет.</q><figcaption class="rvq-a"><i aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></i><span><b>Имя врача</b><small>врач-косметолог, клиника</small></span></figcaption></figure><figure class="rvq-c" aria-hidden="true"><span class="rvq-s" aria-label="5 из 5"><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><q>Очень доступно и щедро делитесь знаниями, наработками, опытом… Вы отличный преподаватель.</q><figcaption class="rvq-a"><i aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></i><span><b>Имя врача</b><small>врач-косметолог, клиника</small></span></figcaption></figure><figure class="rvq-c" aria-hidden="true"><span class="rvq-s" aria-label="5 из 5"><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><q>Огромная благодарность организаторам за высокий уровень организации. Отдельная благодарность за невероятно вкусный кофе и лёгкий обед.</q><figcaption class="rvq-a"><i aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></i><span><b>Имя врача</b><small>врач-косметолог, клиника</small></span></figcaption></figure></div></div>
 </section>
 
 <section class="sec" id="speakers">
@@ -9555,7 +9546,7 @@ window.addEventListener("scroll",onScroll,{passive:true});onScroll();
 
 /* reveal: плавное появление блоков при прокрутке */
 function revealInit(){if(!("IntersectionObserver" in window)||reduce)return;
-  var els=$$(".sh, .pims-section-head, .mk-pan, .mkh, .pims-mk-card, .gl-tr > *, .pims-home-rent__feature, .pims-device-card, .rent-ft, .byb-hd, .byb-o li, .byb-p, .byb > .btn-xl, .prb-hd, .prb-sh, .pims-about__panel > *, .ab-nm > div, .rvw-c, .ct2 > *, .end-sh, .dr > *, .mkp > *, .pims-atm__grid > *, .pims-home-buy__plate, .pims-home-buy__how, .pims-home-preps__panel, .pims-about__stats > *, .end2 > *, .st-k, .rsl2 > *, .rvq, .ct2-c, .ct2-ph, .hf > *, .bya > *");
+  var els=$$(".sh, .pims-section-head, .mk-pan, .mkh, .pims-mk-card, .gl-tr > *, .pims-home-rent__feature, .pims-device-card, .rent-ft, .byb-hd, .byb-o li, .byb-p, .byb > .btn-xl, .prb-hd, .prb-sh, .pims-about__panel > *, .ab-nm > div, .pims-review-card, .ct2 > *, .end-sh, .dr > *, .mkp > *, .pims-atm__grid > *, .pims-home-buy__plate, .pims-home-buy__how, .pims-home-preps__panel, .pims-about__stats > *, .end2 > *, .st-k, .rsl2 > *, .ct2-c, .ct2-ph, .hf > *, .bya > *");
   var vh=window.innerHeight;
   var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.remove("rv-h");io.unobserve(en.target)}})},{rootMargin:"0px 0px -8% 0px"});
   els.forEach(function(el){if(el.getBoundingClientRect().top>vh){var k=[].indexOf.call(el.parentNode.children,el);el.style.transitionDelay=Math.min(k,4)*60+"ms";el.classList.add("rv-h","rv-s");io.observe(el)}});
@@ -9570,17 +9561,6 @@ setTimeout(revealInit,60);
     tgt=Math.max(0,Math.min(H.scrollHeight-innerHeight,tgt+d));if(!raf)raf=requestAnimationFrame(step)},{passive:false});
   window.addEventListener("scroll",function(){if(!raf)tgt=cur=window.scrollY},{passive:true});
 })();
-/* отзывы: лента идёт сама, листается мышью и пальцем; ширина карточки — под 3 строки */
-(function(){var box=$("#rvq");if(!box)return;var tr=$(".rvq-t",box);
-  $$(".rvq-c[aria-hidden]",tr).forEach(function(c){c.remove()});
-  var wr=$("#reviews .wrap"),nav=document.createElement("div");nav.className="wrap rvq-nav";
-  nav.innerHTML='<button class="ui-arr" data-rv="-1" aria-label="Назад"><svg class="ic ui-flip"><use href="#i-chev-r"/></svg></button><button class="ui-arr" data-rv="1" aria-label="Дальше"><svg class="ic"><use href="#i-chev-r"/></svg></button>';
-  box.parentNode.insertBefore(nav,box.nextSibling);
-  function pad(){var r=wr.getBoundingClientRect(),cs=getComputedStyle(wr),p=r.left+parseFloat(cs.paddingLeft);tr.style.setProperty("--rvq-p",Math.max(16,p)+"px")}
-  function upd(){var mx=tr.scrollWidth-tr.clientWidth;$('[data-rv="-1"]',nav).disabled=tr.scrollLeft<4;$('[data-rv="1"]',nav).disabled=tr.scrollLeft>mx-4}
-  pad();upd();window.addEventListener("resize",function(){pad();upd()});tr.addEventListener("scroll",upd,{passive:true});
-  nav.addEventListener("click",function(e){var b=e.target.closest("[data-rv]");if(!b)return;var c=$(".rvq-c",tr),w=c?c.getBoundingClientRect().width+12:400;tr.scrollBy({left:+b.dataset.rv*w,behavior:"smooth"})});
-  dragScroll(tr)})();
 /* блоки наезжают друг на друга: предыдущий останавливается низом у края экрана, следующий выезжает поверх */
 (function(){var mq=window.matchMedia("(min-width:1440px) and (min-height:760px)"),secs=$$("main>section:not([hidden]),main>footer");
   function setup(){secs.forEach(function(sc,i){sc.style.zIndex=i+1;var nx=secs[i+1],on=mq.matches&&!reduce&&nx&&(nx.classList.contains("stk-over")||nx.hasAttribute("data-pims-stack"));
@@ -10076,7 +10056,7 @@ mark();var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(mar
 <script id="pims-mob-js">
 /* ПИМС — телефон: стрелки и точки под горизонтальными лентами карточек */
 (function(){
-  var SEL=[['.rvq-t','.rvq-c']];
+  var SEL=[];
   var chev=function(d){return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="'+(d<0?'M15 5l-7 7 7 7':'M9 5l7 7-7 7')+'"/></svg>'};
   function setup(track,isel){
     if(!track||track.dataset.mnav)return;track.dataset.mnav='1';

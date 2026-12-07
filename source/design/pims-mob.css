@@ -61,8 +61,7 @@
   /* путь: Учитесь / Арендуйте / Зарабатывайте */
 
   /* отзывы: карточки на ширину экрана, листаются */
-  html body .rvq-t{padding-inline:var(--gut)!important;gap:10px!important;scroll-padding-inline:var(--gut)}
-  html body .rvq-c{flex:0 0 86%!important;width:86%!important;max-width:none!important}
+
   html body .rvq-nav{padding-inline:var(--gut)!important}
   /* подвал */
   html body .ftr-about{border-right:0!important;padding-right:0!important}
@@ -213,9 +212,6 @@
 
   /* отзывы: стрелки и точки как у остальных лент */
   html body .rvq-nav{display:none!important}
-  html body #rvq .mcar-nav{padding-inline:var(--gut);margin-top:4px}
-  html body .rvq-t{scroll-snap-type:x mandatory!important;padding-bottom:28px!important}
-  html body .rvq-c{scroll-snap-align:start}
 
   /* «Остались вопросы» */
   html body .ct2-c{padding:24px var(--m-pad) var(--m-pad)!important}
@@ -358,8 +354,6 @@
 
   /* «Как можно купить»: заголовок стоит на месте, листаются только варианты */
 
-  html body .rvq-t{overscroll-behavior-x:contain}
-
   /* «Остались вопросы»: текст в 3 строки */
   html body .ct-lead br{display:none}
   /* карта: поля одинаковые — 8 px вокруг карты, текст в 16 px от края карточки */
@@ -495,7 +489,6 @@
   /* «В одном пространстве»: шаг — текст слева, фото справа */
 
   /* отзывы — карточки уже, листаются */
-  html body .rvq-c{flex-basis:44%!important;width:44%!important}
 
   /* «Остались вопросы»: контакты и карта рядом */
   html body .ct2{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:var(--m-edge)!important;align-items:stretch!important}
@@ -610,8 +603,7 @@
 }
 @media (max-width:1000px){
   /* отзывы: текст покороче, отступ до стрелок больше */
-  html body .rvq-c p,html body .rvq-c q,html body .rvq-c blockquote{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
-  html body #rvq .mcar-nav{margin-top:20px!important}
+
   /* логотип «Царицы» в подвале */
   html body .ftr-dev .ftr-car{display:inline-block!important;height:14px!important;width:auto!important;opacity:.7}
 }
@@ -723,11 +715,9 @@ html body .mcar-nav>.mcar-d{order:-1;margin-right:auto}
 }
 @media (max-width:760px){
   /* отзывы: текст мельче */
-  html body .rvq q{font-size:14px!important;line-height:1.45!important}
+  
 }
-@media (max-width:374px){
-  html body .rvq q{font-size:13px!important}
-}
+
 @media (max-width:340px){
   /* «Мастер-классы / и аренда аппаратов / в одном пространстве» — как H2 на 320 */
   

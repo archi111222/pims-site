@@ -304,11 +304,7 @@ html body .cbm-ph2{height:470px;align-self:center;grid-template-rows:minmax(0,1f
 html body .ftr-about p{font-size:13px!important;white-space:nowrap}
 
 /* отзывы: слайдер со стрелками, листается мышью */
-html body #rvq{overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important;padding:0!important;margin:0!important;cursor:auto}
-html body #rvq .rvq-t{width:auto!important;display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;scroll-snap-type:x proximity;padding:28px var(--rvq-p,24px);margin-block:-28px;scroll-padding-inline:var(--rvq-p,24px);cursor:grab}
-html body #rvq .rvq-t::-webkit-scrollbar{display:none}
-html body #rvq .rvq-t.dragging{cursor:grabbing;scroll-snap-type:none}
-html body #rvq .rvq-c{width:380px!important;flex:0 0 380px;scroll-snap-align:start;user-select:none}
+
 .rvq-nav{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
 /* Иван: телефон — ссылка, фото выше */
 
@@ -1107,6 +1103,11 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 .pims-actions{display:flex;flex-direction:var(--pims-actions-direction);flex-wrap:wrap;align-items:stretch;gap:var(--pims-actions-gap)}
 
 /* ========== БЛОКИ: раскладка секций из компонентов ========== */
+
+/* ---------- Блок: «Что говорят врачи» pims-home-reviews ----------
+   Где: главная, «Мастер-классы» (#reviews). Заголовок pims-section-head и лента pims-ribbon с карточками pims-review-card; стрелки снизу справа, точки слева (решение 4). */
+.pims-home-reviews{padding-block-end:var(--pims-space-section-end)}
+.pims-home-reviews__in{display:flex;flex-direction:column;gap:var(--pims-space-section-head)}
 
 /* ---------- Блок: «Учитесь / Арендуйте / Зарабатывайте» pims-way ----------
    Где: главная, «Мастер-классы», «Аренда» (#way). Красная панель __panel (переливающийся фон — общий .hero-gr, переводится в шаге 5), заголовок pims-section-head слева (решение 7).

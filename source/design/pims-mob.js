@@ -1,6 +1,6 @@
 /* ПИМС — телефон: стрелки и точки под горизонтальными лентами карточек */
 (function(){
-  var SEL=[['.rvq-t','.rvq-c']];
+  var SEL=[];
   var chev=function(d){return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="'+(d<0?'M15 5l-7 7 7 7':'M9 5l7 7-7 7')+'"/></svg>'};
   function setup(track,isel){
     if(!track||track.dataset.mnav)return;track.dataset.mnav='1';

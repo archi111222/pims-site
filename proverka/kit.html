@@ -2181,11 +2181,7 @@ html body .cbm-ph2{height:470px;align-self:center;grid-template-rows:minmax(0,1f
 html body .ftr-about p{font-size:13px!important;white-space:nowrap}
 
 /* отзывы: слайдер со стрелками, листается мышью */
-html body #rvq{overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important;padding:0!important;margin:0!important;cursor:auto}
-html body #rvq .rvq-t{width:auto!important;display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;scroll-snap-type:x proximity;padding:28px var(--rvq-p,24px);margin-block:-28px;scroll-padding-inline:var(--rvq-p,24px);cursor:grab}
-html body #rvq .rvq-t::-webkit-scrollbar{display:none}
-html body #rvq .rvq-t.dragging{cursor:grabbing;scroll-snap-type:none}
-html body #rvq .rvq-c{width:380px!important;flex:0 0 380px;scroll-snap-align:start;user-select:none}
+
 .rvq-nav{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
 /* Иван: телефон — ссылка, фото выше */
 
@@ -2985,6 +2981,11 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 
 /* ========== БЛОКИ: раскладка секций из компонентов ========== */
 
+/* ---------- Блок: «Что говорят врачи» pims-home-reviews ----------
+   Где: главная, «Мастер-классы» (#reviews). Заголовок pims-section-head и лента pims-ribbon с карточками pims-review-card; стрелки снизу справа, точки слева (решение 4). */
+.pims-home-reviews{padding-block-end:var(--pims-space-section-end)}
+.pims-home-reviews__in{display:flex;flex-direction:column;gap:var(--pims-space-section-head)}
+
 /* ---------- Блок: «Учитесь / Арендуйте / Зарабатывайте» pims-way ----------
    Где: главная, «Мастер-классы», «Аренда» (#way). Красная панель __panel (переливающийся фон — общий .hero-gr, переводится в шаге 5), заголовок pims-section-head слева (решение 7).
    Ступени __stack из карточек __card (номер --pims-way-index в разметке): __main (__head: крупное слово-ссылка __word с шевроном, __text; __body: список __facts с __fact (_accent, _total), подпись __calc, ссылка __more) и справа __media (видео или фото __media-img)
@@ -3380,8 +3381,7 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
   /* путь: Учитесь / Арендуйте / Зарабатывайте */
 
   /* отзывы: карточки на ширину экрана, листаются */
-  html body .rvq-t{padding-inline:var(--gut)!important;gap:10px!important;scroll-padding-inline:var(--gut)}
-  html body .rvq-c{flex:0 0 86%!important;width:86%!important;max-width:none!important}
+
   html body .rvq-nav{padding-inline:var(--gut)!important}
   /* подвал */
   html body .ftr-about{border-right:0!important;padding-right:0!important}
@@ -3532,9 +3532,6 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 
   /* отзывы: стрелки и точки как у остальных лент */
   html body .rvq-nav{display:none!important}
-  html body #rvq .mcar-nav{padding-inline:var(--gut);margin-top:4px}
-  html body .rvq-t{scroll-snap-type:x mandatory!important;padding-bottom:28px!important}
-  html body .rvq-c{scroll-snap-align:start}
 
   /* «Остались вопросы» */
   html body .ct2-c{padding:24px var(--m-pad) var(--m-pad)!important}
@@ -3677,8 +3674,6 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 
   /* «Как можно купить»: заголовок стоит на месте, листаются только варианты */
 
-  html body .rvq-t{overscroll-behavior-x:contain}
-
   /* «Остались вопросы»: текст в 3 строки */
   html body .ct-lead br{display:none}
   /* карта: поля одинаковые — 8 px вокруг карты, текст в 16 px от края карточки */
@@ -3814,7 +3809,6 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
   /* «В одном пространстве»: шаг — текст слева, фото справа */
 
   /* отзывы — карточки уже, листаются */
-  html body .rvq-c{flex-basis:44%!important;width:44%!important}
 
   /* «Остались вопросы»: контакты и карта рядом */
   html body .ct2{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:var(--m-edge)!important;align-items:stretch!important}
@@ -3929,8 +3923,7 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 }
 @media (max-width:1000px){
   /* отзывы: текст покороче, отступ до стрелок больше */
-  html body .rvq-c p,html body .rvq-c q,html body .rvq-c blockquote{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
-  html body #rvq .mcar-nav{margin-top:20px!important}
+
   /* логотип «Царицы» в подвале */
   html body .ftr-dev .ftr-car{display:inline-block!important;height:14px!important;width:auto!important;opacity:.7}
 }
@@ -4042,11 +4035,9 @@ html body .mcar-nav>.mcar-d{order:-1;margin-right:auto}
 }
 @media (max-width:760px){
   /* отзывы: текст мельче */
-  html body .rvq q{font-size:14px!important;line-height:1.45!important}
+  
 }
-@media (max-width:374px){
-  html body .rvq q{font-size:13px!important}
-}
+
 @media (max-width:340px){
   /* «Мастер-классы / и аренда аппаратов / в одном пространстве» — как H2 на 320 */
   
@@ -4918,7 +4909,7 @@ html body .mcar-nav>.mcar-d{order:-1;margin-right:auto}
 <script id="pims-mob-js">
 /* ПИМС — телефон: стрелки и точки под горизонтальными лентами карточек */
 (function(){
-  var SEL=[['.rvq-t','.rvq-c']];
+  var SEL=[];
   var chev=function(d){return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="'+(d<0?'M15 5l-7 7 7 7':'M9 5l7 7-7 7')+'"/></svg>'};
   function setup(track,isel){
     if(!track||track.dataset.mnav)return;track.dataset.mnav='1';
