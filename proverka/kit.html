@@ -565,6 +565,14 @@ a{color:inherit}
 .kit-icons div{display:grid;justify-items:center;gap:6px;font-size:11px;color:var(--pims-color-text-secondary);background:var(--pims-color-surface);border-radius:12px;padding:12px 4px}
 .kit-wrapline{background:var(--pims-color-accent-soft);outline:1px dashed var(--pims-color-accent);padding:12px 0;font-size:13px;text-align:center}
 .kit-section-gap{background:repeating-linear-gradient(135deg,var(--pims-color-accent-soft) 0 8px,transparent 8px 16px);height:var(--pims-space-section);display:grid;place-items:center;font-size:13px}
+.kit-status{list-style:none;margin:0;padding:0;display:grid;gap:0 32px;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr))}
+.kit-st{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:2px 12px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--pims-color-line);font-size:14px}
+.kit-st-n{color:var(--pims-color-text-muted);font-size:12px}
+.kit-st .kit-code{grid-column:2}
+.kit-st-p{grid-column:3;grid-row:1;font-size:12px;color:var(--pims-color-text-muted);white-space:nowrap}
+.kit-st-s{grid-column:3;grid-row:2;font-size:12px;font-weight:600;white-space:nowrap;justify-self:end}
+.kit-st_done .kit-st-s{color:var(--pims-color-text)}
+.kit-st-name a{color:inherit;text-decoration:underline;text-decoration-color:var(--pims-color-line-strong);text-underline-offset:3px}
 .kit-foot{padding-block:var(--pims-space-section);font-size:13px;color:var(--pims-color-text-muted)}
 @media (min-width:1001px){.kit-grid_2{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
@@ -2451,15 +2459,59 @@ html body .mcar-nav>.mcar-d{order:-1;margin-right:auto}
 <header class="kit-top pims-inverse">
   <div class="pims-wrap kit-top-in">
     <span class="kit-logo">ПИМС</span>
-    <span class="kit-title">Кит компонентов · порция 1</span>
+    <span class="kit-title">Кит компонентов</span>
     <nav class="kit-nav" aria-label="Разделы кита">
-      <a href="#tokens">Токены</a><a href="#atoms">Атомы</a><a href="#molecules">Молекулы</a><a href="#layouts">Раскладки</a>
+      <a href="#status">Состав</a><a href="#tokens">Токены</a><a href="#atoms">Атомы</a><a href="#molecules">Молекулы</a><a href="#layouts">Раскладки</a>
     </nav>
     <span class="kit-range">Сейчас: <b id="kitRange">—</b></span>
   </div>
 </header>
 
 <main>
+<!-- ================= СОСТАВ ================= -->
+<section class="kit-level pims-section pims-wrap" id="status">
+  <div class="pims-section-head">
+    <h2 class="pims-section-head__title pims-text-h2">Состав кита</h2>
+    <p class="pims-section-head__lead pims-text-lead">Все компоненты из описи (номера — разделы 2.x в ds/opis.md): в какой порции, готов ли. Готовые — ссылкой на свой раздел. Сейчас готово: <b id="kitDone">—</b>.</p>
+  </div>
+  <article class="kit-card">
+    <ol class="kit-status">
+      <li class="kit-st" data-portion="1" data-anchor="text"><span class="kit-st-n">—</span><span class="kit-st-name">Стили текста, акцентное слово</span><code class="kit-code">pims-text-…, pims-text-accent</code><span class="kit-st-p">порция 1</span><span class="kit-st-s"></span></li>
+      <li class="kit-st" data-portion="1" data-anchor="icon"><span class="kit-st-n">—</span><span class="kit-st-name">Значок</span><code class="kit-code">pims-icon</code><span class="kit-st-p">порция 1</span><span class="kit-st-s"></span></li>
+      <li class="kit-st" data-portion="1" data-anchor="btn"><span class="kit-st-n">2.1</span><span class="kit-st-name">Кнопка</span><code class="kit-code">pims-btn</code><span class="kit-st-p">порция 1</span><span class="kit-st-s"></span></li>
+      <li class="kit-st" data-portion="1" data-anchor="chip"><span class="kit-st-n">2.2</span><span class="kit-st-name">Метка</span><code class="kit-code">pims-chip</code><span class="kit-st-p">порция 1</span><span class="kit-st-s"></span></li>
+      <li class="kit-st" data-portion="1" data-anchor="chevron"><span class="kit-st-n">2.3</span><span class="kit-st-name">Шеврон после текста</span><code class="kit-code">pims-chevron</code><span class="kit-st-p">порция 1</span><span class="kit-st-s"></span></li>
+      <li class="kit-st" data-portion="1" data-anchor="link"><span class="kit-st-n">—</span><span class="kit-st-name">Ссылка</span><code class="kit-code">pims-link</code><span class="kit-st-p">порция 1</span><span class="kit-st-s"></span></li>
+      <li class="kit-st" data-portion="1" data-anchor="field"><span class="kit-st-n">—</span><span class="kit-st-name">Поле ввода и галочка согласия</span><code class="kit-code">pims-field</code><span class="kit-st-p">порция 1</span><span class="kit-st-s"></span></li>
+      <li class="kit-st" data-portion="1" data-anchor="section-head"><span class="kit-st-n">2.6</span><span class="kit-st-name">Заголовок секции с подводкой</span><code class="kit-code">pims-section-head</code><span class="kit-st-p">порция 1</span><span class="kit-st-s"></span></li>
+      <li class="kit-st" data-portion="1" data-anchor="kv"><span class="kit-st-n">2.11</span><span class="kit-st-name">Строка «название — значение»</span><code class="kit-code">pims-kv</code><span class="kit-st-p">порция 1</span><span class="kit-st-s"></span></li>
+      <li class="kit-st" data-portion="1" data-anchor="msg"><span class="kit-st-n">2.12</span><span class="kit-st-name">Мессенджеры</span><code class="kit-code">pims-msg</code><span class="kit-st-p">порция 1</span><span class="kit-st-s"></span></li>
+      <li class="kit-st" data-portion="1" data-anchor="person"><span class="kit-st-n">—</span><span class="kit-st-name">Человек с подписью</span><code class="kit-code">pims-person</code><span class="kit-st-p">порция 1</span><span class="kit-st-s"></span></li>
+      <li class="kit-st" data-portion="1" data-anchor="wrap"><span class="kit-st-n">—</span><span class="kit-st-name">Контейнер и секция</span><code class="kit-code">pims-wrap, pims-section</code><span class="kit-st-p">порция 1</span><span class="kit-st-s"></span></li>
+      <li class="kit-st" data-portion="1" data-anchor="split"><span class="kit-st-n">—</span><span class="kit-st-name">«Текст + картинка»</span><code class="kit-code">pims-split</code><span class="kit-st-p">порция 1</span><span class="kit-st-s"></span></li>
+      <li class="kit-st" data-portion="1" data-anchor="grid"><span class="kit-st-n">—</span><span class="kit-st-name">Сетка карточек</span><code class="kit-code">pims-grid</code><span class="kit-st-p">порция 1</span><span class="kit-st-s"></span></li>
+      <li class="kit-st" data-portion="1" data-anchor="actions"><span class="kit-st-n">—</span><span class="kit-st-name">Ряд кнопок</span><code class="kit-code">pims-actions</code><span class="kit-st-p">порция 1</span><span class="kit-st-s"></span></li>
+      <li class="kit-st" data-portion="2" data-anchor="ribbon"><span class="kit-st-n">2.4</span><span class="kit-st-name">Лента со стрелками</span><code class="kit-code">pims-ribbon</code><span class="kit-st-p">порция 2</span><span class="kit-st-s"></span></li>
+      <li class="kit-st" data-portion="2" data-anchor="ribbon"><span class="kit-st-n">2.5</span><span class="kit-st-name">Стрелки сбоку — уходят, вместо них лента (решение 4)</span><code class="kit-code">pims-ribbon</code><span class="kit-st-p">порция 2</span><span class="kit-st-s"></span></li>
+      <li class="kit-st" data-portion="2" data-anchor="mk-card"><span class="kit-st-n">2.7</span><span class="kit-st-name">Карточка мастер-класса</span><code class="kit-code">pims-mk-card</code><span class="kit-st-p">порция 2</span><span class="kit-st-s"></span></li>
+      <li class="kit-st" data-portion="2" data-anchor="device-card"><span class="kit-st-n">2.8</span><span class="kit-st-name">Карточка аппарата</span><code class="kit-code">pims-device-card</code><span class="kit-st-p">порция 2</span><span class="kit-st-s"></span></li>
+      <li class="kit-st" data-portion="2" data-anchor="speaker-card"><span class="kit-st-n">2.9</span><span class="kit-st-name">Карточка спикера</span><code class="kit-code">pims-speaker-card</code><span class="kit-st-p">порция 2</span><span class="kit-st-s"></span></li>
+      <li class="kit-st" data-portion="2" data-anchor="review-card"><span class="kit-st-n">2.10</span><span class="kit-st-name">Карточка отзыва</span><code class="kit-code">pims-review-card</code><span class="kit-st-p">порция 2</span><span class="kit-st-s"></span></li>
+      <li class="kit-st" data-portion="2" data-anchor="link-card"><span class="kit-st-n">—</span><span class="kit-st-name">Карточка-ссылка с шевроном</span><code class="kit-code">pims-link-card</code><span class="kit-st-p">порция 2</span><span class="kit-st-s"></span></li>
+      <li class="kit-st" data-portion="2" data-anchor="faq"><span class="kit-st-n">2.13</span><span class="kit-st-name">FAQ</span><code class="kit-code">pims-faq</code><span class="kit-st-p">порция 2</span><span class="kit-st-s"></span></li>
+      <li class="kit-st" data-portion="2" data-anchor="tabs"><span class="kit-st-n">2.16</span><span class="kit-st-name">Вкладки и фильтр</span><code class="kit-code">pims-tabs</code><span class="kit-st-p">порция 2</span><span class="kit-st-s"></span></li>
+      <li class="kit-st" data-portion="2" data-anchor="hero-nav"><span class="kit-st-n">2.15</span><span class="kit-st-name">Плашки-навигация обложки</span><code class="kit-code">pims-hero-nav</code><span class="kit-st-p">порция 2</span><span class="kit-st-s"></span></li>
+      <li class="kit-st" data-portion="2" data-anchor="lead"><span class="kit-st-n">2.14</span><span class="kit-st-name">Лид-магнит</span><code class="kit-code">pims-lead</code><span class="kit-st-p">порция 2</span><span class="kit-st-s"></span></li>
+      <li class="kit-st" data-portion="2" data-anchor="modal"><span class="kit-st-n">2.17</span><span class="kit-st-name">Окно</span><code class="kit-code">pims-modal</code><span class="kit-st-p">порция 2</span><span class="kit-st-s"></span></li>
+      <li class="kit-st" data-portion="3" data-anchor="header"><span class="kit-st-n">2.18</span><span class="kit-st-name">Шапка</span><code class="kit-code">pims-header</code><span class="kit-st-p">порция 3</span><span class="kit-st-s"></span></li>
+      <li class="kit-st" data-portion="3" data-anchor="menu"><span class="kit-st-n">2.18</span><span class="kit-st-name">Меню</span><code class="kit-code">pims-menu</code><span class="kit-st-p">порция 3</span><span class="kit-st-s"></span></li>
+      <li class="kit-st" data-portion="3" data-anchor="footer"><span class="kit-st-n">2.18</span><span class="kit-st-name">Подвал</span><code class="kit-code">pims-footer</code><span class="kit-st-p">порция 3</span><span class="kit-st-s"></span></li>
+      <li class="kit-st" data-portion="3" data-anchor="fab"><span class="kit-st-n">2.18</span><span class="kit-st-name">Кнопка «Менеджер на связи»</span><code class="kit-code">pims-fab</code><span class="kit-st-p">порция 3</span><span class="kit-st-s"></span></li>
+      <li class="kit-st" data-portion="3" data-anchor="contacts"><span class="kit-st-n">—</span><span class="kit-st-name">Блок контактов «Остались вопросы?»</span><code class="kit-code">pims-contacts</code><span class="kit-st-p">порция 3</span><span class="kit-st-s"></span></li>
+    </ol>
+  </article>
+</section>
+
 <!-- ================= ТОКЕНЫ ================= -->
 <section class="kit-level pims-section pims-wrap" id="tokens">
   <div class="pims-section-head">
@@ -2748,6 +2800,11 @@ html body .mcar-nav>.mcar-d{order:-1;margin-right:auto}
   document.getElementById('kitCompTokens').innerHTML=COMP.map(n=>'<div><span title="'+n+'">'+n.replace('--pims-','')+'</span><span class="kit-v" data-tok="'+n+'"></span></div>').join('');
   const ICONS=[...document.querySelectorAll('svg symbol')].map(s=>s.id).filter(id=>id!=='i-logo');
   document.getElementById('kitIcons').innerHTML=ICONS.map(id=>'<div><svg class="pims-icon"><use href="#'+id+'"/></svg>'+id+'</div>').join('');
+  let done=0;const st=[...document.querySelectorAll('.kit-st')];
+  st.forEach(li=>{const a=li.dataset.anchor,ok=a&&document.getElementById(a)&&!li.closest('#'+a);const nm=li.querySelector('.kit-st-name');
+    li.classList.toggle('kit-st_done',!!ok);li.querySelector('.kit-st-s').textContent=ok?'✅ готов':'ещё нет';
+    if(ok){done++;nm.innerHTML='<a href="#'+a+'">'+nm.innerHTML+'</a>'}});
+  document.getElementById('kitDone').textContent=done+' из '+st.length;
   const range=w=>w<=760?'телефон':w<=1000?'планшет':w<=1439?'ноутбук':'десктоп';
   function update(){
     document.getElementById('kitRange').textContent=range(innerWidth)+', '+innerWidth+' px';
