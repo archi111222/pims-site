@@ -35,6 +35,11 @@ def main():
         pg.goto(B + 'proverka/kit.html', wait_until='load'); pg.wait_for_timeout(500)
         used |= set(pg.evaluate("()=>[...document.querySelectorAll('[class*=pims-]')].flatMap(e=>[...e.classList]).filter(c=>c.startsWith('pims-'))"))
         br.close()
+    # блоки (раздел «БЛОКИ» в pims-ui.css) — раскладка секций, в кит не входят
+    ui = open(os.path.join(ROOT, 'source', 'design', 'pims-ui.css'), encoding='utf-8').read()
+    blocks = set(re.findall(r'\.(pims-[a-z0-9-]+)(?=[{_:\s.,])', ui[ui.index('БЛОКИ'):])) if 'БЛОКИ' in ui else set()
+    blocks = {b.split('__')[0] for b in blocks}
+    classes = [c for c in classes if c.split('__')[0].split('_')[0] not in blocks]
     miss = [c for c in classes if c not in used]
     print(f'1) покрытие: классов в pims-ui.css {len(classes)}, нет в ките {len(miss)}', *miss)
     errs += [f'нет в ките: {c}' for c in miss]

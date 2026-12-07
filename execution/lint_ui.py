@@ -18,7 +18,7 @@ INTERACTIVE = {'pims-btn': ALL4, 'pims-link': ALL4 - {'disabled'}, 'pims-field__
                'pims-header__link': {'hover', 'active', 'focus'}, 'pims-header__menu': ALL4, 'pims-menu__item': {'hover', 'active', 'focus'},
                'pims-footer__social-link': {'hover', 'active', 'focus'}, 'pims-fab__toggle': {'hover', 'active', 'focus'},
                'pims-contacts__callback': {'hover', 'active', 'focus'}, 'pims-contacts__map-link': {'hover', 'active', 'focus'}, 'pims-contacts__address': {'hover', 'active', 'focus'}}
-PRIMITIVE = re.compile(r'--pims-(color-(red|pink|lime|ink|ink50|white|black|wine|steel|rose)(-[a-z0-9]+)?|gradient-[a-z-]+|font-[a-z-]+|space-(\d?xs|sm|md|lg|\d?xl)|radius-(sm|md|lg|\d?xl|full)|shadow-(sm|md|lg|soft|glow|pop)|motion-[a-z-]+)$')
+PRIMITIVE = re.compile(r'--pims-(color-(red|pink|lime|ink|ink50|white|black|wine|steel|rose)(-[a-z0-9]+)?|gradient-[a-z-]+|font-[a-z-]+|space-(\d?xs|sm|md|lg|\d?xl)|radius-(sm|md|lg|\d?xl|full)|shadow-(sm|md|lg|soft|glow|pop|float|chip|lift|drop-[a-z-]+)|motion-[a-z-]+)$')
 NAME = r'pims-[a-z0-9]+(?:-[a-z0-9]+)*(?:__[a-z0-9]+(?:-[a-z0-9]+)*)?(?:_[a-z0-9]+(?:-[a-z0-9]+)*){0,2}'
 PSEUDO = r'(?::{1,2}[a-z-]+(?:\([^)]*\))?|\[[a-z-]+(?:="[^"]*")?\])*'
 ONE = re.compile(r'^\.(' + NAME + ')' + PSEUDO + '$')

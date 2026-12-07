@@ -40,6 +40,10 @@
   --pims-color-black-a55:rgba(14,14,14,.55);
   --pims-color-wine-a16:rgba(120,0,28,.16);
   --pims-color-wine-a22:rgba(120,0,10,.22);
+  --pims-color-wine-a24:rgba(120,0,28,.24);
+  --pims-color-white-a62:rgba(255,255,255,.62);
+  --pims-color-white-a92:rgba(255,255,255,.92);
+  --pims-color-rose-a42:rgba(255,214,228,.42);
   --pims-color-steel-100:#F0F1F4;
   --pims-gradient-brand:linear-gradient(100deg,#FF0500 0%,#FF3A6B 55%,#E888D1 100%);
   --pims-gradient-button:linear-gradient(100deg,#FF0500 0%,#FF0500 20%,#FF2D6A 45%,#FF5C9A 60%,#FF2D6A 75%,#FF0500 100%);
@@ -50,6 +54,7 @@
   --pims-gradient-accent:linear-gradient(100deg,#FF0500 0%,#FF1F55 50%,#FF0500 100%);
   --pims-gradient-ring:linear-gradient(135deg,#FF0500,#FF4D7A);
   --pims-gradient-plate-red:radial-gradient(70% 90% at 25% 15%,#FF0500 0%,rgba(255,5,0,.85) 35%,rgba(255,5,0,0) 75%),radial-gradient(55% 70% at 100% 20%,#FF9B99 0%,rgba(255,155,153,0) 72%),radial-gradient(60% 70% at 85% 100%,#FFB3A6 0%,rgba(255,179,166,0) 72%),radial-gradient(50% 60% at 0% 100%,#FF3A2E 0%,rgba(255,58,46,0) 72%),#FF5A4C;
+  --pims-gradient-hero-shade:radial-gradient(130% 75% at 25% 50%,rgba(226,0,0,.78) 0%,rgba(240,8,0,.5) 45%,rgba(255,5,0,0) 78%);
   --pims-gradient-coral:radial-gradient(62% 78% at 90% 4%,#FF0500 0%,rgba(255,5,0,.78) 34%,rgba(255,5,0,0) 78%),radial-gradient(58% 70% at 4% 104%,#FF8A80 0%,rgba(255,138,128,0) 74%),#FF5A4C;
   /* шрифты */
   --pims-font-head:"Vela Sans","Onest",system-ui,sans-serif;
@@ -100,6 +105,10 @@
   --pims-shadow-glow:0 16px 40px -24px rgba(200,0,40,.26);
   --pims-shadow-pop:0 8px 18px -12px rgba(28,25,25,.35);
   --pims-shadow-float:0 24px 60px -20px rgba(60,20,30,.35);
+  --pims-shadow-lift:0 22px 48px -26px rgba(60,0,15,.28);
+  --pims-shadow-drop-wine:drop-shadow(0 16px 22px rgba(70,0,20,.35));
+  --pims-shadow-drop-wine-sm:drop-shadow(0 12px 16px rgba(70,0,20,.3));
+  --pims-shadow-drop-ink:drop-shadow(0 14px 18px rgba(28,25,25,.14));
   --pims-shadow-chip:0 6px 16px -8px rgba(28,25,25,.3);
   /* движение */
   --pims-motion-fast:.2s;
@@ -206,6 +215,16 @@
   --pims-color-line-inverse:var(--pims-color-white-a10);       /* разделители на тёмном */
   --pims-color-bar:var(--pims-color-ink50-a92);                /* шапка после прокрутки */
   --pims-color-map:var(--pims-color-rose-50);                  /* подложка карты в контактах */
+  --pims-color-text-inverse-quiet:var(--pims-color-white-a62); /* надзаголовок на красной обложке */
+  --pims-color-text-inverse-strong:var(--pims-color-white-a92);/* подводка на красной обложке */
+  --pims-color-glass-wine-hover:var(--pims-color-wine-a24);    /* тёмное стекло при наведении */
+  --pims-color-glow:var(--pims-color-rose-a42);                /* мягкий свет за курсором на обложке */
+  --pims-color-hero-shade:var(--pims-gradient-hero-shade);     /* красная подсветка под текстом обложки на телефоне */
+  --pims-shadow-card-hover:var(--pims-shadow-lift);            /* карточка обложки при наведении */
+  --pims-shadow-picture:var(--pims-shadow-drop-wine);          /* аппарат на красном (filter) */
+  --pims-shadow-picture-soft:var(--pims-shadow-drop-wine-sm);  /* аппарат на красном, задний план */
+  --pims-shadow-picture-light:var(--pims-shadow-drop-ink);     /* аппарат на светлом */
+  --pims-z-behind:-1;                                          /* подложка под содержимым детали */
   /* фокус с клавиатуры: обводка 2 px с зазором 2 px; на тёмных и красных подложках — белая (микс .pims-inverse ниже) */
   --pims-focus-width:2px;
   --pims-focus-offset:2px;
@@ -397,6 +416,94 @@
   --pims-link-card-title-size-sm:20px;               /* _size_sm: «Покупка», «Препараты» в обложке */
   --pims-link-card-media-radius:16px;
   --pims-link-card-body-gap:6px;
+  --pims-link-card-bg:var(--pims-color-surface);     /* заливка; блок может сменить её при наведении */
+  --pims-link-card-media-bg:var(--pims-color-surface-dark-2);
+  --pims-link-card-tag-left:var(--pims-media-inset); /* метка на фото — слева сверху; блок может поставить справа */
+  --pims-link-card-tag-right:auto;
+  /* обложка главной */
+  --pims-home-hero-inset:var(--pims-header-inset);   /* от края экрана до рамки — как у шапки */
+  --pims-home-hero-radius:var(--pims-radius-2xl);
+  --pims-home-hero-pad-top:132px;                    /* место под шапку */
+  --pims-home-hero-pad-bottom:clamp(20px,2.2vw,32px);
+  --pims-home-hero-gap:44px;                         /* от текста до карточек */
+  --pims-home-hero-after:var(--pims-space-7xl);      /* до следующей секции */
+  --pims-home-hero-align:center;                     /* текст по центру; на телефоне и планшете — слева */
+  --pims-home-hero-text-align:center;
+  --pims-home-hero-top-max:none;                     /* ширина текста (планшет — 720) */
+  --pims-home-hero-top-gap:18px;
+  --pims-home-hero-eyebrow-pad:0px;                  /* добавка под надзаголовком */
+  --pims-home-hero-eyebrow-leading:1.4;
+  --pims-home-hero-eyebrow-tracking:.1em;
+  --pims-home-hero-brand:inline;                     /* «ПИМС —» в надзаголовке; уже 1440 скрыто */
+  --pims-home-hero-title-tracking:var(--pims-text-h1-tracking);
+  --pims-home-hero-lead-size:var(--pims-font-size-xl);
+  --pims-home-hero-lead-leading:1.3;
+  --pims-home-hero-lead-tracking:-.02em;
+  --pims-home-hero-lead-max:30em;
+  --pims-home-hero-word-display:inline-block;        /* слова заголовка выезжают по одному */
+  --pims-home-hero-word-index:0;                     /* номер слова — ставит скрипт */
+  --pims-home-hero-word-time:1.1s;
+  --pims-home-hero-word-delay:.12s;
+  --pims-home-hero-word-step:75ms;
+  --pims-home-hero-rise-time:1s;                     /* появление надзаголовка, подводки и карточек */
+  --pims-home-hero-rise-index:0;                     /* очередь — в разметке */
+  --pims-home-hero-rise-step:80ms;
+  --pims-home-hero-glow-size:42vw;                   /* свет за курсором */
+  --pims-home-hero-mx:70%;                           /* положение света — ставит скрипт */
+  --pims-home-hero-my:30%;
+  --pims-home-hero-shade:none;                       /* красная подсветка под текстом — только телефон */
+  --pims-home-hero-shade-inset:-90px -16px -40px;
+  --pims-home-hero-nav-gap:var(--pims-space-sm);
+  --pims-home-hero-unit:301.7px;                     /* мера раскладки карточек: три колонки 1,2 : 1,2 : 1,1 от 1200, уже — две большие в строку */
+  --pims-home-hero-big:1.2;
+  --pims-home-hero-small:1.1;
+  --pims-home-hero-more-min:300px;                   /* «Покупка» и «Препараты»: в колонке — столбиком, во всю ширину — рядом */
+  --pims-home-hero-tag-height:var(--pims-chip-height-md); /* метки на фото: обычные; на телефоне и планшете — маленькие */
+  --pims-home-hero-tag-pad:var(--pims-chip-pad-md);
+  --pims-home-hero-tag-text:var(--pims-chip-text-md);
+  --pims-home-hero-tag-weight:var(--pims-chip-weight-md);
+  --pims-home-hero-tag-end-left:auto;                /* «Тест-драйв» справа; на телефоне и планшете — слева */
+  --pims-home-hero-tag-end-right:var(--pims-media-inset);
+  --pims-home-hero-text-max:none;                    /* описание большой карточки (телефон, планшет — 15,5em) */
+  --pims-home-hero-card-lift:-3px;                   /* карточка при наведении приподнимается */
+  --pims-home-hero-lift:0;                           /* 1 — при наведении: картинки приподнимаются */
+  --pims-home-hero-zoom:1.04;                        /* видео при наведении */
+  --pims-home-hero-video-scale:1;
+  --pims-home-hero-pic-time:.6s;
+  --pims-home-hero-lift-main:-6px;
+  --pims-home-hero-lift-back:-3px;
+  --pims-home-hero-lift-center:-8px;
+  --pims-home-hero-lift-side:-4px;
+  --pims-home-hero-small-justify:center;
+  --pims-home-hero-small-body-pad:12px 14px;
+  --pims-home-hero-small-body-max:56%;               /* текст слева, картинки справа */
+  --pims-home-hero-small-text:block;                 /* описание маленьких карточек; на телефоне и планшете скрыто */
+  --pims-home-hero-small-title-wrap:nowrap;          /* «Покупка аппаратов» в одну строку */
+  --pims-home-hero-pics-position:absolute;           /* картинки маленьких карточек: справа; на телефоне и планшете — сверху */
+  --pims-home-hero-pics-width:46%;
+  --pims-home-hero-pics-height:auto;
+  --pims-home-hero-pics-radius:0px;
+  --pims-home-hero-pics-bg:transparent;
+  --pims-home-hero-main-height:140%;                 /* BeeLift */
+  --pims-home-hero-main-top:16%;
+  --pims-home-hero-main-right:8%;
+  --pims-home-hero-back-height:78%;                  /* Dawei */
+  --pims-home-hero-back-top:36%;
+  --pims-home-hero-back-right:50%;
+  --pims-home-hero-back-opacity:.92;
+  --pims-home-hero-back-saturate:.95;
+  --pims-home-hero-ill-inset:auto 3% -2% auto;       /* рисунок «Препараты» */
+  --pims-home-hero-ill-width:94%;
+  --pims-home-hero-ill-height:auto;
+  --pims-home-hero-ill-ratio:476 / 296;
+  --pims-home-hero-sticker-top:12%;                  /* наклейка «в рассрочку» */
+  --pims-home-hero-sticker-left:max(4%,calc(229px - 117.4%)); /* 4% картинок, но не ближе 229 px от края карточки — не заходит на «Покупка аппаратов»; 117,4% = 1/0,46 − 1 */
+  --pims-home-hero-sticker-right:auto;
+  --pims-home-hero-sticker-rotate:-7deg;
+  --pims-home-hero-sticker-size:11.5px;
+  --pims-home-hero-sticker-pad:6px 10px 7px;
+  --pims-home-hero-sticker-radius:10px;
+  --pims-home-hero-sticker-leading:1.15;
   --pims-chevron-color:currentColor;                 /* цвет шеврона; карточка-ссылка делает его красным */
   /* FAQ */
   --pims-faq-cols:minmax(0,.74fr) minmax(0,1fr);     /* заголовок и «Спросите Марину» слева, вопросы справа */
@@ -617,6 +724,8 @@
     --pims-footer-about-span:1 / -1;
     --pims-menu-item-size:28px;
     --pims-menu-gap:20px;
+    --pims-home-hero-brand:none;
+    --pims-home-hero-eyebrow-tracking:.06em;
   }
 }
 
@@ -655,7 +764,7 @@
     --pims-link-card-ratio:16 / 9;
     --pims-link-card-body-pad:12px 8px 6px;
     --pims-link-card-title-size:26px;
-    --pims-link-card-title-size-sm:16px;
+    --pims-link-card-title-size-sm:18px;
     --pims-link-card-media-radius:14px;
     --pims-faq-ask-radius:var(--pims-radius-card);
     --pims-person-role-size-sm:12px;
@@ -685,6 +794,56 @@
     --pims-footer-cols:repeat(3,minmax(0,1fr)) minmax(0,1.3fr);
     --pims-footer-about-span:1 / -1;
     --pims-footer-col-gap:20px;
+    --pims-link-card-body-gap:4px;
+    --pims-home-hero-radius:0 0 var(--pims-radius-xl) var(--pims-radius-xl);
+    --pims-home-hero-pad-bottom:var(--pims-space-md);
+    --pims-home-hero-align:start;
+    --pims-home-hero-text-align:left;
+    --pims-home-hero-top-gap:var(--pims-space-sm);
+    --pims-home-hero-eyebrow-pad:var(--pims-space-2xs);
+    --pims-home-hero-eyebrow-leading:1.5;
+    --pims-home-hero-eyebrow-tracking:.03em;
+    --pims-home-hero-brand:none;
+    --pims-home-hero-title-tracking:-.025em;
+    --pims-home-hero-lead-leading:1.35;
+    --pims-home-hero-word-display:inline;
+    --pims-home-hero-tag-height:var(--pims-chip-height-sm);
+    --pims-home-hero-tag-pad:var(--pims-chip-pad-sm);
+    --pims-home-hero-tag-text:var(--pims-chip-text-sm);
+    --pims-home-hero-tag-weight:var(--pims-chip-weight-sm);
+    --pims-home-hero-tag-end-left:var(--pims-media-inset);
+    --pims-home-hero-tag-end-right:auto;
+    --pims-home-hero-text-max:15.5em;
+    --pims-home-hero-small-body-max:none;
+    --pims-home-hero-small-text:none;
+    --pims-home-hero-pics-position:relative;
+    --pims-home-hero-pics-width:100%;
+    --pims-home-hero-pics-radius:var(--pims-link-card-media-radius);
+    --pims-home-hero-pics-bg:var(--pims-color-glass);
+    --pims-home-hero-main-height:150%;
+    --pims-home-hero-main-top:12%;
+    --pims-home-hero-main-right:14%;
+    --pims-home-hero-back-height:105%;
+    --pims-home-hero-back-top:28%;
+    --pims-home-hero-back-right:52%;
+    --pims-home-hero-ill-inset:6px 6px 0 6px;
+    --pims-home-hero-ill-width:calc(100% - 12px);
+    --pims-home-hero-ill-height:calc(100% - 6px);
+    --pims-home-hero-sticker-top:8px;
+    --pims-home-hero-sticker-left:8px;
+    --pims-home-hero-sticker-rotate:-3deg;
+    --pims-home-hero-sticker-size:11px;
+    --pims-home-hero-pad-top:104px;
+    --pims-home-hero-gap:36px;
+    --pims-home-hero-after:80px;
+    --pims-home-hero-top-max:720px;
+    --pims-home-hero-lead-size:20px;
+    --pims-home-hero-nav-gap:var(--pims-space-md);
+    --pims-home-hero-unit:270px;                     /* две большие в строку, маленькие рядом под ними */
+    --pims-home-hero-more-min:200px;
+    --pims-home-hero-small-justify:flex-start;
+    --pims-home-hero-small-body-pad:14px 8px 6px;
+    --pims-home-hero-pics-height:128px;
   }
 }
 
@@ -731,7 +890,7 @@
     --pims-link-card-ratio:16 / 9;
     --pims-link-card-body-pad:12px 8px 6px;
     --pims-link-card-title-size:22px;
-    --pims-link-card-title-size-sm:13.5px;
+    --pims-link-card-title-size-sm:clamp(13px,3.45vw,14px);           /* 390 → 13,5; 320 → 13 */
     --pims-link-card-media-radius:14px;
     --pims-faq-ask-radius:var(--pims-radius-card);
     --pims-person-role-size-sm:12px;
@@ -782,6 +941,56 @@
     --pims-menu-height:100dvh;
     --pims-menu-max-height:none;
     --pims-footer-warn-pad:20px;
+    --pims-link-card-body-gap:4px;
+    --pims-home-hero-radius:0 0 var(--pims-radius-xl) var(--pims-radius-xl);
+    --pims-home-hero-pad-bottom:var(--pims-space-md);
+    --pims-home-hero-align:start;
+    --pims-home-hero-text-align:left;
+    --pims-home-hero-top-gap:var(--pims-space-sm);
+    --pims-home-hero-eyebrow-pad:var(--pims-space-2xs);
+    --pims-home-hero-eyebrow-leading:1.5;
+    --pims-home-hero-eyebrow-tracking:.03em;
+    --pims-home-hero-brand:none;
+    --pims-home-hero-title-tracking:-.025em;
+    --pims-home-hero-lead-leading:1.35;
+    --pims-home-hero-word-display:inline;
+    --pims-home-hero-tag-height:var(--pims-chip-height-sm);
+    --pims-home-hero-tag-pad:var(--pims-chip-pad-sm);
+    --pims-home-hero-tag-text:var(--pims-chip-text-sm);
+    --pims-home-hero-tag-weight:var(--pims-chip-weight-sm);
+    --pims-home-hero-tag-end-left:var(--pims-media-inset);
+    --pims-home-hero-tag-end-right:auto;
+    --pims-home-hero-text-max:15.5em;
+    --pims-home-hero-small-body-max:none;
+    --pims-home-hero-small-text:none;
+    --pims-home-hero-pics-position:relative;
+    --pims-home-hero-pics-width:100%;
+    --pims-home-hero-pics-radius:var(--pims-link-card-media-radius);
+    --pims-home-hero-pics-bg:var(--pims-color-glass);
+    --pims-home-hero-main-height:150%;
+    --pims-home-hero-main-top:12%;
+    --pims-home-hero-main-right:14%;
+    --pims-home-hero-back-height:105%;
+    --pims-home-hero-back-top:28%;
+    --pims-home-hero-back-right:52%;
+    --pims-home-hero-ill-inset:6px 6px 0 6px;
+    --pims-home-hero-ill-width:calc(100% - 12px);
+    --pims-home-hero-ill-height:calc(100% - 6px);
+    --pims-home-hero-sticker-top:8px;
+    --pims-home-hero-sticker-left:8px;
+    --pims-home-hero-sticker-rotate:-3deg;
+    --pims-home-hero-sticker-size:11px;
+    --pims-home-hero-pad-top:84px;
+    --pims-home-hero-gap:28px;
+    --pims-home-hero-after:64px;
+    --pims-home-hero-lead-size:var(--pims-font-size-lg);
+    --pims-home-hero-shade:var(--pims-color-hero-shade);
+    --pims-home-hero-nav-gap:var(--pims-space-xs);
+    --pims-home-hero-unit:320px;                     /* большие — во всю ширину, маленькие рядом */
+    --pims-home-hero-more-min:120px;
+    --pims-home-hero-small-body-pad:10px 4px 8px;
+    --pims-home-hero-small-title-wrap:normal;
+    --pims-home-hero-pics-height:96px;
   }
 }
 

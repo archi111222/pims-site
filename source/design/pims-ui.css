@@ -271,11 +271,8 @@ html body .dv-calc svg{width:7px!important;height:12px!important}
 
 /* ---------- Круг 1 (23 ноября): правки Артура по главной ---------- */
 /* надзаголовок обложки — капс с разрядкой, как на «Аренде» */
-html body .hm .hero-h1{font:600 var(--fs-2xs)/1.4 var(--text)!important;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.88)}
-html body .hm .hero-h1::before{display:none}
+
 /* стрелки в карточках «Мастер-классы» и «Аренда аппаратов» — меньше и красные */
-html body .hd-big .hd-go{color:var(--red)!important}
-html body .hd-big .hd-go svg.ic{width:15px!important;height:15px!important}
 
 /* «Ближайшие мастер-классы»: лид в 3 строки */
 html body #mk .sh>.sh-r.lead-t{justify-self:end;width:min(560px,100%)!important;max-width:560px!important}
@@ -740,21 +737,21 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
    Где: карточки направлений в обложке главной, «С чего начать», последние карточки лент («Всё расписание», «Все аппараты и цены»), маленькие «Покупка» и «Препараты».
    Элементы: __media (__photo, __tag), __body: __title (шеврон pims-chevron внутри — красный), __text.
    Цвет: белая | _accent (красная плашка) | _glass (тёмное стекло на красной обложке). Заголовок: обычный | _size_sm | _size_lg (размер H2).
-   Состояния: наведение (шеврон сдвигается), нажатие, фокус. Расположение картинки внутри — дело блока. */
-.pims-link-card{position:relative;display:flex;flex-direction:column;min-width:0;overflow:hidden;padding:var(--pims-link-card-pad);border-radius:var(--pims-radius-card);background-color:var(--pims-color-surface);color:var(--pims-color-text);text-decoration:none;cursor:pointer;transition:transform var(--pims-duration-fast);--pims-chevron-color:var(--pims-color-accent)}
+   Состояния: наведение (шеврон сдвигается), нажатие, фокус. Расположение картинки внутри — дело блока.
+   Блок может задать через переменные: --pims-link-card-bg (заливка, в том числе при наведении), --pims-link-card-media-bg, --pims-link-card-tag-left/-right (метка справа). */
+.pims-link-card{position:relative;display:flex;flex-direction:column;min-width:0;overflow:hidden;padding:var(--pims-link-card-pad);border-radius:var(--pims-radius-card);background-color:var(--pims-link-card-bg);color:var(--pims-color-text);text-decoration:none;cursor:pointer;transition:transform var(--pims-duration-fast),translate var(--pims-duration-fast),background-color var(--pims-duration-fast),box-shadow var(--pims-duration-fast);--pims-chevron-color:var(--pims-color-accent)}
 .pims-link-card:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
 .pims-link-card:active{transform:translateY(var(--pims-btn-press))}
-.pims-link-card__media{position:relative;aspect-ratio:var(--pims-link-card-ratio);overflow:hidden;border-radius:var(--pims-link-card-media-radius);background-color:var(--pims-color-surface-dark-2)}
+.pims-link-card__media{position:relative;aspect-ratio:var(--pims-link-card-ratio);overflow:hidden;border-radius:var(--pims-link-card-media-radius);background-color:var(--pims-link-card-media-bg)}
 .pims-link-card__photo{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
-.pims-link-card__tag{position:absolute;top:var(--pims-media-inset);left:var(--pims-media-inset)}
+.pims-link-card__tag{position:absolute;top:var(--pims-media-inset);left:var(--pims-link-card-tag-left);right:var(--pims-link-card-tag-right)}
 .pims-link-card__body{display:grid;gap:var(--pims-link-card-body-gap);padding:var(--pims-link-card-body-pad)}
 .pims-link-card__title{margin:0;font-family:var(--pims-text-family-head);font-weight:var(--pims-text-head-weight);font-size:var(--pims-link-card-title-size);line-height:var(--pims-link-card-title-leading);letter-spacing:var(--pims-link-card-title-tracking);text-wrap:balance}
 .pims-link-card__text{margin:0;color:var(--pims-color-text-secondary)}
 .pims-link-card_accent{background:var(--pims-color-plate-accent);box-shadow:var(--pims-shadow-accent);color:var(--pims-color-text-inverse);--pims-chevron-color:currentColor;--pims-focus-color:var(--pims-focus-color-inverse)}
-.pims-link-card_glass{background-color:var(--pims-color-glass-wine);box-shadow:inset 0 0 0 1px var(--pims-color-glass-line);color:var(--pims-color-text-inverse);--pims-chevron-color:currentColor}
+.pims-link-card_glass{--pims-link-card-bg:var(--pims-color-glass-wine);--pims-link-card-media-bg:var(--pims-color-glass);box-shadow:inset 0 0 0 1px var(--pims-color-glass-line);color:var(--pims-color-text-inverse);--pims-chevron-color:currentColor}
 .pims-link-card_accent .pims-link-card__text{color:var(--pims-color-text-inverse-soft)}
 .pims-link-card_glass .pims-link-card__text{color:var(--pims-color-text-inverse-soft)}
-.pims-link-card_glass .pims-link-card__media{background-color:var(--pims-color-glass)}
 .pims-link-card_size_sm .pims-link-card__title{font-size:var(--pims-link-card-title-size-sm)}
 .pims-link-card_size_lg .pims-link-card__title{font-size:var(--pims-text-h2-size);line-height:var(--pims-text-h2-leading);letter-spacing:var(--pims-text-h2-tracking)}
 @media (hover:hover){
@@ -1101,3 +1098,60 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 /* ---------- Раскладка: ряд кнопок pims-actions ----------
    Где: обложки, карточки, контакты, окна, лид-магниты. В строку; на телефоне столбиком во всю ширину. */
 .pims-actions{display:flex;flex-direction:var(--pims-actions-direction);flex-wrap:wrap;align-items:stretch;gap:var(--pims-actions-gap)}
+
+/* ========== БЛОКИ: раскладка секций из компонентов ========== */
+
+/* ---------- Блок: обложка главной pims-home-hero ----------
+   Где: главная, первый экран (#hm). Высота — по содержимому.
+   Рамка __frame (микс pims-inverse): красный фон — общий с обложками внутренних страниц (.hero-gr, переводится в шаге 5), свет за курсором __glow.
+   Текст __top: надзаголовок-H1 __eyebrow (__brand «ПИМС —» только с 1440), заголовок __title (#offer, слова __word ставит скрипт), подводка __lead.
+   Карточки __nav: две большие __card (pims-link-card) и колонка __more из двух маленьких __small (pims-link-card_glass _size_sm).
+   Три колонки 1,2 : 1,2 : 1,1 — где помещаются (от 1200); уже — большие в строку, маленькие рядом под ними; на телефоне большие во всю ширину.
+   Без медиазапросов: перенос по мере --pims-home-hero-unit.
+   Своё: аппараты на фото аренды __devices, картинки маленьких карточек __pics (__pic_main, __pic_back, __ill, наклейка __sticker), светлая подложка фото __media_light.
+   Появление: __rise (очередь --pims-home-hero-rise-index в разметке), слова заголовка. Наведение: карточка приподнимается, большая — лаймовая, картинки чуть поднимаются. */
+.pims-home-hero{padding:var(--pims-home-hero-inset) var(--pims-home-hero-inset) var(--pims-home-hero-after)}
+.pims-home-hero__frame{position:relative;overflow:hidden;border-radius:var(--pims-home-hero-radius);background-color:var(--pims-color-surface-dark-2);color:var(--pims-color-text-inverse)}
+.pims-home-hero__glow{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(var(--pims-home-hero-glow-size) circle at var(--pims-home-hero-mx) var(--pims-home-hero-my),var(--pims-color-glow),transparent 62%);mix-blend-mode:soft-light}
+.pims-home-hero__in{position:relative;z-index:var(--pims-z-raised);display:flex;flex-direction:column;gap:var(--pims-home-hero-gap);padding-block:var(--pims-home-hero-pad-top) var(--pims-home-hero-pad-bottom)}
+.pims-home-hero__top{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:var(--pims-home-hero-align);gap:var(--pims-home-hero-top-gap);max-width:var(--pims-home-hero-top-max);text-align:var(--pims-home-hero-text-align)}
+.pims-home-hero__top::before{content:"";position:absolute;inset:var(--pims-home-hero-shade-inset);z-index:var(--pims-z-behind);pointer-events:none;background:var(--pims-home-hero-shade)}
+.pims-home-hero__eyebrow{margin:0;padding-block-end:var(--pims-home-hero-eyebrow-pad);font-family:var(--pims-text-family-body);font-weight:var(--pims-text-weight-semibold);font-size:var(--pims-text-eyebrow-size);line-height:var(--pims-home-hero-eyebrow-leading);letter-spacing:var(--pims-home-hero-eyebrow-tracking);text-transform:uppercase;text-wrap:balance;color:var(--pims-color-text-inverse-quiet)}
+.pims-home-hero__brand{display:var(--pims-home-hero-brand)}
+.pims-home-hero__title{margin:0;font-family:var(--pims-text-family-head);font-weight:var(--pims-text-head-weight);font-size:var(--pims-text-h1-size);line-height:var(--pims-text-h1-leading);letter-spacing:var(--pims-home-hero-title-tracking)}
+.pims-home-hero__word{display:var(--pims-home-hero-word-display);animation:pims-home-hero-word var(--pims-home-hero-word-time) var(--pims-easing) backwards;animation-delay:calc(var(--pims-home-hero-word-delay) + var(--pims-home-hero-word-index) * var(--pims-home-hero-word-step))}
+.pims-home-hero__lead{margin:0;max-width:var(--pims-home-hero-lead-max);font-family:var(--pims-text-family-head);font-weight:var(--pims-text-head-weight);font-size:var(--pims-home-hero-lead-size);line-height:var(--pims-home-hero-lead-leading);letter-spacing:var(--pims-home-hero-lead-tracking);text-wrap:balance;color:var(--pims-color-text-inverse-strong)}
+.pims-home-hero__rise{animation:pims-home-hero-rise var(--pims-home-hero-rise-time) var(--pims-easing) backwards;animation-delay:calc(var(--pims-home-hero-rise-index) * var(--pims-home-hero-rise-step))}
+.pims-home-hero__nav{display:flex;flex-wrap:wrap;gap:var(--pims-home-hero-nav-gap)}
+.pims-home-hero__card{flex:var(--pims-home-hero-big) 1 calc(var(--pims-home-hero-big) * var(--pims-home-hero-unit))}
+.pims-home-hero__more{display:grid;flex:var(--pims-home-hero-small) 1 calc(var(--pims-home-hero-small) * var(--pims-home-hero-unit));min-width:0;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--pims-home-hero-more-min)),1fr));grid-auto-rows:1fr;gap:var(--pims-home-hero-nav-gap)}
+.pims-home-hero__small{justify-content:var(--pims-home-hero-small-justify);--pims-link-card-body-pad:var(--pims-home-hero-small-body-pad)}
+.pims-home-hero__small-body{position:relative;z-index:var(--pims-z-raised);max-width:var(--pims-home-hero-small-body-max)}
+.pims-home-hero__small-title{contain:inline-size;white-space:var(--pims-home-hero-small-title-wrap)}  /* название в строку не раздвигает колонку текста: выходит к картинкам */
+.pims-home-hero__small-text{display:var(--pims-home-hero-small-text)}
+.pims-home-hero__text{max-width:var(--pims-home-hero-text-max);text-wrap:balance}
+.pims-home-hero__tag{--pims-chip-height-md:var(--pims-home-hero-tag-height);--pims-chip-pad-md:var(--pims-home-hero-tag-pad);--pims-chip-text-md:var(--pims-home-hero-tag-text);--pims-chip-weight-md:var(--pims-home-hero-tag-weight)}
+.pims-home-hero__tag_end{--pims-link-card-tag-left:var(--pims-home-hero-tag-end-left);--pims-link-card-tag-right:var(--pims-home-hero-tag-end-right)}
+.pims-home-hero__media_light{--pims-link-card-media-bg:var(--pims-color-bg-page)}
+.pims-home-hero__video{scale:var(--pims-home-hero-video-scale);transition:scale var(--pims-home-hero-pic-time) var(--pims-easing)}
+.pims-home-hero__devices{position:absolute;inset:0;z-index:0;pointer-events:none}
+.pims-home-hero__device{position:absolute;top:16%;height:150%;width:auto;max-width:none;filter:var(--pims-shadow-picture-light);transform:translateX(-50%);translate:0 calc(var(--pims-home-hero-lift) * var(--pims-home-hero-lift-side));transition:translate var(--pims-home-hero-pic-time) var(--pims-easing)}
+.pims-home-hero__device_l{left:22%}
+.pims-home-hero__device_r{left:78%}
+.pims-home-hero__device_c{left:50%;top:14%;height:156%;z-index:var(--pims-z-raised);translate:0 calc(var(--pims-home-hero-lift) * var(--pims-home-hero-lift-center))}
+.pims-home-hero__pics{position:var(--pims-home-hero-pics-position);inset:0 0 0 auto;z-index:var(--pims-z-raised);flex:none;width:var(--pims-home-hero-pics-width);height:var(--pims-home-hero-pics-height);overflow:hidden;border-radius:var(--pims-home-hero-pics-radius);background-color:var(--pims-home-hero-pics-bg);pointer-events:none}
+.pims-home-hero__pic{position:absolute;width:auto;max-width:none;transition:translate var(--pims-home-hero-pic-time) var(--pims-easing)}
+.pims-home-hero__pic_main{top:var(--pims-home-hero-main-top);right:var(--pims-home-hero-main-right);height:var(--pims-home-hero-main-height);filter:var(--pims-shadow-picture);translate:0 calc(var(--pims-home-hero-lift) * var(--pims-home-hero-lift-main))}
+.pims-home-hero__pic_back{top:var(--pims-home-hero-back-top);right:var(--pims-home-hero-back-right);height:var(--pims-home-hero-back-height);opacity:var(--pims-home-hero-back-opacity);filter:var(--pims-shadow-picture-soft) saturate(var(--pims-home-hero-back-saturate));translate:0 calc(var(--pims-home-hero-lift) * var(--pims-home-hero-lift-back))}
+.pims-home-hero__ill{position:absolute;inset:var(--pims-home-hero-ill-inset);width:var(--pims-home-hero-ill-width);height:var(--pims-home-hero-ill-height);max-width:none;aspect-ratio:var(--pims-home-hero-ill-ratio);translate:0 calc(var(--pims-home-hero-lift) * var(--pims-home-hero-lift-main));transition:translate var(--pims-home-hero-pic-time) var(--pims-easing)}
+.pims-home-hero__sticker{position:absolute;top:var(--pims-home-hero-sticker-top);left:var(--pims-home-hero-sticker-left);right:var(--pims-home-hero-sticker-right);z-index:var(--pims-z-raised);padding:var(--pims-home-hero-sticker-pad);border-radius:var(--pims-home-hero-sticker-radius);background-color:var(--pims-color-highlight);color:var(--pims-color-text);font-family:var(--pims-text-family-body);font-weight:var(--pims-text-weight-semibold);font-size:var(--pims-home-hero-sticker-size);line-height:var(--pims-home-hero-sticker-leading);white-space:nowrap;rotate:var(--pims-home-hero-sticker-rotate)}
+@media (hover:hover){
+  .pims-home-hero__card:hover{translate:0 var(--pims-home-hero-card-lift);box-shadow:var(--pims-shadow-card-hover);--pims-link-card-bg:var(--pims-color-highlight);--pims-home-hero-lift:1;--pims-home-hero-video-scale:var(--pims-home-hero-zoom)}
+  .pims-home-hero__small:hover{translate:0 var(--pims-home-hero-card-lift);--pims-link-card-bg:var(--pims-color-glass-wine-hover);--pims-home-hero-lift:1}
+}
+@media (prefers-reduced-motion:reduce){
+  .pims-home-hero__rise{animation:none}
+  .pims-home-hero__word{animation:none}
+}
+@keyframes pims-home-hero-rise{from{opacity:0;transform:translateY(22px)}}
+@keyframes pims-home-hero-word{from{opacity:0;transform:translateY(.5em) rotate(2deg);filter:blur(12px)}}
