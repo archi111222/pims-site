@@ -4,6 +4,7 @@
 
 - Живой сайт: https://archi111222.github.io/pims-site/ (GitHub Pages, ветка `main`, корень репозитория).
 - Проверка ширин: https://archi111222.github.io/pims-site/proverka/razmery.html — служебная, в сайт не входит.
+- Кит компонентов на 4 диапазонах: https://archi111222.github.io/pims-site/proverka/razmery.html?page=kit&w=390,768,1280,1440 (сам кит — `proverka/kit.html`, собирается из `source/design/ui-kit.src.html`).
 - Работаем с Артуром по-русски. Ответы — списками, без таблиц. Скриншоты ему не присылаем: проверяем сами.
 
 ## Три слоя, как в «Панчакарме»

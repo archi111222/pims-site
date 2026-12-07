@@ -60,12 +60,16 @@ body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 system-ui,-app
 <div class="row" id="row"></div>
 <script>
 {
-  const PAGES=[["index.html","Главная"],["master-klassy.html","Мастер-классы"],["arenda.html","Аренда"],["kontakty.html","Контакты"]];
+  const PAGES=[["index.html","Главная"],["master-klassy.html","Мастер-классы"],["arenda.html","Аренда"],["kontakty.html","Контакты"],["proverka/kit.html","Кит"]];
   const WIDTHS=[[320,"телефон"],[375,"телефон"],[390,"телефон"],[430,"телефон"],[480,"телефон"],[768,"планшет"],[820,"планшет"],[1024,"планшет ↔"],[1280,"ноутбук"],[1366,"ноутбук"],[1440,"десктоп"],[1920,"десктоп"]];
-  const SETS={"Телефон":[320,375,390,430,480],"Планшет":[768,820,1024],"Ноутбук":[1024,1280,1366],"Десктоп":[1440,1920],"Все":WIDTHS.map(w=>w[0])};
+  const SETS={"Телефон":[320,375,390,430,480],"Планшет":[768,820,1024],"Ноутбук":[1024,1280,1366],"Десктоп":[1440,1920],"4 диапазона":[390,768,1280,1440],"Все":WIDTHS.map(w=>w[0])};
   const SCALES=[["fit","Вписать"],["100","100%"],["75","75%"],["50","50%"],["33","33%"]];
   const st={page:"index.html",sel:[1280],scale:"fit",v:Date.now()};
   try{const s=JSON.parse(localStorage.getItem("pims-razmery2")||"{}");Object.assign(st,s);st.v=Date.now()}catch(e){}
+  /* ссылка с параметрами: ?page=kit&w=390,768,1280,1440 — страница (index, master-klassy, arenda, kontakty, kit) и ширины */
+  {const q=new URLSearchParams(location.search),pg=q.get("page"),ws=q.get("w");
+   if(pg){const f=pg==="kit"?"proverka/kit.html":pg.replace(/\.html$/,"")+".html";if(PAGES.some(p=>p[0]===f))st.page=f}
+   if(ws){const a=ws.split(",").map(Number).filter(w=>WIDTHS.some(x=>x[0]===w));if(a.length)st.sel=a}}
   const $=id=>document.getElementById(id);
   const save=()=>{try{localStorage.setItem("pims-razmery2",JSON.stringify({page:st.page,sel:st.sel,scale:st.scale}))}catch(e){}};
   const seg=(el,items,isOn,on)=>{el.innerHTML=items.map(([v,t])=>'<button type="button" data-v="'+v+'" aria-pressed="'+isOn(v)+'">'+t+'</button>').join("");el.onclick=e=>{const b=e.target.closest("button");if(b)on(b.dataset.v,e)}};

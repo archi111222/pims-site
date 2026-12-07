@@ -36,6 +36,14 @@ for src,out in PAGES.items():
 for f in need: shutil.copy2(D+'media/'+f,O+'media/'+f)
 if os.path.isdir(O+'fonts'): shutil.rmtree(O+'fonts')
 shutil.copytree(D+'fonts',O+'fonts')
+# кит компонентов — служебная страница рядом с проверкой ширин, в сайт не входит
+k=open(D+'ui-kit.html',encoding='utf-8').read()
+k=k.replace('url("fonts/','url("../fonts/').replace('src="media/','src="../media/')
+k='<!DOCTYPE html>\n<html lang="ru">\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n'+k
+for f in os.listdir(D+'media'):
+    if 'media/'+f in k: shutil.copy2(D+'media/'+f,O+'media/'+f)
+os.makedirs(O+'proverka',exist_ok=True)
+open(O+'proverka/kit.html','w',encoding='utf-8').write(k)
 if '--local' in sys.argv:
     for f in os.listdir(D+'site-extra'): shutil.copy2(D+'site-extra/'+f,O+f)
 print('pages',len(PAGES),'media',len(need),'MB',sum(os.path.getsize(O+'media/'+f) for f in need)//2**20)

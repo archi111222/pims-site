@@ -1,5 +1,5 @@
-<title>UI-кит ПИМС</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<title>ПИМС — кит компонентов</title>
+<meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
@@ -8,222 +8,366 @@
 @font-face{font-family:"Vela Sans";src:url("fonts/VelaSans-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:"Vela Sans";src:url("fonts/VelaSans-SemiBold.woff2") format("woff2");font-weight:600;font-display:swap}
 /*DS*/
+/* ---------- оформление самого кита (классы kit-…, в сайт не идут) ---------- */
 *{box-sizing:border-box}
-[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--fs-body)/var(--lh-body) var(--text);-webkit-font-smoothing:antialiased}
-h1,h2,h3,p{margin:0}
-a{color:inherit;text-decoration:none}
-ul{margin:0;padding:0;list-style:none}
-.k{max-width:1340px;margin:0 auto;padding-left:max(var(--gut),env(safe-area-inset-left,0px));padding-right:max(var(--gut),env(safe-area-inset-right,0px));padding-block:40px 120px;display:grid;gap:var(--s-4)}
-.k-top{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:8px 0 32px}
-.logo{display:inline-flex;align-items:center;height:32px;padding:0 11px;background:var(--red);color:#fff;font:700 17px/1 var(--head);letter-spacing:.06em}
-.k-hd{display:grid;gap:16px;padding:0 0 40px}
-.k-hd p{max-width:44em}
-.k-nav{display:flex;flex-wrap:wrap;gap:8px}
-.k-nav a{color:var(--ink);text-decoration:none}
-.seg{display:inline-flex;padding:4px;border-radius:var(--r-pill);background:var(--paper);box-shadow:var(--sh-sm)}
-.seg button{border:0;background:none;font:500 var(--fs-sm)/1 var(--text);height:36px;padding:0 16px;border-radius:var(--r-pill);cursor:pointer;color:var(--ink-2)}
-.seg button.on{background:var(--ink);color:#fff}
-.sec{background:var(--paper);border-radius:var(--r-xl);padding:var(--s-12);display:grid;gap:var(--s-8);scroll-margin-top:24px}
-.sec-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px;align-items:end}
-.sec-h p{color:var(--ink-2)}
-.sw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s-4)}
-.sw-c{display:grid;gap:12px}
-.sw-c i{display:block;height:120px;border-radius:var(--r-lg);background:var(--c);box-shadow:inset 0 0 0 1px var(--line)}
-.sw-c b{display:block;font:600 var(--fs-sm)/1.3 var(--text)}
-.sw-c span{display:block;font:400 var(--fs-xs)/1.4 var(--text);color:var(--ink-3)}
-.sw-c code,.mono{font:500 var(--fs-xs)/1.4 var(--text);color:var(--ink-2)}
-.grp{display:grid;gap:var(--s-4)}
-.grp>.t-label{color:var(--ink-3)}
-.ty{display:grid}
-.ty li{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:24px;align-items:baseline;padding:20px 0;border-top:1px solid var(--line)}
-.ty li:last-child{border-bottom:1px solid var(--line)}
-.ty .spec{display:grid;gap:2px;font:400 var(--fs-xs)/1.45 var(--text);color:var(--ink-3)}
-.ty .spec b{font:600 var(--fs-sm)/1.3 var(--text);color:var(--ink)}
-.fam{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-4)}
-.fam-c{background:var(--bg);border-radius:var(--r-lg);padding:var(--s-8);display:grid;gap:12px}
-.fam-c .big{font-size:96px;line-height:1;letter-spacing:-.04em}
-.note{background:var(--pink);color:var(--ink);border-radius:var(--r-lg);padding:20px 24px;font-size:var(--fs-sm)}
-.note b{color:var(--red)}
-.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
-.demo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-4)}
-.box{border-radius:var(--r-lg);padding:var(--s-8);display:grid;gap:16px;align-content:start;min-height:200px}
-.box-bg{background:var(--bg)}
-.box-red{background:var(--red);color:#fff}
-.box-dark{background:var(--dark);color:#fff}
-.box-pink{background:var(--pink)}
-.box .t-label{opacity:.6}
-.rad{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--s-4)}
-.rad i{display:block;height:96px;background:var(--pink);border:1.5px solid var(--red)}
-.sh3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-8);background:var(--bg);border-radius:var(--r-lg);padding:var(--s-10)}
-.sh3 i{display:grid;place-items:end start;height:140px;background:var(--paper);border-radius:var(--r-lg);padding:16px;font:500 var(--fs-xs)/1 var(--text);font-style:normal;color:var(--ink-2)}
-.sp{display:grid;gap:10px}
-.sp li{display:grid;grid-template-columns:120px minmax(0,1fr);align-items:center;gap:16px}
-.sp i{display:block;height:16px;background:var(--red);border-radius:var(--r-2xs)}
-.card{background:var(--paper);border-radius:var(--r-lg);overflow:hidden;display:grid;box-shadow:inset 0 0 0 1px var(--line)}
-.card .ph{height:180px;background:var(--ph);display:grid;place-items:center;font:500 var(--fs-xs)/1 var(--text);color:var(--ph-t)}
-.card .b{padding:20px;display:grid;gap:12px}
-.card .pr{display:flex;gap:24px;padding-top:12px;border-top:1px solid var(--line)}
-.card .pr span{display:block;font-size:var(--fs-xs);color:var(--ink-3)}
-.card .pr b{display:block;font:500 var(--fs-h4)/1.1 var(--head);letter-spacing:var(--ls-h4)}
-.card .pl{border-top:1px solid var(--line)}
-.card .pl li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:var(--fs-sm);color:var(--ink-2)}
-.card .pl small{font-size:var(--fs-sm);color:var(--ink-3)}
-.card .pl b{font:500 var(--fs-h5)/1 var(--head);letter-spacing:var(--ls-h5);color:var(--ink)}
-.stp{display:inline-flex;gap:4px;padding:6px;border-radius:var(--r-pill);background:var(--paper);box-shadow:var(--sh-md)}
-.stp span{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 20px 0 6px;border-radius:var(--r-pill);font:500 var(--fs-body)/1 var(--text);color:var(--ink-3)}
-.stp i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:600 var(--fs-sm)/1 var(--text);font-style:normal;background:var(--soft);color:var(--ink-2)}
-.stp .dn{color:var(--ink)}.stp .dn i{background:var(--ink);color:#fff}
-.stp .on{background:var(--ink);color:#fff}.stp .on i{background:var(--red);color:#fff}
-.tile{background:var(--bg);border-radius:var(--r-lg);padding:22px;display:flex;flex-direction:column;gap:6px;min-height:200px}
-.tile .ic2{margin-top:auto;align-self:flex-end;width:72px;height:72px;border-radius:var(--r-md);background:var(--pink);color:var(--red);display:grid;place-items:center}
-.tile .ic2 svg{width:30px;height:30px}
-.ico.lime{background:var(--lime);box-shadow:none}
-.fld{display:grid;gap:8px}
-.fld label{font:500 var(--fs-xs)/1 var(--text);color:var(--ink-2)}
-.fld input{height:var(--btn-m);border-radius:var(--r-sm);border:1px solid var(--line-2);background:var(--paper);padding:0 16px;font:400 var(--fs-body)/1 var(--text);color:var(--ink);outline:none}
-.fld input:focus{border-color:var(--ink)}
-.fld input.soft{background:var(--bg);border-color:transparent}
-.chk{display:flex;gap:10px;align-items:flex-start;font-size:var(--fs-xs);color:var(--ink-2)}
-.chk i{flex:none;width:18px;height:18px;border-radius:var(--r-2xs);border:1.5px solid var(--line-2);margin-top:1px}
-.chk i.on{background:var(--red);border-color:var(--red);position:relative}
-.chk i.on::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
-.seg2{display:inline-flex;padding:4px;border-radius:var(--r-pill);background:var(--bg)}
-.seg2 span{height:36px;padding:0 16px;border-radius:var(--r-pill);display:inline-flex;align-items:center;font:500 var(--fs-sm)/1 var(--text);color:var(--ink-2)}
-.seg2 span.on{background:var(--paper);color:var(--ink);box-shadow:var(--sh-sm)}
-.ico{width:44px;height:44px;border-radius:50%;display:inline-grid;place-items:center;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line-2);color:var(--ink)}
-.ico.ink{background:var(--ink);color:#fff;box-shadow:none}
-.ico.red{background:var(--red);color:#fff;box-shadow:none}
-.ico svg{width:18px;height:18px}
-.ph-d{height:160px;border-radius:var(--r-lg);background:var(--ph);display:grid;place-items:center;font:500 var(--fs-xs)/1 var(--text);color:var(--ph-t)}
-.ph-d.on-pink{background:var(--pink-2)}
-.cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-8)}
-@media (max-width:900px){
-  .sw{grid-template-columns:repeat(2,minmax(0,1fr))}.rad{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .demo,.fam,.cols2,.sh3,.sec-h{grid-template-columns:minmax(0,1fr)}.ty li{grid-template-columns:minmax(0,1fr)}
-  .sec{padding:24px}.k{--gut:16px}
-}
+html{-webkit-text-size-adjust:100%}
+/* база — как у страниц сайта (glavnaya.src.html), чтобы компоненты стояли в том же окружении */
+body{margin:0;background:var(--pims-color-bg-page);color:var(--pims-color-text);font-family:var(--pims-text-family-body);font-size:var(--pims-text-body-size);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4,p{margin:0}
+a{color:inherit}
+.kit-top{position:sticky;top:0;z-index:5;background:var(--pims-color-surface-dark);color:var(--pims-color-text-inverse)}
+.kit-top-in{display:flex;flex-wrap:wrap;align-items:center;gap:var(--pims-space-sm) var(--pims-space-xl);padding-block:var(--pims-space-sm)}
+.kit-logo{display:inline-flex;align-items:center;height:28px;padding:0 10px;background:var(--pims-color-accent);color:#fff;font:700 15px/1 var(--pims-text-family-head);letter-spacing:.06em}
+.kit-title{font-weight:600}
+.kit-range{margin-left:auto;font-size:13px;color:var(--pims-color-text-inverse-soft)}
+.kit-range b{color:var(--pims-color-highlight);font-weight:600}
+.kit-nav{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}
+.kit-nav a{color:var(--pims-color-text-inverse-soft);text-decoration:none}
+.kit-nav a:hover{color:#fff}
+.kit-level>.pims-section-head{margin-bottom:var(--pims-space-section-head)}
+.kit-grid{display:grid;gap:var(--pims-space-card-gap)}
+.kit-card{background:var(--pims-color-surface);border-radius:var(--pims-radius-card);padding:var(--pims-space-card-pad);display:grid;gap:16px;min-width:0}
+.kit-card h3{margin:0}
+.kit-meta{display:grid;gap:4px;font-size:13px;line-height:1.45;color:var(--pims-color-text-secondary)}
+.kit-meta code,.kit-code{font:500 12px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--pims-color-text);background:var(--pims-color-bg-page);border-radius:6px;padding:1px 6px;word-break:break-word}
+.kit-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.kit-row-label{display:block;flex:0 0 100%;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--pims-color-text-muted)}
+.kit-demo{background:var(--pims-color-bg-page);border-radius:var(--pims-radius-small);padding:16px;display:grid;gap:16px;min-width:0;overflow:hidden}
+.kit-demo>*{min-width:0}
+.kit-demo_white{background:var(--pims-color-surface);border:1px solid var(--pims-color-line)}
+.kit-demo_dark{background:var(--pims-color-surface-dark);color:var(--pims-color-text-inverse)}
+.kit-demo_red{background:var(--pims-color-accent);color:var(--pims-color-text-inverse)}
+.kit-demo_dark .kit-row-label,.kit-demo_red .kit-row-label{color:var(--pims-color-text-inverse-soft)}
+.kit-hint{font-size:13px;color:var(--pims-color-text-muted)}
+.kit-v{font:500 12px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--pims-color-accent);overflow-wrap:anywhere}
+.kit-tokens{display:grid;gap:2px 16px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.kit-tokens div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--pims-color-line);padding:3px 0;min-width:0}
+.kit-tokens span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kit-swatches{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.kit-sw{display:grid;gap:6px;font-size:12px;line-height:1.35}
+.kit-sw i{display:block;height:56px;border-radius:12px;border:1px solid var(--pims-color-line)}
+.kit-bar{height:16px;background:var(--pims-color-accent-soft);border-left:3px solid var(--pims-color-accent);border-right:3px solid var(--pims-color-accent)}
+.kit-space{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) auto;align-items:center;gap:12px;font-size:13px}
+.kit-radius{display:flex;flex-wrap:wrap;gap:16px}
+.kit-radius div{width:120px;height:80px;background:var(--pims-color-surface);border:1px solid var(--pims-color-line-strong);display:grid;place-items:center;font-size:12px;text-align:center}
+.kit-ph{background:var(--pims-color-placeholder);color:var(--pims-color-placeholder-text);border-radius:var(--pims-radius-inner);min-height:120px;display:grid;place-items:center;font-size:13px;text-align:center;padding:8px}
+.kit-sample-box{background:var(--pims-color-surface);border:1px dashed var(--pims-color-line-strong);border-radius:8px;padding:12px;font-size:13px}
+.kit-icons{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));--pims-icon-size:24px}
+.kit-icons div{display:grid;justify-items:center;gap:6px;font-size:11px;color:var(--pims-color-text-secondary);background:var(--pims-color-surface);border-radius:12px;padding:12px 4px}
+.kit-wrapline{background:var(--pims-color-accent-soft);outline:1px dashed var(--pims-color-accent);padding:12px 0;font-size:13px;text-align:center}
+.kit-section-gap{background:repeating-linear-gradient(135deg,var(--pims-color-accent-soft) 0 8px,transparent 8px 16px);height:var(--pims-space-section);display:grid;place-items:center;font-size:13px}
+.kit-foot{padding-block:var(--pims-space-section);font-size:13px;color:var(--pims-color-text-muted)}
+@media (min-width:1001px){.kit-grid_2{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-tg" viewBox="0 0 24 24"><path fill="currentColor" d="M21.4 3.6 2.9 10.7c-1.3.5-1.3 1.2-.2 1.6l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.4-1.6Zm-3.5 4.1-8.4 7.6-.3 3.4-1.6-4.9 9.6-6.1c.5-.3.9-.1.7 0Z"/></symbol>
-  <symbol id="i-ar" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></symbol>
-  <symbol id="i-wheel" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.2"/><path d="M3.6 11.2c2.6-.9 5-1 6.2.2M20.4 11.2c-2.6-.9-5-1-6.2.2M12 14.2v6.2"/></g></symbol>
-  <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M7.5 13.5h2M11 13.5h2M14.5 13.5h2M7.5 16.8h2M11 16.8h2"/></g></symbol>
-  <symbol id="i-al" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6-6-6 6 6 6"/></symbol>
-</svg>
-
-<div class="k">
-  <div class="k-top">
-    <span class="logo">ПИМС</span>
-    <div class="seg" id="ft" role="group" aria-label="Шрифт"><button data-v="vo" class="on">Vela Sans + Onest</button><button data-v="inter">Inter</button></div>
-  </div>
-  <header class="k-hd">
-    <h1 class="h1">UI-кит ПИМС</h1>
-    <p class="t-lead">Основа дизайна сайта, компьютерная версия. Цвета взяты из презентаций ПИМС в Фигме, шрифты — из базы макетов. Всё ниже — те же токены, что на главной: поменяли здесь — поменялось везде.</p>
-    <nav class="k-nav" aria-label="Разделы">
-      <a class="chip chip-line" href="#colors">Цвета</a><a class="chip chip-line" href="#fonts">Шрифты</a><a class="chip chip-line" href="#type">Типографика</a><a class="chip chip-line" href="#buttons">Кнопки</a><a class="chip chip-line" href="#chips">Метки</a><a class="chip chip-line" href="#surfaces">Карточки и панели</a><a class="chip chip-line" href="#forms">Поля и переключатели</a><a class="chip chip-line" href="#shape">Скругления, тени, отступы</a>
+<!--SPRITE-->
+<header class="kit-top pims-inverse">
+  <div class="pims-wrap kit-top-in">
+    <span class="kit-logo">ПИМС</span>
+    <span class="kit-title">Кит компонентов · порция 1</span>
+    <nav class="kit-nav" aria-label="Разделы кита">
+      <a href="#tokens">Токены</a><a href="#atoms">Атомы</a><a href="#molecules">Молекулы</a><a href="#layouts">Раскладки</a>
     </nav>
-  </header>
+    <span class="kit-range">Сейчас: <b id="kitRange">—</b></span>
+  </div>
+</header>
 
-  <section class="sec" id="colors">
-    <div class="sec-h"><h2 class="h2">Цвета</h2><p>Красный — главный цвет действия и акцента. Розовый — плашки, фон под фото товаров и кнопка «Подробнее» в карточках. Салатовый — только метки и иконка тест-драйва. Чёрный — текст и подвал.</p></div>
-    <div class="grp"><span class="t-label">Бренд</span><div class="sw" data-sw="red:Красный:кнопки, цифры, акценты|red-h:Красный, наведение:нажатие и наведение|pink:Розовый:плашки, «Подробнее» в карточках, фон товаров|pink-2:Розовый плотный:наведение, фото на розовом|lime:Салатовый:метки и тест-драйв"></div></div>
-    <div class="grp"><span class="t-label">Нейтральные</span><div class="sw" data-sw="ink:Чёрный:заголовки и основной текст|ink-2:Серый тёмный:описания|ink-3:Серый:подписи, второстепенное|bg:Фон страницы:между белыми блоками|paper:Белый:карточки и блоки|soft:Светлый тёплый:фон внутри карточек, наведение|dark:Тёмный:подвал, тёмные плашки|dark-2:Тёмный 2:тёмные фото-плашки|ph:Плейсхолдер:место под фото|ph-t:Текст плейсхолдера:подпись места под фото"></div></div>
-  </section>
+<main>
+<!-- ================= ТОКЕНЫ ================= -->
+<section class="kit-level pims-section pims-wrap" id="tokens">
+  <div class="pims-section-head">
+    <h2 class="pims-section-head__title pims-text-h2">Токены</h2>
+    <p class="pims-section-head__lead pims-text-lead">Все числа ниже — живые: страница сама считает значения для текущей ширины. Откройте кит в проверке ширин кадрами 390, 768, 1280, 1440 — увидите все четыре диапазона.</p>
+  </div>
+  <div class="kit-grid">
+    <article class="kit-card">
+      <h3 class="pims-text-h3">Цвета по ролям</h3>
+      <div class="kit-meta"><span>Смысловые токены <code>--pims-color-…</code>. Компоненты берут только их.</span></div>
+      <div class="kit-swatches" id="kitColors"></div>
+    </article>
+    <article class="kit-card">
+      <h3 class="pims-text-h3">Отступы и раскладка</h3>
+      <div class="kit-meta"><span>Смысловые токены <code>--pims-layout-…</code> и <code>--pims-space-…</code>.</span></div>
+      <div class="kit-demo" id="kitSpace"></div>
+    </article>
+    <article class="kit-card">
+      <h3 class="pims-text-h3">Скругления, фокус</h3>
+      <div class="kit-radius">
+        <div style="border-radius:var(--pims-radius-card)">карточка<br><span class="kit-v" data-tok="--pims-radius-card"></span></div>
+        <div style="border-radius:var(--pims-radius-panel)">плашка<br><span class="kit-v" data-tok="--pims-radius-panel"></span></div>
+        <div style="border-radius:var(--pims-radius-inner)">фото в карточке<br><span class="kit-v" data-tok="--pims-radius-inner"></span></div>
+        <div style="border-radius:var(--pims-radius-small)">мелкая плашка<br><span class="kit-v" data-tok="--pims-radius-small"></span></div>
+      </div>
+      <div class="kit-grid kit-grid_2">
+        <div class="kit-demo"><span class="kit-row-label">Фокус на светлом — красный</span><div class="kit-row"><button class="pims-btn pims-btn_color_dark" type="button" style="outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)">Так выглядит фокус</button></div></div>
+        <div class="kit-demo kit-demo_dark pims-inverse"><span class="kit-row-label">На тёмном и красном — белый (микс pims-inverse)</span><div class="kit-row"><button class="pims-btn pims-btn_color_red" type="button" style="outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)">Так выглядит фокус</button></div></div>
+      </div>
+      <p class="kit-hint">Фокус появляется только при переходе по Tab, мышью его не видно. Здесь он нарисован постоянно, чтобы было видно.</p>
+    </article>
+    <article class="kit-card">
+      <h3 class="pims-text-h3">Токены компонентов</h3>
+      <div class="kit-meta"><span>Компонентные токены — размеры конкретных деталей. Значения для текущей ширины.</span></div>
+      <div class="kit-tokens" id="kitCompTokens"></div>
+    </article>
+  </div>
+</section>
 
-  <section class="sec" id="fonts">
-    <div class="sec-h"><h2 class="h2">Шрифты</h2><p>Заголовки — Vela Sans, текст и интерфейс — Onest. Оба с кириллицей. Переключатель вверху показывает Inter для сравнения.</p></div>
-    <div class="fam">
-      <div class="fam-c"><span class="t-label" style="color:var(--ink-3)">Заголовки · var(--head)</span><span class="big" style="font-family:var(--head);font-weight:500">Аа Бб</span><p class="t-sm" style="font-family:var(--head)">Мастер-классы и аренда аппаратов в одном пространстве</p><span class="mono" data-fam="head"></span></div>
-      <div class="fam-c"><span class="t-label" style="color:var(--ink-3)">Текст · var(--text)</span><span class="big" style="font-family:var(--text);font-weight:500">Аа Бб</span><p class="t-sm">Экспертная теория и практика на моделях в один день.</p><span class="mono" data-fam="text"></span></div>
+<!-- ================= АТОМЫ ================= -->
+<section class="kit-level pims-section pims-wrap" id="atoms">
+  <div class="pims-section-head">
+    <h2 class="pims-section-head__title pims-text-h2">Атомы</h2>
+    <p class="pims-section-head__lead pims-text-lead">Детали, которые дальше не делятся: стили текста, значок, кнопка, метка, шеврон, ссылка, поле.</p>
+  </div>
+  <div class="kit-grid">
+
+    <article class="kit-card" id="text">
+      <h3 class="pims-text-h3">Стили текста</h3>
+      <div class="kit-meta"><span>Классы-утилиты <code>pims-text-h1</code> … <code>pims-text-eyebrow</code>, <code>pims-text-accent</code>. Только шрифт, размер, строка и трекинг — цвет задаёт место.</span><span>Где: все заголовки и тексты всех страниц.</span></div>
+      <div class="kit-demo">
+        <div><span class="kit-row-label">H1 главной · <span class="kit-v" data-tok="--pims-text-h1-size"></span></span><div class="pims-text-h1">Пространство <span class="pims-text-accent">ПИМС</span></div></div>
+        <div><span class="kit-row-label">H2 заголовок секции · <span class="kit-v" data-tok="--pims-text-h2-size"></span></span><div class="pims-text-h2">Ближайшие мастер‑классы</div></div>
+        <div><span class="kit-row-label">H3 крупный · <span class="kit-v" data-tok="--pims-text-h3-lg-size"></span></span><div class="pims-text-h3-lg">Возьмите аппарат в&nbsp;собственность</div></div>
+        <div><span class="kit-row-label">H3 заголовок карточки · <span class="kit-v" data-tok="--pims-text-h3-size"></span></span><div class="pims-text-h3">Мастер‑классы</div></div>
+        <div><span class="kit-row-label">Подводка · <span class="kit-v" data-tok="--pims-text-lead-size"></span></span><p class="pims-text-lead" style="margin:0">Теория в&nbsp;зале, практика на&nbsp;моделях в&nbsp;кабинете, аппараты&nbsp;— рядом. Всё в&nbsp;одном месте на&nbsp;Кременчугской,&nbsp;11.</p></div>
+        <div><span class="kit-row-label">Основной текст · <span class="kit-v" data-tok="--pims-text-body-size"></span></span><p class="pims-text-body" style="margin:0">Расскажет о&nbsp;ближайших мастер‑классах, подберёт аппарат в&nbsp;аренду или&nbsp;для&nbsp;покупки.</p></div>
+        <div><span class="kit-row-label">Текст карточки · <span class="kit-v" data-tok="--pims-text-card-size"></span></span><p class="pims-text-card" style="margin:0">Аппарат, расходники и&nbsp;кабинет на&nbsp;Кременчугской. Модель можно привести свою.</p></div>
+        <div><span class="kit-row-label">Подпись · <span class="kit-v" data-tok="--pims-text-caption-size"></span></span><p class="pims-text-caption" style="margin:0">ежедневно, 10:00–20:00</p></div>
+        <div><span class="kit-row-label">Надзаголовок · <span class="kit-v" data-tok="--pims-text-eyebrow-size"></span></span><p class="pims-text-eyebrow" style="margin:0">Мастер‑классы, аренда и&nbsp;покупка аппаратов</p></div>
+      </div>
+    </article>
+
+    <article class="kit-card" id="icon">
+      <h3 class="pims-text-h3">Значок <code class="kit-code">pims-icon</code></h3>
+      <div class="kit-meta"><span>Символ из общего набора страниц: <code>&lt;svg class="pims-icon"&gt;&lt;use href="#i-tg"/&gt;&lt;/svg&gt;</code>. Размер задаёт родитель через <code>--pims-icon-size</code>.</span><span>Где: кнопки, мессенджеры, шапка, подвал, окна.</span></div>
+      <div class="kit-icons" id="kitIcons"></div>
+    </article>
+
+    <article class="kit-card" id="btn">
+      <h3 class="pims-text-h3">Кнопка <code class="kit-code">pims-btn</code></h3>
+      <div class="kit-meta">
+        <span>Размер: обычная <span class="kit-v" data-tok="--pims-btn-height-lg"></span> · <code>_size_md</code> <span class="kit-v" data-tok="--pims-btn-height-md"></span> · <code>_shape_round</code> круг <span class="kit-v" data-tok="--pims-btn-round-size"></span>.</span>
+        <span>Цвет: <code>_color_red</code> (переливается) · <code>_color_dark</code> · <code>_color_outline</code> · <code>_color_white</code> · <code>_color_ghost</code> (на тёмном). Значок — <code>pims-btn__icon</code>.</span>
+        <span>Где: все страницы — обложки, карточки, контакты, окна, шапка, подвал.</span>
+      </div>
+      <div class="kit-demo">
+        <div class="kit-row"><span class="kit-row-label">Большая</span>
+          <a class="pims-btn pims-btn_color_red" href="#btn"><svg class="pims-icon pims-btn__icon"><use href="#i-tg"/></svg>Написать в&nbsp;Telegram</a>
+          <button class="pims-btn pims-btn_color_dark" type="button">Записаться</button>
+          <button class="pims-btn pims-btn_color_outline" type="button">Смотреть препараты</button>
+          <button class="pims-btn pims-btn_color_white" type="button">Получить гайд</button>
+        </div>
+        <div class="kit-row"><span class="kit-row-label">В карточке</span>
+          <button class="pims-btn pims-btn_size_md pims-btn_color_red" type="button">Записаться</button>
+          <button class="pims-btn pims-btn_size_md pims-btn_color_dark" type="button">Подробнее</button>
+          <button class="pims-btn pims-btn_size_md pims-btn_color_outline" type="button">Подробнее<svg class="pims-icon pims-btn__icon"><use href="#i-chev-r"/></svg></button>
+          <button class="pims-btn pims-btn_size_md pims-btn_color_white" type="button">Абонемент</button>
+        </div>
+        <div class="kit-row"><span class="kit-row-label">Круглая</span>
+          <button class="pims-btn pims-btn_shape_round pims-btn_color_dark" type="button" aria-label="Назад"><svg class="pims-icon pims-btn__icon"><use href="#i-chev-l"/></svg></button>
+          <button class="pims-btn pims-btn_shape_round pims-btn_color_dark" type="button" aria-label="Вперёд"><svg class="pims-icon pims-btn__icon"><use href="#i-chev-r"/></svg></button>
+          <a class="pims-btn pims-btn_shape_round pims-btn_color_outline" href="#btn" aria-label="WhatsApp"><svg class="pims-icon pims-msg__icon"><use href="#i-wa"/></svg></a>
+          <a class="pims-btn pims-btn_shape_round pims-btn_color_outline" href="#btn" aria-label="MAX"><svg class="pims-icon pims-msg__icon"><use href="#i-max"/></svg></a>
+        </div>
+        <div class="kit-row"><span class="kit-row-label">Неактивная</span>
+          <button class="pims-btn pims-btn_color_red" type="button" disabled>Записаться</button>
+          <button class="pims-btn pims-btn_color_dark" type="button" disabled>Записаться</button>
+          <button class="pims-btn pims-btn_color_outline" type="button" disabled>Записаться</button>
+          <button class="pims-btn pims-btn_shape_round pims-btn_color_dark" type="button" disabled aria-label="Назад"><svg class="pims-icon pims-btn__icon"><use href="#i-chev-l"/></svg></button>
+          <a class="pims-btn pims-btn_color_white pims-btn_disabled" aria-disabled="true">Ссылка-кнопка</a>
+        </div>
+      </div>
+      <div class="kit-demo kit-demo_dark pims-inverse">
+        <div class="kit-row"><span class="kit-row-label">На тёмном</span>
+          <a class="pims-btn pims-btn_color_red" href="#btn">Записаться</a>
+          <button class="pims-btn pims-btn_color_white" type="button">Получить гайд</button>
+          <button class="pims-btn pims-btn_color_ghost" type="button">Подробнее</button>
+          <a class="pims-btn pims-btn_shape_round pims-btn_color_ghost" href="#btn" aria-label="WhatsApp"><svg class="pims-icon pims-msg__icon"><use href="#i-wa"/></svg></a>
+        </div>
+      </div>
+      <p class="kit-hint">Состояния: наведите мышью, нажмите, пройдите по Tab — всё живое. Наведение работает только на устройствах с мышью.</p>
+    </article>
+
+    <article class="kit-card" id="chip">
+      <h3 class="pims-text-h3">Метка <code class="kit-code">pims-chip</code></h3>
+      <div class="kit-meta">
+        <span>Размер: <code>_size_sm</code> <span class="kit-v" data-tok="--pims-chip-height-sm"></span> · обычная <span class="kit-v" data-tok="--pims-chip-height-md"></span> · <code>_size_lg</code> <span class="kit-v" data-tok="--pims-chip-height-lg"></span>.</span>
+        <span>Цвет: белая · <code>_color_lime</code> · <code>_color_red</code> · <code>_color_grey</code> · <code>_color_inverse</code> (на тёмном). Не нажимается.</span>
+        <span>Где: обложки, карточки мастер-классов и аппаратов, «Тест-драйв», «−50%», опыт спикеров, лид-магниты.</span>
+      </div>
+      <div class="kit-demo kit-demo_white">
+        <div class="kit-row"><span class="kit-row-label">Маленькая (на фото)</span><span class="pims-chip pims-chip_size_sm pims-chip_color_lime">С&nbsp;моделью — 0&nbsp;₽</span><span class="pims-chip pims-chip_size_sm pims-chip_color_red">Тест-драйв</span><span class="pims-chip pims-chip_size_sm">−50%</span></div>
+        <div class="kit-row"><span class="kit-row-label">Обычная</span><span class="pims-chip">Аппараты ПИМС</span><span class="pims-chip pims-chip_color_lime">12&nbsp;лет практики</span><span class="pims-chip pims-chip_color_red">Тест-драйв</span><span class="pims-chip pims-chip_color_grey">Без модели</span></div>
+        <div class="kit-row"><span class="kit-row-label">Большая</span><span class="pims-chip pims-chip_size_lg">Все аппараты</span><span class="pims-chip pims-chip_size_lg pims-chip_color_lime">BeeLift</span></div>
+      </div>
+      <div class="kit-demo kit-demo_dark pims-inverse"><div class="kit-row"><span class="kit-row-label">На тёмном</span><span class="pims-chip pims-chip_color_inverse">Для&nbsp;клиник</span><span class="pims-chip pims-chip_color_lime">Бесплатный гайд</span></div></div>
+    </article>
+
+    <article class="kit-card" id="chevron">
+      <h3 class="pims-text-h3">Шеврон <code class="kit-code">pims-chevron</code></h3>
+      <div class="kit-meta">
+        <span>После заголовка: размер <span class="kit-v" data-tok="--pims-chevron-size" data-kind="raw"></span>, зазор <span class="kit-v" data-tok="--pims-chevron-gap" data-kind="raw"></span>. В ссылке <code>_size_sm</code>: <span class="kit-v" data-tok="--pims-chevron-size-sm" data-kind="raw"></span> и <span class="kit-v" data-tok="--pims-chevron-gap-sm" data-kind="raw"></span>. <code>_dir_down</code> — вниз.</span>
+        <span>Зазор входит в сам шеврон, поэтому он не отрывается от последнего слова при переносе. При наведении на родителя сдвигается ещё на <span class="kit-v" data-tok="--pims-chevron-shift-hover"></span>.</span>
+        <span>Где: карточки обложки, «С чего начать», концы лент, крупные слова «Учитесь…», ссылки.</span>
+      </div>
+      <div class="kit-demo">
+        <div><span class="kit-row-label">После заголовка карточки (H3)</span><h3 class="pims-text-h3"><a class="pims-link" href="#chevron">Мастер‑классы<svg class="pims-chevron"><use href="#i-chev-r"/></svg></a></h3></div>
+        <div><span class="kit-row-label">После крупного слова</span><div style="font:var(--pims-text-head-weight) var(--pims-way-word-size)/1 var(--pims-text-family-head);letter-spacing:-.05em"><a class="pims-link" href="#chevron">Учитесь<svg class="pims-chevron"><use href="#i-chev-r"/></svg></a></div></div>
+        <div><span class="kit-row-label">Длинный заголовок — шеврон держится за последнее слово</span><h3 class="pims-text-h3" style="max-width:260px"><a class="pims-link" href="#chevron">Все аппараты и&nbsp;цены на&nbsp;аренду<svg class="pims-chevron"><use href="#i-chev-r"/></svg></a></h3></div>
+        <div><span class="kit-row-label">Вниз</span><h3 class="pims-text-h3"><a class="pims-link" href="#chevron">Покупка аппаратов<svg class="pims-chevron pims-chevron_dir_down"><use href="#i-chev-r"/></svg></a></h3></div>
+      </div>
+    </article>
+
+    <article class="kit-card" id="link">
+      <h3 class="pims-text-h3">Ссылка <code class="kit-code">pims-link</code></h3>
+      <div class="kit-meta"><span>Шрифт и цвет берёт у места: ставится внутрь заголовка или абзаца, а не смешивается с <code>pims-text-…</code> на одном элементе. <code>_strong</code> — жирная. Наведение: красная (на тёмном — белая) и шеврон сдвигается.</span><span>Где: «Всё расписание», ссылки блока «Учитесь…», ссылки подвала, ссылки в согласии.</span></div>
+      <div class="kit-demo">
+        <div class="kit-row"><span class="kit-row-label">Жирная со стрелкой</span><p class="pims-text-body"><a class="pims-link pims-link_strong" href="#link">Всё расписание мастер‑классов<svg class="pims-chevron pims-chevron_size_sm"><use href="#i-chev-r"/></svg></a></p></div>
+        <div class="kit-row"><span class="kit-row-label">Обычная</span><p class="pims-text-body"><a class="pims-link" href="#link">Политика конфиденциальности</a></p></div>
+      </div>
+      <div class="kit-demo kit-demo_dark pims-inverse"><div class="kit-row"><span class="kit-row-label">На тёмном (подвал)</span><p class="pims-text-body" style="color:var(--pims-color-text-inverse-soft)"><a class="pims-link" href="#link">Аренда аппаратов</a></p><p class="pims-text-body"><a class="pims-link pims-link_strong" href="#link">Все аппараты и&nbsp;цены<svg class="pims-chevron pims-chevron_size_sm"><use href="#i-chev-r"/></svg></a></p></div></div>
+    </article>
+
+    <article class="kit-card" id="field">
+      <h3 class="pims-text-h3">Поле <code class="kit-code">pims-field</code></h3>
+      <div class="kit-meta"><span>Подпись <code>__label</code>, поле <code>__input</code> высотой <span class="kit-v" data-tok="--pims-field-height"></span>. Галочка согласия — <code>_type_check</code> с <code>__check</code> и <code>__text</code>. Ошибка — <code>_invalid</code>.</span><span>Где: окно «Заказать звонок», форма на «Контактах».</span></div>
+      <div class="kit-demo kit-demo_white">
+        <div class="kit-grid kit-grid_2">
+          <label class="pims-field"><span class="pims-field__label">Телефон</span><input class="pims-field__input" type="tel" placeholder="+7 (___) ___-__-__"></label>
+          <label class="pims-field"><span class="pims-field__label">Имя</span><input class="pims-field__input" type="text" value="Анна"></label>
+          <label class="pims-field pims-field_invalid"><span class="pims-field__label">Телефон — ошибка</span><input class="pims-field__input" type="tel" value="+7 (981)"></label>
+          <label class="pims-field"><span class="pims-field__label">Неактивное</span><input class="pims-field__input" type="text" value="Недоступно" disabled></label>
+        </div>
+        <label class="pims-field pims-field_type_check"><input class="pims-field__check" type="checkbox" checked><span class="pims-field__text">Соглашаюсь с&nbsp;<a class="pims-link" href="#field" style="text-decoration:underline">политикой конфиденциальности</a> и&nbsp;даю согласие на&nbsp;обработку персональных данных</span></label>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= МОЛЕКУЛЫ ================= -->
+<section class="kit-level pims-section pims-wrap" id="molecules">
+  <div class="pims-section-head">
+    <h2 class="pims-section-head__title pims-text-h2">Молекулы</h2>
+    <p class="pims-section-head__lead pims-text-lead">Несколько атомов с одной задачей: заголовок секции, строка «название — значение», мессенджеры, человек с подписью.</p>
+  </div>
+  <div class="kit-grid">
+    <article class="kit-card" id="section-head">
+      <h3 class="pims-text-h3">Заголовок секции <code class="kit-code">pims-section-head</code></h3>
+      <div class="kit-meta"><span><code>__title</code> + <code>pims-text-h2</code>, <code>__lead</code> + <code>pims-text-lead</code>. Ноутбук и десктоп — заголовок на 2/3 слева, подводка на 1/3 справа по нижнему краю; телефон и планшет — друг под другом, зазор <span class="kit-v" data-tok="--pims-section-head-gap-y"></span>.</span><span>Где: почти все секции всех страниц. Заголовки разделов этого кита — тоже он.</span></div>
+      <div class="kit-demo">
+        <div class="pims-section-head">
+          <h2 class="pims-section-head__title pims-text-h2">Ближайшие <span class="pims-text-accent">мастер‑классы</span></h2>
+          <p class="pims-section-head__lead pims-text-lead">Теория в&nbsp;зале, практика на&nbsp;моделях в&nbsp;кабинете, аппараты&nbsp;— рядом. Всё в&nbsp;одном месте на&nbsp;Кременчугской,&nbsp;11.</p>
+        </div>
+      </div>
+    </article>
+    <div class="kit-grid kit-grid_2">
+      <article class="kit-card" id="kv">
+        <h3 class="pims-text-h3">Строка «название — значение» <code class="kit-code">pims-kv</code></h3>
+        <div class="kit-meta"><span><code>__label</code> слева (переносится), <code>__value</code> справа в одну строку, разделитель снизу.</span><span>Где: карточка аппарата, прайс и абонемент, таблица заработка.</span></div>
+        <div class="kit-demo kit-demo_white">
+          <div><div class="pims-kv"><span class="pims-kv__label">Посуточно</span><b class="pims-kv__value">от&nbsp;30&nbsp;000&nbsp;₽</b></div>
+          <div class="pims-kv"><span class="pims-kv__label">Остаётся вам</span><b class="pims-kv__value">114&nbsp;000&nbsp;₽</b></div>
+          <div class="pims-kv"><span class="pims-kv__label">Темы</span><b class="pims-kv__value">несколько раз в&nbsp;месяц</b></div>
+          <div class="pims-kv"><span class="pims-kv__label">Длинное название строки, которое не помещается и переносится</span><b class="pims-kv__value">8&nbsp;000&nbsp;₽</b></div></div>
+        </div>
+      </article>
+      <article class="kit-card" id="person">
+        <h3 class="pims-text-h3">Человек с подписью <code class="kit-code">pims-person</code></h3>
+        <div class="kit-meta"><span><code>__avatar</code> с кольцом <span class="kit-v" data-tok="--pims-person-avatar"></span>, <code>__photo</code>, <code>__text</code>: <code>__name</code> и <code>__role</code>.</span><span>Где: контакты, меню, окошко «Менеджер на связи», «Спросите Марину» в FAQ.</span></div>
+        <div class="kit-demo">
+          <div class="pims-person"><span class="pims-person__avatar"><img class="pims-person__photo" src="media/av-marina.jpg" alt="Марина, менеджер ПИМС"></span><span class="pims-person__text"><b class="pims-person__name">Марина</b><span class="pims-person__role">менеджер ПИМС</span></span></div>
+        </div>
+      </article>
     </div>
-    <p class="note"><b>Важно.</b> В презентациях ПИМС стоит DM Sans, но в нём нет кириллицы: русские буквы Фигма подставляет из другого шрифта, на сайте так не получится. Ждём ответа ПИМС; если выберут Inter — меняется одна строка в токенах.</p>
-  </section>
+    <article class="kit-card" id="msg">
+      <h3 class="pims-text-h3">Мессенджеры <code class="kit-code">pims-msg</code></h3>
+      <div class="kit-meta"><span>Telegram — красная кнопка со значком; WhatsApp и MAX — круги <span class="kit-v" data-tok="--pims-msg-size"></span> со значком <span class="kit-v" data-tok="--pims-msg-icon"></span> строго по центру. <code>_size_row</code> — круги вровень с большой кнопкой: <span class="kit-v" data-tok="--pims-msg-size-row"></span>.</span><span>Где: шапка, меню, контакты, окошко «Менеджер на связи», обложки внутренних страниц, подвал.</span></div>
+      <div class="kit-demo">
+        <div><span class="kit-row-label">Обычные (шапка, обложки, подвал, окошко)</span>
+          <div class="pims-msg"><a class="pims-btn pims-btn_color_red" href="#msg"><svg class="pims-icon pims-btn__icon"><use href="#i-tg"/></svg>Telegram</a><a class="pims-btn pims-btn_shape_round pims-btn_color_outline" href="#msg" aria-label="WhatsApp"><svg class="pims-icon pims-msg__icon"><use href="#i-wa"/></svg></a><a class="pims-btn pims-btn_shape_round pims-btn_color_outline" href="#msg" aria-label="MAX"><svg class="pims-icon pims-msg__icon"><use href="#i-max"/></svg></a></div></div>
+        <div><span class="kit-row-label">В ряду с большой кнопкой (контакты, мобильное меню)</span>
+          <div class="pims-msg pims-msg_size_row"><a class="pims-btn pims-btn_color_red" href="#msg"><svg class="pims-icon pims-btn__icon"><use href="#i-tg"/></svg>Telegram</a><a class="pims-btn pims-btn_shape_round pims-btn_color_outline" href="#msg" aria-label="WhatsApp"><svg class="pims-icon pims-msg__icon"><use href="#i-wa"/></svg></a><a class="pims-btn pims-btn_shape_round pims-btn_color_outline" href="#msg" aria-label="MAX"><svg class="pims-icon pims-msg__icon"><use href="#i-max"/></svg></a></div></div>
+      </div>
+      <div class="kit-demo kit-demo_dark pims-inverse"><span class="kit-row-label">На тёмном (шапка на обложке, подвал)</span>
+        <div class="pims-msg"><a class="pims-btn pims-btn_shape_round pims-btn_color_ghost" href="#msg" aria-label="Telegram"><svg class="pims-icon pims-msg__icon"><use href="#i-tg"/></svg></a><a class="pims-btn pims-btn_shape_round pims-btn_color_ghost" href="#msg" aria-label="WhatsApp"><svg class="pims-icon pims-msg__icon"><use href="#i-wa"/></svg></a><a class="pims-btn pims-btn_shape_round pims-btn_color_ghost" href="#msg" aria-label="MAX"><svg class="pims-icon pims-msg__icon"><use href="#i-max"/></svg></a></div></div>
+    </article>
+  </div>
+</section>
 
-  <section class="sec" id="type">
-    <div class="sec-h"><h2 class="h2">Типографика</h2><p>Крупное слово (дисплей) для шагов «Учитесь / Арендуйте / Зарабатывайте», заголовок раздела (56–80 px, тянется от ширины экрана, акцентное слово — градиентом), пять уровней заголовков и пять — текста. Новые размеры не добавляем: если нужен другой — сначала решаем, какой это уровень.</p></div>
-    <ul class="ty" id="tyList">
-      <li data-ty="t-display"><span class="t-display">Учитесь</span></li>
-      <li data-ty="t-sec"><span class="t-sec">Ближайшие <span class="acc">мастер-классы</span></span></li>
-      <li data-ty="h1"><span class="h1">Всё для врача-косметолога</span></li>
-      <li data-ty="h2"><span class="h2">Ближайшие мастер-классы</span></li>
-      <li data-ty="h3"><span class="h3">ПИМС — пространство для врачей-косметологов</span></li>
-      <li data-ty="h4"><span class="h4">Аренда аппаратов</span></li>
-      <li data-ty="h5"><span class="h5">Карманные УЗИ Dawei</span></li>
-      <li data-ty="t-lead"><span class="t-lead">Экспертная теория и практика в течение одного дня. Каждую неделю — новые темы.</span></li>
-      <li data-ty="t-body"><span class="t-body">Почасово или посуточно в вашей клинике — привезём и установим.</span></li>
-      <li data-ty="t-sm"><span class="t-sm">Игольчатый RF-лифтинг, фотоомоложение и RF-подтяжка</span></li>
-      <li data-ty="t-xs"><span class="t-xs">Пластический хирург, косметолог · ежедневно, 10:00–20:00</span></li>
-      <li data-ty="t-label"><span class="t-label">Мастер-классы · Аренда</span></li>
-    </ul>
-  </section>
-
-  <section class="sec" id="buttons">
-    <div class="sec-h"><h2 class="h2">Кнопки</h2><p>Чёрная — основное действие и широкие кнопки под блоками. Красная — только главное: «Записаться», «Арендовать», «Смотреть ближайшие мастер-классы». В карточках рядом с красной — чёрная «Подробнее» с шевроном. Кнопки однотонные; при наведении плавно проявляется градиент фирменного красного. Обводка — нейтральные действия. На красном и тёмном — белая и прозрачная. Все кнопки при наведении меняют заливку.</p></div>
-    <div class="grp"><span class="t-label">Варианты · размер L, 56 px</span>
-      <div class="row"><a class="btn btn-red" href="#buttons"><svg aria-hidden="true"><use href="#i-tg"/></svg>Записаться</a><a class="btn btn-ink" href="#buttons">Подробнее ›</a><a class="btn btn-ink" href="#buttons">Смотреть препараты</a><a class="btn btn-out" href="#buttons">Заказать звонок</a></div></div>
-    <div class="grp"><span class="t-label">Размеры · L 56 · M 48 · S 40</span>
-      <div class="row"><a class="btn btn-red" href="#buttons">Арендовать</a><a class="btn btn-red btn-m" href="#buttons">Арендовать</a><a class="btn btn-red btn-sm" href="#buttons">Арендовать</a><a class="btn btn-ink btn-sm" href="#buttons">Подробнее ›</a></div></div>
-    <div class="demo">
-      <div class="box box-red"><span class="t-label">На красном</span><div class="row"><a class="btn btn-white" href="#buttons">Перезвоните мне</a><a class="btn btn-ghost" href="#buttons">Подробнее</a></div></div>
-      <div class="box box-dark"><span class="t-label">На тёмном и фото</span><div class="row"><a class="btn btn-red" href="#buttons">Записаться</a><a class="btn btn-ghost" href="#buttons">Смотреть видео</a></div></div>
-      <div class="box box-bg"><span class="t-label">Иконки-кнопки · 44 px · стрелки одной линией</span><div class="row"><span class="ico"><svg><use href="#i-al"/></svg></span><span class="ico ink"><svg><use href="#i-ar"/></svg></span><span class="ico red"><svg><use href="#i-tg"/></svg></span><span class="ico lime"><svg><use href="#i-wheel"/></svg></span></div></div>
-    </div>
-    <div class="grp"><span class="t-label">Градиент в акцентах · вариант, обсуждаем</span><div class="row"><a class="btn btn-red" style="background-image:var(--grad)" href="#buttons">Записаться</a><span class="h2" style="background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent">2 500+</span><span style="display:inline-block;width:160px;height:56px;border-radius:var(--r-pill);background:var(--grad)"></span></div></div>
-    <div class="grp"><span class="t-label">Широкая кнопка под блоком</span><a class="btn btn-ink" style="width:100%;height:84px;font:500 var(--fs-h5)/1 var(--head)" href="#buttons">Смотреть все мастер-классы</a></div>
-  </section>
-
-  <section class="sec" id="chips">
-    <div class="sec-h"><h2 class="h2">Метки</h2><p>Высота 32 px, полное скругление. Серые — бренды и списки, салатовые — «Новинка», «Тест-драйв», «Пространство ПИМС». Бренды поверх фото препаратов — белые с тенью. Шаги 1-2-3 — одна плашка, липнет сверху в блоке «В одном пространстве».</p></div>
-    <div class="row"><span class="chip chip-grey">Сферогель</span><span class="chip chip-grey">Exo-PDRN и Exo Peel</span><span class="chip chip-lime">Новинка</span><span class="chip chip-lime">Тест-драйв перед покупкой</span><span class="chip chip-lime">Пространство ПИМС для врачей-косметологов</span><span class="chip chip-ink">Почасово</span><span class="chip chip-line">Расписание</span><span class="chip" style="height:40px;padding:0 16px;font-size:var(--fs-sm);box-shadow:0 4px 14px -4px rgba(28,25,25,.18),inset 0 0 0 1px var(--line)">Bellarti</span></div>
-    <div class="grp"><span class="t-label">Шаги</span><div><span class="stp"><span class="dn"><i>1</i>Учитесь</span><span class="on"><i>2</i>Арендуйте</span><span><i>3</i>Зарабатывайте</span></span></div></div>
-  </section>
-
-  <section class="sec" id="surfaces">
-    <div class="sec-h"><h2 class="h2">Карточки и панели</h2><p>Белые блоки на сером фоне. Большие панели — скругление 32, карточки внутри — 24. Розовая — карточка товара (аппарат на розовом фоне), красная — главное направление.</p></div>
-    <div class="demo">
-      <div class="card"><div class="ph">Фото аппарата</div><div class="b"><span class="h4">InMode</span><span class="t-sm" style="color:var(--ink-2)">Игольчатый RF-лифтинг и фотоомоложение</span><ul class="pl"><li><span>Посуточно</span><b>от 30 000 ₽</b></li><li><span>Почасово <small>(за линию)</small></span><b>от 18 ₽</b></li></ul><div class="row"><a class="btn btn-red btn-sm" href="#surfaces">Арендовать</a><a class="btn btn-ink btn-sm" href="#surfaces">Подробнее ›</a></div></div></div>
-      <div class="box box-pink"><span class="t-label" style="color:var(--red);opacity:1">Карточка товара</span><div class="ph-d on-pink">Фото: BeeLift на розовом</div><span class="h4">BeeLift</span><span class="t-sm" style="color:var(--ink-2)">SMAS-лифтинг лица и тела</span><span class="t-body" style="color:var(--red);font-weight:500">2,3 млн ₽</span></div>
-      <div class="box box-red"><span class="t-label">Красная панель</span><span class="h3">Мастер-классы</span><span class="t-sm" style="opacity:.8">Теория со спикером и практика на своей модели</span><div class="ph-d" style="background:rgba(255,255,255,.18);color:rgba(255,255,255,.8)">Фото практики</div></div>
-    </div>
-    <div class="grp"><span class="t-label">Плитка с картинкой · варианты покупки</span><div class="demo"><div class="tile"><span class="h5">Рассрочка</span><span class="t-sm" style="color:var(--ink-2)">на 12 месяцев</span><span class="ic2"><svg><use href="#i-cal"/></svg></span></div><div class="tile"><span class="h5">Тест-драйв на неделю</span><span class="t-sm" style="color:var(--ink-2)">14 ₽ за линию</span><span class="ic2"><svg><use href="#i-wheel"/></svg></span></div></div></div>
-    <div class="grp"><span class="t-label">Цифры</span><div class="row" style="gap:48px"><span class="h1" style="color:var(--red)">500+</span><span class="h1" style="color:var(--red)">2 500+</span><span class="h1" style="color:var(--red)">10–12</span></div></div>
-  </section>
-
-  <section class="sec" id="forms">
-    <div class="sec-h"><h2 class="h2">Поля и переключатели</h2><p>Поле — 48 px, скругление 12. На белом — с рамкой, внутри карточек — на сером фоне без рамки.</p></div>
-    <div class="cols2">
-      <div class="grp"><div class="fld"><label for="f1">Имя</label><input id="f1" placeholder="Как к вам обращаться"></div><div class="fld"><label for="f2">Телефон</label><input id="f2" class="soft" value="+7 "></div><span class="chk"><i class="on"></i>Соглашаюсь с политикой конфиденциальности и даю согласие на обработку персональных данных</span></div>
-      <div class="grp"><span class="t-label" style="color:var(--ink-3)">Переключатель</span><span class="seg2"><span class="on">Позвонить</span><span>Telegram</span><span>WhatsApp</span></span><span class="t-label" style="color:var(--ink-3);margin-top:12px">Плейсхолдер фото</span><div class="ph-d">Фото: зал на теории</div></div>
-    </div>
-  </section>
-
-  <section class="sec" id="shape">
-    <div class="sec-h"><h2 class="h2">Скругления, тени, отступы</h2><p>Шаг отступов — 4 px. Поля страницы — 48 px, между блоками — 112 px. Тени почти не используем: блоки отделяются фоном.</p></div>
-    <div class="grp"><span class="t-label">Скругления</span><div class="rad" data-rad="2xs,xs,sm,md,lg,xl,pill"></div></div>
-    <div class="grp"><span class="t-label">Тени</span><div class="sh3"><i style="box-shadow:var(--sh-sm)">sm — метки на фото</i><i style="box-shadow:var(--sh-md)">md — всплывающие карточки</i><i style="box-shadow:var(--sh-lg)">lg — окна</i></div></div>
-    <div class="grp"><span class="t-label">Отступы</span><ul class="sp" data-sp="1,2,3,4,5,6,8,10,12,16,24"></ul></div>
-  </section>
-</div>
+<!-- ================= РАСКЛАДКИ ================= -->
+<section class="kit-level pims-section pims-wrap" id="layouts">
+  <div class="pims-section-head">
+    <h2 class="pims-section-head__title pims-text-h2">Раскладки</h2>
+    <p class="pims-section-head__lead pims-text-lead">Как блоки лежат на странице, без своего оформления: контейнер, секция, «текст + картинка», сетка, ряд кнопок.</p>
+  </div>
+  <div class="kit-grid">
+    <article class="kit-card" id="wrap">
+      <h3 class="pims-text-h3">Контейнер <code class="kit-code">pims-wrap</code> и секция <code class="kit-code">pims-section</code></h3>
+      <div class="kit-meta"><span>Поле от края <span class="kit-v" data-tok="--pims-layout-gutter"></span>, ширина контента не больше <span class="kit-v" data-tok="--pims-layout-max"></span>. Секция даёт отступ сверху <span class="kit-v" data-tok="--pims-space-section"></span> — от содержимого прошлой секции до заголовка этой.</span><span>Где: каждая секция всех страниц. Этот кит тоже собран в них.</span></div>
+      <div class="kit-wrapline" id="kitWrapLine">контент этой страницы: <b>—</b></div>
+      <div class="kit-section-gap">отступ между секциями: <span class="kit-v" data-tok="--pims-space-section"></span></div>
+    </article>
+    <article class="kit-card" id="split">
+      <h3 class="pims-text-h3">«Текст + картинка» <code class="kit-code">pims-split</code></h3>
+      <div class="kit-meta"><span><code>__text</code> и <code>__media</code>. Две колонки от планшета (зазор <span class="kit-v" data-tok="--pims-split-gap"></span>), на телефоне друг под другом: сначала текст.</span><span>Где: «Пространство», обложки «Мастер-классов» и «Аренды», «Препараты», шаги аренды.</span></div>
+      <div class="kit-demo">
+        <div class="pims-split">
+          <div class="pims-split__text"><div class="pims-text-h3-lg">Пространство для&nbsp;врачей</div><p class="pims-text-body">Теория в&nbsp;зале, практика на&nbsp;моделях в&nbsp;кабинете, аппараты&nbsp;— рядом.</p></div>
+          <div class="pims-split__media"><div class="kit-ph">картинка или видео</div></div>
+        </div>
+      </div>
+    </article>
+    <article class="kit-card" id="grid">
+      <h3 class="pims-text-h3">Сетка карточек <code class="kit-code">pims-grid</code></h3>
+      <div class="kit-meta"><span><code>_cols_4</code>: сейчас <span class="kit-v" data-tok="--pims-grid-cols-4" data-kind="raw"></span> в ряд (4 / 3 / 2 / 1) · <code>_cols_3</code>: <span class="kit-v" data-tok="--pims-grid-cols-3" data-kind="raw"></span> (3 / 3 / 2 / 1) · <code>_cols_2</code>: <span class="kit-v" data-tok="--pims-grid-cols-2" data-kind="raw"></span> (2 / 2 / 2 / 1). Промежуток <span class="kit-v" data-tok="--pims-space-card-gap"></span>.</span><span>Где: расписание «Мастер-классов», каталог, «Как можно купить», плашки. На телефоне одна колонка; где нужна лента — <code>pims-ribbon</code> (порция 2).</span></div>
+      <div class="kit-demo">
+        <span class="kit-row-label">_cols_4</span>
+        <div class="pims-grid pims-grid_cols_4"><div class="kit-ph">1</div><div class="kit-ph">2</div><div class="kit-ph">3</div><div class="kit-ph">4</div></div>
+        <span class="kit-row-label">_cols_3</span>
+        <div class="pims-grid pims-grid_cols_3"><div class="kit-ph">1</div><div class="kit-ph">2</div><div class="kit-ph">3</div></div>
+        <span class="kit-row-label">_cols_2</span>
+        <div class="pims-grid pims-grid_cols_2"><div class="kit-ph">1</div><div class="kit-ph">2</div></div>
+      </div>
+    </article>
+    <article class="kit-card" id="actions">
+      <h3 class="pims-text-h3">Ряд кнопок <code class="kit-code">pims-actions</code></h3>
+      <div class="kit-meta"><span>Кнопки в строку с промежутком <span class="kit-v" data-tok="--pims-actions-gap"></span>; на телефоне — столбиком во всю ширину. Расстояние между кнопками задаёт ряд, а не кнопки.</span><span>Где: обложки, карточки, контакты, окна, лид-магниты.</span></div>
+      <div class="kit-demo">
+        <div class="pims-actions"><a class="pims-btn pims-btn_color_red" href="#actions">Записаться на&nbsp;мастер‑класс</a><button class="pims-btn pims-btn_color_outline" type="button">Всё расписание</button></div>
+      </div>
+    </article>
+  </div>
+</section>
+<p class="kit-foot pims-wrap">Кит собирается из тех же <code class="kit-code">ds.css</code> и <code class="kit-code">pims-ui.css</code>, что и сайт. Служебная страница, в сайт не входит.</p>
+</main>
 
 <script>
-(function(){
-var cs=getComputedStyle(document.documentElement);
-function v(n){return cs.getPropertyValue("--"+n).trim()}
-function hex(c){var d=document.createElement("i");d.style.color=c;document.body.appendChild(d);var r=getComputedStyle(d).color;d.remove();var m=r.match(/\d+(\.\d+)?/g);if(!m)return c;
-  var h="#"+m.slice(0,3).map(function(x){return(+x).toString(16).padStart(2,"0")}).join("").toUpperCase();return m[3]!==undefined?r.replace(/\s/g,""):h}
-document.querySelectorAll("[data-sw]").forEach(function(g){g.innerHTML=g.dataset.sw.split("|").map(function(x){var p=x.split(":");
-  return '<div class="sw-c" style="--c:var(--'+p[0]+')"><i></i><div><b>'+p[1]+'</b><code>--'+p[0]+' · '+hex(v(p[0]))+'</code><span>'+p[2]+'</span></div></div>'}).join("")});
-function fill(){
-  document.querySelectorAll("#tyList li").forEach(function(li){var el=li.firstElementChild,s=getComputedStyle(el);if(li.querySelector(".spec"))li.querySelector(".spec").remove();
-    var fam=s.fontFamily.split(",")[0].replace(/"/g,""),ls=parseFloat(s.letterSpacing)||0,fs=parseFloat(s.fontSize);
-    li.insertAdjacentHTML("beforeend",'<span class="spec"><b>.'+li.dataset.ty+'</b>'+fam+' '+s.fontWeight+' · '+fs+' / '+Math.round(parseFloat(s.lineHeight))+' px'+(ls?' · трекинг '+(ls/fs).toFixed(3).replace("0.",".")+'em':'')+'</span>')});
-  document.querySelectorAll("[data-fam]").forEach(function(e){e.textContent=v(e.dataset.fam)});
-}
-document.querySelectorAll("[data-rad]").forEach(function(g){g.innerHTML=g.dataset.rad.split(",").map(function(r){return '<div class="sw-c"><i style="border-radius:var(--r-'+r+')"></i><div><b>--r-'+r+'</b><code>'+v("r-"+r)+'</code></div></div>'}).join("")});
-document.querySelectorAll("[data-sp]").forEach(function(g){g.innerHTML=g.dataset.sp.split(",").map(function(n){return '<li><code class="mono">--s-'+n+' · '+v("s-"+n)+'</code><i style="width:'+v("s-"+n)+'"></i></li>'}).join("")});
-var ft=document.getElementById("ft");
-ft.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;[].forEach.call(ft.children,function(x){x.classList.toggle("on",x===b)});document.documentElement.classList.toggle("f-inter",b.dataset.v==="inter");setTimeout(fill,60)});
-fill();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fill);
+(()=>{
+  const root=document.documentElement;
+  const probe=document.createElement('div');probe.style.cssText='position:absolute;left:-9999px;top:0;visibility:hidden;height:0';document.body.appendChild(probe);
+  const raw=t=>getComputedStyle(root).getPropertyValue(t).trim();
+  const len=t=>{probe.style.width='var('+t+')';const w=parseFloat(getComputedStyle(probe).width);probe.style.width='';return w};
+  const fmt=n=>(Math.round(n*10)/10).toString().replace('.',',');
+  const show=(t,kind)=>{const r=raw(t);if(kind==='raw'||!r)return r||'—';if(/^(#|rgb|hsl|linear|radial)/.test(r)||/^-?[\d.]+(em|%|deg|s)$/.test(r)||/^-?[\d.]+$/.test(r))return r;const w=len(t);return (w||r==='0px')?fmt(w)+' px':r};
+  // токены из ds.css: все объявления --pims-… в правилах :root
+  const decl=[];for(const sh of document.styleSheets){let rules;try{rules=sh.cssRules}catch(e){continue}for(const r of rules){if(r.selectorText===':root'&&r.style)for(const p of r.style)if(p.startsWith('--pims-'))decl.push(p)}}
+  const names=[...new Set(decl)];
+  const COLORS=names.filter(n=>/^--pims-color-(text|accent|highlight|bg|surface|placeholder|line|glass|field)/.test(n));
+  document.getElementById('kitColors').innerHTML=COLORS.map(n=>'<div class="kit-sw"><i style="background:var('+n+')"></i><span>'+n.replace('--pims-color-','')+'</span><span class="kit-v" data-tok="'+n+'" data-kind="raw"></span></div>').join('');
+  const SPACE=['--pims-layout-gutter','--pims-layout-edge','--pims-space-section','--pims-space-section-head','--pims-space-card-gap','--pims-space-card-pad','--pims-space-panel-pad'];
+  const SPACE_T={'--pims-layout-gutter':'поле от края до текста','--pims-layout-edge':'от края до карточки','--pims-space-section':'между секциями','--pims-space-section-head':'от заголовка секции до содержимого','--pims-space-card-gap':'между карточками','--pims-space-card-pad':'поле в карточке','--pims-space-panel-pad':'поле в большой плашке'};
+  document.getElementById('kitSpace').innerHTML=SPACE.map(n=>'<div class="kit-space"><span>'+SPACE_T[n]+'<br><code class="kit-code">'+n+'</code></span><div class="kit-bar" style="width:min(100%,var('+n+'))"></div><span class="kit-v" data-tok="'+n+'"></span></div>').join('');
+  const COMP=names.filter(n=>/^--pims-(btn|chip|chevron|ribbon|msg|header|way|quiz|link|field|section-head|kv|person|grid|split|actions|icon|disabled|focus)-/.test(n));
+  document.getElementById('kitCompTokens').innerHTML=COMP.map(n=>'<div><span title="'+n+'">'+n.replace('--pims-','')+'</span><span class="kit-v" data-tok="'+n+'"></span></div>').join('');
+  const ICONS=[...document.querySelectorAll('svg symbol')].map(s=>s.id).filter(id=>id!=='i-logo');
+  document.getElementById('kitIcons').innerHTML=ICONS.map(id=>'<div><svg class="pims-icon"><use href="#'+id+'"/></svg>'+id+'</div>').join('');
+  const range=w=>w<=760?'телефон':w<=1000?'планшет':w<=1439?'ноутбук':'десктоп';
+  function update(){
+    document.getElementById('kitRange').textContent=range(innerWidth)+', '+innerWidth+' px';
+    document.querySelectorAll('[data-tok]').forEach(el=>{el.textContent=show(el.dataset.tok,el.dataset.kind)});
+    const w=document.querySelector('#wrap').closest('.pims-wrap');const cs=getComputedStyle(w);
+    document.querySelector('#kitWrapLine b').textContent=fmt(w.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight))+' px';
+  }
+  update();let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(update,100)});
+  document.fonts&&document.fonts.ready.then(update);
 })();
 </script>
