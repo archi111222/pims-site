@@ -1105,6 +1105,26 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 
 /* ========== БЛОКИ: раскладка секций из компонентов ========== */
 
+/* ---------- Блок: «Как проходят мастер-классы» pims-atm ----------
+   Где: главная, «Мастер-классы» (#atm). Заголовок pims-section-head и мозаика __grid из шести плиток __tile (_a … _f) с фото или видео __media.
+   Десктоп и ноутбук: 5 колонок × 2 ряда (большое фото слева, вертикальное видео в центре); телефон и планшет: 2 колонки.
+   Наведение: фото и видео чуть увеличиваются. */
+.pims-atm{padding-block-end:var(--pims-space-section-end)}
+.pims-atm__in{display:flex;flex-direction:column;gap:var(--pims-space-section-head)}
+.pims-atm__grid{display:grid;grid-template-columns:var(--pims-atm-cols);grid-template-rows:var(--pims-atm-rows);grid-auto-rows:var(--pims-atm-auto-rows);grid-template-areas:var(--pims-atm-areas);gap:var(--pims-atm-gap)}
+.pims-atm__tile{position:relative;overflow:hidden;border-radius:var(--pims-radius-card);background-color:var(--pims-color-surface-dark-2);--pims-atm-scale:1}
+.pims-atm__tile_a{grid-area:a}
+.pims-atm__tile_a::after{content:"";position:absolute;inset:0;pointer-events:none;background:var(--pims-atm-shade)}
+.pims-atm__tile_b{grid-area:b}
+.pims-atm__tile_c{grid-area:c}
+.pims-atm__tile_d{grid-area:d}
+.pims-atm__tile_e{grid-area:e}
+.pims-atm__tile_f{grid-area:f}
+.pims-atm__media{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:var(--pims-atm-pos);scale:var(--pims-atm-scale);transition:scale var(--pims-atm-time) var(--pims-easing)}
+@media (hover:hover){
+  .pims-atm__tile:hover{--pims-atm-scale:var(--pims-atm-zoom)}
+}
+
 /* ---------- Блок: «Ближайшие мастер-классы» на главной pims-home-mk ----------
    Где: главная (#mk). Розовая панель __panel (переливается), внутри pims-wrap __in: заголовок pims-section-head и лента pims-ribbon (__ribbon)
    с карточками pims-mk-card (скрипт заполняет #mkp) и последней карточкой «Всё расписание» __all (pims-link-card_accent).

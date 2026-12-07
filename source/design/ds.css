@@ -57,6 +57,7 @@
   --pims-gradient-hero-shade:radial-gradient(130% 75% at 25% 50%,rgba(226,0,0,.78) 0%,rgba(240,8,0,.5) 45%,rgba(255,5,0,0) 78%);
   --pims-gradient-photo-shade:linear-gradient(180deg,rgba(0,0,0,0) 58%,rgba(0,0,0,.32));
   --pims-gradient-panel-pink:radial-gradient(48% 60% at 62% 30%,rgba(255,155,153,.22) 0%,rgba(255,155,153,0) 75%),radial-gradient(45% 60% at 0% 0%,#FFDCD8 0%,rgba(255,220,216,0) 72%),radial-gradient(40% 65% at 100% 38%,#FFE2DC 0%,rgba(255,226,220,0) 72%),radial-gradient(55% 55% at 100% 100%,#FFD3CE 0%,rgba(255,211,206,0) 72%),#FFEEEB;
+  --pims-gradient-photo-shade-strong:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(0,0,0,.4));
   --pims-gradient-coral:radial-gradient(62% 78% at 90% 4%,#FF0500 0%,rgba(255,5,0,.78) 34%,rgba(255,5,0,0) 78%),radial-gradient(58% 70% at 4% 104%,#FF8A80 0%,rgba(255,138,128,0) 74%),#FF5A4C;
   /* шрифты */
   --pims-font-head:"Vela Sans","Onest",system-ui,sans-serif;
@@ -241,6 +242,7 @@
   --pims-shadow-mockup:var(--pims-shadow-device);              /* телефон-макет на красной карточке */
   --pims-shadow-cell-raised:var(--pims-shadow-cell);           /* выбранный день в мини-календаре */
   --pims-shadow-card-lift:var(--pims-shadow-raise);           /* белая карточка при наведении */
+  --pims-color-photo-shade-strong:var(--pims-gradient-photo-shade-strong); /* затемнение низа большого фото */
   --pims-z-behind:-1;                                          /* подложка под содержимым детали */
   /* фокус с клавиатуры: обводка 2 px с зазором 2 px; на тёмных и красных подложках — белая (микс .pims-inverse ниже) */
   --pims-focus-width:2px;
@@ -496,6 +498,16 @@
   --pims-about-chip-gap:3px;
   --pims-about-chip-tracking:-.03em;
   --pims-about-chip-word:block;                     /* «мастер-классов»; уже десктопа — только «в месяц» */
+  /* «Как проходят мастер-классы» */
+  --pims-atm-cols:repeat(5,minmax(0,1fr));          /* мозаика: 5 колонок; на телефоне и планшете — 2 */
+  --pims-atm-rows:repeat(2,clamp(210px,16.5vw,310px));
+  --pims-atm-auto-rows:auto;
+  --pims-atm-areas:"a a b c e" "a a d c f";
+  --pims-atm-gap:var(--pims-space-sm);
+  --pims-atm-shade:var(--pims-color-photo-shade-strong); /* затемнение большого фото; на телефоне и планшете нет */
+  --pims-atm-zoom:1.05;                             /* фото и видео при наведении */
+  --pims-atm-time:.6s;
+  --pims-atm-pos:50% 50%;                           /* кадрирование — в разметке у каждого фото */
   /* «Ближайшие мастер-классы» на главной */
   --pims-home-mk-radius:40px;                       /* розовая панель */
   --pims-home-mk-pad:clamp(56px,6vw,104px);
@@ -1016,6 +1028,12 @@
     --pims-home-mk-pad:var(--pims-space-2xl);
     --pims-home-mk-rec:none;
     --pims-home-mk-screen-title:15px;
+    --pims-atm-cols:repeat(2,minmax(0,1fr));
+    --pims-atm-rows:none;
+    --pims-atm-auto-rows:150px;
+    --pims-atm-areas:"a a" "a a" "b c" "d c" "e f";
+    --pims-atm-gap:var(--pims-space-xs);
+    --pims-atm-shade:none;
   }
 }
 
@@ -1218,6 +1236,12 @@
     --pims-home-mk-all-pad:var(--pims-space-lg) var(--pims-space-md) 0px;
     --pims-home-mk-phone-width:calc(100% - 8px);
     --pims-home-mk-phone-max:280px;
+    --pims-atm-cols:repeat(2,minmax(0,1fr));
+    --pims-atm-rows:none;
+    --pims-atm-auto-rows:150px;
+    --pims-atm-areas:"a a" "a a" "b c" "d c" "e f";
+    --pims-atm-gap:var(--pims-space-xs);
+    --pims-atm-shade:none;
   }
 }
 

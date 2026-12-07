@@ -2693,12 +2693,6 @@ html.hg-r .hero-gr i:nth-child(4){animation-duration:9s;animation-name:hgL2}
 .rc-all .mkh-all-k{position:absolute;top:24px;left:24px;font:500 var(--fs-xs)/1 var(--text);color:rgba(255,255,255,.85)}
 
 /* ---------- «Как проходят мастер-классы» — бенто ---------- */
-.bnt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(2,clamp(210px,16.5vw,310px));grid-template-areas:"a a b c e" "a a d c f";gap:12px}
-.bt{border-radius:var(--r-lg);overflow:hidden}
-.bt-a{grid-area:a;cursor:pointer}.bt-b{grid-area:b}.bt-c{grid-area:c}.bt-d{grid-area:d}.bt-e{grid-area:e}.bt-f{grid-area:f}
-.bt:hover>.vimg{transform:scale(1.05)}
-.bt-a.has-v::after{background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(0,0,0,.4))}
-@media (max-width:900px){.bnt{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:200px;grid-template-areas:"a a" "a a" "b c" "d c" "e f"}}
 
 /* ---------- аренда: панель, слайдер всех аппаратов, аппарат вписан в карточку ---------- */
 .pan-pink,.pan-rose{background:var(--rose-light);background-size:130% 130%;animation:hgBg 18s ease-in-out infinite alternate;padding:clamp(56px,6vw,104px) 0}
@@ -3618,8 +3612,6 @@ html.mkcov-t .mkc-tag{left:auto!important;right:12px}
 @media (min-width:1600px){#contacts .ct-ph2{width:calc(100% - 248px)}}
 .ct-mapc .ct2-adr{grid-template-columns:minmax(0,1fr)!important;padding:16px 20px!important}
 
-.bnt .bt-a{cursor:default}.bnt .bt-a.has-v::after{display:none}
-
 /* «Как можно купить»: колонки совпадают с красной карточкой сверху */
 @media (min-width:1101px){.by-cn{grid-template-columns:minmax(0,1.2fr) minmax(0,.82fr) minmax(0,.82fr) minmax(0,1fr)!important;padding:8px!important;gap:8px!important}}
 
@@ -3704,7 +3696,7 @@ html.mkcov-t .mkc-tag{left:auto!important;right:12px}
 </div>
 
 <div class="proto min" id="proto">
-  <button class="proto-h" id="protoH">Главная · дизайн v0.62<i id="protoI">открыть</i></button>
+  <button class="proto-h" id="protoH">Главная · дизайн v0.63<i id="protoI">открыть</i></button>
   <div class="proto-b">
     <div class="proto-r"><span>Фото и видео<small class="proto-sm">временно, из Telegram ПИМС</small></span><div class="seg" data-k="vis"><button data-v="on" class="on">показать</button><button data-v="off">заглушки</button></div></div>
     <div class="proto-r"><span>Фото команды</span><div class="seg" data-k="tm2"><button data-v="on">показать</button><button data-v="off" class="on">скрыть</button></div></div>
@@ -3812,19 +3804,19 @@ html.mkcov-t .mkc-tag{left:auto!important;right:12px}
   </div>
 </section>
 
-<section class="sec" id="atm">
-  <div class="wrap">
-    <div class="sh">
-      <h2 class="h2">Как проходят мастер-классы</h2>
-      <p class="sh-r lead-t">Теория в зале, практика на моделях в кабинете, аппараты — рядом. Всё в одном месте на Кременчугской, 11.</p>
+<section class="pims-atm" id="atm">
+  <div class="pims-wrap pims-atm__in">
+    <div class="pims-section-head">
+      <h2 class="pims-section-head__title pims-text-h2">Как проходят<br>мастер-классы</h2>
+      <p class="pims-section-head__lead pims-text-lead">Теория в зале, практика на моделях в кабинете, аппараты — рядом. Всё в одном месте на Кременчугской, 11.</p>
     </div>
-    <div class="bnt">
-      <div class="phd bt bt-a has-v"><img class="vimg" src="media/gl-group2.jpg" alt="Врачи после мастер-класса в ПИМС" loading="lazy" style="object-position:50% 0%"><span>Фото: группа после мастер-класса</span></div>
-      <div class="phd bt bt-b has-v"><img class="vimg" src="media/bt-theory.jpg" alt="Теория в зале ПИМС" loading="lazy" style="object-position:50% 40%"><span>Фото: теория</span></div>
-      <div class="phd v bt bt-c has-v"><video class="vimg" src="media/practice.mp4" poster="media/gl-vert.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><em class="ctg ctg-v"><b>Временно</b>· из Telegram</em><span>Видео: практика на модели</span></div>
-      <div class="phd v bt bt-d has-v"><video class="vimg" src="media/st-learn.mp4" poster="media/st-learn.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><span>Видео: практика со спикером</span></div>
-      <div class="phd bt bt-e has-v"><img class="vimg" src="media/bt-practice1.jpg" alt="Практика на модели со спикером" loading="lazy" style="object-position:50% 45%"><span>Фото: практика</span></div>
-      <div class="phd bt bt-f has-v"><img class="vimg" src="media/bt-practice2.jpg" alt="Спикер показывает технику на модели" loading="lazy" style="object-position:60% 40%"><span>Фото: практика крупно</span></div>
+    <div class="pims-atm__grid">
+      <div class="pims-atm__tile pims-atm__tile_a"><img class="pims-atm__media" src="media/gl-group2.jpg" alt="Врачи после мастер-класса в ПИМС" loading="lazy" style="--pims-atm-pos:50% 0%"></div>
+      <div class="pims-atm__tile pims-atm__tile_b"><img class="pims-atm__media" src="media/bt-theory.jpg" alt="Теория в зале ПИМС" loading="lazy" style="--pims-atm-pos:50% 40%"></div>
+      <div class="pims-atm__tile pims-atm__tile_c"><video class="pims-atm__media" data-pims-video src="media/practice.mp4" poster="media/gl-vert.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
+      <div class="pims-atm__tile pims-atm__tile_d"><video class="pims-atm__media" data-pims-video src="media/st-learn.mp4" poster="media/st-learn.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
+      <div class="pims-atm__tile pims-atm__tile_e"><img class="pims-atm__media" src="media/bt-practice1.jpg" alt="Практика на модели со спикером" loading="lazy" style="--pims-atm-pos:50% 45%"></div>
+      <div class="pims-atm__tile pims-atm__tile_f"><img class="pims-atm__media" src="media/bt-practice2.jpg" alt="Спикер показывает технику на модели" loading="lazy" style="--pims-atm-pos:60% 40%"></div>
     </div>
   </div>
 </section>
@@ -4294,7 +4286,7 @@ window.addEventListener("scroll",onScroll,{passive:true});onScroll();
 
 /* reveal: плавное появление блоков при прокрутке */
 function revealInit(){if(!("IntersectionObserver" in window)||reduce)return;
-  var els=$$(".sh, .pims-section-head, .mk-pan, .mkh, .pims-mk-card, .gl-tr > *, .rf li, .rc, .rent-ft, .byb-hd, .byb-o li, .byb-p, .byb > .btn-xl, .prb-hd, .prb-sh, .way-hd, .pims-about__panel > *, .ab-nm > div, .rvw-c, .ct2 > *, .end-sh, .dr > *, .mkp > *, .bnt > *, .by-g > *, .by-cn > *, .prb2, .pims-about__stats > *, .end2 > *, .st-k, .rsl2 > *, .rvq, .way-hd, .ct2-c, .ct2-ph, .hf > *, .bya > *");
+  var els=$$(".sh, .pims-section-head, .mk-pan, .mkh, .pims-mk-card, .gl-tr > *, .rf li, .rc, .rent-ft, .byb-hd, .byb-o li, .byb-p, .byb > .btn-xl, .prb-hd, .prb-sh, .way-hd, .pims-about__panel > *, .ab-nm > div, .rvw-c, .ct2 > *, .end-sh, .dr > *, .mkp > *, .pims-atm__grid > *, .by-g > *, .by-cn > *, .prb2, .pims-about__stats > *, .end2 > *, .st-k, .rsl2 > *, .rvq, .way-hd, .ct2-c, .ct2-ph, .hf > *, .bya > *");
   var vh=window.innerHeight;
   var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.remove("rv-h");io.unobserve(en.target)}})},{rootMargin:"0px 0px -8% 0px"});
   els.forEach(function(el){if(el.getBoundingClientRect().top>vh){var k=[].indexOf.call(el.parentNode.children,el);el.style.transitionDelay=Math.min(k,4)*60+"ms";el.classList.add("rv-h","rv-s");io.observe(el)}});

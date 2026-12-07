@@ -35,7 +35,6 @@
   html body #rent #hmRent>*{scroll-snap-align:start;grid-row:1!important;grid-column:auto!important;width:auto!important;min-width:0}
 
   /* «Как проходят» — мозаика 2 колонки */
-  html body .bnt{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:none!important;grid-auto-rows:150px!important;grid-template-areas:"a a" "a a" "b c" "d c" "e f"!important;gap:8px!important}
 
   /* «Арендуйте» — 4 факта списком */
   html body #rent .rf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:14px 12px!important}
@@ -996,8 +995,7 @@ html body .mcar-nav>.mcar-d{order:-1;margin-right:auto}
   /* «Пространство»: компактнее — видео во всю высоту карточки, текст и фото основателей меньше */
 
   /* «Как проходят мастер-классы»: 6 фото сеткой 3 × 2 */
-  html body #atm .bnt{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:repeat(2,240px)!important;grid-template-areas:none!important;gap:12px!important;height:auto!important}
-  html body #atm .bnt>*{grid-area:auto!important;grid-column:auto!important;grid-row:auto!important;width:auto!important;height:auto!important;min-height:0!important;aspect-ratio:auto!important}
+
 }
 @media (min-width:1001px) and (max-width:1279px){
   /* меню — компактное окно, как на планшете; большое меню с фото — от 1280 */
