@@ -3,7 +3,7 @@
 import json
 from playwright.sync_api import sync_playwright
 import os
-B=os.environ.get('PIMS_BASE','http://localhost:8765/')
+B=os.environ.get('PIMS_BASE','http://127.0.0.1:8770/')
 PAGES=['index','master-klassy','arenda','kontakty']
 JS=r"""()=>{
  const vis=e=>{const r=e.getBoundingClientRect();const c=getComputedStyle(e);return r.height>20&&c.display!=='none'&&c.visibility!=='hidden'&&!e.closest('[hidden]')};

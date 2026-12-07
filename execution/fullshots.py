@@ -4,7 +4,7 @@ import sys
 from playwright.sync_api import sync_playwright
 from PIL import Image
 import os
-B=os.environ.get('PIMS_BASE','http://localhost:8765/')
+B=os.environ.get('PIMS_BASE','http://127.0.0.1:8770/')
 SH=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','.tmp','shots');os.makedirs(SH,exist_ok=True)
 pages=sys.argv[1].split(','); widths=[int(x) for x in sys.argv[2].split(',')]
 with sync_playwright() as pw:

@@ -7,7 +7,7 @@ import json, os, re, subprocess, sys
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-B = os.environ.get('PIMS_BASE', 'http://localhost:8765/')
+B = os.environ.get('PIMS_BASE', 'http://127.0.0.1:8770/')
 OUT = os.path.join(ROOT, '.tmp', 'kit'); os.makedirs(OUT, exist_ok=True)
 W = [390, 768, 1280, 1440]
 PROPS = ['fontFamily', 'fontSize', 'fontWeight', 'lineHeight', 'letterSpacing', 'textTransform', 'color', 'backgroundColor', 'backgroundImage',

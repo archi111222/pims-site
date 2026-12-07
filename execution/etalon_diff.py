@@ -4,7 +4,7 @@
 import json, os, sys
 from playwright.sync_api import sync_playwright
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-B = os.environ.get('PIMS_BASE', 'http://localhost:8765/')
+B = os.environ.get('PIMS_BASE', 'http://127.0.0.1:8770/')
 ET = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '.tmp', 'etalon')
 src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'etalon.py'), encoding='utf-8').read()
 GEO = src.split('GEO=r"""', 1)[1].split('"""', 1)[0]

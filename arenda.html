@@ -7289,12 +7289,13 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 /* ---------- Молекула: мессенджеры pims-msg ----------
    Где: шапка, меню, контакты, окошко «Менеджер на связи», обложки внутренних страниц, подвал.
    Telegram — pims-btn_color_red со значком; WhatsApp и MAX — круги pims-btn_shape_round (_color_outline на светлом, _color_ghost на тёмном).
-   _size_row — круги вровень с большой кнопкой (контакты, мобильное меню); _fill — кнопка Telegram занимает всю свободную ширину (меню); _fill-phone — так же, но только на телефоне (контакты). Значок в круге — __icon. */
+   _size_md — круги вровень с кнопкой 48 (подвал на телефоне); _size_row — круги вровень с большой кнопкой (контакты, мобильное меню); _fill — кнопка Telegram занимает всю свободную ширину (меню); _fill-phone — так же, но только на телефоне (контакты). Значок в круге — __icon. */
 .pims-msg{display:flex;flex-wrap:wrap;align-items:center;gap:var(--pims-msg-gap)}
 .pims-msg_fill{display:grid;grid-auto-flow:column;grid-template-columns:minmax(0,1fr);grid-auto-columns:auto}
 @media (max-width:760px){
   .pims-msg_fill-phone{display:grid;grid-auto-flow:column;grid-template-columns:minmax(0,1fr);grid-auto-columns:auto}
 }
+.pims-msg_size_md{--pims-btn-round-size:var(--pims-btn-height-md)}
 .pims-msg_size_row{--pims-btn-round-size:var(--pims-msg-size-row)}
 .pims-msg__icon{--pims-icon-size:var(--pims-msg-icon)}
 
@@ -7628,7 +7629,7 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 
 /* ---------- Организм: подвал pims-footer ----------
    Где: все страницы. Тёмный (+ pims-inverse). Элементы: __top, __about (__logo-img, __tagline, __social: __social-title, __social-row, __social-link, __social-icon),
-   __col, __title (ссылка с красным шевроном), __links, __contacts, __contact (__contact-icon), __legal (__legal-title, __legal-text), __warning, __bottom (__bottom-links).
+   __col, __title (ссылка с красным шевроном), __links, __contacts, __contact (__contact-icon; _wide — Telegram, WhatsApp, MAX строками с планшета; _phone — на телефоне вместо них pims-msg: Telegram плашкой и круги, решение 12), __legal (__legal-title, __legal-text), __warning, __bottom (__bottom-links).
    Десктоп: логотип и 4 колонки в ряд; ноутбук и планшет: логотип строкой сверху, ниже 4 колонки; телефон: друг под другом, ссылки в 2 колонки.
    Места под «Менеджер на связи» внизу нет (решение 13). */
 .pims-footer{padding:var(--pims-footer-pad-top) 0 var(--pims-footer-pad-bottom);background-color:var(--pims-color-surface-dark);color:var(--pims-color-text-inverse);font-family:var(--pims-text-family-body);--pims-chevron-color:var(--pims-color-accent)}
@@ -7649,6 +7650,7 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 .pims-footer__links,.pims-footer__contacts{display:grid;grid-template-columns:var(--pims-footer-links-cols);gap:var(--pims-footer-links-gap) var(--pims-footer-col-inner-gap);margin:0;padding:0;list-style:none;font-size:var(--pims-text-card-size);line-height:var(--pims-text-card-leading);color:var(--pims-color-text-inverse-soft)}
 .pims-footer__contacts{grid-template-columns:minmax(0,1fr)}
 .pims-footer__contact{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:var(--pims-footer-contact-gap);align-items:start}
+.pims-footer__contact_phone{display:none}
 .pims-footer__contact-icon{color:var(--pims-color-text-inverse-faint);--pims-icon-size:var(--pims-footer-icon)}
 .pims-footer__legal{display:grid;grid-template-columns:var(--pims-footer-legal-cols);gap:var(--pims-footer-legal-gap);padding-block:var(--pims-footer-section-pad);border-top:1px solid var(--pims-color-line-inverse);font-size:var(--pims-footer-small);line-height:var(--pims-text-card-leading);color:var(--pims-color-text-inverse-faint)}
 .pims-footer__legal-block{display:grid;align-content:start;gap:var(--pims-footer-legal-block-gap)}
@@ -7657,6 +7659,10 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 .pims-footer__warning{margin:0;padding-block:var(--pims-footer-warn-pad);border-top:1px solid var(--pims-color-line-inverse);border-bottom:1px solid var(--pims-color-line-inverse);font-size:var(--pims-footer-warn-size);font-weight:var(--pims-text-weight-semibold);line-height:var(--pims-text-eyebrow-leading);letter-spacing:var(--pims-footer-warn-tracking);text-align:var(--pims-footer-warn-align);text-transform:uppercase;color:var(--pims-color-text-inverse-ghost)}
 .pims-footer__bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--pims-footer-bottom-gap);padding-block-start:var(--pims-footer-section-pad);font-size:var(--pims-footer-small);line-height:var(--pims-text-card-leading);color:var(--pims-color-text-inverse-faint)}
 .pims-footer__bottom-links{display:flex;flex-wrap:wrap;gap:var(--pims-footer-bottom-links-gap)}
+@media (max-width:760px){
+  .pims-footer__contact_wide{display:none}
+  .pims-footer__contact_phone{display:block}
+}
 @media (hover:hover){
   .pims-footer__social-link:hover,.pims-footer__social-icon:hover{background-color:var(--pims-color-surface);color:var(--pims-color-text)}
 }

@@ -15,7 +15,7 @@
    python source/design/build_site.py
    ```
    Последний шаг кладёт 4 страницы, `media` и `fonts` в корень.
-3. Поднять сайт локально: `python execution/serve.py` → http://localhost:8765/
+3. Поднять сайт локально: `python execution/serve.py` → http://127.0.0.1:8770/
 4. Проверить по `directives/proverka.md`. Пока есть хоть одна проблема — не выкладывать.
 5. Коммит: одна логическая правка или один блок — один коммит, сообщение по-русски, что сделано.
 6. `git push` в `main`. GitHub Pages обновляется за 1–2 минуты.
