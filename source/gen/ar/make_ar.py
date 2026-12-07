@@ -8,7 +8,7 @@ s=open(D+'glavnaya.src.html',encoding='utf-8').read()
 def rr(a,b,n=1):
     global s
     c=s.count(a); assert c==n,(c,a[:120]); s=s.replace(a,b)
-VER='Аренда · дизайн v0.16'
+VER='Аренда · дизайн v0.17'
 s=re.sub(r'Главная · дизайн v0\.\d+',VER,s)
 s=re.sub(r'<title>[^<]*</title>','<title>ПИМС — Аренда</title>',s,count=1)
 # шапка и меню (компоненты pims-header, pims-menu): шапка появляется после прокрутки, текущая страница — своя
@@ -40,6 +40,8 @@ r=r.replace('<div class="pims-ribbon pims-ribbon_grid_tablet pims-ribbon_grid_de
 r=r.replace('<div class="pims-ribbon pims-ribbon_grid_tablet pims-home-rent__ribbon pims-home-rent__ribbon_catalog" data-pims-ribbon>','<div class="pims-ribbon pims-ribbon_grid_tablet pims-home-rent__ribbon pims-home-rent__ribbon_catalog" data-pims-ribbon>\n      <div class="ar-rbar"><div class="ar-bt2" id="rcF" role="tablist" aria-label="Формат аренды"><button role="tab" data-f="all" class="on" aria-selected="true"><i><svg><use href="#i-grid"/></svg></i><span><b>Все аппараты</b><small>6 аппаратов</small></span></button><button role="tab" data-f="day" aria-selected="false"><i><svg><use href="#i-truck"/></svg></i><span><b>Посуточно</b><small>от 14&nbsp;000&nbsp;₽ в&nbsp;сутки</small></span></button><button role="tab" data-f="hour" aria-selected="false"><i><svg><use href="#i-clock"/></svg></i><span><b>Почасово</b><small>от 7&nbsp;500&nbsp;₽ в&nbsp;час</small></span></button></div><button type="button" class="btn btn-out btn-m" data-pr>Весь прайс</button></div>',1); assert 'ar-rbar' in r
 r=r.replace('<section class="pims-home-rent" id="rent"','<section class="pims-home-rent" id="rent" data-pims-stack',1); assert 'data-pims-stack' in r
 blk['rent']=r
+# покупка: на «Аренде» без «Как можно купить»
+b_=blk['buy']; b_=re.sub(r'\n      <div class="pims-home-buy__how">.*?\n      </div>\n(?=    </div>\n  </div>\n</section>)','\n',b_,count=1,flags=re.S); assert 'pims-home-buy__how' not in b_; blk['buy']=b_
 BL=open(A+'blocks.html',encoding='utf-8').read()
 for mm in re.finditer(r'<section[^>]*id="([^"]+)"[^>]*>.*?\n</section>\n',BL,flags=re.S): blk[mm.group(1)]=mm.group(0)
 PR=re.search(r'<div class="mdl" id="prModal".*',BL,flags=re.S).group(0)

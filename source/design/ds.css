@@ -58,6 +58,8 @@
   --pims-gradient-photo-shade:linear-gradient(180deg,rgba(0,0,0,0) 58%,rgba(0,0,0,.32));
   --pims-gradient-panel-pink:radial-gradient(48% 60% at 62% 30%,rgba(255,155,153,.22) 0%,rgba(255,155,153,0) 75%),radial-gradient(45% 60% at 0% 0%,#FFDCD8 0%,rgba(255,220,216,0) 72%),radial-gradient(40% 65% at 100% 38%,#FFE2DC 0%,rgba(255,226,220,0) 72%),radial-gradient(55% 55% at 100% 100%,#FFD3CE 0%,rgba(255,211,206,0) 72%),#FFEEEB;
   --pims-gradient-photo-shade-strong:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(0,0,0,.4));
+  --pims-gradient-glow-pink:radial-gradient(closest-side,rgba(255,170,200,.55),transparent);
+  --pims-gradient-glow-coral:radial-gradient(closest-side,rgba(255,155,153,.6),transparent);
   --pims-gradient-coral:radial-gradient(62% 78% at 90% 4%,#FF0500 0%,rgba(255,5,0,.78) 34%,rgba(255,5,0,0) 78%),radial-gradient(58% 70% at 4% 104%,#FF8A80 0%,rgba(255,138,128,0) 74%),#FF5A4C;
   /* шрифты */
   --pims-font-head:"Vela Sans","Onest",system-ui,sans-serif;
@@ -252,6 +254,9 @@
   --pims-section-panel-radius:40px;                            /* розовая панель секции (мастер-классы, аренда); телефон и планшет — 24 */
   --pims-section-panel-pad:clamp(56px,6vw,104px);
   --pims-section-panel-flow:18s;                               /* переливание розовой панели */
+  --pims-color-plate-glow:var(--pims-gradient-glow-pink);      /* блики на красной плашке */
+  --pims-color-plate-glow-2:var(--pims-gradient-glow-coral);
+  --pims-line-outline:var(--pims-color-line-strong);           /* контур панели «Как можно купить» */
   --pims-z-behind:-1;                                          /* подложка под содержимым детали */
   /* фокус с клавиатуры: обводка 2 px с зазором 2 px; на тёмных и красных подложках — белая (микс .pims-inverse ниже) */
   --pims-focus-width:2px;
@@ -514,6 +519,55 @@
   --pims-about-chip-gap:3px;
   --pims-about-chip-tracking:-.03em;
   --pims-about-chip-word:block;                     /* «мастер-классов»; уже десктопа — только «в месяц» */
+  /* «Возьмите аппарат в собственность» */
+  --pims-home-buy-gap:var(--pims-space-md);          /* плашка — «Как можно купить» */
+  --pims-home-buy-bleed:0px;                         /* на телефоне плашка шире — до края 8 */
+  --pims-home-buy-cols:minmax(0,1.46fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.22fr);
+  --pims-home-buy-areas:"text bee dawei ivan";
+  --pims-home-buy-pad:var(--pims-space-xs);
+  --pims-home-buy-flow:12s;                          /* переливание красной плашки */
+  --pims-home-buy-text-pad:24px 8px 20px 22px;
+  --pims-home-buy-text-justify:space-between;        /* кнопка внизу; ноутбук и уже — сразу под текстом */
+  --pims-home-buy-text-gap:var(--pims-space-xl);
+  --pims-home-buy-intro-gap:var(--pims-space-md);
+  --pims-home-buy-title:32px;
+  --pims-home-buy-title-leading:1.04;
+  --pims-home-buy-title-tracking:-.035em;
+  --pims-home-buy-cta:inline-flex;                   /* кнопка в тексте; на телефоне — под карточками */
+  --pims-home-buy-cta-end:none;
+  --pims-home-buy-ivan:block;                        /* Иван; на телефоне и планшете скрыт */
+  --pims-home-buy-media-ratio:19 / 20;               /* фото аппарата: десктоп почти квадрат, ноутбук 27:25, планшет 8:7, телефон 4:3 — как было */
+  --pims-home-buy-body-pad:16px 12px 10px;
+  --pims-home-buy-body-gap:6px;
+  --pims-home-buy-name:21.6px;
+  --pims-home-buy-price:20px;
+  --pims-home-buy-price-gap:4px;
+  --pims-home-buy-glow-a:90%;                        /* блики плашки */
+  --pims-home-buy-glow-b:80%;
+  --pims-home-buy-glow-blur:blur(6px);
+  --pims-home-buy-glow-a-time:9s;
+  --pims-home-buy-glow-b-time:11s;
+  --pims-home-buy-contact-inset:10px;                /* плашка с контактом Ивана поверх фото */
+  --pims-home-buy-contact-pad:12px 14px;
+  --pims-home-buy-contact-radius:14px;
+  --pims-home-buy-contact-gap:2px 10px;
+  --pims-home-buy-how-cols:minmax(0,1.46fr) minmax(0,3.44fr); /* «Как можно купить»: заголовок + три варианта */
+  --pims-home-buy-how-pad:var(--pims-space-xs);
+  --pims-home-buy-how-line:var(--pims-line-outline);
+  --pims-home-buy-how-head-pad:16px 18px;
+  --pims-home-buy-how-head-gap:12px;
+  --pims-home-buy-option-gap:4px;
+  --pims-home-buy-how-head-justify:space-between;
+  --pims-home-buy-how-title:32px;
+  --pims-home-buy-option-item:minmax(0,1fr);
+  --pims-home-buy-option-pad:18px 16px;
+  --pims-home-buy-option-shadow:none;
+  --pims-home-buy-option-icon:40px;
+  --pims-home-buy-option-icon-radius:12px;
+  --pims-home-buy-option-icon-inset:14px;
+  --pims-home-buy-option-num:34px;
+  --pims-home-buy-option-unit:17px;
+  --pims-home-buy-option-title-gap:14px;
   /* «Как проходят мастер-классы» */
   --pims-atm-cols:repeat(5,minmax(0,1fr));          /* мозаика: 5 колонок; на телефоне и планшете — 2 */
   --pims-atm-rows:repeat(2,clamp(210px,16.5vw,310px));
@@ -950,6 +1004,13 @@
     --pims-home-mk-screen-title:15px;
 
     --pims-home-rent-catalog-item:var(--pims-ribbon-item);
+    --pims-home-buy-cols:repeat(3,minmax(0,1fr));    /* опись, 1280 и 1024: текст сверху, кнопка сразу под ним; ниже три карточки */
+    --pims-home-buy-areas:"text text text" "bee dawei ivan";
+    --pims-home-buy-text-justify:flex-start;
+    --pims-home-buy-text-pad:24px 22px 12px;
+    --pims-home-buy-how-cols:minmax(0,1fr);
+    --pims-home-buy-name:20px;
+    --pims-home-buy-media-ratio:27 / 25;
   }
 }
 
@@ -1130,6 +1191,20 @@
     --pims-home-rent-features-gap:var(--pims-space-sm);
     --pims-home-rent-feature-pad:14px 16px;
     --pims-home-rent-catalog-item:var(--pims-ribbon-item);
+    --pims-home-buy-text-justify:flex-start;
+    --pims-home-buy-ivan:none;
+    --pims-home-buy-media-ratio:8 / 7;
+    --pims-home-buy-how-cols:minmax(0,1fr);
+    --pims-home-buy-how-pad:0px;
+    --pims-home-buy-how-line:transparent;
+    --pims-home-buy-how-head-pad:0px;
+    --pims-home-buy-how-title:24px;
+    --pims-home-buy-name:18px;
+    --pims-home-buy-title:26px;
+    --pims-home-buy-cols:repeat(2,minmax(0,1fr));
+    --pims-home-buy-areas:"text text" "bee dawei";
+    --pims-home-buy-text-pad:16px 16px 8px;
+    --pims-home-buy-option-item:minmax(0,1fr);
   }
 }
 
@@ -1364,6 +1439,25 @@
     --pims-home-rent-pc-tag:none;
     --pims-home-rent-pc-pad:12px 12px 14px;
     --pims-home-rent-catalog-item:var(--pims-ribbon-item);
+    --pims-home-buy-text-justify:flex-start;
+    --pims-home-buy-ivan:none;
+    --pims-home-buy-media-ratio:4 / 3;
+    --pims-home-buy-how-cols:minmax(0,1fr);
+    --pims-home-buy-how-pad:0px;
+    --pims-home-buy-how-line:transparent;
+    --pims-home-buy-how-head-pad:0px;
+    --pims-home-buy-how-title:24px;
+    --pims-home-buy-name:18px;
+    --pims-home-buy-bleed:calc(var(--pims-layout-edge) - var(--pims-layout-gutter));
+    --pims-home-buy-cols:minmax(0,1fr);
+    --pims-home-buy-areas:"text" "bee" "dawei" "cta";
+    --pims-home-buy-text-pad:16px 8px 8px;
+    --pims-home-buy-cta:none;
+    --pims-home-buy-cta-end:flex;
+    --pims-home-buy-title:clamp(21px,calc(4.29vw + 7.27px),24px);   /* 24; 320 → 21 */
+    --pims-home-buy-body-pad:16px 8px 8px;
+    --pims-home-buy-option-item:84%;
+    --pims-home-buy-option-shadow:var(--pims-shadow-feature);
   }
 }
 

@@ -15,6 +15,7 @@
     var prev = root.querySelector('[data-pims-ribbon-prev]');
     var next = root.querySelector('[data-pims-ribbon-next]');
     var dotsBox = root.querySelector('[data-pims-ribbon-dots]');
+    var nav = root.querySelector('.pims-ribbon__nav');
     var dots = [];
     if (dotsBox) {
       dotsBox.innerHTML = '';
@@ -52,6 +53,7 @@
         d.classList.toggle('pims-ribbon__dot_active', i === c);
         d.setAttribute('aria-current', i === c ? 'true' : 'false');
       });
+      if (nav) nav.classList.toggle('pims-ribbon__nav_hidden', max <= 0);
       if (prev) prev.disabled = vp.scrollLeft <= 2;
       if (next) next.disabled = atEnd;
     }

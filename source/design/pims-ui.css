@@ -146,7 +146,7 @@ html body .mdl-x:hover,html body .mdl .mdl-x.mdl-x:hover{background:var(--red)!i
 html body main #way .way-hd .h2{font-size:var(--fs-sec)!important;line-height:var(--lh-tight)!important;letter-spacing:var(--ls-sec)!important}
 html body main .ct-ms .btn{height:var(--btn-l)!important}
 html.m3bg body main .mk3-b,html body main .mk3-b{box-shadow:none!important}
-html body main #buy h3{font-size:var(--fs-h3)!important}
+
 html body main .mkh-pl{background:var(--ink)!important}
 html body main .mkh-pl::after{border-left-color:var(--lime)!important}
 
@@ -165,8 +165,7 @@ html body .dv-calc{display:inline-flex!important;align-items:center;gap:8px}
 html body .dv-calc svg{width:7px!important;height:12px!important}
 
 /* ---------- Окно DAWEI ---------- */
-.by-dw{cursor:pointer;transition:transform .25s}
-.by-dw:hover{transform:translateY(-3px)}
+
 #dwModal .dw-p{position:relative;width:min(1180px,100%);max-height:calc(100dvh - 48px);display:flex;flex-direction:column;overflow:hidden;background:#fff;border-radius:var(--r-xl)}
 #dwModal .mdl-x{position:absolute;top:20px;right:20px;z-index:3}
 .dw-sc{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain}
@@ -277,8 +276,7 @@ html body .dv-calc svg{width:7px!important;height:12px!important}
 /* «Ближайшие мастер-классы»: лид в 3 строки */
 html body #mk .sh>.sh-r.lead-t{justify-self:end;width:min(560px,100%)!important;max-width:560px!important}
 /* «Как можно купить»: красным только 12 мес. */
-html body .by-cn-c~.by-cn-c .by-cn-n{color:var(--ink)!important}
-html body .by-cn-c:nth-child(2) .by-cn-n{color:var(--red)!important}
+
 /* окно «Покупка аппаратов»: две фотографии */
 .cbm-ph2{display:grid;grid-template-rows:1fr 1fr;gap:8px;padding:0!important;background:none!important;overflow:hidden}
 .cbm-ph2 img{width:100%;height:100%;object-fit:cover;border-radius:var(--r-lg);min-height:0}
@@ -313,9 +311,6 @@ html body #rvq .rvq-t.dragging{cursor:grabbing;scroll-snap-type:none}
 html body #rvq .rvq-c{width:380px!important;flex:0 0 380px;scroll-snap-align:start;user-select:none}
 .rvq-nav{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
 /* Иван: телефон — ссылка, фото выше */
-.by-iv-ph{color:inherit;text-decoration:none}
-.by-iv-ph:hover{color:var(--red)}
-html body .by-td-ph>img.vimg{object-position:50% 0%!important;top:-9%!important;height:109%!important;bottom:auto!important}
 
 /* ---------- Круг 1: «Мастер-классы» и общее ---------- */
 /* подвал: заголовки колонок — ссылки на страницы */
@@ -460,7 +455,7 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 @media (max-width:1440px) and (min-width:1001px){html body .ftr-g{grid-template-columns:minmax(0,1.55fr) repeat(4,minmax(0,1fr))!important;column-gap:28px}}
 @media (max-width:1440px) and (min-width:1001px){html body .ftr-g{grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr)) minmax(0,1.15fr)!important}.ftr-ct .ftr-ph,.ftr-ct small{white-space:nowrap}}
 @media (max-width:1366px) and (min-width:1001px){.ftr-ct .ftr-ph{font-size:18px}}
-@media (max-width:1440px) and (min-width:1001px){.by-t>span br{display:none}.by-t>span{text-wrap:balance}}
+
 /* карточки мастер-классов: спикер и кнопки — по низу, в ряду на одной линии */
 .mkc .mkc-b{flex:1 1 auto}
 .mkc .mkc-b .mkh-sp{margin-top:auto!important;padding-top:14px}
@@ -629,7 +624,7 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 
 /* ---------- Организм: лента pims-ribbon ----------
    Где: главная — мастер-классы, аренда; «Аренда» — каталог; отзывы и спикеры — на всех ширинах; покупка — на телефоне.
-   Элементы: __viewport (прокрутка, выходит к краям экрана), __track, __item, __nav, __dots, __dot (_active), __arrows, __arrow (+ pims-btn _shape_round _color_dark).
+   Элементы: __viewport (прокрутка, выходит к краям экрана), __track, __item, __nav (_hidden — скрипт прячет, когда листать нечего), __dots, __dot (_active), __arrows, __arrow (+ pims-btn _shape_round _color_dark).
    _grid_tablet — на планшете сетка в 2 колонки; _grid_desktop — с 1440 все карточки в один ряд, без стрелок (ширины — --pims-ribbon-desktop-cols, по умолчанию поровну).
    Скрипт: pims-ui.js, атрибуты data-pims-ribbon, data-pims-ribbon-viewport, -prev, -next, -dots. Состояния точек и стрелок — наведение, нажатие, фокус. */
 .pims-ribbon{display:grid;min-width:0}
@@ -638,6 +633,7 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 .pims-ribbon__track{display:grid;grid-auto-flow:column;grid-auto-columns:var(--pims-ribbon-item);gap:var(--pims-space-card-gap)}
 .pims-ribbon__item{display:grid;min-width:0;scroll-snap-align:start}
 .pims-ribbon__nav{display:flex;align-items:center;justify-content:space-between;gap:var(--pims-ribbon-arrow-gap)}
+.pims-ribbon__nav_hidden{display:none}
 .pims-ribbon__dots{display:flex;align-items:center;gap:var(--pims-ribbon-dot-gap)}
 .pims-ribbon__dot{box-sizing:border-box;color:inherit;font:inherit;width:var(--pims-ribbon-dot-size);height:var(--pims-ribbon-dot-size);margin:0;padding:0;border:0;border-radius:var(--pims-radius-pill);background-color:var(--pims-ribbon-dot-color);cursor:pointer;transition:width var(--pims-duration-fast),background-color var(--pims-duration-fast)}
 .pims-ribbon__dot:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
@@ -1112,6 +1108,56 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 .pims-actions{display:flex;flex-direction:var(--pims-actions-direction);flex-wrap:wrap;align-items:stretch;gap:var(--pims-actions-gap)}
 
 /* ========== БЛОКИ: раскладка секций из компонентов ========== */
+
+/* ---------- Блок: «Возьмите аппарат в собственность» pims-home-buy ----------
+   Где: главная, «Мастер-классы», «Аренда» (#buy; на «Аренде» генератор убирает «Как можно купить»).
+   Красная плашка __plate (переливается, блики): текст __text (__intro: метка, __title, __lead; кнопка __cta), карточки аппаратов pims-device-card
+   (__card_bee, __card_dawei; пропорция фото по диапазону; __name, __desc, __price), контакт Ивана __ivan (__photo, __contact:
+   __contact-name, __contact-role, __contact-phone, кнопка Telegram __contact-tg); на телефоне кнопка __cta-end под карточками.
+   «Как можно купить» __how: __how-head (__how-title, __how-text) и лента pims-ribbon __options с вариантами __option (__option-icon, __option-num (_ink), __option-unit, __option-title, __option-text).
+   Десктоп: 4 колонки; ноутбук (опись): текст сверху, ниже три карточки; планшет: без Ивана; телефон: друг под другом, варианты — лентой. */
+.pims-home-buy{padding-block-end:var(--pims-space-section-end)}
+.pims-home-buy__in{display:flex;flex-direction:column;gap:var(--pims-space-section-head)}
+.pims-home-buy__body{display:flex;flex-direction:column;gap:var(--pims-home-buy-gap)}
+.pims-home-buy__plate{position:relative;isolation:isolate;display:grid;grid-template-columns:var(--pims-home-buy-cols);grid-template-areas:var(--pims-home-buy-areas);gap:var(--pims-home-buy-pad);margin-inline:var(--pims-home-buy-bleed);overflow:hidden;padding:var(--pims-home-buy-pad);border-radius:var(--pims-radius-card);background:var(--pims-color-plate-accent);background-size:140% 140%;color:var(--pims-color-text-inverse);animation:pims-home-mk-flow var(--pims-home-buy-flow) ease-in-out infinite alternate}
+.pims-home-buy__plate::before{content:"";position:absolute;top:-40%;left:-30%;z-index:var(--pims-z-behind);width:var(--pims-home-buy-glow-a);aspect-ratio:var(--pims-home-mk-day-ratio);border-radius:var(--pims-radius-pill);background:var(--pims-color-plate-glow);filter:var(--pims-home-buy-glow-blur);pointer-events:none;animation:pims-home-buy-glow-a var(--pims-home-buy-glow-a-time) ease-in-out infinite alternate}
+.pims-home-buy__plate::after{content:"";position:absolute;right:-35%;bottom:-30%;z-index:var(--pims-z-behind);width:var(--pims-home-buy-glow-b);aspect-ratio:var(--pims-home-mk-day-ratio);border-radius:var(--pims-radius-pill);background:var(--pims-color-plate-glow-2);filter:var(--pims-home-buy-glow-blur);pointer-events:none;animation:pims-home-buy-glow-b var(--pims-home-buy-glow-b-time) ease-in-out infinite alternate}
+.pims-home-buy__text{grid-area:text;display:flex;flex-direction:column;justify-content:var(--pims-home-buy-text-justify);align-items:flex-start;gap:var(--pims-home-buy-text-gap);min-width:0;padding:var(--pims-home-buy-text-pad)}
+.pims-home-buy__intro{display:grid;justify-items:start;gap:var(--pims-home-buy-intro-gap)}
+.pims-home-buy__title{margin:0;font-family:var(--pims-text-family-head);font-weight:var(--pims-text-head-weight);font-size:var(--pims-home-buy-title);line-height:var(--pims-home-buy-title-leading);letter-spacing:var(--pims-home-buy-title-tracking);text-wrap:balance}
+.pims-home-buy__lead{margin:0;font-size:var(--pims-text-body-size);line-height:var(--pims-text-body-leading);color:var(--pims-color-text-inverse-strong)}
+.pims-home-buy__cta{display:var(--pims-home-buy-cta)}
+.pims-home-buy__cta-end{grid-area:cta;display:var(--pims-home-buy-cta-end)}
+.pims-home-buy__card_bee{grid-area:bee;--pims-device-body-pad:var(--pims-home-buy-body-pad);--pims-device-media-ratio:var(--pims-home-buy-media-ratio)}
+.pims-home-buy__card_dawei{grid-area:dawei;--pims-device-body-pad:var(--pims-home-buy-body-pad);--pims-device-media-ratio:var(--pims-home-buy-media-ratio)}
+.pims-home-buy__info{gap:var(--pims-home-buy-body-gap)}
+.pims-home-buy__name{font-family:var(--pims-text-family-head);font-weight:var(--pims-text-head-weight);font-size:var(--pims-home-buy-name);line-height:var(--pims-link-card-title-leading);letter-spacing:var(--pims-text-h3-tracking)}
+.pims-home-buy__desc{margin:0;color:var(--pims-color-text-secondary)}
+.pims-home-buy__price{padding-block-start:var(--pims-home-buy-price-gap);font-family:var(--pims-text-family-head);font-style:normal;font-weight:var(--pims-text-head-weight);font-size:var(--pims-home-buy-price);line-height:var(--pims-link-card-title-leading);color:var(--pims-color-accent)}
+.pims-home-buy__ivan{position:relative;grid-area:ivan;display:var(--pims-home-buy-ivan);min-height:0;overflow:hidden;border-radius:var(--pims-radius-card);background-color:var(--pims-color-surface-dark-2)}
+.pims-home-buy__photo{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.pims-home-buy__contact{position:absolute;inset:auto var(--pims-home-buy-contact-inset) var(--pims-home-buy-contact-inset);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--pims-home-buy-contact-gap);align-items:end;padding:var(--pims-home-buy-contact-pad);border-radius:var(--pims-home-buy-contact-radius);background-color:var(--pims-color-glass-strong);color:var(--pims-color-text)}
+.pims-home-buy__contact-text{display:grid;min-width:0}
+.pims-home-buy__contact-name{font-weight:var(--pims-text-weight-semibold);font-size:var(--pims-text-body-size);line-height:var(--pims-leading-snug)}
+.pims-home-buy__contact-role{font-size:var(--pims-text-card-size);line-height:var(--pims-about-text-leading);color:var(--pims-color-text-secondary);white-space:nowrap}
+.pims-home-buy__contact-phone{font-weight:var(--pims-text-weight-medium);color:var(--pims-color-text);text-decoration:none;white-space:nowrap}
+.pims-home-buy__how{display:grid;grid-template-columns:var(--pims-home-buy-how-cols);gap:var(--pims-home-buy-how-pad);padding:var(--pims-home-buy-how-pad);border-radius:var(--pims-radius-card);box-shadow:inset 0 0 0 1px var(--pims-home-buy-how-line)}
+.pims-home-buy__how-head{display:flex;flex-direction:column;justify-content:var(--pims-home-buy-how-head-justify);gap:var(--pims-home-buy-how-head-gap);padding:var(--pims-home-buy-how-head-pad)}
+.pims-home-buy__how-title{margin:0;font-family:var(--pims-text-family-head);font-weight:var(--pims-text-head-weight);font-size:var(--pims-home-buy-how-title);line-height:var(--pims-link-card-title-leading);letter-spacing:var(--pims-home-buy-title-tracking)}
+.pims-home-buy__how-text{margin:0;color:var(--pims-color-text-secondary)}
+.pims-home-buy__options{min-width:0;--pims-ribbon-item:var(--pims-home-buy-option-item);--pims-ribbon-tablet-cols:3;--pims-space-card-gap:var(--pims-home-buy-how-pad)}
+.pims-home-buy__option{position:relative;display:flex;flex-direction:column;gap:var(--pims-home-buy-option-gap);padding:var(--pims-home-buy-option-pad);border-radius:var(--pims-radius-card);background-color:var(--pims-color-surface);box-shadow:var(--pims-home-buy-option-shadow)}
+.pims-home-buy__option-icon{position:absolute;top:var(--pims-home-buy-option-icon-inset);right:var(--pims-home-buy-option-icon-inset);display:grid;place-items:center;width:var(--pims-home-buy-option-icon);height:var(--pims-home-buy-option-icon);border-radius:var(--pims-home-buy-option-icon-radius);background-color:var(--pims-color-surface-soft);--pims-icon-size:var(--pims-home-rent-icon-glyph)}
+.pims-home-buy__option-num{font-family:var(--pims-text-family-head);font-weight:var(--pims-text-head-weight);font-size:var(--pims-home-buy-option-num);line-height:var(--pims-leading-tight);letter-spacing:var(--pims-text-h1-tracking);color:var(--pims-color-accent)}
+.pims-home-buy__option-num_ink{color:var(--pims-color-text)}
+.pims-home-buy__option-unit{font-size:var(--pims-home-buy-option-unit);letter-spacing:var(--pims-text-h3-tracking)}
+.pims-home-buy__option-title{padding-block-start:var(--pims-home-buy-option-title-gap);font-weight:var(--pims-text-weight-semibold)}
+.pims-home-buy__option-text{color:var(--pims-color-text-secondary)}
+@media (prefers-reduced-motion:reduce){
+  .pims-home-buy__plate{animation:none}
+}
+@keyframes pims-home-buy-glow-a{to{transform:translate3d(45%,35%,0) scale(1.25)}}
+@keyframes pims-home-buy-glow-b{to{transform:translate3d(-40%,-30%,0) scale(.85)}}
 
 /* ---------- Блок: аренда pims-home-rent ----------
    Где: главная, «Мастер-классы», «Аренда» (#rent; на «Аренде» генератор меняет заголовок, ставит фильтр и убирает стрелки).

@@ -36,10 +36,6 @@
   /* «Арендуйте» — 4 факта списком */
 
   /* «Возьмите в собственность» */
-  html body .by-td{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:none!important;padding:8px!important;gap:8px!important}
-  html body .by-td>*{grid-column:1!important;grid-row:auto!important}
-  html body .by-cn{grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
-  html body .by-cn>*{grid-column:1!important;grid-row:auto!important}
 
   /* Препараты */
   html body .prb2{grid-template-columns:minmax(0,1fr)!important;gap:16px!important}
@@ -161,7 +157,7 @@
   /* обложка: надзаголовок без «ПИМС» (логотип уже рядом), заголовок ближе к подзаголовку */
 
   /* карточки — на 8px от края экрана */
-  html body .by-g,html body .by-cn,html body .prb2,html body .ct2{margin-inline:calc(var(--m-edge) - var(--gut))!important}
+  html body .prb2,html body .ct2{margin-inline:calc(var(--m-edge) - var(--gut))!important}
 
   /* «ПИМС — пространство для врачей-косметологов» */
 
@@ -217,16 +213,8 @@
   /* «Арендуйте» — иконка над текстом */
 
   /* «Возьмите в собственность»: поля внутри карточек по стилю */
-  html body .by-td-c{padding:16px var(--m-edge) 16px!important;gap:14px!important}
-  html body .by-p{padding:var(--m-edge)!important}
-  html body .by-p .by-t{padding:16px var(--m-edge) var(--m-edge)!important}
+
   /* «Как можно купить» — заголовок сверху, варианты листаются */
-  html body .by-cn{display:grid!important;grid-template-columns:none!important;grid-auto-flow:column!important;grid-auto-columns:78%!important;grid-template-rows:auto auto!important;overflow-x:auto!important;scroll-snap-type:x mandatory;scroll-padding-inline:var(--m-edge);padding:var(--m-edge)!important;gap:var(--m-edge)!important;scrollbar-width:none}
-  html body .by-cn::-webkit-scrollbar{display:none}
-  html body .by-cn>.by-cn-h{grid-row:1!important;grid-column:1/-1!important;position:sticky;left:0;width:calc(100vw - 4 * var(--m-edge))!important;box-sizing:border-box;padding:12px var(--m-edge) 4px!important}
-  html body .by-cn>.by-cn-c{grid-row:2!important;grid-column:auto!important;scroll-snap-align:start;padding:16px!important;min-width:0}
-  html body .by-cn-h b{font-size:24px!important}
-  html body .by-cn+.mcar-nav{margin-top:12px}
 
   /* Препараты: поля как у остальных карточек, кнопка менеджера — значком рядом */
   html body .prb2{padding:var(--m-edge)!important}
@@ -346,7 +334,6 @@
 /* ===== 4 дек, круг 5 ===== */
 @media (max-width:1000px){
   :root{--m-h2:min(34px,9vw);--m-h3:24px}
-  html body .by-td-c h3,html body .by-cn-h b{font-size:var(--m-h3)!important;line-height:1.1!important}
 
   /* «Арендуйте»: тест-драйв — плашка пошире, текст в 3 строки */
 
@@ -402,7 +389,7 @@
 }
 
 /* ===== 4 дек, круг 6 ===== */
-.by-cn-tr{display:contents}
+
 .m-only{display:none}
 @media (max-width:1000px){
   .m-only{display:inline}.d-only{display:none}
@@ -430,12 +417,7 @@
   /* «Арендуйте»: иконка слева, текст справа, плашки шире */
 
   /* «Как можно купить»: заголовок стоит на месте, листаются только варианты */
-  html body .by-cn{display:block!important;overflow:visible!important;padding:var(--m-edge)!important}
-  html body .by-cn>.by-cn-h{position:static!important;width:auto!important;padding:12px var(--m-edge) 12px!important}
-  html body .by-cn-tr{display:grid!important;grid-auto-flow:column!important;grid-auto-columns:78%!important;gap:var(--m-edge)!important;overflow-x:auto!important;scroll-snap-type:x mandatory!important;overscroll-behavior-x:contain;scrollbar-width:none;border-radius:calc(var(--r-xl) - var(--m-edge))}
-  html body .by-cn-tr::-webkit-scrollbar{display:none}
-  html body .by-cn-tr>.by-cn-c{scroll-snap-align:start;grid-row:auto!important;grid-column:auto!important}
-  html body .by-cn .mcar-nav{margin:12px 0 0!important}
+
   html body .rvq-t{overscroll-behavior-x:contain}
 
   /* «Остались вопросы»: текст в 3 строки */
@@ -467,19 +449,14 @@
   html body .ftr-low{display:grid!important;gap:10px!important;padding-top:20px!important}
   html body .ftr-lg{display:grid!important;gap:8px!important}
 }
-@media (max-width:1000px){
-  html body .by-cn>.by-cn-tr,html body .by-cn>.mcar-nav{padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
-  html body .by-cn>.by-cn-tr>.by-cn-c{padding:18px 16px!important}
-}
+
 @media (max-width:1000px){
   html body #contacts .ct2-ph .ct2-adr{position:static!important;left:auto!important;right:auto!important;transform:none!important;width:auto!important;margin:280px 0 0!important;padding:16px var(--m-edge) var(--m-edge)!important}
   html body .ftr .ftr-ct{display:grid!important;gap:14px!important}
   html body .ftr .ftr-ct li{margin:0!important}
 }
 @media (max-width:1000px){
-  
-  html body #buy .by-td h3{font-size:var(--m-h3)!important;line-height:1.1!important;letter-spacing:-.01em!important}
-  html body #buy .by-td .btn{max-width:100%!important}
+
   html body #way .stk-mi li{flex-wrap:wrap!important;row-gap:2px!important}
 }
 /* узкие телефоны (iPhone SE первого поколения и подобные, 320 px) */
@@ -488,7 +465,7 @@
   html body .mkh-sp small{font-size:11px!important}
   html body .prb2-l .btn-row .btn-ink{padding:0 14px!important;font-size:14px!important}
   html body .prb2-l .btn-row .btn-out{width:48px!important}
-  html body #buy .by-td .btn{width:100%!important;padding:0 14px!important;font-size:14px!important;justify-content:center!important}
+  
   html body .ct2-ph .map-y{font-size:0!important;gap:0!important;width:40px!important;padding:0!important;justify-content:center!important}
   html body .ct2-ph .ct2-tag{font-size:12px!important}
   html body .ct2-adr b{font-size:18px!important}
@@ -502,22 +479,8 @@
   /* условия аренды: текст слева, иконка справа; плашки компактные, тень не обрезается */
 
   /* «Попробуйте BeeLift»: кнопка под карточками аппаратов */
-  html body #buy .by-td{display:flex!important;flex-direction:column!important;gap:8px!important}
-  html body #buy .by-td-c{display:contents!important}
-  html body #buy .by-td-c>*{margin-inline:var(--m-edge)!important}
-  html body #buy .by-td-c>.chip{order:1;margin-top:16px!important;align-self:flex-start}
-  html body #buy .by-td-c>h3{order:2;margin-top:4px!important}
-  html body #buy .by-td-c>p{order:3;margin-bottom:8px!important}
-  html body #buy .by-td>.by-p{order:4}
-  html body #buy .by-td-c>.btn{order:5;margin:8px 0 0!important;width:100%!important;justify-content:center!important}
-  html body #buy .by-td>.by-td-ph{order:6}
 
   /* «Как можно купить» без рамки: заголовок по сетке текста, варианты от края карточек */
-  html body .by-cn{box-shadow:none!important;border:0!important;background:none!important;padding:0!important;margin-inline:calc(var(--gut) * -1)!important;border-radius:0!important}
-  html body .by-cn>.by-cn-h{padding:8px var(--gut) 16px!important}
-  html body .by-cn>.by-cn-tr{padding:0 var(--m-edge) 12px!important;scroll-padding-inline:var(--m-edge)}
-  html body .by-cn>.mcar-nav{padding:0 var(--gut)!important;margin-top:4px!important}
-  html body .by-cn>.by-cn-tr>.by-cn-c{background:#fff!important;box-shadow:0 12px 30px -22px rgba(110,30,60,.25)!important}
 
   /* «Остались вопросы»: кнопки ближе к Марине, круглые кнопки — круглые */
   html body .ct2-c{gap:20px!important}
@@ -594,13 +557,6 @@
   /* условия аренды — в ряд, без прокрутки */
 
   /* «Возьмите в собственность»: BeeLift и Dawei рядом, варианты покупки в ряд */
-  html body #buy .by-td{display:grid!important;grid-template-columns:1fr 1fr!important;gap:var(--m-edge) 8px!important;padding:var(--m-edge)!important}
-  html body #buy .by-td-c>.chip,html body #buy .by-td-c>h3,html body #buy .by-td-c>p,html body #buy .by-td-c>.btn{grid-column:1/-1}
-  html body #buy .by-td-c>.btn{width:auto!important;justify-self:start!important}
-  html body #buy .by-td>.by-td-ph{display:none!important}
-  html body .by-cn{margin-inline:calc(var(--gut) * -1)!important}
-  html body .by-cn>.by-cn-tr{grid-auto-flow:row!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;overflow:visible!important;padding:0 var(--m-edge) 8px!important}
-  html body .by-cn>.mcar-nav{display:none!important}
 
   /* препараты: текст слева, картинка справа */
   html body .prb2{display:grid!important;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)!important;align-items:stretch!important;gap:var(--m-edge)!important}
@@ -635,13 +591,13 @@
 }
 @media (min-width:761px) and (max-width:1000px){
   /* сбросить «одна колонка» телефона у детей сеток */
-  html body .prb2>*,html body #way .stk-c>*,html body #buy .by-td>.by-p,html body .ct2>*,html body .end2>*{grid-column:auto!important;grid-row:auto!important}
+  html body .prb2>*,html body #way .stk-c>*,html body .ct2>*,html body .end2>*{grid-column:auto!important;grid-row:auto!important}
 
   html body #way .stk-ph,html body #way .stk-c .dvs{min-height:440px!important}
   html body .prb2-r,html body .prb2>*:last-child{min-height:300px}
 }
 @media (min-width:761px) and (max-width:1000px){
-  html body #buy .by-td-c>.chip{justify-self:start!important;width:auto!important}
+  
   html body #way .stk-w{font-size:40px!important}
   
 }
@@ -662,7 +618,6 @@
 
   html body .mcar-b{width:40px!important;height:40px!important}
 
-  html body .by-cn-c .by-cn-n{font-size:28px!important}
   html body .ct-lead{font-size:13px!important}
   html body #way .stk-mi li.hl{padding:12px 12px!important}
   html body #way .stk-mi li.hl>b{font-size:15px!important}
@@ -695,11 +650,7 @@
 /* ===== планшет, круг 2 (4 дек) ===== */
 @media (min-width:761px) and (max-width:1000px){
   /* одна сетка: края карточек = край заголовков (32 px от экрана) */
-  html body .by-g,html body .prb2,html body .ct2,html body .end2,html body #way .stk-c{margin-inline:0!important}
-  html body .by-cn{margin-inline:0!important}
-  html body .by-cn>.by-cn-h{padding:8px 0 16px!important}
-  html body .by-cn>.by-cn-tr{padding:0 0 8px!important}
-  html body #buy .by-td{margin-inline:0!important}
+  html body .prb2,html body .ct2,html body .end2,html body #way .stk-c{margin-inline:0!important}
 
   /* обложка: без «красного пятна» под текстом */
   
@@ -710,11 +661,6 @@
   /* условия аренды: 2×2, описание в 1–2 строки */
 
   /* «Попробуйте BeeLift»: кнопка справа от текста */
-  html body #buy .by-td-c>.chip{grid-column:1!important;grid-row:1!important}
-  html body #buy .by-td-c>h3{grid-column:1!important;grid-row:2!important}
-  html body #buy .by-td-c>p{grid-column:1!important;grid-row:3!important}
-  html body #buy .by-td-c>.btn{grid-column:2!important;grid-row:2/4!important;align-self:end!important;justify-self:end!important;margin:0 8px 0 0!important}
-  html body #buy .by-td>.by-p{grid-row:4!important}
 
   /* препараты: картинка ниже, текст по центру */
   html body .prb2{align-items:center!important}
@@ -741,10 +687,7 @@
 /* узкие телефоны: заголовок обложки не впритык */
 
 @media (min-width:761px) and (max-width:1000px){
-  html body .by-cn-c .by-cn-n{font-size:28px!important}
-  html body .by-cn-c .by-cn-n small{font-size:13px!important}
-  html body .by-cn-c>i{width:32px!important;height:32px!important}
-  html body .by-cn-c>i svg{width:16px!important;height:16px!important}
+
   /* контакты: карточки одной высоты, карта заполняет место над адресом */
   html body .ct2{align-items:stretch!important}
   html body .ct2-ph{position:relative!important;display:block!important;min-height:0!important}
@@ -782,14 +725,7 @@
   /* обложка: текст по сетке (32 px), как карточки */
   
   /* «Попробуйте BeeLift»: заголовок в строку, текст в 2 строки, кнопка под текстом */
-  html body #buy .by-td .t-nobr{display:none}
-  html body #buy .by-td{gap:16px!important;padding:16px!important}
-  html body #buy .by-td-c>.chip{grid-column:1/-1!important;grid-row:1!important;margin:8px 0 0 8px!important}
-  html body #buy .by-td-c>h3{grid-column:1/-1!important;grid-row:2!important;margin:0 8px!important}
-  html body #buy .by-td-c>p{grid-column:1/-1!important;grid-row:3!important;max-width:30em;margin:-4px 8px 0!important}
-  html body #buy .by-td-c>.btn{grid-column:1/-1!important;grid-row:4!important;justify-self:start!important;align-self:start!important;margin:0 8px 8px!important}
-  html body #buy .by-td>.by-p{grid-row:5!important}
-  html body #buy .by-p .by-t{padding:16px 8px 8px!important}
+
   /* «В одном пространстве»: как на телефоне — 3 строки */
   html body main #way .way-hd .h2{max-width:10.4em}
   /* шаги: слова поменьше, не упираются в фото */
@@ -847,9 +783,7 @@
   /* обложка: 4 карточки в 2 колонки */
 
   /* «Возьмите в собственность»: текст сверху, ниже BeeLift, Dawei и Иван в ряд */
-  html body #buy .by-td{grid-template-columns:repeat(3,minmax(0,1fr))!important;min-height:0!important}
-  html body #buy .by-td>.by-td-c{grid-column:1 / -1!important;grid-row:auto!important}
-  html body #buy .by-td>*{grid-row:auto!important}
+
   /* подвал: логотип и описание строкой сверху, ниже 4 колонки */
   html body .ftr-g{grid-template-columns:repeat(4,minmax(0,1fr))!important}
   html body .ftr-about{grid-column:1 / -1!important;padding-right:0!important;border-right:0!important;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.12)}
@@ -858,9 +792,7 @@
   html body .sh>.h2,html body .sh>h2{grid-column:1!important}
   html body .sh>.sh-r{grid-column:2!important;max-width:none!important;justify-self:stretch!important}
   /* «Как можно купить»: заголовок строкой, ниже 3 карточки в ряд */
-  html body #buy .by-cn{grid-template-columns:repeat(3,minmax(0,1fr))!important}
-  html body #buy .by-cn>.by-cn-h{grid-column:1 / -1!important;grid-row:auto!important;flex-direction:row!important;align-items:baseline!important;justify-content:space-between!important;gap:24px!important}
-  html body #buy .by-cn-c{grid-column:auto!important;grid-row:auto!important}
+
   /* подвал: логотип, описание и соцсети в одну строку */
   html body .ftr-about{display:flex!important;align-items:center!important;gap:20px 32px!important;flex-wrap:wrap}
   html body .ftr-about>.ftr-soc{margin-left:auto}
@@ -912,7 +844,7 @@ html body .mcar-nav>.mcar-d{order:-1;margin-right:auto}
   /* подводки к заголовкам секций — одним размером с основным текстом */
   html body .sh-r{font-size:16px!important;line-height:1.5!important}
   /* «Попробуйте BeeLift»: текст в 2 строки */
-  html body #buy .by-td-c p{max-width:27em}
+  
   /* «Остались вопросы»: текст и адрес мельче */
   html body .ct-lead{font-size:15px!important;line-height:1.45!important}
   html body .ct2-adr p{font-size:13px!important;line-height:1.45!important}

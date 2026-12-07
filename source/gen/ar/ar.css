@@ -212,7 +212,6 @@ button.ar-prt{border:0;text-align:left;cursor:pointer;font:inherit;color:inherit
 .ar-hw-s li.on b{color:var(--red)}
 
 /* покупка на «Аренде» — без «Как можно купить» */
-#buy .by-cn{display:none!important}
 
 /* гайд — листы под обложкой и метка PDF */
 .ar-gd-v{position:relative}

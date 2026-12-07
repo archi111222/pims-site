@@ -75,6 +75,8 @@
   --pims-gradient-photo-shade:linear-gradient(180deg,rgba(0,0,0,0) 58%,rgba(0,0,0,.32));
   --pims-gradient-panel-pink:radial-gradient(48% 60% at 62% 30%,rgba(255,155,153,.22) 0%,rgba(255,155,153,0) 75%),radial-gradient(45% 60% at 0% 0%,#FFDCD8 0%,rgba(255,220,216,0) 72%),radial-gradient(40% 65% at 100% 38%,#FFE2DC 0%,rgba(255,226,220,0) 72%),radial-gradient(55% 55% at 100% 100%,#FFD3CE 0%,rgba(255,211,206,0) 72%),#FFEEEB;
   --pims-gradient-photo-shade-strong:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(0,0,0,.4));
+  --pims-gradient-glow-pink:radial-gradient(closest-side,rgba(255,170,200,.55),transparent);
+  --pims-gradient-glow-coral:radial-gradient(closest-side,rgba(255,155,153,.6),transparent);
   --pims-gradient-coral:radial-gradient(62% 78% at 90% 4%,#FF0500 0%,rgba(255,5,0,.78) 34%,rgba(255,5,0,0) 78%),radial-gradient(58% 70% at 4% 104%,#FF8A80 0%,rgba(255,138,128,0) 74%),#FF5A4C;
   /* шрифты */
   --pims-font-head:"Vela Sans","Onest",system-ui,sans-serif;
@@ -269,6 +271,9 @@
   --pims-section-panel-radius:40px;                            /* розовая панель секции (мастер-классы, аренда); телефон и планшет — 24 */
   --pims-section-panel-pad:clamp(56px,6vw,104px);
   --pims-section-panel-flow:18s;                               /* переливание розовой панели */
+  --pims-color-plate-glow:var(--pims-gradient-glow-pink);      /* блики на красной плашке */
+  --pims-color-plate-glow-2:var(--pims-gradient-glow-coral);
+  --pims-line-outline:var(--pims-color-line-strong);           /* контур панели «Как можно купить» */
   --pims-z-behind:-1;                                          /* подложка под содержимым детали */
   /* фокус с клавиатуры: обводка 2 px с зазором 2 px; на тёмных и красных подложках — белая (микс .pims-inverse ниже) */
   --pims-focus-width:2px;
@@ -531,6 +536,55 @@
   --pims-about-chip-gap:3px;
   --pims-about-chip-tracking:-.03em;
   --pims-about-chip-word:block;                     /* «мастер-классов»; уже десктопа — только «в месяц» */
+  /* «Возьмите аппарат в собственность» */
+  --pims-home-buy-gap:var(--pims-space-md);          /* плашка — «Как можно купить» */
+  --pims-home-buy-bleed:0px;                         /* на телефоне плашка шире — до края 8 */
+  --pims-home-buy-cols:minmax(0,1.46fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.22fr);
+  --pims-home-buy-areas:"text bee dawei ivan";
+  --pims-home-buy-pad:var(--pims-space-xs);
+  --pims-home-buy-flow:12s;                          /* переливание красной плашки */
+  --pims-home-buy-text-pad:24px 8px 20px 22px;
+  --pims-home-buy-text-justify:space-between;        /* кнопка внизу; ноутбук и уже — сразу под текстом */
+  --pims-home-buy-text-gap:var(--pims-space-xl);
+  --pims-home-buy-intro-gap:var(--pims-space-md);
+  --pims-home-buy-title:32px;
+  --pims-home-buy-title-leading:1.04;
+  --pims-home-buy-title-tracking:-.035em;
+  --pims-home-buy-cta:inline-flex;                   /* кнопка в тексте; на телефоне — под карточками */
+  --pims-home-buy-cta-end:none;
+  --pims-home-buy-ivan:block;                        /* Иван; на телефоне и планшете скрыт */
+  --pims-home-buy-media-ratio:19 / 20;               /* фото аппарата: десктоп почти квадрат, ноутбук 27:25, планшет 8:7, телефон 4:3 — как было */
+  --pims-home-buy-body-pad:16px 12px 10px;
+  --pims-home-buy-body-gap:6px;
+  --pims-home-buy-name:21.6px;
+  --pims-home-buy-price:20px;
+  --pims-home-buy-price-gap:4px;
+  --pims-home-buy-glow-a:90%;                        /* блики плашки */
+  --pims-home-buy-glow-b:80%;
+  --pims-home-buy-glow-blur:blur(6px);
+  --pims-home-buy-glow-a-time:9s;
+  --pims-home-buy-glow-b-time:11s;
+  --pims-home-buy-contact-inset:10px;                /* плашка с контактом Ивана поверх фото */
+  --pims-home-buy-contact-pad:12px 14px;
+  --pims-home-buy-contact-radius:14px;
+  --pims-home-buy-contact-gap:2px 10px;
+  --pims-home-buy-how-cols:minmax(0,1.46fr) minmax(0,3.44fr); /* «Как можно купить»: заголовок + три варианта */
+  --pims-home-buy-how-pad:var(--pims-space-xs);
+  --pims-home-buy-how-line:var(--pims-line-outline);
+  --pims-home-buy-how-head-pad:16px 18px;
+  --pims-home-buy-how-head-gap:12px;
+  --pims-home-buy-option-gap:4px;
+  --pims-home-buy-how-head-justify:space-between;
+  --pims-home-buy-how-title:32px;
+  --pims-home-buy-option-item:minmax(0,1fr);
+  --pims-home-buy-option-pad:18px 16px;
+  --pims-home-buy-option-shadow:none;
+  --pims-home-buy-option-icon:40px;
+  --pims-home-buy-option-icon-radius:12px;
+  --pims-home-buy-option-icon-inset:14px;
+  --pims-home-buy-option-num:34px;
+  --pims-home-buy-option-unit:17px;
+  --pims-home-buy-option-title-gap:14px;
   /* «Как проходят мастер-классы» */
   --pims-atm-cols:repeat(5,minmax(0,1fr));          /* мозаика: 5 колонок; на телефоне и планшете — 2 */
   --pims-atm-rows:repeat(2,clamp(210px,16.5vw,310px));
@@ -967,6 +1021,13 @@
     --pims-home-mk-screen-title:15px;
 
     --pims-home-rent-catalog-item:var(--pims-ribbon-item);
+    --pims-home-buy-cols:repeat(3,minmax(0,1fr));    /* опись, 1280 и 1024: текст сверху, кнопка сразу под ним; ниже три карточки */
+    --pims-home-buy-areas:"text text text" "bee dawei ivan";
+    --pims-home-buy-text-justify:flex-start;
+    --pims-home-buy-text-pad:24px 22px 12px;
+    --pims-home-buy-how-cols:minmax(0,1fr);
+    --pims-home-buy-name:20px;
+    --pims-home-buy-media-ratio:27 / 25;
   }
 }
 
@@ -1147,6 +1208,20 @@
     --pims-home-rent-features-gap:var(--pims-space-sm);
     --pims-home-rent-feature-pad:14px 16px;
     --pims-home-rent-catalog-item:var(--pims-ribbon-item);
+    --pims-home-buy-text-justify:flex-start;
+    --pims-home-buy-ivan:none;
+    --pims-home-buy-media-ratio:8 / 7;
+    --pims-home-buy-how-cols:minmax(0,1fr);
+    --pims-home-buy-how-pad:0px;
+    --pims-home-buy-how-line:transparent;
+    --pims-home-buy-how-head-pad:0px;
+    --pims-home-buy-how-title:24px;
+    --pims-home-buy-name:18px;
+    --pims-home-buy-title:26px;
+    --pims-home-buy-cols:repeat(2,minmax(0,1fr));
+    --pims-home-buy-areas:"text text" "bee dawei";
+    --pims-home-buy-text-pad:16px 16px 8px;
+    --pims-home-buy-option-item:minmax(0,1fr);
   }
 }
 
@@ -1381,6 +1456,25 @@
     --pims-home-rent-pc-tag:none;
     --pims-home-rent-pc-pad:12px 12px 14px;
     --pims-home-rent-catalog-item:var(--pims-ribbon-item);
+    --pims-home-buy-text-justify:flex-start;
+    --pims-home-buy-ivan:none;
+    --pims-home-buy-media-ratio:4 / 3;
+    --pims-home-buy-how-cols:minmax(0,1fr);
+    --pims-home-buy-how-pad:0px;
+    --pims-home-buy-how-line:transparent;
+    --pims-home-buy-how-head-pad:0px;
+    --pims-home-buy-how-title:24px;
+    --pims-home-buy-name:18px;
+    --pims-home-buy-bleed:calc(var(--pims-layout-edge) - var(--pims-layout-gutter));
+    --pims-home-buy-cols:minmax(0,1fr);
+    --pims-home-buy-areas:"text" "bee" "dawei" "cta";
+    --pims-home-buy-text-pad:16px 8px 8px;
+    --pims-home-buy-cta:none;
+    --pims-home-buy-cta-end:flex;
+    --pims-home-buy-title:clamp(21px,calc(4.29vw + 7.27px),24px);   /* 24; 320 → 21 */
+    --pims-home-buy-body-pad:16px 8px 8px;
+    --pims-home-buy-option-item:84%;
+    --pims-home-buy-option-shadow:var(--pims-shadow-feature);
   }
 }
 
@@ -4129,7 +4223,7 @@ html.hg-r .hero-gr i:nth-child(4){animation-duration:9s;animation-name:hgL2}
 /* ---------- «Ближайшие мастер-классы» ---------- */
 #mk .mkb-pan{margin-inline:0}
 .mkh::before{display:none!important}
-#mk .mkh:hover,.by-p:hover{outline:1.5px solid rgba(225,84,118,.65);outline-offset:-1.5px;box-shadow:0 18px 40px -28px rgba(160,20,60,.35)}
+#mk .mkh:hover{outline:1.5px solid rgba(225,84,118,.65);outline-offset:-1.5px;box-shadow:0 18px 40px -28px rgba(160,20,60,.35)}
 #mk .mkh .mkh-top{min-height:66px}
 
 /* ---------- «Как проходят мастер-классы» — бенто ---------- */
@@ -4138,34 +4232,13 @@ html.hg-r .hero-gr i:nth-child(4){animation-duration:9s;animation-name:hgL2}
 .pan-rose{background:var(--rose-light);background-size:130% 130%;animation:hgBg 18s ease-in-out infinite alternate;padding:clamp(56px,6vw,104px) 0}
 @media (prefers-reduced-motion:reduce){.pan-rose{animation:none}}
 
-.by-well{position:relative;border-radius:18px;background:var(--bg);overflow:hidden;flex:none}
-
-.by-well>img{position:absolute;left:50%;top:var(--t,8%);height:var(--h,170%);width:auto;max-width:none;transform:translateX(-50%);filter:drop-shadow(0 16px 20px rgba(28,25,25,.14));transition:transform .7s cubic-bezier(.2,.7,.2,1)}
-.by-p:hover .by-well>img{transform:translateX(-50%) translateY(-8px)}
-
-.by-well>.ctg{position:absolute;top:10px;right:10px;z-index:3;display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px 0 8px;border-radius:999px;background:#fff;color:#1d1d1b;font:500 var(--fs-2xs)/1 var(--text);font-style:normal}
-.by-well>.ctg>b{font-weight:600}
-
 #rent .gl-nav{margin-top:20px}
 
 /* ---------- покупка ---------- */
-.by-g{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) minmax(0,1fr);gap:12px}
-.by-td{border-radius:var(--r-lg);color:#fff;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:8px;padding:8px;min-height:460px}
-.by-td-c{position:relative;z-index:1;padding:22px 18px 18px 20px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
-.by-td h3{font:var(--fw-h) clamp(28px,2.2vw,40px)/1.04 var(--head);letter-spacing:var(--ls-h2);text-wrap:balance}
-.by-td p{font-size:var(--fs-body);line-height:1.45;color:rgba(255,255,255,.92)}
+
 .by-ct{margin-top:auto;display:grid;gap:2px;font-size:var(--fs-sm);color:rgba(255,255,255,.88)}
 .by-ct b{font:600 var(--fs-lead)/1.2 var(--text);color:#fff}
-.by-td .btn-white{gap:10px}
-.by-td .btn-white:hover{background:var(--ink);color:#fff}
-.by-td-ph{position:relative;z-index:1;border-radius:18px;background:#EEEDED;min-height:0}
-.by-td-ph>.vimg{object-position:50% 20%}
-.by-p{background:var(--paper);border-radius:var(--r-lg);padding:8px;display:flex;flex-direction:column}
-.by-well{flex:1;min-height:300px}
-.by-t{padding:16px 12px 10px;display:grid;gap:6px}
-.by-t b{font:var(--fw-h) var(--fs-h4)/1.1 var(--head);letter-spacing:var(--ls-h4)}
-.by-t span{font-size:var(--fs-sm);color:var(--ink-2)}
-.by-t em{font:var(--fw-h) var(--fs-h5)/1.2 var(--head);font-style:normal;color:var(--red);margin-top:4px}
+
 .by-cnd{margin-top:12px;background:var(--paper);border-radius:var(--r-lg);padding:22px 28px;display:flex;align-items:center;gap:24px 48px;flex-wrap:wrap}
 .by-cnd-t{font:var(--fw-h) var(--fs-h4)/1.1 var(--head);letter-spacing:var(--ls-h4)}
 .by-cnd ul{display:flex;flex:1;justify-content:space-between;gap:20px 40px;flex-wrap:wrap}
@@ -4174,7 +4247,6 @@ html.hg-r .hero-gr i:nth-child(4){animation-duration:9s;animation-name:hgL2}
 .by-cnd li i svg{width:22px;height:22px}
 .by-cnd li span{display:grid;gap:2px;font-size:var(--fs-sm);color:var(--ink-2)}
 .by-cnd li b{font:600 var(--fs-body)/1.25 var(--text);color:var(--ink)}
-@media (max-width:1100px){.by-g{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.by-td{grid-column:1 / -1}}
 
 /* ---------- препараты — компактный баннер ---------- */
 .prb2{background:var(--paper);border-radius:var(--r-xl);padding:clamp(24px,2.8vw,44px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,3vw,56px);align-items:center}
@@ -4284,31 +4356,6 @@ html.cv-g .cta-v .cv-2:hover{background:var(--pink-2);color:var(--red)}
 #rent .gl-nav{justify-content:center;margin-top:24px}
 
 /* ---------- покупка ---------- */
-.by-g{grid-template-columns:minmax(0,2.15fr) minmax(0,1fr) minmax(0,1fr)}
-.by-td{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);min-height:480px}
-.by-td-c{padding:24px 16px 20px 22px;gap:16px}
-.by-td h3{font-size:clamp(30px,2.5vw,44px)}
-.by-td .btn-ink{margin-top:auto;gap:10px}
-.by-td .btn-ink:hover{background:#fff;color:var(--ink)}
-.by-td-ph{overflow:hidden}
-.by-iv{position:absolute;left:10px;right:10px;bottom:10px;z-index:2;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:14px;padding:12px 14px;display:grid;gap:2px;color:var(--ink)}
-.by-iv b{font:600 var(--fs-body)/1.25 var(--text)}
-.by-iv span{font-size:var(--fs-sm);color:var(--ink-2)}
-.by-iv .nw{color:var(--ink);font-weight:500}
-.by-well{min-height:260px}
-.by-cn{margin-top:12px;display:grid;grid-template-columns:minmax(0,1fr) repeat(3,minmax(0,1fr));gap:12px}
-.by-cn>div{border-radius:var(--r-lg);padding:22px 24px;min-height:190px}
-.by-cn-h{display:flex;flex-direction:column;justify-content:space-between;gap:12px;background:transparent;box-shadow:inset 0 0 0 1.5px var(--line-2)}
-.by-cn-h b{font:var(--fw-h) var(--fs-h3)/1.05 var(--head);letter-spacing:var(--ls-h2)}
-.by-cn-h span{font-size:var(--fs-sm);line-height:1.4;color:var(--ink-2)}
-.by-cn-c{position:relative;background:var(--paper);display:flex;flex-direction:column;gap:4px}
-.by-cn-c i{position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:14px;background:var(--pink);color:var(--red);display:grid;place-items:center}
-.by-cn-c i svg{width:20px;height:20px}
-.by-cn-n{font:var(--fw-h) clamp(34px,2.6vw,46px)/1 var(--head);letter-spacing:-.04em;color:var(--red);margin-bottom:auto}
-.by-cn-n small{font-size:.5em;letter-spacing:0}
-.by-cn-c>b:not(.by-cn-n){font:600 var(--fs-body)/1.25 var(--text);margin-top:18px}
-.by-cn-c>span{font-size:var(--fs-sm);line-height:1.4;color:var(--ink-2)}
-@media (max-width:1100px){.by-cn{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* ---------- препараты ---------- */
 .prb2{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);grid-template-areas:"l r" "c c";row-gap:24px;align-items:stretch;padding-bottom:clamp(20px,2vw,32px)}
@@ -4418,16 +4465,6 @@ html.cv-g .cta-v .cv-2:hover{background:var(--pink-2);color:var(--red)}
 .rc-all-pics img{transform:none}
 
 /* покупка: четыре колонки по сетке, разделитель */
-.by-g{grid-template-columns:repeat(4,minmax(0,1fr))!important}
-.by-td{grid-column:span 2;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)!important;min-height:440px!important}
-.by-td h3{font-size:clamp(28px,2.2vw,38px)!important}
-.by-cn{grid-template-columns:repeat(4,minmax(0,1fr))!important;margin-top:28px!important;padding-top:28px;border-top:1px solid var(--line-2)}
-.by-iv{grid-template-columns:minmax(0,1fr) auto;align-items:center}
-.by-iv>*:not(.by-iv-tg){grid-column:1}
-.by-iv-tg{grid-column:2;grid-row:1 / span 3;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;transition:background-color .2s}
-.by-iv-tg svg{width:20px;height:20px}
-.by-iv-tg:hover{background:var(--red)}
-@media (max-width:1100px){.by-g,.by-cn{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 
 /* препараты: текст прижат к верху, бренды мельче, упаковки меньше */
 .prb2-l{align-content:start!important}
@@ -4481,7 +4518,7 @@ html.cv-g .cta-v .cv-2:hover{background:var(--pink-2);color:var(--red)}
 .tl-ph img{width:100%;height:100%;object-fit:cover}
 
 /* покупка: иконки условий чёрные */
-.by-cn-c i{background:var(--soft)!important;color:var(--ink)!important}
+
 /* препараты: без брендов и линии */
 main .prb2 h2.h2{color:var(--ink)}
 .prb2{grid-template-areas:"l r"!important;padding-bottom:clamp(24px,2.8vw,44px)!important}
@@ -4505,9 +4542,9 @@ main .prb2 h2.h2{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.rv-h{opacity:1!important;transform:none!important;filter:none}}
 
 /* карточки: лёгкая тень, при наведении приподнимаются */
-#mk .mkc,.by-p,.by-cn-c,.rvq-c,.prb2{box-shadow:var(--sh-card)}
-#mk .mkc:hover,.by-p:hover{transform:translateY(-4px);box-shadow:var(--sh-card-h);outline:1px solid rgba(225,84,118,.35)!important;outline-offset:-1px}
-#mk .mkc,.by-p{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s ease,outline-color .3s ease}
+#mk .mkc,.rvq-c,.prb2{box-shadow:var(--sh-card)}
+#mk .mkc:hover{transform:translateY(-4px);box-shadow:var(--sh-card-h);outline:1px solid rgba(225,84,118,.35)!important;outline-offset:-1px}
+#mk .mkc{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s ease,outline-color .3s ease}
 
 /* мастер-классы: дата салатовая, «Новинка» чёрная */
 .mkc-pd{background:var(--lime)!important}
@@ -4534,7 +4571,6 @@ main .prb2 h2.h2{color:var(--ink)}
 .tp-r small{font-size:10.5px;line-height:1.2;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* плитка «Все аппараты и цены»: карточка прайса */
-
 
 @media (prefers-reduced-motion:reduce){.tp-mv{animation:none}}
 
@@ -4586,7 +4622,7 @@ main .prb2 h2.h2{color:var(--ink)}
 /* ===== v0.21 ===== */
 /* тени: только мягкое размытие, без обводки */
 :root{--sh-card:0 12px 40px -20px rgba(110,30,60,.14);--sh-card-h:0 22px 50px -22px rgba(110,30,60,.2)}
-#mk .mkc:hover,.by-p:hover,#mk .mkh:hover{outline:none!important}
+#mk .mkc:hover,#mk .mkh:hover{outline:none!important}
 
 #way .stk-s{box-shadow:0 -24px 60px -34px rgba(90,0,20,.2)!important}
 #contacts .ct2-c,#contacts .ct-mapc{box-shadow:var(--sh-card)!important}
@@ -4627,8 +4663,6 @@ html.hg-r .hero-gr{background:
 /* прайс в плитке аренды: метка читается */
 
 /* тест-драйв: при наведении кнопка белая */
-.by-td .btn-ink:not(:disabled):hover::before{opacity:0!important}
-.by-td .btn-ink:hover{background:#fff!important;color:var(--ink)!important}
 
 /* «С чего начать»: чипсы внизу, в аренде два аппарата */
 #start .ec-ch{position:absolute;left:clamp(28px,2.6vw,40px);bottom:clamp(24px,2.4vw,34px);z-index:3;display:flex;flex-wrap:wrap;gap:6px;max-width:54%}
@@ -4696,10 +4730,6 @@ html.hg-r .hero-gr{background:
 
 /* наложение блоков: сначала лёгкая пауза */
 /* аренда: иконки преимуществ с лёгкой анимацией */
-
-
-
-
 
 /* аренда: стрелки по бокам слайдера, место для подъёма карточек */
 
@@ -4907,12 +4937,7 @@ html.mkcov-t .mkc-tag{left:auto!important;right:12px}
 #start .ec{box-shadow:var(--sh-card)!important}
 
 /* покупка: одна красная карточка на всю ширину — текст, BeeLift, Dawei, Иван */
-.by-g{display:block!important}
-.by-td{grid-column:auto!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;min-height:440px!important}
-.by-td>.by-p{position:relative;z-index:1;box-shadow:none!important;border-radius:18px}
-.by-td>.by-p:hover{transform:translateY(-4px)}
-.by-td .by-td-c{padding-right:8px}
-@media (max-width:1100px){.by-td{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
 /* «С чего начать»: аренда — светлая карточка, чёрный текст; чипсы аренды в две строки */
 #start .ec-pink{background:var(--haze)!important;animation:none!important;color:var(--ink)}
 #start .ec-pink .ec-p{color:var(--ink-2)!important}
@@ -4920,36 +4945,23 @@ html.mkcov-t .mkc-tag{left:auto!important;right:12px}
 #start .ec-pink .ec-ch{flex-direction:column;align-items:flex-start}
 #start .ec-pink .ec-ch i:not(.ac){background:#fff;color:var(--ink);-webkit-backdrop-filter:none;backdrop-filter:none}
 /* покупка: «Как можно купить» — только обводка; подписи в карточках на одной линии */
-.by-cn-h{box-shadow:inset 0 0 0 1.5px var(--line-2)!important}
-.by-cn-c>span{min-height:2.8em}
+
 /* тест-драйв: плавная смена цвета кнопки */
-.by-td .btn-ink{transition:background-color .25s ease,color .25s ease}
+
 /* v0.35 — «Как можно купить»: одна обводка, внутри заголовок и три карточки; без лишней высоты */
-.by-td>.by-p{color:var(--ink)}
-.by-cn{margin-top:16px!important;padding:10px!important;border-top:0!important;border-radius:var(--r-lg);box-shadow:inset 0 0 0 1.5px var(--line-2);gap:10px!important;align-items:stretch}
-.by-cn>div{min-height:0!important}
-.by-cn-h{box-shadow:none!important;padding:16px 18px!important;justify-content:space-between}
-.by-cn-c{padding:18px 20px!important;box-shadow:none!important;border-radius:18px!important}
-.by-cn-c i{top:14px!important;right:14px!important;width:40px!important;height:40px!important;border-radius:12px!important}
-.by-cn-n{margin-bottom:0!important}
-.by-cn-c>b:not(.by-cn-n){margin-top:14px!important}
-.by-cn-c>span{min-height:0!important}
+
 /* v0.36 — обложки МК: аппарат справа на розовом; InMode: аппарат слева, манипулы справа; покупка уже; контакты «Напишите Марине»; полоса команды */
 .mkc-cov img.ph{object-position:78% 50%}
 .mkc:hover .mkc-cov img.ph{transform:scale(1.03)}
 .mkc-cov::before,.mkc-cov::after{display:none!important}
 
-.by-td{grid-template-columns:minmax(0,1.2fr) minmax(0,.82fr) minmax(0,.82fr) minmax(0,1fr)!important}
-@media (max-width:1100px){.by-td{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 .ct-lead2{display:flex;align-items:center;gap:16px}
 .ct-av{width:56px;height:56px;border-radius:50%;overflow:hidden;flex:none;background:var(--soft)}
 .ct-av img{width:100%;height:100%;object-fit:cover;display:block}
 .ct-lead2 .ct-lead{margin:0}
 
-.by-td .by-t b{font-size:clamp(18px,1.5vw,22px);white-space:nowrap}
 .ct-lead2 .ct-lead{max-width:none;text-wrap:pretty}
-.by-td .by-iv{column-gap:10px}
-.by-td .by-iv>span:not(.nw){white-space:normal}
+
 /* v0.37 — карточки «Учитесь/Арендуйте/Зарабатывайте» на белом, выделенные строки персиковые; слайдер аппаратов — розовые фото; контакты: блок кнопок к низу, телефон выше, аватар Марины в рамке */
 #path .stk-l,#path .stk-s:nth-of-type(3) .stk-l{background:transparent!important;animation:none!important}
 #path .stk-mi li.hl,#path .stk-calc .stk-mi li:last-child{background:var(--pal-l,#FFEEEB)!important}
@@ -4972,14 +4984,12 @@ html.mkcov-t .mkc-tag{left:auto!important;right:12px}
 .ab2-nums b{font-size:clamp(40px,3.5vw,60px)!important}
 .ab2-nums span{white-space:nowrap}
 
-.by-cn-c>span{white-space:nowrap}
 /* v0.40 — разделитель над телефоном; адрес без фото входа; «Команда ПИМС» салатовой плашкой по центру */
 #contacts .ct-ph2{width:100%;border-top:1px solid var(--line);padding-top:20px;margin-top:-8px!important}
 @media (min-width:1600px){#contacts .ct-ph2{width:calc(100% - 248px)}}
 .ct-mapc .ct2-adr{grid-template-columns:minmax(0,1fr)!important;padding:16px 20px!important}
 
 /* «Как можно купить»: колонки совпадают с красной карточкой сверху */
-@media (min-width:1101px){.by-cn{grid-template-columns:minmax(0,1.2fr) minmax(0,.82fr) minmax(0,.82fr) minmax(0,1fr)!important;padding:8px!important;gap:8px!important}}
 
 /* телефон с расписанием на узких экранах: без обрезанной подписи */
 
@@ -6527,7 +6537,6 @@ button.ar-prt{border:0;text-align:left;cursor:pointer;font:inherit;color:inherit
 .ar-hw-s li.on b{color:var(--red)}
 
 /* покупка на «Аренде» — без «Как можно купить» */
-#buy .by-cn{display:none!important}
 
 /* гайд — листы под обложкой и метка PDF */
 .ar-gd-v{position:relative}
@@ -6909,7 +6918,7 @@ html body .mdl-x:hover,html body .mdl .mdl-x.mdl-x:hover{background:var(--red)!i
 html body main #way .way-hd .h2{font-size:var(--fs-sec)!important;line-height:var(--lh-tight)!important;letter-spacing:var(--ls-sec)!important}
 html body main .ct-ms .btn{height:var(--btn-l)!important}
 html.m3bg body main .mk3-b,html body main .mk3-b{box-shadow:none!important}
-html body main #buy h3{font-size:var(--fs-h3)!important}
+
 html body main .mkh-pl{background:var(--ink)!important}
 html body main .mkh-pl::after{border-left-color:var(--lime)!important}
 
@@ -6928,8 +6937,7 @@ html body .dv-calc{display:inline-flex!important;align-items:center;gap:8px}
 html body .dv-calc svg{width:7px!important;height:12px!important}
 
 /* ---------- Окно DAWEI ---------- */
-.by-dw{cursor:pointer;transition:transform .25s}
-.by-dw:hover{transform:translateY(-3px)}
+
 #dwModal .dw-p{position:relative;width:min(1180px,100%);max-height:calc(100dvh - 48px);display:flex;flex-direction:column;overflow:hidden;background:#fff;border-radius:var(--r-xl)}
 #dwModal .mdl-x{position:absolute;top:20px;right:20px;z-index:3}
 .dw-sc{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain}
@@ -7040,8 +7048,7 @@ html body .dv-calc svg{width:7px!important;height:12px!important}
 /* «Ближайшие мастер-классы»: лид в 3 строки */
 html body #mk .sh>.sh-r.lead-t{justify-self:end;width:min(560px,100%)!important;max-width:560px!important}
 /* «Как можно купить»: красным только 12 мес. */
-html body .by-cn-c~.by-cn-c .by-cn-n{color:var(--ink)!important}
-html body .by-cn-c:nth-child(2) .by-cn-n{color:var(--red)!important}
+
 /* окно «Покупка аппаратов»: две фотографии */
 .cbm-ph2{display:grid;grid-template-rows:1fr 1fr;gap:8px;padding:0!important;background:none!important;overflow:hidden}
 .cbm-ph2 img{width:100%;height:100%;object-fit:cover;border-radius:var(--r-lg);min-height:0}
@@ -7076,9 +7083,6 @@ html body #rvq .rvq-t.dragging{cursor:grabbing;scroll-snap-type:none}
 html body #rvq .rvq-c{width:380px!important;flex:0 0 380px;scroll-snap-align:start;user-select:none}
 .rvq-nav{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
 /* Иван: телефон — ссылка, фото выше */
-.by-iv-ph{color:inherit;text-decoration:none}
-.by-iv-ph:hover{color:var(--red)}
-html body .by-td-ph>img.vimg{object-position:50% 0%!important;top:-9%!important;height:109%!important;bottom:auto!important}
 
 /* ---------- Круг 1: «Мастер-классы» и общее ---------- */
 /* подвал: заголовки колонок — ссылки на страницы */
@@ -7223,7 +7227,7 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 @media (max-width:1440px) and (min-width:1001px){html body .ftr-g{grid-template-columns:minmax(0,1.55fr) repeat(4,minmax(0,1fr))!important;column-gap:28px}}
 @media (max-width:1440px) and (min-width:1001px){html body .ftr-g{grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr)) minmax(0,1.15fr)!important}.ftr-ct .ftr-ph,.ftr-ct small{white-space:nowrap}}
 @media (max-width:1366px) and (min-width:1001px){.ftr-ct .ftr-ph{font-size:18px}}
-@media (max-width:1440px) and (min-width:1001px){.by-t>span br{display:none}.by-t>span{text-wrap:balance}}
+
 /* карточки мастер-классов: спикер и кнопки — по низу, в ряду на одной линии */
 .mkc .mkc-b{flex:1 1 auto}
 .mkc .mkc-b .mkh-sp{margin-top:auto!important;padding-top:14px}
@@ -7392,7 +7396,7 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 
 /* ---------- Организм: лента pims-ribbon ----------
    Где: главная — мастер-классы, аренда; «Аренда» — каталог; отзывы и спикеры — на всех ширинах; покупка — на телефоне.
-   Элементы: __viewport (прокрутка, выходит к краям экрана), __track, __item, __nav, __dots, __dot (_active), __arrows, __arrow (+ pims-btn _shape_round _color_dark).
+   Элементы: __viewport (прокрутка, выходит к краям экрана), __track, __item, __nav (_hidden — скрипт прячет, когда листать нечего), __dots, __dot (_active), __arrows, __arrow (+ pims-btn _shape_round _color_dark).
    _grid_tablet — на планшете сетка в 2 колонки; _grid_desktop — с 1440 все карточки в один ряд, без стрелок (ширины — --pims-ribbon-desktop-cols, по умолчанию поровну).
    Скрипт: pims-ui.js, атрибуты data-pims-ribbon, data-pims-ribbon-viewport, -prev, -next, -dots. Состояния точек и стрелок — наведение, нажатие, фокус. */
 .pims-ribbon{display:grid;min-width:0}
@@ -7401,6 +7405,7 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 .pims-ribbon__track{display:grid;grid-auto-flow:column;grid-auto-columns:var(--pims-ribbon-item);gap:var(--pims-space-card-gap)}
 .pims-ribbon__item{display:grid;min-width:0;scroll-snap-align:start}
 .pims-ribbon__nav{display:flex;align-items:center;justify-content:space-between;gap:var(--pims-ribbon-arrow-gap)}
+.pims-ribbon__nav_hidden{display:none}
 .pims-ribbon__dots{display:flex;align-items:center;gap:var(--pims-ribbon-dot-gap)}
 .pims-ribbon__dot{box-sizing:border-box;color:inherit;font:inherit;width:var(--pims-ribbon-dot-size);height:var(--pims-ribbon-dot-size);margin:0;padding:0;border:0;border-radius:var(--pims-radius-pill);background-color:var(--pims-ribbon-dot-color);cursor:pointer;transition:width var(--pims-duration-fast),background-color var(--pims-duration-fast)}
 .pims-ribbon__dot:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
@@ -7876,6 +7881,56 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 
 /* ========== БЛОКИ: раскладка секций из компонентов ========== */
 
+/* ---------- Блок: «Возьмите аппарат в собственность» pims-home-buy ----------
+   Где: главная, «Мастер-классы», «Аренда» (#buy; на «Аренде» генератор убирает «Как можно купить»).
+   Красная плашка __plate (переливается, блики): текст __text (__intro: метка, __title, __lead; кнопка __cta), карточки аппаратов pims-device-card
+   (__card_bee, __card_dawei; пропорция фото по диапазону; __name, __desc, __price), контакт Ивана __ivan (__photo, __contact:
+   __contact-name, __contact-role, __contact-phone, кнопка Telegram __contact-tg); на телефоне кнопка __cta-end под карточками.
+   «Как можно купить» __how: __how-head (__how-title, __how-text) и лента pims-ribbon __options с вариантами __option (__option-icon, __option-num (_ink), __option-unit, __option-title, __option-text).
+   Десктоп: 4 колонки; ноутбук (опись): текст сверху, ниже три карточки; планшет: без Ивана; телефон: друг под другом, варианты — лентой. */
+.pims-home-buy{padding-block-end:var(--pims-space-section-end)}
+.pims-home-buy__in{display:flex;flex-direction:column;gap:var(--pims-space-section-head)}
+.pims-home-buy__body{display:flex;flex-direction:column;gap:var(--pims-home-buy-gap)}
+.pims-home-buy__plate{position:relative;isolation:isolate;display:grid;grid-template-columns:var(--pims-home-buy-cols);grid-template-areas:var(--pims-home-buy-areas);gap:var(--pims-home-buy-pad);margin-inline:var(--pims-home-buy-bleed);overflow:hidden;padding:var(--pims-home-buy-pad);border-radius:var(--pims-radius-card);background:var(--pims-color-plate-accent);background-size:140% 140%;color:var(--pims-color-text-inverse);animation:pims-home-mk-flow var(--pims-home-buy-flow) ease-in-out infinite alternate}
+.pims-home-buy__plate::before{content:"";position:absolute;top:-40%;left:-30%;z-index:var(--pims-z-behind);width:var(--pims-home-buy-glow-a);aspect-ratio:var(--pims-home-mk-day-ratio);border-radius:var(--pims-radius-pill);background:var(--pims-color-plate-glow);filter:var(--pims-home-buy-glow-blur);pointer-events:none;animation:pims-home-buy-glow-a var(--pims-home-buy-glow-a-time) ease-in-out infinite alternate}
+.pims-home-buy__plate::after{content:"";position:absolute;right:-35%;bottom:-30%;z-index:var(--pims-z-behind);width:var(--pims-home-buy-glow-b);aspect-ratio:var(--pims-home-mk-day-ratio);border-radius:var(--pims-radius-pill);background:var(--pims-color-plate-glow-2);filter:var(--pims-home-buy-glow-blur);pointer-events:none;animation:pims-home-buy-glow-b var(--pims-home-buy-glow-b-time) ease-in-out infinite alternate}
+.pims-home-buy__text{grid-area:text;display:flex;flex-direction:column;justify-content:var(--pims-home-buy-text-justify);align-items:flex-start;gap:var(--pims-home-buy-text-gap);min-width:0;padding:var(--pims-home-buy-text-pad)}
+.pims-home-buy__intro{display:grid;justify-items:start;gap:var(--pims-home-buy-intro-gap)}
+.pims-home-buy__title{margin:0;font-family:var(--pims-text-family-head);font-weight:var(--pims-text-head-weight);font-size:var(--pims-home-buy-title);line-height:var(--pims-home-buy-title-leading);letter-spacing:var(--pims-home-buy-title-tracking);text-wrap:balance}
+.pims-home-buy__lead{margin:0;font-size:var(--pims-text-body-size);line-height:var(--pims-text-body-leading);color:var(--pims-color-text-inverse-strong)}
+.pims-home-buy__cta{display:var(--pims-home-buy-cta)}
+.pims-home-buy__cta-end{grid-area:cta;display:var(--pims-home-buy-cta-end)}
+.pims-home-buy__card_bee{grid-area:bee;--pims-device-body-pad:var(--pims-home-buy-body-pad);--pims-device-media-ratio:var(--pims-home-buy-media-ratio)}
+.pims-home-buy__card_dawei{grid-area:dawei;--pims-device-body-pad:var(--pims-home-buy-body-pad);--pims-device-media-ratio:var(--pims-home-buy-media-ratio)}
+.pims-home-buy__info{gap:var(--pims-home-buy-body-gap)}
+.pims-home-buy__name{font-family:var(--pims-text-family-head);font-weight:var(--pims-text-head-weight);font-size:var(--pims-home-buy-name);line-height:var(--pims-link-card-title-leading);letter-spacing:var(--pims-text-h3-tracking)}
+.pims-home-buy__desc{margin:0;color:var(--pims-color-text-secondary)}
+.pims-home-buy__price{padding-block-start:var(--pims-home-buy-price-gap);font-family:var(--pims-text-family-head);font-style:normal;font-weight:var(--pims-text-head-weight);font-size:var(--pims-home-buy-price);line-height:var(--pims-link-card-title-leading);color:var(--pims-color-accent)}
+.pims-home-buy__ivan{position:relative;grid-area:ivan;display:var(--pims-home-buy-ivan);min-height:0;overflow:hidden;border-radius:var(--pims-radius-card);background-color:var(--pims-color-surface-dark-2)}
+.pims-home-buy__photo{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.pims-home-buy__contact{position:absolute;inset:auto var(--pims-home-buy-contact-inset) var(--pims-home-buy-contact-inset);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--pims-home-buy-contact-gap);align-items:end;padding:var(--pims-home-buy-contact-pad);border-radius:var(--pims-home-buy-contact-radius);background-color:var(--pims-color-glass-strong);color:var(--pims-color-text)}
+.pims-home-buy__contact-text{display:grid;min-width:0}
+.pims-home-buy__contact-name{font-weight:var(--pims-text-weight-semibold);font-size:var(--pims-text-body-size);line-height:var(--pims-leading-snug)}
+.pims-home-buy__contact-role{font-size:var(--pims-text-card-size);line-height:var(--pims-about-text-leading);color:var(--pims-color-text-secondary);white-space:nowrap}
+.pims-home-buy__contact-phone{font-weight:var(--pims-text-weight-medium);color:var(--pims-color-text);text-decoration:none;white-space:nowrap}
+.pims-home-buy__how{display:grid;grid-template-columns:var(--pims-home-buy-how-cols);gap:var(--pims-home-buy-how-pad);padding:var(--pims-home-buy-how-pad);border-radius:var(--pims-radius-card);box-shadow:inset 0 0 0 1px var(--pims-home-buy-how-line)}
+.pims-home-buy__how-head{display:flex;flex-direction:column;justify-content:var(--pims-home-buy-how-head-justify);gap:var(--pims-home-buy-how-head-gap);padding:var(--pims-home-buy-how-head-pad)}
+.pims-home-buy__how-title{margin:0;font-family:var(--pims-text-family-head);font-weight:var(--pims-text-head-weight);font-size:var(--pims-home-buy-how-title);line-height:var(--pims-link-card-title-leading);letter-spacing:var(--pims-home-buy-title-tracking)}
+.pims-home-buy__how-text{margin:0;color:var(--pims-color-text-secondary)}
+.pims-home-buy__options{min-width:0;--pims-ribbon-item:var(--pims-home-buy-option-item);--pims-ribbon-tablet-cols:3;--pims-space-card-gap:var(--pims-home-buy-how-pad)}
+.pims-home-buy__option{position:relative;display:flex;flex-direction:column;gap:var(--pims-home-buy-option-gap);padding:var(--pims-home-buy-option-pad);border-radius:var(--pims-radius-card);background-color:var(--pims-color-surface);box-shadow:var(--pims-home-buy-option-shadow)}
+.pims-home-buy__option-icon{position:absolute;top:var(--pims-home-buy-option-icon-inset);right:var(--pims-home-buy-option-icon-inset);display:grid;place-items:center;width:var(--pims-home-buy-option-icon);height:var(--pims-home-buy-option-icon);border-radius:var(--pims-home-buy-option-icon-radius);background-color:var(--pims-color-surface-soft);--pims-icon-size:var(--pims-home-rent-icon-glyph)}
+.pims-home-buy__option-num{font-family:var(--pims-text-family-head);font-weight:var(--pims-text-head-weight);font-size:var(--pims-home-buy-option-num);line-height:var(--pims-leading-tight);letter-spacing:var(--pims-text-h1-tracking);color:var(--pims-color-accent)}
+.pims-home-buy__option-num_ink{color:var(--pims-color-text)}
+.pims-home-buy__option-unit{font-size:var(--pims-home-buy-option-unit);letter-spacing:var(--pims-text-h3-tracking)}
+.pims-home-buy__option-title{padding-block-start:var(--pims-home-buy-option-title-gap);font-weight:var(--pims-text-weight-semibold)}
+.pims-home-buy__option-text{color:var(--pims-color-text-secondary)}
+@media (prefers-reduced-motion:reduce){
+  .pims-home-buy__plate{animation:none}
+}
+@keyframes pims-home-buy-glow-a{to{transform:translate3d(45%,35%,0) scale(1.25)}}
+@keyframes pims-home-buy-glow-b{to{transform:translate3d(-40%,-30%,0) scale(.85)}}
+
 /* ---------- Блок: аренда pims-home-rent ----------
    Где: главная, «Мастер-классы», «Аренда» (#rent; на «Аренде» генератор меняет заголовок, ставит фильтр и убирает стрелки).
    Розовая панель __panel; заголовок pims-section-head (на половину) и преимущества __features (__feature: __icon, __feature-title, __feature-text);
@@ -8128,10 +8183,6 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
   /* «Арендуйте» — 4 факта списком */
 
   /* «Возьмите в собственность» */
-  html body .by-td{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:none!important;padding:8px!important;gap:8px!important}
-  html body .by-td>*{grid-column:1!important;grid-row:auto!important}
-  html body .by-cn{grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
-  html body .by-cn>*{grid-column:1!important;grid-row:auto!important}
 
   /* Препараты */
   html body .prb2{grid-template-columns:minmax(0,1fr)!important;gap:16px!important}
@@ -8253,7 +8304,7 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
   /* обложка: надзаголовок без «ПИМС» (логотип уже рядом), заголовок ближе к подзаголовку */
 
   /* карточки — на 8px от края экрана */
-  html body .by-g,html body .by-cn,html body .prb2,html body .ct2{margin-inline:calc(var(--m-edge) - var(--gut))!important}
+  html body .prb2,html body .ct2{margin-inline:calc(var(--m-edge) - var(--gut))!important}
 
   /* «ПИМС — пространство для врачей-косметологов» */
 
@@ -8309,16 +8360,8 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
   /* «Арендуйте» — иконка над текстом */
 
   /* «Возьмите в собственность»: поля внутри карточек по стилю */
-  html body .by-td-c{padding:16px var(--m-edge) 16px!important;gap:14px!important}
-  html body .by-p{padding:var(--m-edge)!important}
-  html body .by-p .by-t{padding:16px var(--m-edge) var(--m-edge)!important}
+
   /* «Как можно купить» — заголовок сверху, варианты листаются */
-  html body .by-cn{display:grid!important;grid-template-columns:none!important;grid-auto-flow:column!important;grid-auto-columns:78%!important;grid-template-rows:auto auto!important;overflow-x:auto!important;scroll-snap-type:x mandatory;scroll-padding-inline:var(--m-edge);padding:var(--m-edge)!important;gap:var(--m-edge)!important;scrollbar-width:none}
-  html body .by-cn::-webkit-scrollbar{display:none}
-  html body .by-cn>.by-cn-h{grid-row:1!important;grid-column:1/-1!important;position:sticky;left:0;width:calc(100vw - 4 * var(--m-edge))!important;box-sizing:border-box;padding:12px var(--m-edge) 4px!important}
-  html body .by-cn>.by-cn-c{grid-row:2!important;grid-column:auto!important;scroll-snap-align:start;padding:16px!important;min-width:0}
-  html body .by-cn-h b{font-size:24px!important}
-  html body .by-cn+.mcar-nav{margin-top:12px}
 
   /* Препараты: поля как у остальных карточек, кнопка менеджера — значком рядом */
   html body .prb2{padding:var(--m-edge)!important}
@@ -8438,7 +8481,6 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 /* ===== 4 дек, круг 5 ===== */
 @media (max-width:1000px){
   :root{--m-h2:min(34px,9vw);--m-h3:24px}
-  html body .by-td-c h3,html body .by-cn-h b{font-size:var(--m-h3)!important;line-height:1.1!important}
 
   /* «Арендуйте»: тест-драйв — плашка пошире, текст в 3 строки */
 
@@ -8494,7 +8536,7 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 }
 
 /* ===== 4 дек, круг 6 ===== */
-.by-cn-tr{display:contents}
+
 .m-only{display:none}
 @media (max-width:1000px){
   .m-only{display:inline}.d-only{display:none}
@@ -8522,12 +8564,7 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
   /* «Арендуйте»: иконка слева, текст справа, плашки шире */
 
   /* «Как можно купить»: заголовок стоит на месте, листаются только варианты */
-  html body .by-cn{display:block!important;overflow:visible!important;padding:var(--m-edge)!important}
-  html body .by-cn>.by-cn-h{position:static!important;width:auto!important;padding:12px var(--m-edge) 12px!important}
-  html body .by-cn-tr{display:grid!important;grid-auto-flow:column!important;grid-auto-columns:78%!important;gap:var(--m-edge)!important;overflow-x:auto!important;scroll-snap-type:x mandatory!important;overscroll-behavior-x:contain;scrollbar-width:none;border-radius:calc(var(--r-xl) - var(--m-edge))}
-  html body .by-cn-tr::-webkit-scrollbar{display:none}
-  html body .by-cn-tr>.by-cn-c{scroll-snap-align:start;grid-row:auto!important;grid-column:auto!important}
-  html body .by-cn .mcar-nav{margin:12px 0 0!important}
+
   html body .rvq-t{overscroll-behavior-x:contain}
 
   /* «Остались вопросы»: текст в 3 строки */
@@ -8559,19 +8596,14 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
   html body .ftr-low{display:grid!important;gap:10px!important;padding-top:20px!important}
   html body .ftr-lg{display:grid!important;gap:8px!important}
 }
-@media (max-width:1000px){
-  html body .by-cn>.by-cn-tr,html body .by-cn>.mcar-nav{padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
-  html body .by-cn>.by-cn-tr>.by-cn-c{padding:18px 16px!important}
-}
+
 @media (max-width:1000px){
   html body #contacts .ct2-ph .ct2-adr{position:static!important;left:auto!important;right:auto!important;transform:none!important;width:auto!important;margin:280px 0 0!important;padding:16px var(--m-edge) var(--m-edge)!important}
   html body .ftr .ftr-ct{display:grid!important;gap:14px!important}
   html body .ftr .ftr-ct li{margin:0!important}
 }
 @media (max-width:1000px){
-  
-  html body #buy .by-td h3{font-size:var(--m-h3)!important;line-height:1.1!important;letter-spacing:-.01em!important}
-  html body #buy .by-td .btn{max-width:100%!important}
+
   html body #way .stk-mi li{flex-wrap:wrap!important;row-gap:2px!important}
 }
 /* узкие телефоны (iPhone SE первого поколения и подобные, 320 px) */
@@ -8580,7 +8612,7 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
   html body .mkh-sp small{font-size:11px!important}
   html body .prb2-l .btn-row .btn-ink{padding:0 14px!important;font-size:14px!important}
   html body .prb2-l .btn-row .btn-out{width:48px!important}
-  html body #buy .by-td .btn{width:100%!important;padding:0 14px!important;font-size:14px!important;justify-content:center!important}
+  
   html body .ct2-ph .map-y{font-size:0!important;gap:0!important;width:40px!important;padding:0!important;justify-content:center!important}
   html body .ct2-ph .ct2-tag{font-size:12px!important}
   html body .ct2-adr b{font-size:18px!important}
@@ -8594,22 +8626,8 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
   /* условия аренды: текст слева, иконка справа; плашки компактные, тень не обрезается */
 
   /* «Попробуйте BeeLift»: кнопка под карточками аппаратов */
-  html body #buy .by-td{display:flex!important;flex-direction:column!important;gap:8px!important}
-  html body #buy .by-td-c{display:contents!important}
-  html body #buy .by-td-c>*{margin-inline:var(--m-edge)!important}
-  html body #buy .by-td-c>.chip{order:1;margin-top:16px!important;align-self:flex-start}
-  html body #buy .by-td-c>h3{order:2;margin-top:4px!important}
-  html body #buy .by-td-c>p{order:3;margin-bottom:8px!important}
-  html body #buy .by-td>.by-p{order:4}
-  html body #buy .by-td-c>.btn{order:5;margin:8px 0 0!important;width:100%!important;justify-content:center!important}
-  html body #buy .by-td>.by-td-ph{order:6}
 
   /* «Как можно купить» без рамки: заголовок по сетке текста, варианты от края карточек */
-  html body .by-cn{box-shadow:none!important;border:0!important;background:none!important;padding:0!important;margin-inline:calc(var(--gut) * -1)!important;border-radius:0!important}
-  html body .by-cn>.by-cn-h{padding:8px var(--gut) 16px!important}
-  html body .by-cn>.by-cn-tr{padding:0 var(--m-edge) 12px!important;scroll-padding-inline:var(--m-edge)}
-  html body .by-cn>.mcar-nav{padding:0 var(--gut)!important;margin-top:4px!important}
-  html body .by-cn>.by-cn-tr>.by-cn-c{background:#fff!important;box-shadow:0 12px 30px -22px rgba(110,30,60,.25)!important}
 
   /* «Остались вопросы»: кнопки ближе к Марине, круглые кнопки — круглые */
   html body .ct2-c{gap:20px!important}
@@ -8686,13 +8704,6 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
   /* условия аренды — в ряд, без прокрутки */
 
   /* «Возьмите в собственность»: BeeLift и Dawei рядом, варианты покупки в ряд */
-  html body #buy .by-td{display:grid!important;grid-template-columns:1fr 1fr!important;gap:var(--m-edge) 8px!important;padding:var(--m-edge)!important}
-  html body #buy .by-td-c>.chip,html body #buy .by-td-c>h3,html body #buy .by-td-c>p,html body #buy .by-td-c>.btn{grid-column:1/-1}
-  html body #buy .by-td-c>.btn{width:auto!important;justify-self:start!important}
-  html body #buy .by-td>.by-td-ph{display:none!important}
-  html body .by-cn{margin-inline:calc(var(--gut) * -1)!important}
-  html body .by-cn>.by-cn-tr{grid-auto-flow:row!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;overflow:visible!important;padding:0 var(--m-edge) 8px!important}
-  html body .by-cn>.mcar-nav{display:none!important}
 
   /* препараты: текст слева, картинка справа */
   html body .prb2{display:grid!important;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)!important;align-items:stretch!important;gap:var(--m-edge)!important}
@@ -8727,13 +8738,13 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 }
 @media (min-width:761px) and (max-width:1000px){
   /* сбросить «одна колонка» телефона у детей сеток */
-  html body .prb2>*,html body #way .stk-c>*,html body #buy .by-td>.by-p,html body .ct2>*,html body .end2>*{grid-column:auto!important;grid-row:auto!important}
+  html body .prb2>*,html body #way .stk-c>*,html body .ct2>*,html body .end2>*{grid-column:auto!important;grid-row:auto!important}
 
   html body #way .stk-ph,html body #way .stk-c .dvs{min-height:440px!important}
   html body .prb2-r,html body .prb2>*:last-child{min-height:300px}
 }
 @media (min-width:761px) and (max-width:1000px){
-  html body #buy .by-td-c>.chip{justify-self:start!important;width:auto!important}
+  
   html body #way .stk-w{font-size:40px!important}
   
 }
@@ -8754,7 +8765,6 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 
   html body .mcar-b{width:40px!important;height:40px!important}
 
-  html body .by-cn-c .by-cn-n{font-size:28px!important}
   html body .ct-lead{font-size:13px!important}
   html body #way .stk-mi li.hl{padding:12px 12px!important}
   html body #way .stk-mi li.hl>b{font-size:15px!important}
@@ -8787,11 +8797,7 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 /* ===== планшет, круг 2 (4 дек) ===== */
 @media (min-width:761px) and (max-width:1000px){
   /* одна сетка: края карточек = край заголовков (32 px от экрана) */
-  html body .by-g,html body .prb2,html body .ct2,html body .end2,html body #way .stk-c{margin-inline:0!important}
-  html body .by-cn{margin-inline:0!important}
-  html body .by-cn>.by-cn-h{padding:8px 0 16px!important}
-  html body .by-cn>.by-cn-tr{padding:0 0 8px!important}
-  html body #buy .by-td{margin-inline:0!important}
+  html body .prb2,html body .ct2,html body .end2,html body #way .stk-c{margin-inline:0!important}
 
   /* обложка: без «красного пятна» под текстом */
   
@@ -8802,11 +8808,6 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
   /* условия аренды: 2×2, описание в 1–2 строки */
 
   /* «Попробуйте BeeLift»: кнопка справа от текста */
-  html body #buy .by-td-c>.chip{grid-column:1!important;grid-row:1!important}
-  html body #buy .by-td-c>h3{grid-column:1!important;grid-row:2!important}
-  html body #buy .by-td-c>p{grid-column:1!important;grid-row:3!important}
-  html body #buy .by-td-c>.btn{grid-column:2!important;grid-row:2/4!important;align-self:end!important;justify-self:end!important;margin:0 8px 0 0!important}
-  html body #buy .by-td>.by-p{grid-row:4!important}
 
   /* препараты: картинка ниже, текст по центру */
   html body .prb2{align-items:center!important}
@@ -8833,10 +8834,7 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 /* узкие телефоны: заголовок обложки не впритык */
 
 @media (min-width:761px) and (max-width:1000px){
-  html body .by-cn-c .by-cn-n{font-size:28px!important}
-  html body .by-cn-c .by-cn-n small{font-size:13px!important}
-  html body .by-cn-c>i{width:32px!important;height:32px!important}
-  html body .by-cn-c>i svg{width:16px!important;height:16px!important}
+
   /* контакты: карточки одной высоты, карта заполняет место над адресом */
   html body .ct2{align-items:stretch!important}
   html body .ct2-ph{position:relative!important;display:block!important;min-height:0!important}
@@ -8874,14 +8872,7 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
   /* обложка: текст по сетке (32 px), как карточки */
   
   /* «Попробуйте BeeLift»: заголовок в строку, текст в 2 строки, кнопка под текстом */
-  html body #buy .by-td .t-nobr{display:none}
-  html body #buy .by-td{gap:16px!important;padding:16px!important}
-  html body #buy .by-td-c>.chip{grid-column:1/-1!important;grid-row:1!important;margin:8px 0 0 8px!important}
-  html body #buy .by-td-c>h3{grid-column:1/-1!important;grid-row:2!important;margin:0 8px!important}
-  html body #buy .by-td-c>p{grid-column:1/-1!important;grid-row:3!important;max-width:30em;margin:-4px 8px 0!important}
-  html body #buy .by-td-c>.btn{grid-column:1/-1!important;grid-row:4!important;justify-self:start!important;align-self:start!important;margin:0 8px 8px!important}
-  html body #buy .by-td>.by-p{grid-row:5!important}
-  html body #buy .by-p .by-t{padding:16px 8px 8px!important}
+
   /* «В одном пространстве»: как на телефоне — 3 строки */
   html body main #way .way-hd .h2{max-width:10.4em}
   /* шаги: слова поменьше, не упираются в фото */
@@ -8939,9 +8930,7 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
   /* обложка: 4 карточки в 2 колонки */
 
   /* «Возьмите в собственность»: текст сверху, ниже BeeLift, Dawei и Иван в ряд */
-  html body #buy .by-td{grid-template-columns:repeat(3,minmax(0,1fr))!important;min-height:0!important}
-  html body #buy .by-td>.by-td-c{grid-column:1 / -1!important;grid-row:auto!important}
-  html body #buy .by-td>*{grid-row:auto!important}
+
   /* подвал: логотип и описание строкой сверху, ниже 4 колонки */
   html body .ftr-g{grid-template-columns:repeat(4,minmax(0,1fr))!important}
   html body .ftr-about{grid-column:1 / -1!important;padding-right:0!important;border-right:0!important;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.12)}
@@ -8950,9 +8939,7 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
   html body .sh>.h2,html body .sh>h2{grid-column:1!important}
   html body .sh>.sh-r{grid-column:2!important;max-width:none!important;justify-self:stretch!important}
   /* «Как можно купить»: заголовок строкой, ниже 3 карточки в ряд */
-  html body #buy .by-cn{grid-template-columns:repeat(3,minmax(0,1fr))!important}
-  html body #buy .by-cn>.by-cn-h{grid-column:1 / -1!important;grid-row:auto!important;flex-direction:row!important;align-items:baseline!important;justify-content:space-between!important;gap:24px!important}
-  html body #buy .by-cn-c{grid-column:auto!important;grid-row:auto!important}
+
   /* подвал: логотип, описание и соцсети в одну строку */
   html body .ftr-about{display:flex!important;align-items:center!important;gap:20px 32px!important;flex-wrap:wrap}
   html body .ftr-about>.ftr-soc{margin-left:auto}
@@ -9004,7 +8991,7 @@ html body .mcar-nav>.mcar-d{order:-1;margin-right:auto}
   /* подводки к заголовкам секций — одним размером с основным текстом */
   html body .sh-r{font-size:16px!important;line-height:1.5!important}
   /* «Попробуйте BeeLift»: текст в 2 строки */
-  html body #buy .by-td-c p{max-width:27em}
+  
   /* «Остались вопросы»: текст и адрес мельче */
   html body .ct-lead{font-size:15px!important;line-height:1.45!important}
   html body .ct2-adr p{font-size:13px!important;line-height:1.45!important}
@@ -9373,31 +9360,41 @@ html body .mcar-nav>.mcar-d{order:-1;margin-right:auto}
   </div>
 </section>
 
-<section class="sec mk-off" id="buy">
-  <div class="wrap">
-    <div class="sh">
-      <h2 class="h2">Возьмите аппарат <span class="acc">в собственность</span></h2>
-      <p class="sh-r lead-t">Когда пациентов стало много, выгоднее работать на своём. Поможем подобрать аппарат под ваши процедуры.<span class="pm">что сейчас в продаже — сверить; условия BeeLift из презентации в Фигме</span></p>
+<section class="pims-home-buy mk-off" id="buy">
+  <div class="pims-wrap pims-home-buy__in">
+    <div class="pims-section-head">
+      <h2 class="pims-section-head__title pims-text-h2">Возьмите аппарат<br><span class="pims-text-accent">в собственность</span></h2>
+      <p class="pims-section-head__lead pims-text-lead">Когда пациентов стало много, выгоднее работать на своём. Поможем подобрать аппарат под ваши процедуры.<span class="pm">что сейчас в продаже — сверить; условия BeeLift из презентации в Фигме</span></p>
     </div>
-    <div class="by-g">
-      <article class="by-td anim-plate">
-        <div class="by-td-c">
-          <span class="chip chip-lime">Тест-драйв на&nbsp;неделю</span>
-          <h3>Попробуйте BeeLift<br class="t-nobr"> в&nbsp;вашей клинике</h3>
-          <p>14 ₽ за использованную линию. Минимальная оплата — 42 000 ₽ за 3 000 линий.</p>
-          <a class="btn btn-ink" href="https://t.me/marina_pims?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%BB%D0%B0%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D1%82%D0%B5%D1%81%D1%82-%D0%B4%D1%80%D0%B0%D0%B9%D0%B2%20BeeLift." target="_blank" rel="noopener">Запланировать тест-драйв<svg class="ic chv"><use href="#i-chev-r"/></svg></a>
+    <div class="pims-home-buy__body">
+      <article class="pims-home-buy__plate pims-inverse">
+        <div class="pims-home-buy__text">
+          <div class="pims-home-buy__intro"><span class="pims-chip pims-chip_color_lime">Тест-драйв на&nbsp;неделю</span><h3 class="pims-home-buy__title">Попробуйте BeeLift в&nbsp;вашей клинике</h3><p class="pims-home-buy__lead">14 ₽ за использованную линию. Минимальная оплата — 42 000 ₽ за 3 000 линий.</p></div>
+          <a class="pims-btn pims-btn_color_dark pims-home-buy__cta" href="https://t.me/marina_pims?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%BB%D0%B0%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D1%82%D0%B5%D1%81%D1%82-%D0%B4%D1%80%D0%B0%D0%B9%D0%B2%20BeeLift." target="_blank" rel="noopener">Запланировать тест-драйв&#8288;<svg class="pims-chevron pims-chevron_size_sm" aria-hidden="true"><use href="#i-chev-r"/></svg></a>
         </div>
-        <article class="by-p by-dw" data-dev="4" tabindex="0" role="button" aria-label="BeeLift — подробнее"><div class="by-well" style="--h:150%;--t:7%"><img src="media/dv-bee.webp" alt="Аппарат BeeLift" loading="lazy"><em class="ctg ctg-v"><b>Временно</b>· из Фигмы ПИМС</em></div><div class="by-t"><b>BeeLift</b><span>HIFU-аппарат для SMAS-лифтинга <br>лица и&nbsp;тела без реабилитации</span><em>2,3 млн ₽<span class="pm">по презентации BeeLift в Фигме — сверить</span></em></div></article>
-        <article class="by-p by-dw" data-dawei tabindex="0" role="button" aria-label="Карманные УЗИ Dawei — подробнее"><div class="by-well" style="--h:118%;--t:9%"><img src="media/dv-dawei1.webp" alt="Карманное УЗИ Dawei" loading="lazy"><em class="ctg ctg-v"><b>Временно</b>· из Фигмы ПИМС</em></div><div class="by-t"><b>Карманные УЗИ Dawei</b><span>5 беспроводных моделей <br>от&nbsp;официального дистрибьютора</span><em>350 000–500 000 ₽</em></div></article>
-        <div class="by-td-ph phd has-v"><img class="vimg" src="media/av-ivan-buy2.jpg" alt="Иван, по вопросам покупки"><em class="ctg ctg-v" hidden><b>Временно</b>· из Фигмы ПИМС</em><span>Фото: Иван</span><div class="by-iv"><b>Иван</b><span>по вопросам сотрудничества</span><a class="nw by-iv-ph" href="tel:+79112580784">+7 911 258-07-84</a><span class="pm">кто это и ник в Telegram — уточнить у Насти</span><a class="by-iv-tg" href="#" onclick="return false" aria-label="Написать Ивану в Telegram"><svg aria-hidden="true"><use href="#i-tg"/></svg></a></div></div>
+        <article class="pims-device-card pims-home-buy__card_bee" data-dev="4" tabindex="0" role="button" aria-label="BeeLift — подробнее"><div class="pims-device-card__media pims-device-card__media_cutout"><img class="pims-device-card__cutout" src="media/dv-bee.webp" alt="Аппарат BeeLift" loading="lazy" style="--pims-device-cut-h:150%;--pims-device-cut-top:7%"></div><div class="pims-device-card__body pims-home-buy__info"><h3 class="pims-device-card__title pims-home-buy__name">BeeLift</h3><p class="pims-home-buy__desc pims-text-card">HIFU-аппарат для SMAS-лифтинга <br>лица и&nbsp;тела без реабилитации</p><em class="pims-home-buy__price">2,3 млн ₽<span class="pm">по презентации BeeLift в Фигме — сверить</span></em></div></article>
+        <article class="pims-device-card pims-home-buy__card_dawei" data-dawei tabindex="0" role="button" aria-label="Карманные УЗИ Dawei — подробнее"><div class="pims-device-card__media pims-device-card__media_cutout"><img class="pims-device-card__cutout" src="media/dv-dawei1.webp" alt="Карманное УЗИ Dawei" loading="lazy" style="--pims-device-cut-h:118%;--pims-device-cut-top:9%"></div><div class="pims-device-card__body pims-home-buy__info"><h3 class="pims-device-card__title pims-home-buy__name">Карманные УЗИ Dawei</h3><p class="pims-home-buy__desc pims-text-card">5 беспроводных моделей <br>от&nbsp;официального дистрибьютора</p><em class="pims-home-buy__price">350 000–500 000 ₽</em></div></article>
+        <div class="pims-home-buy__ivan"><img class="pims-home-buy__photo" src="media/av-ivan-buy2.jpg" alt="Иван, по вопросам покупки" loading="lazy"><div class="pims-home-buy__contact"><span class="pims-home-buy__contact-text"><b class="pims-home-buy__contact-name">Иван</b><span class="pims-home-buy__contact-role">по вопросам сотрудничества</span><a class="pims-home-buy__contact-phone" href="tel:+79112580784">+7 911 258-07-84</a><span class="pm">кто это и ник в Telegram — уточнить у Насти</span></span><a class="pims-btn pims-btn_shape_round pims-btn_color_dark" href="#" onclick="return false" aria-label="Написать Ивану в Telegram"><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-tg"/></svg></a></div></div>
+        <a class="pims-btn pims-btn_color_dark pims-home-buy__cta-end" href="https://t.me/marina_pims?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%BB%D0%B0%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D1%82%D0%B5%D1%81%D1%82-%D0%B4%D1%80%D0%B0%D0%B9%D0%B2%20BeeLift." target="_blank" rel="noopener">Запланировать тест-драйв&#8288;<svg class="pims-chevron pims-chevron_size_sm" aria-hidden="true"><use href="#i-chev-r"/></svg></a>
       </article>
+      <div class="pims-home-buy__how">
+        <div class="pims-home-buy__how-head"><h3 class="pims-home-buy__how-title">Как можно купить</h3><p class="pims-home-buy__how-text pims-text-card">Подберём вариант под бюджет клиники.<span class="pm">цифры по BeeLift из презентации в Фигме — сверить</span></p></div>
+        <div class="pims-ribbon pims-ribbon_grid_tablet pims-ribbon_grid_desktop pims-home-buy__options" data-pims-ribbon>
+          <div class="pims-ribbon__viewport" data-pims-ribbon-viewport><div class="pims-ribbon__track">
+          <div class="pims-ribbon__item"><div class="pims-home-buy__option"><span class="pims-home-buy__option-icon" aria-hidden="true"><svg class="pims-icon"><use href="#i-cal"/></svg></span><b class="pims-home-buy__option-num">12 <small class="pims-home-buy__option-unit">мес.</small></b><b class="pims-home-buy__option-title">Рассрочка</b><span class="pims-home-buy__option-text pims-text-card">около 210 000 ₽ в месяц</span></div></div>
+          <div class="pims-ribbon__item"><div class="pims-home-buy__option"><span class="pims-home-buy__option-icon" aria-hidden="true"><svg class="pims-icon"><use href="#i-doc"/></svg></span><b class="pims-home-buy__option-num">от 15% <small class="pims-home-buy__option-unit">аванс</small></b><b class="pims-home-buy__option-title">Лизинг</b><span class="pims-home-buy__option-text pims-text-card">срок до 24 месяцев<span class="pm">«одобрение за 1 день» убрали ради одной строки</span></span></div></div>
+          <div class="pims-ribbon__item"><div class="pims-home-buy__option"><span class="pims-home-buy__option-icon" aria-hidden="true"><svg class="pims-icon"><use href="#i-wallet"/></svg></span><b class="pims-home-buy__option-num pims-home-buy__option-num_ink">2,3 <small class="pims-home-buy__option-unit">млн ₽</small></b><b class="pims-home-buy__option-title">Покупка сразу</b><span class="pims-home-buy__option-text pims-text-card">BeeLift по 100% предоплате</span></div></div>
+          </div></div>
+          <div class="pims-ribbon__nav">
+            <div class="pims-ribbon__dots" data-pims-ribbon-dots></div>
+            <div class="pims-ribbon__arrows">
+              <button class="pims-btn pims-btn_shape_round pims-btn_color_dark pims-ribbon__arrow" type="button" data-pims-ribbon-prev aria-label="Назад"><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-chev-l"/></svg></button>
+              <button class="pims-btn pims-btn_shape_round pims-btn_color_dark pims-ribbon__arrow" type="button" data-pims-ribbon-next aria-label="Вперёд"><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-chev-r"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="by-cn">
-      <div class="by-cn-h"><b>Как можно купить</b><span>Подберём вариант под бюджет клиники.<span class="pm">цифры по BeeLift из презентации в Фигме — сверить</span></span></div><div class="by-cn-tr">
-      <div class="by-cn-c"><i aria-hidden="true"><svg><use href="#i-cal"/></svg></i><b class="by-cn-n">12 <small>мес.</small></b><b>Рассрочка</b><span>около 210 000 ₽ в месяц</span></div>
-      <div class="by-cn-c"><i aria-hidden="true"><svg><use href="#i-doc"/></svg></i><b class="by-cn-n">от 15% <small>аванс</small></b><b>Лизинг</b><span>срок до 24 месяцев<span class="pm">«одобрение за 1 день» убрали ради одной строки</span></span></div>
-      <div class="by-cn-c"><i aria-hidden="true"><svg><use href="#i-wallet"/></svg></i><b class="by-cn-n">2,3 <small>млн ₽</small></b><b>Покупка сразу</b><span>BeeLift по 100% предоплате</span></div>
-    </div></div>
   </div>
 </section>
 
@@ -9787,7 +9784,7 @@ window.addEventListener("scroll",onScroll,{passive:true});onScroll();
 
 /* reveal: плавное появление блоков при прокрутке */
 function revealInit(){if(!("IntersectionObserver" in window)||reduce)return;
-  var els=$$(".sh, .pims-section-head, .mk-pan, .mkh, .pims-mk-card, .gl-tr > *, .pims-home-rent__feature, .pims-device-card, .rent-ft, .byb-hd, .byb-o li, .byb-p, .byb > .btn-xl, .prb-hd, .prb-sh, .way-hd, .pims-about__panel > *, .ab-nm > div, .rvw-c, .ct2 > *, .end-sh, .dr > *, .mkp > *, .pims-atm__grid > *, .by-g > *, .by-cn > *, .prb2, .pims-about__stats > *, .end2 > *, .st-k, .rsl2 > *, .rvq, .way-hd, .ct2-c, .ct2-ph, .hf > *, .bya > *");
+  var els=$$(".sh, .pims-section-head, .mk-pan, .mkh, .pims-mk-card, .gl-tr > *, .pims-home-rent__feature, .pims-device-card, .rent-ft, .byb-hd, .byb-o li, .byb-p, .byb > .btn-xl, .prb-hd, .prb-sh, .way-hd, .pims-about__panel > *, .ab-nm > div, .rvw-c, .ct2 > *, .end-sh, .dr > *, .mkp > *, .pims-atm__grid > *, .pims-home-buy__plate, .pims-home-buy__how, .prb2, .pims-about__stats > *, .end2 > *, .st-k, .rsl2 > *, .rvq, .way-hd, .ct2-c, .ct2-ph, .hf > *, .bya > *");
   var vh=window.innerHeight;
   var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.remove("rv-h");io.unobserve(en.target)}})},{rootMargin:"0px 0px -8% 0px"});
   els.forEach(function(el){if(el.getBoundingClientRect().top>vh){var k=[].indexOf.call(el.parentNode.children,el);el.style.transitionDelay=Math.min(k,4)*60+"ms";el.classList.add("rv-h","rv-s");io.observe(el)}});
@@ -10037,7 +10034,7 @@ mark();var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(mar
 <script id="pims-mob-js">
 /* ПИМС — телефон: стрелки и точки под горизонтальными лентами карточек */
 (function(){
-  var SEL=[['.by-cn-tr'],['.rvq-t','.rvq-c']];
+  var SEL=[['.rvq-t','.rvq-c']];
   var chev=function(d){return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="'+(d<0?'M15 5l-7 7 7 7':'M9 5l7 7-7 7')+'"/></svg>'};
   function setup(track,isel){
     if(!track||track.dataset.mnav)return;track.dataset.mnav='1';
@@ -10117,6 +10114,7 @@ mark();var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(mar
     var prev = root.querySelector('[data-pims-ribbon-prev]');
     var next = root.querySelector('[data-pims-ribbon-next]');
     var dotsBox = root.querySelector('[data-pims-ribbon-dots]');
+    var nav = root.querySelector('.pims-ribbon__nav');
     var dots = [];
     if (dotsBox) {
       dotsBox.innerHTML = '';
@@ -10154,6 +10152,7 @@ mark();var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(mar
         d.classList.toggle('pims-ribbon__dot_active', i === c);
         d.setAttribute('aria-current', i === c ? 'true' : 'false');
       });
+      if (nav) nav.classList.toggle('pims-ribbon__nav_hidden', max <= 0);
       if (prev) prev.disabled = vp.scrollLeft <= 2;
       if (next) next.disabled = atEnd;
     }
