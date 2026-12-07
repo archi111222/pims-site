@@ -117,6 +117,9 @@
   --pims-shadow-device:0 -8px 36px -14px rgba(90,0,20,.24);
   --pims-shadow-cell:0 1px 3px rgba(28,25,25,.08);
   --pims-shadow-raise:0 22px 50px -22px rgba(110,30,60,.2);
+  --pims-shadow-tile:0 6px 18px -12px rgba(140,20,55,.2);
+  --pims-shadow-tile-soft:0 12px 30px -22px rgba(110,30,60,.25);
+  --pims-shadow-drop-ink-soft:drop-shadow(0 16px 20px rgba(28,25,25,.14));
   --pims-shadow-chip:0 6px 16px -8px rgba(28,25,25,.3);
   /* движение */
   --pims-motion-fast:.2s;
@@ -243,6 +246,12 @@
   --pims-shadow-cell-raised:var(--pims-shadow-cell);           /* выбранный день в мини-календаре */
   --pims-shadow-card-lift:var(--pims-shadow-raise);           /* белая карточка при наведении */
   --pims-color-photo-shade-strong:var(--pims-gradient-photo-shade-strong); /* затемнение низа большого фото */
+  --pims-shadow-icon-tile:var(--pims-shadow-tile);             /* белая плашка-значок на розовом */
+  --pims-shadow-feature:var(--pims-shadow-tile-soft);          /* карточка-преимущество на телефоне */
+  --pims-shadow-cutout:var(--pims-shadow-drop-ink-soft);       /* вырезанный аппарат на светлом (filter) */
+  --pims-section-panel-radius:40px;                            /* розовая панель секции (мастер-классы, аренда); телефон и планшет — 24 */
+  --pims-section-panel-pad:clamp(56px,6vw,104px);
+  --pims-section-panel-flow:18s;                               /* переливание розовой панели */
   --pims-z-behind:-1;                                          /* подложка под содержимым детали */
   /* фокус с клавиатуры: обводка 2 px с зазором 2 px; на тёмных и красных подложках — белая (микс .pims-inverse ниже) */
   --pims-focus-width:2px;
@@ -409,6 +418,13 @@
   --pims-device-hp-dim-selected:1;                   /* картинка выбранной — без приглушения */
   --pims-device-prices-gap:10px;                     /* от описания до цен */
   --pims-device-actions-inset:4px;                   /* кнопки чуть уже фото */
+  --pims-device-cutout-bg:var(--pims-color-bg-page); /* вырезанный аппарат на светлом фоне */
+  --pims-device-cut-h:170%;                          /* высота и верх аппарата — в разметке у каждого */
+  --pims-device-cut-top:8%;
+  --pims-device-cut-lift:0px;
+  --pims-device-cut-lift-hover:-8px;
+  --pims-device-cut-time:.7s;
+  --pims-device-lift:-4px;                           /* карточка при наведении */
   /* карточка отзыва */
   --pims-review-pad:22px 24px;
   --pims-review-gap:14px;
@@ -508,16 +524,75 @@
   --pims-atm-zoom:1.05;                             /* фото и видео при наведении */
   --pims-atm-time:.6s;
   --pims-atm-pos:50% 50%;                           /* кадрирование — в разметке у каждого фото */
+  /* красная карточка с макетом в конце ленты: «Всё расписание», «Все аппараты и цены» */
+  --pims-showcase-pad:var(--pims-space-xl) var(--pims-space-xl) 0px;
+  --pims-showcase-body-pad:0px 0px var(--pims-space-lg);
+  --pims-showcase-gap:10px;
+  --pims-showcase-title:clamp(22px,1.7vw,30px);
+  --pims-showcase-lift:-3px;
+  --pims-showcase-kicker:var(--pims-font-size-xs);  /* «Аренда» над заголовком; уже ноутбука скрыто */
+  --pims-showcase-kicker-display:block;
+  /* «Аренда» на главной и каталог «Аренды» */
+  --pims-home-rent-catalog-item:calc((100% - 3 * var(--pims-space-card-gap)) / 4); /* каталог «Аренды»: 4 в окне; уже — как лента */
+  --pims-home-rent-head-cols:4;                     /* заголовок на половину, преимущества — на вторую */
+  --pims-home-rent-aside-span:2;
+  --pims-home-rent-features:grid;                   /* 2 × 2; на телефоне — лентой */
+  --pims-home-rent-features-cols:repeat(2,minmax(0,1fr));
+  --pims-home-rent-features-gap:24px 12px;
+  --pims-home-rent-features-bleed:0px;
+  --pims-home-rent-features-pad:0px;
+  --pims-home-rent-feature-bg:transparent;          /* на планшете и телефоне — белые карточки */
+  --pims-home-rent-feature-shadow:none;
+  --pims-home-rent-feature-pad:0px;
+  --pims-home-rent-feature-radius:0px;
+  --pims-home-rent-feature-width:auto;
+  --pims-home-rent-feature-width-wide:auto;
+  --pims-home-rent-feature-gap:3px 14px;
+  --pims-home-rent-icon:44px;
+  --pims-home-rent-icon-glyph:22px;
+  --pims-home-rent-icon-rows:1 / 3;                  /* значок на две строки: название и пояснение */
+  --pims-home-rent-title-nudge:2px;
+  --pims-home-rent-icon-radius:14px;
+  --pims-home-rent-icon-bg:var(--pims-color-surface);
+  --pims-home-rent-icon-shadow:var(--pims-shadow-icon-tile);
+  --pims-home-rent-feature-title:20px;
+  --pims-home-rent-feature-title-leading:1.2;
+  --pims-home-rent-feature-text:var(--pims-font-size-xs);
+  --pims-home-rent-feature-text-leading:1.4;
+  --pims-home-rent-drive:3.2s;                      /* значки шевелятся: машина, руль, карта, стрелка часов */
+  --pims-home-rent-steer:4.4s;
+  --pims-home-rent-pay:4s;
+  --pims-home-rent-clock:10s;
+  --pims-home-rent-pc-width:84%;                    /* макет прайса */
+  --pims-home-rent-pc-radius:20px 20px 0px 0px;
+  --pims-home-rent-pc-pad:12px 12px 22px;
+  --pims-home-rent-pc-gap:4px;
+  --pims-home-rent-pc-y:16px;
+  --pims-home-rent-pc-y-hover:6px;
+  --pims-home-rent-pc-tilt:-2deg;
+  --pims-home-rent-pc-time:.4s;
+  --pims-home-rent-pc-tag:inline-flex;              /* «Тест-драйв» внизу макета; на телефоне скрыт */
+  --pims-home-rent-sw-pad:3px;
+  --pims-home-rent-sw-cols:repeat(2,minmax(0,1fr));
+  --pims-home-rent-sw-gap:6px;
+  --pims-home-rent-sw-size:11px;
+  --pims-home-rent-sw-height:26px;
+  --pims-home-rent-row-pad:8px 6px;
+  --pims-home-rent-row-gap:8px;
+  --pims-home-rent-unit-gap:2px;
+  --pims-home-rent-row-radius:10px;
+  --pims-home-rent-row-name:12px;
+  --pims-home-rent-row-price:13px;
+  --pims-home-rent-row-unit:9.5px;
+  --pims-home-rent-row-time:10s;
+  --pims-home-rent-row-step:2s;
+  --pims-home-rent-row-index:0;
+  --pims-home-rent-tag-height:24px;
+  --pims-home-rent-tag-pad:10px;
+  --pims-home-rent-tag-size:10.5px;
   /* «Ближайшие мастер-классы» на главной */
-  --pims-home-mk-radius:40px;                       /* розовая панель */
-  --pims-home-mk-pad:clamp(56px,6vw,104px);
-  --pims-home-mk-flow:18s;                          /* переливание панели */
   --pims-home-mk-cols:minmax(0,1.35fr) minmax(0,1.35fr) minmax(0,1.35fr) minmax(0,1fr); /* с 1440: три карточки и узкая «Всё расписание» */
-  --pims-home-mk-all-title:clamp(22px,1.7vw,30px);  /* «Всё расписание» — в одну строку в узкой колонке */
-  --pims-home-mk-all-pad:var(--pims-space-xl) var(--pims-space-xl) 0px;
   --pims-home-mk-all-body-pad:0px 0px 48px;           /* 20 под текстом + 28 до телефона */
-  --pims-home-mk-all-gap:10px;
-  --pims-home-mk-lift:-3px;                         /* карточка «Всё расписание» при наведении */
   --pims-home-mk-phone-width:92%;                   /* телефон-календарь */
   --pims-home-mk-phone-max:none;
   --pims-home-mk-phone-radius:30px 30px 0px 0px;
@@ -873,6 +948,8 @@
     --pims-about-chip-gap:2px;
     --pims-home-mk-rec:none;
     --pims-home-mk-screen-title:15px;
+
+    --pims-home-rent-catalog-item:var(--pims-ribbon-item);
   }
 }
 
@@ -1024,8 +1101,6 @@
     --pims-about-video-min:440px;
     --pims-about-num-size:36px;
     --pims-about-chip:none;
-    --pims-home-mk-radius:var(--pims-radius-xl);
-    --pims-home-mk-pad:var(--pims-space-2xl);
     --pims-home-mk-rec:none;
     --pims-home-mk-screen-title:15px;
     --pims-atm-cols:repeat(2,minmax(0,1fr));
@@ -1034,6 +1109,27 @@
     --pims-atm-areas:"a a" "a a" "b c" "d c" "e f";
     --pims-atm-gap:var(--pims-space-xs);
     --pims-atm-shade:none;
+    --pims-section-panel-radius:var(--pims-radius-xl);
+    --pims-section-panel-pad:var(--pims-space-2xl);
+    --pims-showcase-kicker-display:none;
+    --pims-home-rent-head-cols:1;
+    --pims-home-rent-aside-span:1;
+    --pims-home-rent-feature-bg:var(--pims-color-surface);
+    --pims-home-rent-feature-shadow:var(--pims-shadow-feature);
+    --pims-home-rent-feature-radius:var(--pims-radius-lg);
+    --pims-home-rent-feature-gap:2px 12px;
+    --pims-home-rent-icon:36px;
+    --pims-home-rent-icon-glyph:18px;
+    --pims-home-rent-icon-radius:10px;
+    --pims-home-rent-icon-bg:var(--pims-color-bg-page);
+    --pims-home-rent-icon-shadow:none;
+    --pims-home-rent-feature-title:15px;
+    --pims-home-rent-feature-title-leading:1.25;
+    --pims-home-rent-feature-text:var(--pims-font-size-2xs);
+    --pims-home-rent-feature-text-leading:1.35;
+    --pims-home-rent-features-gap:var(--pims-space-sm);
+    --pims-home-rent-feature-pad:14px 16px;
+    --pims-home-rent-catalog-item:var(--pims-ribbon-item);
   }
 }
 
@@ -1229,11 +1325,8 @@
     --pims-about-chip-top:10px;
     --pims-about-chip-right:8px;
     --pims-about-chip-gap:2px;
-    --pims-home-mk-radius:var(--pims-radius-xl);
-    --pims-home-mk-pad:var(--pims-space-2xl);
     --pims-home-mk-rec:none;
     --pims-home-mk-screen-title:15px;
-    --pims-home-mk-all-pad:var(--pims-space-lg) var(--pims-space-md) 0px;
     --pims-home-mk-phone-width:calc(100% - 8px);
     --pims-home-mk-phone-max:280px;
     --pims-atm-cols:repeat(2,minmax(0,1fr));
@@ -1242,6 +1335,35 @@
     --pims-atm-areas:"a a" "a a" "b c" "d c" "e f";
     --pims-atm-gap:var(--pims-space-xs);
     --pims-atm-shade:none;
+    --pims-section-panel-radius:var(--pims-radius-xl);
+    --pims-section-panel-pad:var(--pims-space-2xl);
+    --pims-showcase-kicker-display:none;
+    --pims-home-rent-head-cols:1;
+    --pims-home-rent-aside-span:1;
+    --pims-home-rent-feature-bg:var(--pims-color-surface);
+    --pims-home-rent-feature-shadow:var(--pims-shadow-feature);
+    --pims-home-rent-feature-radius:var(--pims-radius-lg);
+    --pims-home-rent-feature-gap:2px 12px;
+    --pims-home-rent-icon:36px;
+    --pims-home-rent-icon-glyph:18px;
+    --pims-home-rent-icon-radius:10px;
+    --pims-home-rent-icon-bg:var(--pims-color-bg-page);
+    --pims-home-rent-icon-shadow:none;
+    --pims-home-rent-feature-title:15px;
+    --pims-home-rent-feature-title-leading:1.25;
+    --pims-home-rent-feature-text:var(--pims-font-size-2xs);
+    --pims-home-rent-feature-text-leading:1.35;
+    --pims-showcase-pad:var(--pims-space-lg) var(--pims-space-md) 0px;
+    --pims-home-rent-features:flex;
+    --pims-home-rent-features-gap:var(--pims-space-xs);
+    --pims-home-rent-features-bleed:calc(var(--pims-layout-gutter) * -1);
+    --pims-home-rent-features-pad:4px var(--pims-layout-gutter) 20px;
+    --pims-home-rent-feature-pad:14px 14px 16px;
+    --pims-home-rent-feature-width:184px;
+    --pims-home-rent-feature-width-wide:224px;
+    --pims-home-rent-pc-tag:none;
+    --pims-home-rent-pc-pad:12px 12px 14px;
+    --pims-home-rent-catalog-item:var(--pims-ribbon-item);
   }
 }
 

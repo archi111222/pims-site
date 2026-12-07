@@ -20,9 +20,8 @@ html:not(.m3bg) .ar-facts span{color:var(--ink-2)}
 #rent .ar-rft{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:20px}
 #rent .ar-rft p{margin:0;font:400 var(--fs-xs)/1.4 var(--text);color:var(--ink-3)}
 #rent .ar-rft .gl-nav{display:flex;gap:8px;margin:0}
-#rent #rentNav{display:none!important}
+
 button.ar-prt{border:0;text-align:left;cursor:pointer;font:inherit;color:inherit}
-#rent .rsl2 .rc.rc2{scroll-snap-align:start}
 
 /* окно «Весь прайс» */
 #prModal .ar-prm{position:relative;width:min(1180px,100%);max-height:calc(100dvh - 48px);overflow:auto;overscroll-behavior:contain;background:var(--bg);border-radius:var(--r-xl);padding:var(--pad-xl)}
@@ -140,7 +139,6 @@ button.ar-prt{border:0;text-align:left;cursor:pointer;font:inherit;color:inherit
 .ar-gd li i{font-style:normal}
 .ar-gd li em{font-style:normal;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--lime)}
 /* лента каталога: всегда слайдер, 4 карточки в контейнере */
-#rent .rsl2{grid-auto-flow:column!important;grid-template-columns:none!important;grid-template-rows:none!important;grid-auto-columns:calc((100% - 36px) / 4)!important;overflow-x:auto!important}
 
 /* ===== v0.2 — правки 23 ноября ===== */
 /* обложка: справа линейка аппаратов, внизу обе карточки белые */
@@ -172,7 +170,7 @@ button.ar-prt{border:0;text-align:left;cursor:pointer;font:inherit;color:inherit
 /* каталог — сетка 4 колонки, без ленты */
 #rent .sh{align-items:end}
 #rent .ar-rd{max-width:none!important;width:min(100%,600px);justify-self:end;text-wrap:balance}
-#rent .rsl2{display:grid!important;grid-auto-flow:row!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-auto-columns:auto!important;overflow:visible!important;margin-inline:0!important;padding-inline:0!important;margin-bottom:0!important}
+
 #rent .ar-rft{justify-content:flex-start}
 
 /* подбор аппарата: отступ, градиент, иконки и фото */
@@ -358,4 +356,4 @@ html body .ar-mg-r{height:auto!important;min-height:var(--qzh,0px)!important;ali
 html body .arh .ar-calc{padding-right:78px!important}
 html body .arh .ar-calc .mk3-nx-go{right:20px!important}
 /* каталог — 3 колонки на ноутбуках */
-@media (max-width:1439px) and (min-width:1001px){#rent .rsl2{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+

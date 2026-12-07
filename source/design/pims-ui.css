@@ -408,7 +408,7 @@ html body .mk-main .mk-nav button svg.ic{width:8px!important;height:14px!importa
 .dv-er li.m{border-bottom:0;padding-bottom:0}
 .dv-ers .note{margin:4px 0 0;font-size:var(--fs-xs);color:var(--ink-3)}
 /* иконка Telegram — только в окнах, не в кнопках карточек */
-.cta-v a.btn-red>svg,.rc-ac a.btn-red>svg,.mkh-ac a.btn-red>svg{display:none!important}
+.cta-v a.btn-red>svg,.mkh-ac a.btn-red>svg{display:none!important}
 /* гайды: листы «раскрываются» при появлении и на наведении */
 html body .mq-ld-v .ar-gd-pg{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
 html body .mq-ld-v:not(.in) .ar-gd-pg.p1,html body .mq-ld-v:not(.in) .ar-gd-pg.p2{transform:none!important}
@@ -596,6 +596,7 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
    Значение справа в одну строку, название при нехватке места переносится. */
 .pims-kv{display:flex;align-items:baseline;justify-content:space-between;gap:var(--pims-kv-gap);padding-block:var(--pims-kv-pad);border-bottom:1px solid var(--pims-color-line)}
 .pims-kv__label{min-width:0;font-family:var(--pims-text-family-body);font-size:var(--pims-text-card-size);line-height:var(--pims-text-card-leading);color:var(--pims-color-text-secondary)}
+.pims-kv__note{font-size:inherit;color:var(--pims-color-text-muted)}
 .pims-kv__value{flex:none;font-family:var(--pims-text-family-head);font-weight:var(--pims-text-head-weight);font-size:var(--pims-kv-value-size);line-height:var(--pims-leading-tight);letter-spacing:var(--pims-kv-value-tracking);white-space:nowrap;color:var(--pims-color-text)}
 
 /* ---------- Молекула: мессенджеры pims-msg ----------
@@ -682,10 +683,16 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 /* ---------- Организм: карточка аппарата pims-device-card ----------
    Где: главная — лента аренды; «Аренда» — каталог.
    Элементы: __media (4:3) с __photo и __hps — переключатель манипул: __hp (_selected) с __hp-img и __hp-label;
-   __body: __title, __text, __prices (строки pims-kv); __actions. Состояния манипулы — наведение, нажатие, фокус, выбранная. */
-.pims-device-card{display:flex;flex-direction:column;min-width:0;padding:var(--pims-device-card-pad);border-radius:var(--pims-radius-card);background-color:var(--pims-color-surface);box-shadow:var(--pims-shadow-card);color:var(--pims-color-text)}
-.pims-device-card__media{display:flex;aspect-ratio:var(--pims-device-media-ratio);overflow:hidden;border-radius:var(--pims-device-media-radius);background-color:var(--pims-device-media-bg)}
+   Без манипул: __media_cutout — вырезанный аппарат __cutout на светлом фоне (высота и верх — --pims-device-cut-h, --pims-device-cut-top в разметке); метки __tags.
+   __body: __title, __text, __prices (строки pims-kv); __actions. Состояния манипулы — наведение, нажатие, фокус, выбранная.
+   Вся карточка открывает окно аппарата: наведение — подъём и тень (аппарат чуть поднимается), фокус. */
+.pims-device-card{display:flex;flex-direction:column;min-width:0;padding:var(--pims-device-card-pad);border-radius:var(--pims-radius-card);background-color:var(--pims-color-surface);box-shadow:var(--pims-shadow-card);color:var(--pims-color-text);cursor:pointer;transition:translate var(--pims-duration-slow) var(--pims-easing),box-shadow var(--pims-duration-slow) var(--pims-easing)}
+.pims-device-card:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
+.pims-device-card__media{position:relative;display:flex;aspect-ratio:var(--pims-device-media-ratio);overflow:hidden;border-radius:var(--pims-device-media-radius);background-color:var(--pims-device-media-bg)}
 .pims-device-card__photo{display:block;flex:1;min-width:0;height:100%;object-fit:cover}
+.pims-device-card__media_cutout{background-color:var(--pims-device-cutout-bg)}
+.pims-device-card__cutout{position:absolute;top:var(--pims-device-cut-top);left:50%;width:auto;max-width:none;height:var(--pims-device-cut-h);filter:var(--pims-shadow-cutout);translate:-50% var(--pims-device-cut-lift);transition:translate var(--pims-device-cut-time) var(--pims-easing)}
+.pims-device-card__tags{position:absolute;top:var(--pims-media-inset);left:var(--pims-media-inset);z-index:var(--pims-z-raised);display:flex;gap:var(--pims-chip-gap)}
 .pims-device-card__hps{display:grid;flex:none;grid-auto-rows:minmax(0,1fr);width:var(--pims-device-hp-width);gap:var(--pims-device-hp-gap);padding:var(--pims-device-hp-inset);padding-inline-start:0}
 .pims-device-card__hp{box-sizing:border-box;display:grid;justify-items:center;align-content:center;gap:var(--pims-device-hp-label-gap);min-height:0;margin:0;padding:var(--pims-device-hp-pad);border:0;border-radius:var(--pims-device-hp-radius);background-color:var(--pims-device-hp-bg);box-shadow:inset 0 0 0 1px var(--pims-device-hp-line);color:var(--pims-color-text-secondary);font-family:var(--pims-text-family-body);font-weight:var(--pims-text-weight-medium);font-size:var(--pims-device-hp-text);line-height:var(--pims-leading-tight);cursor:pointer;transition:background-color var(--pims-duration-fast),transform var(--pims-duration-fast)}
 .pims-device-card__hp:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
@@ -701,6 +708,7 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 .pims-device-card__actions{display:grid;grid-template-columns:var(--pims-card-actions-cols);gap:var(--pims-card-actions-gap);padding:var(--pims-mk-card-block-gap) var(--pims-device-actions-inset) var(--pims-device-actions-inset)}
 @media (hover:hover){
   .pims-device-card__hp:hover{background-color:var(--pims-color-surface)}
+  .pims-device-card:hover{translate:0 var(--pims-device-lift);box-shadow:var(--pims-shadow-card-lift);--pims-device-cut-lift:var(--pims-device-cut-lift-hover)}
 }
 
 /* ---------- Организм: карточка отзыва pims-review-card ----------
@@ -1105,6 +1113,60 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 
 /* ========== БЛОКИ: раскладка секций из компонентов ========== */
 
+/* ---------- Блок: аренда pims-home-rent ----------
+   Где: главная, «Мастер-классы», «Аренда» (#rent; на «Аренде» генератор меняет заголовок, ставит фильтр и убирает стрелки).
+   Розовая панель __panel; заголовок pims-section-head (на половину) и преимущества __features (__feature: __icon, __feature-title, __feature-text);
+   лента pims-ribbon с карточками pims-device-card (скрипт RCF заполняет #hmRent) и последней карточкой «Все аппараты и цены» __all
+   (pims-link-card_accent: __kicker, макет прайса __pc — __sw с __sw-item (_on), строки __rows: __row (__row-name, __row-price, __row-unit), метка __pc-tag).
+   Преимущества: десктоп и ноутбук — 2 × 2 справа от заголовка; планшет — 2 × 2 карточками; телефон — лентой.
+   __ribbon_catalog — каталог «Аренды»: на десктопе четыре карточки в окне, лента листается. */
+.pims-home-rent{padding-block-end:var(--pims-space-section-end);background:linear-gradient(to bottom,transparent 50%,var(--pims-color-bg-page) 50%)}
+.pims-home-rent__panel{position:relative;padding-block:var(--pims-section-panel-pad);border-radius:var(--pims-section-panel-radius);background:var(--pims-color-panel-pink);background-size:130% 130%;animation:pims-home-mk-flow var(--pims-section-panel-flow) ease-in-out infinite alternate}
+.pims-home-rent__in{display:flex;flex-direction:column;gap:var(--pims-space-section-head)}
+.pims-home-rent__ribbon_catalog{--pims-ribbon-item:var(--pims-home-rent-catalog-item)}
+.pims-home-rent__head{--pims-section-head-cols:var(--pims-home-rent-head-cols);--pims-section-head-title-span:var(--pims-home-rent-aside-span)}
+.pims-home-rent__features{display:var(--pims-home-rent-features);grid-column:span var(--pims-home-rent-aside-span);grid-template-columns:var(--pims-home-rent-features-cols);gap:var(--pims-home-rent-features-gap);margin:0;margin-inline:var(--pims-home-rent-features-bleed);padding:var(--pims-home-rent-features-pad);list-style:none;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pims-layout-gutter);scrollbar-width:none}
+.pims-home-rent__features::-webkit-scrollbar{display:none}
+.pims-home-rent__feature{display:grid;flex:0 0 var(--pims-home-rent-feature-width);grid-template-columns:var(--pims-home-rent-icon) minmax(0,1fr);gap:var(--pims-home-rent-feature-gap);align-items:start;padding:var(--pims-home-rent-feature-pad);border-radius:var(--pims-home-rent-feature-radius);background-color:var(--pims-home-rent-feature-bg);box-shadow:var(--pims-home-rent-feature-shadow);scroll-snap-align:start}
+.pims-home-rent__feature_wide{flex-basis:var(--pims-home-rent-feature-width-wide)}
+.pims-home-rent__icon{display:grid;grid-row:var(--pims-home-rent-icon-rows);place-items:center;width:var(--pims-home-rent-icon);height:var(--pims-home-rent-icon);border-radius:var(--pims-home-rent-icon-radius);background-color:var(--pims-home-rent-icon-bg);box-shadow:var(--pims-home-rent-icon-shadow);color:var(--pims-color-text)}
+.pims-home-rent__icon_accent{color:var(--pims-color-accent)}
+.pims-home-rent__glyph{display:block;width:var(--pims-home-rent-icon-glyph);height:var(--pims-home-rent-icon-glyph)}
+.pims-home-rent__glyph_drive{animation:pims-home-rent-drive var(--pims-home-rent-drive) ease-in-out infinite}
+.pims-home-rent__glyph_steer{animation:pims-home-rent-steer var(--pims-home-rent-steer) ease-in-out infinite}
+.pims-home-rent__glyph_pay{animation:pims-home-rent-pay var(--pims-home-rent-pay) ease-in-out infinite}
+.pims-home-rent__hand{transform-box:view-box;transform-origin:50% 50%;animation:pims-home-rent-clock var(--pims-home-rent-clock) linear infinite}
+.pims-home-rent__feature-title{padding-block-start:var(--pims-home-rent-title-nudge);font-family:var(--pims-text-family-head);font-weight:var(--pims-text-head-weight);font-size:var(--pims-home-rent-feature-title);line-height:var(--pims-home-rent-feature-title-leading);letter-spacing:var(--pims-text-h3-tracking)}
+.pims-home-rent__feature-text{font-size:var(--pims-home-rent-feature-text);line-height:var(--pims-home-rent-feature-text-leading);color:var(--pims-color-text-secondary)}
+.pims-home-rent__all{--pims-link-card-pad:var(--pims-showcase-pad);--pims-link-card-body-pad:var(--pims-showcase-body-pad);--pims-link-card-body-gap:var(--pims-showcase-gap);--pims-link-card-title-size:var(--pims-showcase-title);--pims-link-card-title-tracking:var(--pims-text-h2-tracking);--pims-home-rent-y:var(--pims-home-rent-pc-y);--pims-home-rent-tilt:var(--pims-home-rent-pc-tilt);justify-content:space-between}
+.pims-home-rent__kicker{display:var(--pims-showcase-kicker-display);font-size:var(--pims-showcase-kicker);font-weight:var(--pims-text-weight-medium);line-height:var(--pims-leading-tight);color:var(--pims-color-text-inverse-soft)}
+.pims-home-rent__pc{display:grid;align-self:center;gap:var(--pims-home-rent-pc-gap);width:var(--pims-home-rent-pc-width);padding:var(--pims-home-rent-pc-pad);border-radius:var(--pims-home-rent-pc-radius);background-color:var(--pims-color-surface);box-shadow:var(--pims-shadow-mockup);color:var(--pims-color-text);transform-origin:50% 100%;translate:0 var(--pims-home-rent-y);rotate:var(--pims-home-rent-tilt);transition:translate var(--pims-home-rent-pc-time) var(--pims-easing),rotate var(--pims-home-rent-pc-time) var(--pims-easing)}
+.pims-home-rent__sw{display:grid;grid-template-columns:var(--pims-home-rent-sw-cols);padding:var(--pims-home-rent-sw-pad);border-radius:var(--pims-radius-pill);background-color:var(--pims-color-surface-soft)}
+.pims-home-rent__sw-item{border-radius:var(--pims-radius-pill);font-family:var(--pims-text-family-body);font-style:normal;font-weight:var(--pims-text-weight-medium);font-size:var(--pims-home-rent-sw-size);line-height:var(--pims-home-rent-sw-height);text-align:center;color:var(--pims-color-text-secondary)}
+.pims-home-rent__sw-item_on{background-color:var(--pims-color-surface-dark);color:var(--pims-color-text-inverse)}
+.pims-home-rent__rows{display:grid;gap:var(--pims-home-rent-pc-gap);padding-block-start:var(--pims-home-rent-sw-gap)}
+.pims-home-rent__row{display:flex;align-items:center;justify-content:space-between;gap:var(--pims-home-rent-row-gap);padding:var(--pims-home-rent-row-pad);border-radius:var(--pims-home-rent-row-radius);animation:pims-home-rent-row var(--pims-home-rent-row-time) ease-in-out infinite;animation-delay:calc(var(--pims-home-rent-row-index) * var(--pims-home-rent-row-step))}
+.pims-home-rent__row-name{font-family:var(--pims-text-family-body);font-weight:var(--pims-text-weight-semibold);font-size:var(--pims-home-rent-row-name);line-height:var(--pims-leading-snug)}
+.pims-home-rent__row-price{font-family:var(--pims-text-family-head);font-style:normal;font-weight:var(--pims-text-head-weight);font-size:var(--pims-home-rent-row-price);line-height:var(--pims-leading-tight);text-align:right;white-space:nowrap}
+.pims-home-rent__row-unit{display:block;padding-block-start:var(--pims-home-rent-unit-gap);font-family:var(--pims-text-family-body);font-weight:var(--pims-text-weight-medium);font-size:var(--pims-home-rent-row-unit);line-height:var(--pims-leading-snug);color:var(--pims-color-text-muted)}
+.pims-home-rent__pc-tag{display:var(--pims-home-rent-pc-tag);align-items:center;justify-self:start;height:var(--pims-home-rent-tag-height);padding:0 var(--pims-home-rent-tag-pad);border-radius:var(--pims-radius-pill);background-color:var(--pims-color-highlight);font-family:var(--pims-text-family-body);font-weight:var(--pims-text-weight-medium);font-size:var(--pims-home-rent-tag-size);line-height:var(--pims-leading-tight);color:var(--pims-color-text)}
+@media (hover:hover){
+  .pims-home-rent__all:hover{translate:0 var(--pims-showcase-lift);--pims-home-rent-y:var(--pims-home-rent-pc-y-hover);--pims-home-rent-tilt:0deg}
+}
+@media (prefers-reduced-motion:reduce){
+  .pims-home-rent__panel{animation:none}
+  .pims-home-rent__glyph_drive{animation:none}
+  .pims-home-rent__glyph_steer{animation:none}
+  .pims-home-rent__glyph_pay{animation:none}
+  .pims-home-rent__hand{animation:none}
+  .pims-home-rent__row{animation:none}
+}
+@keyframes pims-home-rent-drive{0%,100%{transform:translateX(-2px)}50%{transform:translateX(2px)}}
+@keyframes pims-home-rent-steer{0%,100%{transform:rotate(-24deg)}50%{transform:rotate(24deg)}}
+@keyframes pims-home-rent-pay{0%,62%,100%{transform:none}72%{transform:translateY(-3px) rotate(-8deg)}84%{transform:none}}
+@keyframes pims-home-rent-clock{to{transform:rotate(360deg)}}
+@keyframes pims-home-rent-row{0%,14%{background-color:var(--pims-color-accent-soft)}20%,100%{background-color:transparent}}
+
 /* ---------- Блок: «Как проходят мастер-классы» pims-atm ----------
    Где: главная, «Мастер-классы» (#atm). Заголовок pims-section-head и мозаика __grid из шести плиток __tile (_a … _f) с фото или видео __media.
    Десктоп и ноутбук: 5 колонок × 2 ряда (большое фото слева, вертикальное видео в центре); телефон и планшет: 2 колонки.
@@ -1131,10 +1193,10 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
    Своё: телефон-календарь в «Всё расписание» — __phone, __screen (__screen-head: __screen-title, __rec), __week (__wd), __cal (__day, _mark, _empty), __ev (__ev-time, __ev-text: __ev-title, __ev-note).
    Наезжает на «Пространство» при прокрутке (data-pims-stack): верх секции прозрачный. */
 .pims-home-mk{padding-block-end:var(--pims-space-section-end);background:linear-gradient(to bottom,transparent 50%,var(--pims-color-bg-page) 50%)}
-.pims-home-mk__panel{position:relative;padding-block:var(--pims-home-mk-pad);border-radius:var(--pims-home-mk-radius);background:var(--pims-color-panel-pink);background-size:130% 130%;animation:pims-home-mk-flow var(--pims-home-mk-flow) ease-in-out infinite alternate}
+.pims-home-mk__panel{position:relative;padding-block:var(--pims-section-panel-pad);border-radius:var(--pims-section-panel-radius);background:var(--pims-color-panel-pink);background-size:130% 130%;animation:pims-home-mk-flow var(--pims-section-panel-flow) ease-in-out infinite alternate}
 .pims-home-mk__in{display:flex;flex-direction:column;gap:var(--pims-space-section-head)}
 .pims-home-mk__ribbon{--pims-ribbon-desktop-cols:var(--pims-home-mk-cols)}
-.pims-home-mk__all{--pims-link-card-pad:var(--pims-home-mk-all-pad);--pims-link-card-body-pad:var(--pims-home-mk-all-body-pad);--pims-link-card-body-gap:var(--pims-home-mk-all-gap);--pims-link-card-title-size:var(--pims-home-mk-all-title);--pims-link-card-title-tracking:var(--pims-text-h2-tracking);--pims-home-mk-y:var(--pims-home-mk-phone-y)}
+.pims-home-mk__all{--pims-link-card-pad:var(--pims-showcase-pad);--pims-link-card-body-pad:var(--pims-home-mk-all-body-pad);--pims-link-card-body-gap:var(--pims-showcase-gap);--pims-link-card-title-size:var(--pims-showcase-title);--pims-link-card-title-tracking:var(--pims-text-h2-tracking);--pims-home-mk-y:var(--pims-home-mk-phone-y)}
 .pims-home-mk__all-title{white-space:nowrap}
 .pims-home-mk__phone{position:relative;flex:1 1 0;align-self:center;width:var(--pims-home-mk-phone-width);max-width:var(--pims-home-mk-phone-max);min-height:0;padding:var(--pims-home-mk-phone-pad);border-radius:var(--pims-home-mk-phone-radius);background-color:var(--pims-color-surface-dark);box-shadow:var(--pims-shadow-mockup);translate:0 var(--pims-home-mk-y);transition:translate var(--pims-home-mk-phone-time) var(--pims-easing)}
 .pims-home-mk__phone::before{content:"";position:absolute;top:var(--pims-home-mk-notch-top);left:50%;z-index:var(--pims-z-raised);width:var(--pims-home-mk-notch-w);height:var(--pims-home-mk-notch-h);border-radius:var(--pims-radius-pill);background-color:var(--pims-color-surface-dark);translate:-50% 0}
@@ -1156,7 +1218,7 @@ html body .ftr-about .logo-s{width:124px!important;height:44px!important}
 .pims-home-mk__ev-title{font-family:var(--pims-text-family-body);font-weight:var(--pims-text-weight-semibold);font-size:var(--pims-home-mk-ev-title);line-height:var(--pims-leading-snug);color:var(--pims-color-text);white-space:nowrap}
 .pims-home-mk__ev-note{overflow:hidden;font-size:var(--pims-home-mk-ev-note);line-height:var(--pims-leading-snug);color:var(--pims-color-text-muted);white-space:nowrap;text-overflow:ellipsis}
 @media (hover:hover){
-  .pims-home-mk__all:hover{translate:0 var(--pims-home-mk-lift);--pims-home-mk-y:var(--pims-home-mk-phone-y-hover)}
+  .pims-home-mk__all:hover{translate:0 var(--pims-showcase-lift);--pims-home-mk-y:var(--pims-home-mk-phone-y-hover)}
 }
 @media (prefers-reduced-motion:reduce){
   .pims-home-mk__panel{animation:none}
