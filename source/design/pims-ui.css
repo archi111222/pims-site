@@ -300,8 +300,6 @@ html body #mkModal .mk-tabs button:not(.on):hover,html body #devModal .mk-tabs b
 /* «Обучение индивидуально или в вашей клинике»: без разделителя */
 
 /* окно спикера: стаж — плашкой на фото */
-.mq-spm-l{position:relative}
-.mq-spm-exp{position:absolute;left:28px;top:28px;z-index:2}
 
 /* обложки «Мастер-классов» и «Аренды»: больше красного по центру, кольца медленнее и мягче */
 html.m3bg .mk3-bg{background:radial-gradient(38% 46% at 55% 52%,rgba(255,5,0,.9) 0%,rgba(255,5,0,.55) 45%,rgba(255,5,0,0) 100%),var(--coral-hero)!important}
@@ -417,11 +415,6 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 @media (max-height:760px) and (min-width:1001px){html body .arh .mk3-t{font-size:44px!important}html body .mk3-mid .mk3-t{margin-top:18px!important}}
 
 /* карточки мастер-классов: спикер и кнопки — по низу, в ряду на одной линии */
-
-@media (max-width:1440px) and (min-width:1001px){
-  .mq-s-c p,.mq-s-pl span{white-space:normal!important;text-overflow:clip!important;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.3}
-}
-@media (max-width:1440px) and (min-width:1001px){.mq-s-c p{min-height:2.6em}}
 
 /* подвал: логотип скромнее */
 
@@ -1070,6 +1063,23 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 .pims-actions{display:flex;flex-direction:var(--pims-actions-direction);flex-wrap:wrap;align-items:stretch;gap:var(--pims-actions-gap)}
 
 /* ========== БЛОКИ: раскладка секций из компонентов ========== */
+
+/* ---------- Блок: «Мастер-классы ведут практикующие врачи» pims-mk-speakers ----------
+   Где: «Мастер-классы» (#speakers). Заголовок pims-section-head, лента pims-ribbon с карточками pims-speaker-card (__card — вся карточка открывает окно спикера).
+   Нет портрета — __initials (__wait: «портрет — ждём»). В карточке скрыто __bio (образование, направления — pims-kv; __bio-title, __facts → __fact):
+   скрипт переносит его в окно #spModal (pims-modal + pims-photo-modal). */
+.pims-mk-speakers{padding-block-end:var(--pims-space-section-end)}
+.pims-mk-speakers__in{display:flex;flex-direction:column;gap:var(--pims-space-section-head)}
+.pims-mk-speakers__ribbon{--pims-ribbon-item:var(--pims-mk-speakers-item)}
+.pims-mk-speakers__card{cursor:pointer}
+.pims-mk-speakers__initials{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--pims-chip-gap);font-family:var(--pims-text-family-head);font-weight:var(--pims-text-head-weight);font-size:var(--pims-mk-speakers-initials);color:var(--pims-color-accent)}
+.pims-mk-speakers__wait{font-family:var(--pims-text-family-body);font-weight:var(--pims-text-weight-regular);font-size:var(--pims-text-caption-size);color:var(--pims-color-text-muted)}
+.pims-mk-speakers__bio{display:grid;gap:var(--pims-chip-gap);--pims-kv-value-wrap:normal;--pims-kv-value-shrink:1;--pims-kv-label-min:min-content;--pims-kv-value-size:var(--pims-mk-speakers-value)}
+.pims-mk-speakers__bio[hidden]{display:none}
+.pims-mk-speakers__value{text-align:end}
+.pims-mk-speakers__bio-title{margin:0;padding-block-start:var(--pims-chip-pad-md);color:var(--pims-color-text-muted)}
+.pims-mk-speakers__facts{display:grid;gap:var(--pims-chip-gap);margin:0;padding-inline-start:var(--pims-chip-pad-md);color:var(--pims-color-text-secondary)}
+.pims-mk-speakers__pic{position:relative;display:grid;min-height:0;overflow:hidden;border-radius:var(--pims-radius-card);background-color:var(--pims-color-surface)}
 
 /* ---------- Блок: «Обучение индивидуально или в вашей клинике» pims-mk-formats ----------
    Где: «Мастер-классы» (#formats). Розовая панель __panel, заголовок pims-section-head; __grid: фото __photos (три __photo, видно выбранное _on)

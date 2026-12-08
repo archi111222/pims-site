@@ -67,38 +67,13 @@ document.addEventListener("click",function(e){if(!p.contains(e.target))close()})
 /* спикеры и FAQ (из прототипа) */
 (function(){
 var L=MKD.L,TODAY=MKD.TODAY,WD=MKD.WD;
-var SPD=[
- {k:"ponomareva",n:"Екатерина Пономарёва",r:"Косметолог, дерматовенеролог",img:"sp-pono",c:["Morpheus8","Lumecca"],f:"Мастер-классы по InMode",exp:"12 лет",rg:["Тренер по аппаратным методикам","Ведёт большую часть мастер-классов по InMode"]},
- {k:"kolke",n:"Алёна Кольке",r:"Пластический хирург",img:"sp-kolke",tmp:1,c:["Volnewmer","InMode"],f:"RF-лифтинг и Lumecca",exp:"10 лет",rg:["Ведёт интенсив по Volnewmer","RF-методики и фотоомоложение"]},
- {k:"kuzovleva",n:"Анна Кузовлева",r:"Пластический хирург",img:"sp-kuz2",tmp:1,c:["InMode","Постановка руки"],f:"Практика без страха на InMode",exp:"8 лет",rg:["Тренер по аппаратным методикам","Практика без страха на InMode"]},
- {k:"bendlin",n:"Илья Бендлин",r:"Косметолог, к. м. н.",img:"sp-bend",tmp:1,c:["Ultraformer III","BeeLift"],f:"Автор техники BendLift",exp:"16 лет",edu:"Кандидат медицинских наук",rg:["16 лет практики","Автор запатентованной техники BendLift","Курс по SMAS на трёх аппаратах"]},
- {k:"filatova",n:"Анна Филатова",r:"Косметолог",img:"sp-filat",tmp:1,c:["Ultraformer"],f:"SMAS-лифтинг на Ultraformer",exp:"27 лет",rg:["27 лет практики"]}];
-SPD=SPD.concat([
- {k:"anganova",n:"Оюна Анганова",r:"Приглашённый спикер",f:"Полимолочная кислота, пилинги",c:["Препараты"],rg:["Ведёт мастер-класс по полимолочной кислоте и пилингу Exo-Clarity"]},
- {k:"abaev",n:"Заза Абаев",r:"Приглашённый спикер",f:"Нитевой лифтинг",c:["Нити Gruzdev Trend"],rg:["Ведёт мастер-класс по нитевому лифтингу"]},
- {k:"kodyakov",n:"Алексей Кодяков",r:"Приглашённый спикер",f:"Курс по нитям Gruzdev Trend",c:["Нити Gruzdev Trend"],rg:["Ведёт экспертный курс по нитевому лифтингу"]},
- {k:"svyatogor",n:"Алексей Святогор",r:"Приглашённый спикер",f:"Juvelook и Lenisna",c:["Препараты"],rg:["Ведёт мастер-класс по инъекционным коллагеностимуляторам"]}]);
-var INV=[["Алексей Святогор","Juvelook и Lenisna"],["Алексей Кодяков и Заза Абаев","нити Gruzdev Trend"],["Оюна Анганова","полимолочная кислота, пилинги"]];
-function ini(n){return n.split(" ").map(function(w){return w[0]}).join("").slice(0,2)}
-function W(t){return '<span class="mq-wait">'+t+'</span>'}
-function ph(s,big){return s.img?'<img src="media/'+s.img+'.jpg" alt="'+s.n+'"'+(big?'':' loading="lazy"')+'>':'<span class="mq-s-in">'+ini(s.n)+'<small>портрет — ждём</small></span>'}
-var sp=document.getElementById("mqSp");
-if(sp){sp.innerHTML=SPD.map(function(s,i){return '<article class="mq-s" data-sp="'+i+'" tabindex="0" role="button" aria-label="'+s.n+' — подробнее"><div class="mq-s-ph">'+ph(s)+(s.exp?'<span class="chip chip-lime mq-s-exp">'+s.exp+' практики</span>':'')+(s.tmp?'<em class="ctg ctg-v mq-s-tmp"><b>Заглушка</b>· фото не спикера</em>':'')+'<span class="mq-s-pl"><b>'+s.n+'</b><span>'+s.r+'</span></span></div><div class="mq-s-c"><p>'+s.f+'</p><span class="mq-s-more">О спикере<i class="mq-s-go" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></i></span></div></article>'}).join("");
- (function(){var nav=document.querySelectorAll("#speakers [data-spn]");function upd(){var mx=sp.scrollWidth-sp.clientWidth-2;nav[0].disabled=sp.scrollLeft<=2;nav[1].disabled=sp.scrollLeft>=mx}
-  [].forEach.call(nav,function(bt){bt.addEventListener("click",function(){var c=sp.querySelector(".mq-s");sp.scrollBy({left:(c.offsetWidth+12)*+bt.dataset.spn,behavior:"smooth"})})});
-  sp.addEventListener("scroll",function(){requestAnimationFrame(upd)},{passive:true});function bl(){var w=sp.parentElement,cs=getComputedStyle(w);sp.style.setProperty("--bleed",(w.getBoundingClientRect().left+parseFloat(cs.paddingLeft))+"px")}bl();window.addEventListener("resize",function(){bl();upd()});upd();if(typeof dragScroll==="function")dragScroll(sp)})();
- var M=document.getElementById("spModal");document.body.appendChild(M);
- function openSp(i){var s=SPD[i];
-  document.getElementById("spL").innerHTML=ph(s,true)+(s.exp?'<span class="chip chip-lime mq-spm-exp">'+s.exp+' практики</span>':'');
-  var up=L.filter(function(x){return x.sp===s.k&&new Date(2026,x.m-1,x.d)>=TODAY});
-  document.getElementById("spSc").innerHTML='<div class="mq-spm-hd"><h3 id="spTitle">'+s.n+'</h3><p>'+s.r+'</p></div>'+
-   '<dl class="mq-spm-f"><div class="w"><dt>Образование</dt><dd>'+(s.edu||W('вуз, ординатура — ждём'))+'</dd></div><div class="w"><dt>Направления</dt><dd>'+s.c.join(", ")+'</dd></div></dl>'+
-   (false&&up.length?'<b class="mq-spm-lb">Ближайшие мастер-классы</b><ul class="mq-spm-mk">'+up.map(function(x){return '<li><span class="d"><b>'+x.d+'.'+x.m+'</b>'+WD[x.w]+'</span><span class="t"><b>'+x.t+'</b>'+x.p+'</span><a class="btn btn-out btn-sm" href="#schedule" data-x>Подробнее</a></li>'}).join("")+'</ul>':'')+
-   '<b class="mq-spm-lb">О спикере</b><ul class="mq-spm-rg">'+s.rg.map(function(x){return '<li>'+x+'</li>'}).join("")+'</ul>';
-  openModal(M)}
- sp.addEventListener("click",function(e){var c=e.target.closest("[data-sp]");if(c)openSp(+c.dataset.sp)});
- sp.addEventListener("keydown",function(e){var c=e.target.closest("[data-sp]");if(c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openSp(+c.dataset.sp)}});
- M.addEventListener("click",function(e){var a=e.target.closest('a[href="#schedule"]');if(a){closeModal(M)}})}
+/* спикеры: карточки в разметке; окно спикера берёт фото, имя, должность и скрытое __bio из карточки */
+(function(){var sp=document.getElementById("mqSp"),M=document.getElementById("spModal");if(!sp||!M)return;document.body.appendChild(M);
+ function openSp(c){var ph=c.querySelector(".pims-speaker-card__photo,.pims-mk-speakers__initials"),bio=c.querySelector(".pims-mk-speakers__bio");
+  document.getElementById("spPic").innerHTML=!ph?"":ph.tagName==="IMG"?Object.assign(document.createElement("img"),{className:"pims-photo-modal__img",src:ph.src,alt:ph.alt}).outerHTML:ph.outerHTML;document.getElementById("spTitle").textContent=c.querySelector(".pims-speaker-card__name").textContent;
+  document.getElementById("spRole").textContent=c.querySelector(".pims-speaker-card__role").textContent;var b=document.getElementById("spBio");b.innerHTML=bio?bio.outerHTML:"";if(b.firstChild)b.firstChild.hidden=false;
+  window.pimsModal.open(M)}
+ sp.addEventListener("click",function(e){var c=e.target.closest("[data-sp]");if(c&&!e.target.closest("[data-pims-ribbon-prev],[data-pims-ribbon-next]"))openSp(c)})})();
 var DAYL='<ul><li><b>10:00–13:00</b> — теория: технология, показания и противопоказания, параметры, разбор случаев.</li><li><b>13:00</b> — кофе и лёгкий обед.</li><li><b>13:30</b> — практика: каждый врач работает со своей моделью, спикер рядом. Модели записаны по часу, время согласует менеджер.</li></ul>';
 var FQ=[
  ["Как проходит мастер-класс?","<p>Начало в 10:00.</p>"+DAYL],

@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta charset="utf-8">
 <title>ПИМС — Мастер-классы</title>
-<meta name="pims-version" content="Мастер-классы · дизайн v0.74">
+<meta name="pims-version" content="Мастер-классы · дизайн v0.75">
 <meta name="description" content="Прототип главной страницы ПИМС">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -597,6 +597,10 @@
   --pims-page-hero-ring-fade:.35;
   --pims-page-hero-ring-ease:cubic-bezier(.37,0,.63,1);
   --pims-page-hero-glow:74vmax;
+  /* «Мастер-классы ведут практикующие врачи» — спикеры на «Мастер-классах» */
+  --pims-mk-speakers-item:calc((100% - 4.2 * var(--pims-space-card-gap)) / 5.2);   /* в окне 5,2 / 3,6 / 2,3 / 1,2 карточки */
+  --pims-mk-speakers-initials:var(--pims-font-size-4xl);
+  --pims-mk-speakers-value:var(--pims-font-size-sm);      /* образование и направления в окне спикера */
   /* «Обучение индивидуально или в вашей клинике» — форматы на «Мастер-классах» */
   --pims-mk-formats-cols:minmax(0,1fr) minmax(0,1.2fr);   /* фото и карточка рядом; на планшете и телефоне — фото сверху */
   --pims-mk-formats-gap:var(--pims-space-sm);
@@ -1323,6 +1327,7 @@
     --pims-mk-price-plain:48px;
     --pims-mk-price-plain-row:column;
     --pims-mk-price-day:row;
+    --pims-mk-speakers-item:calc((100% - 2.6 * var(--pims-space-card-gap)) / 3.6);
   }
 }
 
@@ -1628,6 +1633,7 @@
     --pims-mk-formats-cols:minmax(0,1fr);
     --pims-mk-formats-photo:360px;
     --pims-mk-formats-pad:var(--pims-space-xl);
+    --pims-mk-speakers-item:calc((100% - 1.3 * var(--pims-space-card-gap)) / 2.3);
   }
 }
 
@@ -2015,6 +2021,7 @@
     --pims-mk-formats-well-pad:0px var(--pims-space-md);
     --pims-mk-formats-who-pad:var(--pims-space-sm) var(--pims-space-md);
     --pims-mk-formats-value:var(--pims-font-size-xs);
+    --pims-mk-speakers-item:calc((100% - .2 * var(--pims-space-card-gap)) / 1.2);
   }
 }
 
@@ -5210,16 +5217,7 @@ html.mkhm .mk-home{display:block!important}
 .mq-fm-b .btn{flex:0 0 auto}
 
 /* спикеры */
-.mq-sp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.mq-s{display:flex;flex-direction:column;border-radius:var(--r-xl);background:var(--bg);overflow:hidden}
-.mq-s-ph{position:relative;aspect-ratio:4/5;margin:8px 8px 0;border-radius:calc(var(--r-xl) - 8px);overflow:hidden;background:var(--ph)}
-.mq-s-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.mq-s-in{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;font:var(--fw-h) 48px/1 var(--head);color:var(--ph-t)}
-.mq-s-in small{font:500 var(--fs-2xs)/1 var(--text)}
-.mq-s-c{display:flex;flex-direction:column;gap:6px;padding:18px 20px 22px;flex:1}
-.mq-s-c b{font:500 var(--fs-h5)/1.25 var(--head);letter-spacing:-.01em}
-.mq-s-c>span{font-size:var(--fs-sm);line-height:1.4;color:var(--ink-2)}
-.mq-s-c p{margin:4px 0 0;font-size:var(--fs-sm);line-height:1.4}
+
 .mq-s-t{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:12px}
 .mq-s-t i{font:500 var(--fs-2xs)/1 var(--text);font-style:normal;padding:7px 10px;border-radius:var(--r-pill);background:#fff}
 .mq-inv{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin-top:12px;padding:18px 24px;border-radius:var(--r-lg);border:1px solid var(--line);font-size:var(--fs-sm);color:var(--ink-2)}
@@ -5297,13 +5295,13 @@ html.mkhm .mk-home{display:block!important}
 @media (max-width:1100px){
  .mq-fq,.mq-ld{grid-template-columns:minmax(0,1fr)}
  .mq-fm,.mq-af{grid-template-columns:repeat(2,minmax(0,1fr))}
- .mq-sp{grid-template-columns:repeat(3,minmax(0,1fr))}
+ 
  .mq-fq-l{position:static}
 }
 /* карточки на сером фоне страницы — белые */
-.mq-f,.mq-s,.mq-ac,.mq-q,.mq-mar{background:var(--paper)}
+.mq-f,.mq-ac,.mq-q,.mq-mar{background:var(--paper)}
 .mq-s-t i{background:var(--bg)}
-.mq-s-ph{background:var(--bg)}
+
 .mq-q[open]{background:var(--rose-light)}
 
 /* v0.27 — две большие кнопки (#cta) */
@@ -5337,7 +5335,7 @@ html.m3bg .mk3-vc .mkh-vt2 span{color:var(--ink-2)}
 
 /* единые стили карточек: заголовок как в карточках расписания */
 .mq-f-c h3,.mq-ac-c h3,.mq-ch-c h3{font:600 var(--fs-h4)/1.12 var(--head)!important;letter-spacing:-.02em!important}
-.mq-s-c b{font:600 var(--fs-h5)/1.2 var(--head)!important;letter-spacing:-.015em!important}
+
 .mq-f-c>p,.mq-ac-c p,.mq-ch-c p{font-size:var(--fs-sm)!important;line-height:1.45!important;color:var(--ink-2)}
 .mq-q summary{font:600 var(--fs-h5)/1.3 var(--head)!important;letter-spacing:-.015em!important}
 
@@ -5359,36 +5357,8 @@ html.m3bg .mk3-vc .mkh-vt2 span{color:var(--ink-2)}
 .mq-fm-b{margin-top:clamp(12px,1vw,16px)!important;padding:8px 0 4px}
 
 /* спикеры — кликабельные карточки */
-.mq-s{cursor:pointer;transition:box-shadow .25s,transform .25s}
-.mq-s:hover{box-shadow:0 20px 40px -28px rgba(60,20,30,.45);transform:translateY(-2px)}
-.mq-s-ph img{object-position:50% 18%}
-.mq-s-more{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font:500 var(--fs-sm)/1 var(--text)}
-.mq-s-go{width:32px;height:32px;border-radius:50%;background:var(--bg);display:grid;place-items:center;transition:background-color .2s,color .2s}
-.mq-s-go svg{width:14px;height:14px}
-.mq-s:hover .mq-s-go{background:var(--red);color:#fff}
+
 .mq-s-t{margin-top:auto}
-.mq-spm{grid-template-columns:minmax(0,.9fr) minmax(0,1fr)!important;height:min(800px,calc(100dvh - 48px))!important}
-.mq-spm-l{position:relative;padding:12px!important}
-.mq-spm-l img,.mq-spm-l .mq-s-in{position:absolute;inset:12px 0 12px 12px;width:calc(100% - 12px);height:calc(100% - 24px);object-fit:cover;object-position:50% 15%;border-radius:calc(var(--r-xl) - 8px);background:var(--ph)}
-.mq-spm-hd h3{margin:0;font:var(--fw-h) var(--fs-h2)/1.05 var(--head);letter-spacing:-.035em}
-.mq-spm-hd p{margin:8px 0 0;color:var(--ink-2)}
-.mq-spm-f{display:grid;grid-template-columns:1fr 1fr;margin:24px 0 0;border-top:1px solid var(--line)}
-.mq-spm-f div{padding:14px 0;border-bottom:1px solid var(--line)}
-.mq-spm-f div:nth-child(2){padding-left:20px;border-left:1px solid var(--line)}
-.mq-spm-f .w{grid-column:1/-1}
-.mq-spm-f dt{font-size:var(--fs-sm);color:var(--ink-2);margin-bottom:6px}
-.mq-spm-f dd{margin:0;font-size:var(--fs-body)}
-.mq-wait{color:var(--ink-3)}
-.mq-spm-lb{display:block;margin:28px 0 10px;font:600 var(--fs-2xs)/1 var(--text);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
-.mq-spm-mk{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.mq-spm-mk li{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
-.mq-spm-mk .d{display:grid;gap:2px;font-size:var(--fs-2xs);color:var(--ink-2)}
-.mq-spm-mk .d b{font:500 22px/1 var(--head);color:var(--ink)}
-.mq-spm-mk .t{display:grid;gap:3px;font-size:var(--fs-sm);color:var(--ink-2)}
-.mq-spm-mk .t b{font:600 var(--fs-body)/1.25 var(--text);color:var(--ink)}
-.mq-spm-rg{margin:0;padding-left:18px;display:grid;gap:6px}
-#spModal .mk-act .btn{width:100%}
-#spModal .mk-act .ic{width:18px;height:18px}
 
 /* после обучения: метка Telegram */
 .mq-tgb{display:inline-flex;align-items:center;gap:8px;margin-bottom:14px;padding:6px 12px 6px 6px;border-radius:var(--r-pill);background:#fff;font:500 var(--fs-xs)/1 var(--text)}
@@ -5511,16 +5481,8 @@ html.m3bg .mk3-bg .us-w{left:80%;--us-y:28%}
 .mq-f:first-child .mq-f-pr,.mq-f:first-child .mq-f-who{margin-left:12px}
 
 /* спикеры — имя на фото в плашке */
-.mq-s-ph{aspect-ratio:4/5!important}
-.mq-s-pl{position:absolute;left:8px;right:8px;bottom:8px;z-index:2;display:grid;gap:3px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.mq-s-pl b{font:600 var(--fs-body)/1.25 var(--text);color:var(--ink)}
-.mq-s-pl span{font-size:12.5px;line-height:1.35;color:var(--ink-2)}
-.mq-s-exp{position:absolute;left:10px;top:10px;z-index:2;height:28px;font-size:12px}
-.mq-s-tmp{position:absolute;right:10px;top:10px;z-index:2}
-.mq-s-c{padding:14px 18px 18px!important;gap:0!important}
-.mq-s-c p{margin:0!important;font-size:var(--fs-sm);line-height:1.4;color:var(--ink)}
+
 .mq-s-t{padding-top:12px!important}
-.mq-s-more{margin-top:12px!important}
 
 /* после обучения — ниже */
 .mq-ac-ph{aspect-ratio:16/10!important}
@@ -5546,9 +5508,9 @@ html.m3bg .mk3-bg .us-w{left:80%;--us-y:28%}
 .mq-f:nth-child(-n+2) .mq-f-pr,.mq-f:nth-child(-n+2) .mq-f-who{margin-left:12px}
 .mq-f:nth-child(-n+2) .mq-f-c h3{padding-top:0}
 /* спикеры: одна строка роли и описания, теги в одну строку */
-.mq-s-pl span,.mq-s-c p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
 .mq-s-t{flex-wrap:nowrap!important;overflow:hidden}
-.mq-s-ph img{object-position:50% 20%!important}
+
 /* стоимость: «Без модели» белая, плашка слушателя розовая с красным */
 
 /* абонемент: ховер — чёрная заливка */
@@ -5859,11 +5821,6 @@ html.m3bg .mk3-bg{background:var(--coral-hero)!important}
 #mkModal .mk-pr .row .top span{text-align:right!important;white-space:nowrap}
 .mq-ld-c .chip{align-self:flex-start}
 /* спикеры — слайдер на всю ширину экрана, 5 карточек в контейнере, стрелки снизу */
-#speakers .mq-sp{display:grid!important;grid-auto-flow:column;grid-template-columns:none!important;grid-auto-columns:calc((100% - 48px) / 5);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;margin-inline:calc(var(--bleed,0px) * -1);padding:6px var(--bleed,0px) 24px;scroll-padding-inline:var(--bleed,0px);margin-top:-6px;margin-bottom:-24px}
-#speakers .mq-sp::-webkit-scrollbar{display:none}
-#speakers .mq-sp>.mq-s{scroll-snap-align:start}
-#speakers .mq-sp-ft{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
-#spModal .mq-spm-f>div{border:0!important;border-top:1px solid var(--line)!important;background:none!important;padding:12px 0!important;margin:0!important;grid-column:1/-1}
 
 /* углы панели расписания — прозрачные, сквозь них видна обложка */
 
@@ -5873,7 +5830,8 @@ html.m3bg .mk3-bg{background:var(--coral-hero)!important}
 /* v0.50: абонемент — старая цена и скидка */
 
 /* v0.52: цена абонемента в баннере — как в окне: две строки справа от цены, прижаты к её низу */
-
+/* «ждём» на «Аренде» — переводится вместе со страницей (шаг 5) */
+.mq-wait{color:var(--ink-3)}
 
 </style>
 <style id="pims-ui">
@@ -6179,8 +6137,6 @@ html body #mkModal .mk-tabs button:not(.on):hover,html body #devModal .mk-tabs b
 /* «Обучение индивидуально или в вашей клинике»: без разделителя */
 
 /* окно спикера: стаж — плашкой на фото */
-.mq-spm-l{position:relative}
-.mq-spm-exp{position:absolute;left:28px;top:28px;z-index:2}
 
 /* обложки «Мастер-классов» и «Аренды»: больше красного по центру, кольца медленнее и мягче */
 html.m3bg .mk3-bg{background:radial-gradient(38% 46% at 55% 52%,rgba(255,5,0,.9) 0%,rgba(255,5,0,.55) 45%,rgba(255,5,0,0) 100%),var(--coral-hero)!important}
@@ -6296,11 +6252,6 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 @media (max-height:760px) and (min-width:1001px){html body .arh .mk3-t{font-size:44px!important}html body .mk3-mid .mk3-t{margin-top:18px!important}}
 
 /* карточки мастер-классов: спикер и кнопки — по низу, в ряду на одной линии */
-
-@media (max-width:1440px) and (min-width:1001px){
-  .mq-s-c p,.mq-s-pl span{white-space:normal!important;text-overflow:clip!important;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.3}
-}
-@media (max-width:1440px) and (min-width:1001px){.mq-s-c p{min-height:2.6em}}
 
 /* подвал: логотип скромнее */
 
@@ -6949,6 +6900,23 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 .pims-actions{display:flex;flex-direction:var(--pims-actions-direction);flex-wrap:wrap;align-items:stretch;gap:var(--pims-actions-gap)}
 
 /* ========== БЛОКИ: раскладка секций из компонентов ========== */
+
+/* ---------- Блок: «Мастер-классы ведут практикующие врачи» pims-mk-speakers ----------
+   Где: «Мастер-классы» (#speakers). Заголовок pims-section-head, лента pims-ribbon с карточками pims-speaker-card (__card — вся карточка открывает окно спикера).
+   Нет портрета — __initials (__wait: «портрет — ждём»). В карточке скрыто __bio (образование, направления — pims-kv; __bio-title, __facts → __fact):
+   скрипт переносит его в окно #spModal (pims-modal + pims-photo-modal). */
+.pims-mk-speakers{padding-block-end:var(--pims-space-section-end)}
+.pims-mk-speakers__in{display:flex;flex-direction:column;gap:var(--pims-space-section-head)}
+.pims-mk-speakers__ribbon{--pims-ribbon-item:var(--pims-mk-speakers-item)}
+.pims-mk-speakers__card{cursor:pointer}
+.pims-mk-speakers__initials{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--pims-chip-gap);font-family:var(--pims-text-family-head);font-weight:var(--pims-text-head-weight);font-size:var(--pims-mk-speakers-initials);color:var(--pims-color-accent)}
+.pims-mk-speakers__wait{font-family:var(--pims-text-family-body);font-weight:var(--pims-text-weight-regular);font-size:var(--pims-text-caption-size);color:var(--pims-color-text-muted)}
+.pims-mk-speakers__bio{display:grid;gap:var(--pims-chip-gap);--pims-kv-value-wrap:normal;--pims-kv-value-shrink:1;--pims-kv-label-min:min-content;--pims-kv-value-size:var(--pims-mk-speakers-value)}
+.pims-mk-speakers__bio[hidden]{display:none}
+.pims-mk-speakers__value{text-align:end}
+.pims-mk-speakers__bio-title{margin:0;padding-block-start:var(--pims-chip-pad-md);color:var(--pims-color-text-muted)}
+.pims-mk-speakers__facts{display:grid;gap:var(--pims-chip-gap);margin:0;padding-inline-start:var(--pims-chip-pad-md);color:var(--pims-color-text-secondary)}
+.pims-mk-speakers__pic{position:relative;display:grid;min-height:0;overflow:hidden;border-radius:var(--pims-radius-card);background-color:var(--pims-color-surface)}
 
 /* ---------- Блок: «Обучение индивидуально или в вашей клинике» pims-mk-formats ----------
    Где: «Мастер-классы» (#formats). Розовая панель __panel, заголовок pims-section-head; __grid: фото __photos (три __photo, видно выбранное _on)
@@ -8102,7 +8070,7 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 </div>
 
 <div class="proto min" id="proto">
-  <button class="proto-h" id="protoH">Мастер-классы · дизайн v0.74<i id="protoI">открыть</i></button>
+  <button class="proto-h" id="protoH">Мастер-классы · дизайн v0.75<i id="protoI">открыть</i></button>
   <div class="proto-b">
     <div class="proto-r"><span>Фото и видео<small class="proto-sm">временно, из Telegram ПИМС</small></span><div class="seg" data-k="vis"><button data-v="on" class="on">показать</button><button data-v="off">заглушки</button></div></div>
     <div class="proto-r"><span>Доп. блоки с Главной</span><div class="seg" data-k="mkhm"><button data-v="off" class="on">скрыть</button><button data-v="on">показать</button></div></div>
@@ -8274,24 +8242,46 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
   </div>
 </section>
 
-<section class="sec" id="speakers">
-  <div class="wrap">
-    <div class="sh">
-      <h2 class="h2">Мастер-классы ведут <span class="acc">практикующие врачи</span></h2>
-      <p class="sh-r lead-t">Дерматовенерологи, косметологи и пластические хирурги со своей практикой.<span class="pm">портреты, стаж, клиника — ждём от клиента</span></p>
+<section class="pims-mk-speakers" id="speakers">
+  <div class="pims-wrap pims-mk-speakers__in">
+    <div class="pims-section-head">
+      <h2 class="pims-section-head__title pims-text-h2">Мастер‑классы ведут <span class="pims-text-accent">практикующие врачи</span></h2>
+      <p class="pims-section-head__lead pims-text-lead">Дерматовенерологи, косметологи и&nbsp;пластические хирурги со&nbsp;своей практикой.<span class="pm">портреты, стаж, клиника — ждём от клиента</span></p>
     </div>
-    <div class="mq-sp" id="mqSp"></div>
-    <div class="mq-sp-ft"><button type="button" class="ui-arr" data-spn="-1" aria-label="Назад"><svg class="ic chv ui-flip"><use href="#i-chev-r"/></svg></button><button type="button" class="ui-arr" data-spn="1" aria-label="Дальше"><svg class="ic chv"><use href="#i-chev-r"/></svg></button></div>
-  </div>
-<div class="mdl" id="spModal" hidden role="dialog" aria-modal="true" aria-labelledby="spTitle">
-  <div class="mk-p mq-spm">
-    <button class="mdl-x" data-x aria-label="Закрыть">×</button>
-    <div class="mk-l mq-spm-l" id="spL"></div>
-    <div class="mk-r">
-      <div class="mk-sc" id="spSc"></div>
+    <div class="pims-ribbon pims-mk-speakers__ribbon" id="mqSp" data-pims-ribbon>
+      <div class="pims-ribbon__viewport" data-pims-ribbon-viewport><div class="pims-ribbon__track">
+        <div class="pims-ribbon__item"><article class="pims-speaker-card pims-mk-speakers__card" data-sp="0"><div class="pims-speaker-card__media"><img class="pims-speaker-card__photo" src="media/sp-pono.jpg" alt="Екатерина Пономарёва" loading="lazy"><span class="pims-speaker-card__exp pims-chip pims-chip_color_lime">12 лет&nbsp;практики</span><span class="pims-speaker-card__plate"><b class="pims-speaker-card__name">Екатерина Пономарёва</b><span class="pims-speaker-card__role">Косметолог, дерматовенеролог</span></span></div><div class="pims-speaker-card__body"><p class="pims-speaker-card__text pims-text-card">Мастер-классы по&nbsp;InMode</p><button class="pims-speaker-card__more" type="button" aria-label="Екатерина Пономарёва — о спикере">О&nbsp;спикере<span class="pims-speaker-card__go"><svg class="pims-icon" aria-hidden="true"><use href="#i-chev-r"/></svg></span></button></div><div class="pims-mk-speakers__bio" hidden><div class="pims-kv"><span class="pims-kv__label">Образование</span><b class="pims-kv__value pims-mk-speakers__value"><span class="pims-mk-speakers__wait">вуз, ординатура — ждём</span></b></div><div class="pims-kv"><span class="pims-kv__label">Направления</span><b class="pims-kv__value pims-mk-speakers__value">Morpheus8, Lumecca</b></div><p class="pims-mk-speakers__bio-title pims-text-eyebrow">О&nbsp;спикере</p><ul class="pims-mk-speakers__facts pims-text-body"><li class="pims-mk-speakers__fact">Тренер по&nbsp;аппаратным методикам</li><li class="pims-mk-speakers__fact">Ведёт большую часть мастер-классов по&nbsp;InMode</li></ul></div></article></div>
+        <div class="pims-ribbon__item"><article class="pims-speaker-card pims-mk-speakers__card" data-sp="1"><div class="pims-speaker-card__media"><img class="pims-speaker-card__photo" src="media/sp-kolke.jpg" alt="Алёна Кольке" loading="lazy"><span class="pims-speaker-card__exp pims-chip pims-chip_color_lime">10 лет&nbsp;практики</span><span class="pims-speaker-card__plate"><b class="pims-speaker-card__name">Алёна Кольке</b><span class="pims-speaker-card__role">Пластический хирург</span></span></div><div class="pims-speaker-card__body"><p class="pims-speaker-card__text pims-text-card">RF-лифтинг и&nbsp;Lumecca</p><button class="pims-speaker-card__more" type="button" aria-label="Алёна Кольке — о спикере">О&nbsp;спикере<span class="pims-speaker-card__go"><svg class="pims-icon" aria-hidden="true"><use href="#i-chev-r"/></svg></span></button></div><div class="pims-mk-speakers__bio" hidden><div class="pims-kv"><span class="pims-kv__label">Образование</span><b class="pims-kv__value pims-mk-speakers__value"><span class="pims-mk-speakers__wait">вуз, ординатура — ждём</span></b></div><div class="pims-kv"><span class="pims-kv__label">Направления</span><b class="pims-kv__value pims-mk-speakers__value">Volnewmer, InMode</b></div><p class="pims-mk-speakers__bio-title pims-text-eyebrow">О&nbsp;спикере</p><ul class="pims-mk-speakers__facts pims-text-body"><li class="pims-mk-speakers__fact">Ведёт интенсив по&nbsp;Volnewmer</li><li class="pims-mk-speakers__fact">RF-методики и&nbsp;фотоомоложение</li></ul></div></article></div>
+        <div class="pims-ribbon__item"><article class="pims-speaker-card pims-mk-speakers__card" data-sp="2"><div class="pims-speaker-card__media"><img class="pims-speaker-card__photo" src="media/sp-kuz2.jpg" alt="Анна Кузовлева" loading="lazy"><span class="pims-speaker-card__exp pims-chip pims-chip_color_lime">8 лет&nbsp;практики</span><span class="pims-speaker-card__plate"><b class="pims-speaker-card__name">Анна Кузовлева</b><span class="pims-speaker-card__role">Пластический хирург</span></span></div><div class="pims-speaker-card__body"><p class="pims-speaker-card__text pims-text-card">Практика без страха на&nbsp;InMode</p><button class="pims-speaker-card__more" type="button" aria-label="Анна Кузовлева — о спикере">О&nbsp;спикере<span class="pims-speaker-card__go"><svg class="pims-icon" aria-hidden="true"><use href="#i-chev-r"/></svg></span></button></div><div class="pims-mk-speakers__bio" hidden><div class="pims-kv"><span class="pims-kv__label">Образование</span><b class="pims-kv__value pims-mk-speakers__value"><span class="pims-mk-speakers__wait">вуз, ординатура — ждём</span></b></div><div class="pims-kv"><span class="pims-kv__label">Направления</span><b class="pims-kv__value pims-mk-speakers__value">InMode, Постановка руки</b></div><p class="pims-mk-speakers__bio-title pims-text-eyebrow">О&nbsp;спикере</p><ul class="pims-mk-speakers__facts pims-text-body"><li class="pims-mk-speakers__fact">Тренер по&nbsp;аппаратным методикам</li><li class="pims-mk-speakers__fact">Практика без страха на&nbsp;InMode</li></ul></div></article></div>
+        <div class="pims-ribbon__item"><article class="pims-speaker-card pims-mk-speakers__card" data-sp="3"><div class="pims-speaker-card__media"><img class="pims-speaker-card__photo" src="media/sp-bend.jpg" alt="Илья Бендлин" loading="lazy"><span class="pims-speaker-card__exp pims-chip pims-chip_color_lime">16 лет&nbsp;практики</span><span class="pims-speaker-card__plate"><b class="pims-speaker-card__name">Илья Бендлин</b><span class="pims-speaker-card__role">Косметолог, к. м. н.</span></span></div><div class="pims-speaker-card__body"><p class="pims-speaker-card__text pims-text-card">Автор техники BendLift</p><button class="pims-speaker-card__more" type="button" aria-label="Илья Бендлин — о спикере">О&nbsp;спикере<span class="pims-speaker-card__go"><svg class="pims-icon" aria-hidden="true"><use href="#i-chev-r"/></svg></span></button></div><div class="pims-mk-speakers__bio" hidden><div class="pims-kv"><span class="pims-kv__label">Образование</span><b class="pims-kv__value pims-mk-speakers__value">Кандидат медицинских наук</b></div><div class="pims-kv"><span class="pims-kv__label">Направления</span><b class="pims-kv__value pims-mk-speakers__value">Ultraformer III, BeeLift</b></div><p class="pims-mk-speakers__bio-title pims-text-eyebrow">О&nbsp;спикере</p><ul class="pims-mk-speakers__facts pims-text-body"><li class="pims-mk-speakers__fact">16 лет практики</li><li class="pims-mk-speakers__fact">Автор запатентованной техники BendLift</li><li class="pims-mk-speakers__fact">Курс по&nbsp;SMAS на&nbsp;трёх аппаратах</li></ul></div></article></div>
+        <div class="pims-ribbon__item"><article class="pims-speaker-card pims-mk-speakers__card" data-sp="4"><div class="pims-speaker-card__media"><img class="pims-speaker-card__photo" src="media/sp-filat.jpg" alt="Анна Филатова" loading="lazy"><span class="pims-speaker-card__exp pims-chip pims-chip_color_lime">27 лет&nbsp;практики</span><span class="pims-speaker-card__plate"><b class="pims-speaker-card__name">Анна Филатова</b><span class="pims-speaker-card__role">Косметолог</span></span></div><div class="pims-speaker-card__body"><p class="pims-speaker-card__text pims-text-card">SMAS-лифтинг на&nbsp;Ultraformer</p><button class="pims-speaker-card__more" type="button" aria-label="Анна Филатова — о спикере">О&nbsp;спикере<span class="pims-speaker-card__go"><svg class="pims-icon" aria-hidden="true"><use href="#i-chev-r"/></svg></span></button></div><div class="pims-mk-speakers__bio" hidden><div class="pims-kv"><span class="pims-kv__label">Образование</span><b class="pims-kv__value pims-mk-speakers__value"><span class="pims-mk-speakers__wait">вуз, ординатура — ждём</span></b></div><div class="pims-kv"><span class="pims-kv__label">Направления</span><b class="pims-kv__value pims-mk-speakers__value">Ultraformer</b></div><p class="pims-mk-speakers__bio-title pims-text-eyebrow">О&nbsp;спикере</p><ul class="pims-mk-speakers__facts pims-text-body"><li class="pims-mk-speakers__fact">27 лет практики</li></ul></div></article></div>
+        <div class="pims-ribbon__item"><article class="pims-speaker-card pims-mk-speakers__card" data-sp="5"><div class="pims-speaker-card__media"><span class="pims-mk-speakers__initials">ОА<small class="pims-mk-speakers__wait">портрет — ждём</small></span><span class="pims-speaker-card__plate"><b class="pims-speaker-card__name">Оюна Анганова</b><span class="pims-speaker-card__role">Приглашённый спикер</span></span></div><div class="pims-speaker-card__body"><p class="pims-speaker-card__text pims-text-card">Полимолочная кислота, пилинги</p><button class="pims-speaker-card__more" type="button" aria-label="Оюна Анганова — о спикере">О&nbsp;спикере<span class="pims-speaker-card__go"><svg class="pims-icon" aria-hidden="true"><use href="#i-chev-r"/></svg></span></button></div><div class="pims-mk-speakers__bio" hidden><div class="pims-kv"><span class="pims-kv__label">Образование</span><b class="pims-kv__value pims-mk-speakers__value"><span class="pims-mk-speakers__wait">вуз, ординатура — ждём</span></b></div><div class="pims-kv"><span class="pims-kv__label">Направления</span><b class="pims-kv__value pims-mk-speakers__value">Препараты</b></div><p class="pims-mk-speakers__bio-title pims-text-eyebrow">О&nbsp;спикере</p><ul class="pims-mk-speakers__facts pims-text-body"><li class="pims-mk-speakers__fact">Ведёт мастер-класс по&nbsp;полимолочной кислоте и&nbsp;пилингу Exo-Clarity</li></ul></div></article></div>
+        <div class="pims-ribbon__item"><article class="pims-speaker-card pims-mk-speakers__card" data-sp="6"><div class="pims-speaker-card__media"><span class="pims-mk-speakers__initials">ЗА<small class="pims-mk-speakers__wait">портрет — ждём</small></span><span class="pims-speaker-card__plate"><b class="pims-speaker-card__name">Заза Абаев</b><span class="pims-speaker-card__role">Приглашённый спикер</span></span></div><div class="pims-speaker-card__body"><p class="pims-speaker-card__text pims-text-card">Нитевой лифтинг</p><button class="pims-speaker-card__more" type="button" aria-label="Заза Абаев — о спикере">О&nbsp;спикере<span class="pims-speaker-card__go"><svg class="pims-icon" aria-hidden="true"><use href="#i-chev-r"/></svg></span></button></div><div class="pims-mk-speakers__bio" hidden><div class="pims-kv"><span class="pims-kv__label">Образование</span><b class="pims-kv__value pims-mk-speakers__value"><span class="pims-mk-speakers__wait">вуз, ординатура — ждём</span></b></div><div class="pims-kv"><span class="pims-kv__label">Направления</span><b class="pims-kv__value pims-mk-speakers__value">Нити Gruzdev Trend</b></div><p class="pims-mk-speakers__bio-title pims-text-eyebrow">О&nbsp;спикере</p><ul class="pims-mk-speakers__facts pims-text-body"><li class="pims-mk-speakers__fact">Ведёт мастер-класс по&nbsp;нитевому лифтингу</li></ul></div></article></div>
+        <div class="pims-ribbon__item"><article class="pims-speaker-card pims-mk-speakers__card" data-sp="7"><div class="pims-speaker-card__media"><span class="pims-mk-speakers__initials">АК<small class="pims-mk-speakers__wait">портрет — ждём</small></span><span class="pims-speaker-card__plate"><b class="pims-speaker-card__name">Алексей Кодяков</b><span class="pims-speaker-card__role">Приглашённый спикер</span></span></div><div class="pims-speaker-card__body"><p class="pims-speaker-card__text pims-text-card">Курс по&nbsp;нитям Gruzdev Trend</p><button class="pims-speaker-card__more" type="button" aria-label="Алексей Кодяков — о спикере">О&nbsp;спикере<span class="pims-speaker-card__go"><svg class="pims-icon" aria-hidden="true"><use href="#i-chev-r"/></svg></span></button></div><div class="pims-mk-speakers__bio" hidden><div class="pims-kv"><span class="pims-kv__label">Образование</span><b class="pims-kv__value pims-mk-speakers__value"><span class="pims-mk-speakers__wait">вуз, ординатура — ждём</span></b></div><div class="pims-kv"><span class="pims-kv__label">Направления</span><b class="pims-kv__value pims-mk-speakers__value">Нити Gruzdev Trend</b></div><p class="pims-mk-speakers__bio-title pims-text-eyebrow">О&nbsp;спикере</p><ul class="pims-mk-speakers__facts pims-text-body"><li class="pims-mk-speakers__fact">Ведёт экспертный курс по&nbsp;нитевому лифтингу</li></ul></div></article></div>
+        <div class="pims-ribbon__item"><article class="pims-speaker-card pims-mk-speakers__card" data-sp="8"><div class="pims-speaker-card__media"><span class="pims-mk-speakers__initials">АС<small class="pims-mk-speakers__wait">портрет — ждём</small></span><span class="pims-speaker-card__plate"><b class="pims-speaker-card__name">Алексей Святогор</b><span class="pims-speaker-card__role">Приглашённый спикер</span></span></div><div class="pims-speaker-card__body"><p class="pims-speaker-card__text pims-text-card">Juvelook и&nbsp;Lenisna</p><button class="pims-speaker-card__more" type="button" aria-label="Алексей Святогор — о спикере">О&nbsp;спикере<span class="pims-speaker-card__go"><svg class="pims-icon" aria-hidden="true"><use href="#i-chev-r"/></svg></span></button></div><div class="pims-mk-speakers__bio" hidden><div class="pims-kv"><span class="pims-kv__label">Образование</span><b class="pims-kv__value pims-mk-speakers__value"><span class="pims-mk-speakers__wait">вуз, ординатура — ждём</span></b></div><div class="pims-kv"><span class="pims-kv__label">Направления</span><b class="pims-kv__value pims-mk-speakers__value">Препараты</b></div><p class="pims-mk-speakers__bio-title pims-text-eyebrow">О&nbsp;спикере</p><ul class="pims-mk-speakers__facts pims-text-body"><li class="pims-mk-speakers__fact">Ведёт мастер-класс по&nbsp;инъекционным коллагеностимуляторам</li></ul></div></article></div>
+      </div></div>
+      <div class="pims-ribbon__nav">
+        <div class="pims-ribbon__dots" data-pims-ribbon-dots></div>
+        <div class="pims-ribbon__arrows">
+          <button class="pims-btn pims-btn_shape_round pims-btn_color_dark pims-ribbon__arrow" type="button" data-pims-ribbon-prev aria-label="Назад"><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-chev-l"/></svg></button>
+          <button class="pims-btn pims-btn_shape_round pims-btn_color_dark pims-ribbon__arrow" type="button" data-pims-ribbon-next aria-label="Вперёд"><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-chev-r"/></svg></button>
+        </div>
+      </div>
     </div>
   </div>
-</div>
+  <div class="pims-modal pims-photo-modal" id="spModal" data-pims-modal hidden>
+    <div class="pims-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="spTitle">
+      <button class="pims-modal__close pims-btn pims-btn_shape_round pims-btn_color_dark" type="button" data-pims-modal-close aria-label="Закрыть"><svg class="pims-icon pims-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <div class="pims-modal__body pims-photo-modal__body">
+        <div class="pims-photo-modal__pics"><div class="pims-mk-speakers__pic" id="spPic"></div></div>
+        <div class="pims-photo-modal__content">
+          <h3 class="pims-photo-modal__title pims-text-h3-lg" id="spTitle"></h3>
+          <p class="pims-photo-modal__text pims-text-body" id="spRole"></p>
+          <div id="spBio"></div>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section class="sec" id="after">
@@ -9122,38 +9112,13 @@ document.addEventListener("click",function(e){if(!p.contains(e.target))close()})
 /* спикеры и FAQ (из прототипа) */
 (function(){
 var L=MKD.L,TODAY=MKD.TODAY,WD=MKD.WD;
-var SPD=[
- {k:"ponomareva",n:"Екатерина Пономарёва",r:"Косметолог, дерматовенеролог",img:"sp-pono",c:["Morpheus8","Lumecca"],f:"Мастер-классы по InMode",exp:"12 лет",rg:["Тренер по аппаратным методикам","Ведёт большую часть мастер-классов по InMode"]},
- {k:"kolke",n:"Алёна Кольке",r:"Пластический хирург",img:"sp-kolke",tmp:1,c:["Volnewmer","InMode"],f:"RF-лифтинг и Lumecca",exp:"10 лет",rg:["Ведёт интенсив по Volnewmer","RF-методики и фотоомоложение"]},
- {k:"kuzovleva",n:"Анна Кузовлева",r:"Пластический хирург",img:"sp-kuz2",tmp:1,c:["InMode","Постановка руки"],f:"Практика без страха на InMode",exp:"8 лет",rg:["Тренер по аппаратным методикам","Практика без страха на InMode"]},
- {k:"bendlin",n:"Илья Бендлин",r:"Косметолог, к. м. н.",img:"sp-bend",tmp:1,c:["Ultraformer III","BeeLift"],f:"Автор техники BendLift",exp:"16 лет",edu:"Кандидат медицинских наук",rg:["16 лет практики","Автор запатентованной техники BendLift","Курс по SMAS на трёх аппаратах"]},
- {k:"filatova",n:"Анна Филатова",r:"Косметолог",img:"sp-filat",tmp:1,c:["Ultraformer"],f:"SMAS-лифтинг на Ultraformer",exp:"27 лет",rg:["27 лет практики"]}];
-SPD=SPD.concat([
- {k:"anganova",n:"Оюна Анганова",r:"Приглашённый спикер",f:"Полимолочная кислота, пилинги",c:["Препараты"],rg:["Ведёт мастер-класс по полимолочной кислоте и пилингу Exo-Clarity"]},
- {k:"abaev",n:"Заза Абаев",r:"Приглашённый спикер",f:"Нитевой лифтинг",c:["Нити Gruzdev Trend"],rg:["Ведёт мастер-класс по нитевому лифтингу"]},
- {k:"kodyakov",n:"Алексей Кодяков",r:"Приглашённый спикер",f:"Курс по нитям Gruzdev Trend",c:["Нити Gruzdev Trend"],rg:["Ведёт экспертный курс по нитевому лифтингу"]},
- {k:"svyatogor",n:"Алексей Святогор",r:"Приглашённый спикер",f:"Juvelook и Lenisna",c:["Препараты"],rg:["Ведёт мастер-класс по инъекционным коллагеностимуляторам"]}]);
-var INV=[["Алексей Святогор","Juvelook и Lenisna"],["Алексей Кодяков и Заза Абаев","нити Gruzdev Trend"],["Оюна Анганова","полимолочная кислота, пилинги"]];
-function ini(n){return n.split(" ").map(function(w){return w[0]}).join("").slice(0,2)}
-function W(t){return '<span class="mq-wait">'+t+'</span>'}
-function ph(s,big){return s.img?'<img src="media/'+s.img+'.jpg" alt="'+s.n+'"'+(big?'':' loading="lazy"')+'>':'<span class="mq-s-in">'+ini(s.n)+'<small>портрет — ждём</small></span>'}
-var sp=document.getElementById("mqSp");
-if(sp){sp.innerHTML=SPD.map(function(s,i){return '<article class="mq-s" data-sp="'+i+'" tabindex="0" role="button" aria-label="'+s.n+' — подробнее"><div class="mq-s-ph">'+ph(s)+(s.exp?'<span class="chip chip-lime mq-s-exp">'+s.exp+' практики</span>':'')+(s.tmp?'<em class="ctg ctg-v mq-s-tmp"><b>Заглушка</b>· фото не спикера</em>':'')+'<span class="mq-s-pl"><b>'+s.n+'</b><span>'+s.r+'</span></span></div><div class="mq-s-c"><p>'+s.f+'</p><span class="mq-s-more">О спикере<i class="mq-s-go" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></i></span></div></article>'}).join("");
- (function(){var nav=document.querySelectorAll("#speakers [data-spn]");function upd(){var mx=sp.scrollWidth-sp.clientWidth-2;nav[0].disabled=sp.scrollLeft<=2;nav[1].disabled=sp.scrollLeft>=mx}
-  [].forEach.call(nav,function(bt){bt.addEventListener("click",function(){var c=sp.querySelector(".mq-s");sp.scrollBy({left:(c.offsetWidth+12)*+bt.dataset.spn,behavior:"smooth"})})});
-  sp.addEventListener("scroll",function(){requestAnimationFrame(upd)},{passive:true});function bl(){var w=sp.parentElement,cs=getComputedStyle(w);sp.style.setProperty("--bleed",(w.getBoundingClientRect().left+parseFloat(cs.paddingLeft))+"px")}bl();window.addEventListener("resize",function(){bl();upd()});upd();if(typeof dragScroll==="function")dragScroll(sp)})();
- var M=document.getElementById("spModal");document.body.appendChild(M);
- function openSp(i){var s=SPD[i];
-  document.getElementById("spL").innerHTML=ph(s,true)+(s.exp?'<span class="chip chip-lime mq-spm-exp">'+s.exp+' практики</span>':'');
-  var up=L.filter(function(x){return x.sp===s.k&&new Date(2026,x.m-1,x.d)>=TODAY});
-  document.getElementById("spSc").innerHTML='<div class="mq-spm-hd"><h3 id="spTitle">'+s.n+'</h3><p>'+s.r+'</p></div>'+
-   '<dl class="mq-spm-f"><div class="w"><dt>Образование</dt><dd>'+(s.edu||W('вуз, ординатура — ждём'))+'</dd></div><div class="w"><dt>Направления</dt><dd>'+s.c.join(", ")+'</dd></div></dl>'+
-   (false&&up.length?'<b class="mq-spm-lb">Ближайшие мастер-классы</b><ul class="mq-spm-mk">'+up.map(function(x){return '<li><span class="d"><b>'+x.d+'.'+x.m+'</b>'+WD[x.w]+'</span><span class="t"><b>'+x.t+'</b>'+x.p+'</span><a class="btn btn-out btn-sm" href="#schedule" data-x>Подробнее</a></li>'}).join("")+'</ul>':'')+
-   '<b class="mq-spm-lb">О спикере</b><ul class="mq-spm-rg">'+s.rg.map(function(x){return '<li>'+x+'</li>'}).join("")+'</ul>';
-  openModal(M)}
- sp.addEventListener("click",function(e){var c=e.target.closest("[data-sp]");if(c)openSp(+c.dataset.sp)});
- sp.addEventListener("keydown",function(e){var c=e.target.closest("[data-sp]");if(c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openSp(+c.dataset.sp)}});
- M.addEventListener("click",function(e){var a=e.target.closest('a[href="#schedule"]');if(a){closeModal(M)}})}
+/* спикеры: карточки в разметке; окно спикера берёт фото, имя, должность и скрытое __bio из карточки */
+(function(){var sp=document.getElementById("mqSp"),M=document.getElementById("spModal");if(!sp||!M)return;document.body.appendChild(M);
+ function openSp(c){var ph=c.querySelector(".pims-speaker-card__photo,.pims-mk-speakers__initials"),bio=c.querySelector(".pims-mk-speakers__bio");
+  document.getElementById("spPic").innerHTML=!ph?"":ph.tagName==="IMG"?Object.assign(document.createElement("img"),{className:"pims-photo-modal__img",src:ph.src,alt:ph.alt}).outerHTML:ph.outerHTML;document.getElementById("spTitle").textContent=c.querySelector(".pims-speaker-card__name").textContent;
+  document.getElementById("spRole").textContent=c.querySelector(".pims-speaker-card__role").textContent;var b=document.getElementById("spBio");b.innerHTML=bio?bio.outerHTML:"";if(b.firstChild)b.firstChild.hidden=false;
+  window.pimsModal.open(M)}
+ sp.addEventListener("click",function(e){var c=e.target.closest("[data-sp]");if(c&&!e.target.closest("[data-pims-ribbon-prev],[data-pims-ribbon-next]"))openSp(c)})})();
 var DAYL='<ul><li><b>10:00–13:00</b> — теория: технология, показания и противопоказания, параметры, разбор случаев.</li><li><b>13:00</b> — кофе и лёгкий обед.</li><li><b>13:30</b> — практика: каждый врач работает со своей моделью, спикер рядом. Модели записаны по часу, время согласует менеджер.</li></ul>';
 var FQ=[
  ["Как проходит мастер-класс?","<p>Начало в 10:00.</p>"+DAYL],

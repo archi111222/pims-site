@@ -13,13 +13,6 @@ html:not(.m3bg) .ar-facts span{color:var(--ink-2)}
 /* каталог: заголовок, фильтр, лента, стрелки */
 #rent .ar-rbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin:0 0 20px}
 
-
-
-
-
-
-
-
 button.ar-prt{border:0;text-align:left;cursor:pointer;font:inherit;color:inherit}
 
 /* окно «Весь прайс» */
@@ -104,7 +97,6 @@ button.ar-prt{border:0;text-align:left;cursor:pointer;font:inherit;color:inherit
 .ar-rv-w{display:grid;align-content:start;gap:12px;min-height:240px;padding:var(--pad-lg);border-radius:var(--r-lg);background:var(--paper);border:1.5px dashed var(--line-2)}
 .ar-rv-w .ar-q{font:600 64px/.6 var(--head);color:var(--red)}
 .ar-rv-w p{margin:0;font:500 var(--fs-h6)/1.35 var(--text);color:var(--ink-2)}
-.ar-rv-w .mq-wait{justify-self:start;margin-top:auto}
 
 /* как проходит аренда */
 .ar-hw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:var(--gap-card)}
@@ -168,9 +160,6 @@ button.ar-prt{border:0;text-align:left;cursor:pointer;font:inherit;color:inherit
 
 /* каталог — сетка 4 колонки, без ленты */
 
-
-
-
 /* подбор аппарата: отступ, градиент, иконки и фото */
 #quiz{padding-top:var(--sp)!important}
 .ar-mg{background:radial-gradient(60% 90% at 100% 0%,rgba(255,5,0,.32) 0%,rgba(255,5,0,0) 70%),var(--ink)!important}
@@ -219,7 +208,6 @@ button.ar-prt{border:0;text-align:left;cursor:pointer;font:inherit;color:inherit
 .ar-gd{z-index:2}
 .ar-gd-pdf{position:absolute;right:18px;top:18px;padding:5px 9px;border-radius:6px;background:var(--red);color:#fff;font:700 11px/1 var(--text);letter-spacing:.06em}
 
-
 /* ===== v0.3 ===== */
 /* обложка: видео + плашки, из которых понятно, что это аренда */
 .arh .ar-ph2{position:relative}
@@ -236,8 +224,6 @@ button.ar-prt{border:0;text-align:left;cursor:pointer;font:inherit;color:inherit
 .ar-ov-ic svg{width:24px;height:24px}
 
 /* каталог: заголовок слева, текст справа на одной линии */
-
-
 
 /* подбор: одна высота на всех шагах, Марина — крупнее */
 .ar-mg-r{height:500px;min-height:0!important;align-content:stretch}
@@ -351,4 +337,5 @@ html body .ar-mg-r{height:auto!important;min-height:var(--qzh,0px)!important;ali
 html body .arh .ar-calc{padding-right:78px!important}
 html body .arh .ar-calc .mk3-nx-go{right:20px!important}
 /* каталог — 3 колонки на ноутбуках */
-
+/* «ждём» на «Аренде» — переводится вместе со страницей (шаг 5) */
+.ar-rv-w .mq-wait{justify-self:start;margin-top:auto}

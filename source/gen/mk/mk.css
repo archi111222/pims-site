@@ -361,16 +361,7 @@ html.mkhm .mk-home{display:block!important}
 .mq-fm-b .btn{flex:0 0 auto}
 
 /* спикеры */
-.mq-sp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.mq-s{display:flex;flex-direction:column;border-radius:var(--r-xl);background:var(--bg);overflow:hidden}
-.mq-s-ph{position:relative;aspect-ratio:4/5;margin:8px 8px 0;border-radius:calc(var(--r-xl) - 8px);overflow:hidden;background:var(--ph)}
-.mq-s-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.mq-s-in{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;font:var(--fw-h) 48px/1 var(--head);color:var(--ph-t)}
-.mq-s-in small{font:500 var(--fs-2xs)/1 var(--text)}
-.mq-s-c{display:flex;flex-direction:column;gap:6px;padding:18px 20px 22px;flex:1}
-.mq-s-c b{font:500 var(--fs-h5)/1.25 var(--head);letter-spacing:-.01em}
-.mq-s-c>span{font-size:var(--fs-sm);line-height:1.4;color:var(--ink-2)}
-.mq-s-c p{margin:4px 0 0;font-size:var(--fs-sm);line-height:1.4}
+
 .mq-s-t{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:12px}
 .mq-s-t i{font:500 var(--fs-2xs)/1 var(--text);font-style:normal;padding:7px 10px;border-radius:var(--r-pill);background:#fff}
 .mq-inv{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin-top:12px;padding:18px 24px;border-radius:var(--r-lg);border:1px solid var(--line);font-size:var(--fs-sm);color:var(--ink-2)}
@@ -448,13 +439,13 @@ html.mkhm .mk-home{display:block!important}
 @media (max-width:1100px){
  .mq-fq,.mq-ld{grid-template-columns:minmax(0,1fr)}
  .mq-fm,.mq-af{grid-template-columns:repeat(2,minmax(0,1fr))}
- .mq-sp{grid-template-columns:repeat(3,minmax(0,1fr))}
+ 
  .mq-fq-l{position:static}
 }
 /* карточки на сером фоне страницы — белые */
-.mq-f,.mq-s,.mq-ac,.mq-q,.mq-mar{background:var(--paper)}
+.mq-f,.mq-ac,.mq-q,.mq-mar{background:var(--paper)}
 .mq-s-t i{background:var(--bg)}
-.mq-s-ph{background:var(--bg)}
+
 .mq-q[open]{background:var(--rose-light)}
 
 /* v0.27 — две большие кнопки (#cta) */
@@ -488,7 +479,7 @@ html.m3bg .mk3-vc .mkh-vt2 span{color:var(--ink-2)}
 
 /* единые стили карточек: заголовок как в карточках расписания */
 .mq-f-c h3,.mq-ac-c h3,.mq-ch-c h3{font:600 var(--fs-h4)/1.12 var(--head)!important;letter-spacing:-.02em!important}
-.mq-s-c b{font:600 var(--fs-h5)/1.2 var(--head)!important;letter-spacing:-.015em!important}
+
 .mq-f-c>p,.mq-ac-c p,.mq-ch-c p{font-size:var(--fs-sm)!important;line-height:1.45!important;color:var(--ink-2)}
 .mq-q summary{font:600 var(--fs-h5)/1.3 var(--head)!important;letter-spacing:-.015em!important}
 
@@ -510,36 +501,8 @@ html.m3bg .mk3-vc .mkh-vt2 span{color:var(--ink-2)}
 .mq-fm-b{margin-top:clamp(12px,1vw,16px)!important;padding:8px 0 4px}
 
 /* спикеры — кликабельные карточки */
-.mq-s{cursor:pointer;transition:box-shadow .25s,transform .25s}
-.mq-s:hover{box-shadow:0 20px 40px -28px rgba(60,20,30,.45);transform:translateY(-2px)}
-.mq-s-ph img{object-position:50% 18%}
-.mq-s-more{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font:500 var(--fs-sm)/1 var(--text)}
-.mq-s-go{width:32px;height:32px;border-radius:50%;background:var(--bg);display:grid;place-items:center;transition:background-color .2s,color .2s}
-.mq-s-go svg{width:14px;height:14px}
-.mq-s:hover .mq-s-go{background:var(--red);color:#fff}
+
 .mq-s-t{margin-top:auto}
-.mq-spm{grid-template-columns:minmax(0,.9fr) minmax(0,1fr)!important;height:min(800px,calc(100dvh - 48px))!important}
-.mq-spm-l{position:relative;padding:12px!important}
-.mq-spm-l img,.mq-spm-l .mq-s-in{position:absolute;inset:12px 0 12px 12px;width:calc(100% - 12px);height:calc(100% - 24px);object-fit:cover;object-position:50% 15%;border-radius:calc(var(--r-xl) - 8px);background:var(--ph)}
-.mq-spm-hd h3{margin:0;font:var(--fw-h) var(--fs-h2)/1.05 var(--head);letter-spacing:-.035em}
-.mq-spm-hd p{margin:8px 0 0;color:var(--ink-2)}
-.mq-spm-f{display:grid;grid-template-columns:1fr 1fr;margin:24px 0 0;border-top:1px solid var(--line)}
-.mq-spm-f div{padding:14px 0;border-bottom:1px solid var(--line)}
-.mq-spm-f div:nth-child(2){padding-left:20px;border-left:1px solid var(--line)}
-.mq-spm-f .w{grid-column:1/-1}
-.mq-spm-f dt{font-size:var(--fs-sm);color:var(--ink-2);margin-bottom:6px}
-.mq-spm-f dd{margin:0;font-size:var(--fs-body)}
-.mq-wait{color:var(--ink-3)}
-.mq-spm-lb{display:block;margin:28px 0 10px;font:600 var(--fs-2xs)/1 var(--text);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
-.mq-spm-mk{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.mq-spm-mk li{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
-.mq-spm-mk .d{display:grid;gap:2px;font-size:var(--fs-2xs);color:var(--ink-2)}
-.mq-spm-mk .d b{font:500 22px/1 var(--head);color:var(--ink)}
-.mq-spm-mk .t{display:grid;gap:3px;font-size:var(--fs-sm);color:var(--ink-2)}
-.mq-spm-mk .t b{font:600 var(--fs-body)/1.25 var(--text);color:var(--ink)}
-.mq-spm-rg{margin:0;padding-left:18px;display:grid;gap:6px}
-#spModal .mk-act .btn{width:100%}
-#spModal .mk-act .ic{width:18px;height:18px}
 
 /* после обучения: метка Telegram */
 .mq-tgb{display:inline-flex;align-items:center;gap:8px;margin-bottom:14px;padding:6px 12px 6px 6px;border-radius:var(--r-pill);background:#fff;font:500 var(--fs-xs)/1 var(--text)}
@@ -662,16 +625,8 @@ html.m3bg .mk3-bg .us-w{left:80%;--us-y:28%}
 .mq-f:first-child .mq-f-pr,.mq-f:first-child .mq-f-who{margin-left:12px}
 
 /* спикеры — имя на фото в плашке */
-.mq-s-ph{aspect-ratio:4/5!important}
-.mq-s-pl{position:absolute;left:8px;right:8px;bottom:8px;z-index:2;display:grid;gap:3px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.mq-s-pl b{font:600 var(--fs-body)/1.25 var(--text);color:var(--ink)}
-.mq-s-pl span{font-size:12.5px;line-height:1.35;color:var(--ink-2)}
-.mq-s-exp{position:absolute;left:10px;top:10px;z-index:2;height:28px;font-size:12px}
-.mq-s-tmp{position:absolute;right:10px;top:10px;z-index:2}
-.mq-s-c{padding:14px 18px 18px!important;gap:0!important}
-.mq-s-c p{margin:0!important;font-size:var(--fs-sm);line-height:1.4;color:var(--ink)}
+
 .mq-s-t{padding-top:12px!important}
-.mq-s-more{margin-top:12px!important}
 
 /* после обучения — ниже */
 .mq-ac-ph{aspect-ratio:16/10!important}
@@ -697,9 +652,9 @@ html.m3bg .mk3-bg .us-w{left:80%;--us-y:28%}
 .mq-f:nth-child(-n+2) .mq-f-pr,.mq-f:nth-child(-n+2) .mq-f-who{margin-left:12px}
 .mq-f:nth-child(-n+2) .mq-f-c h3{padding-top:0}
 /* спикеры: одна строка роли и описания, теги в одну строку */
-.mq-s-pl span,.mq-s-c p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
 .mq-s-t{flex-wrap:nowrap!important;overflow:hidden}
-.mq-s-ph img{object-position:50% 20%!important}
+
 /* стоимость: «Без модели» белая, плашка слушателя розовая с красным */
 
 /* абонемент: ховер — чёрная заливка */
@@ -1010,11 +965,6 @@ html.m3bg .mk3-bg{background:var(--coral-hero)!important}
 #mkModal .mk-pr .row .top span{text-align:right!important;white-space:nowrap}
 .mq-ld-c .chip{align-self:flex-start}
 /* спикеры — слайдер на всю ширину экрана, 5 карточек в контейнере, стрелки снизу */
-#speakers .mq-sp{display:grid!important;grid-auto-flow:column;grid-template-columns:none!important;grid-auto-columns:calc((100% - 48px) / 5);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;margin-inline:calc(var(--bleed,0px) * -1);padding:6px var(--bleed,0px) 24px;scroll-padding-inline:var(--bleed,0px);margin-top:-6px;margin-bottom:-24px}
-#speakers .mq-sp::-webkit-scrollbar{display:none}
-#speakers .mq-sp>.mq-s{scroll-snap-align:start}
-#speakers .mq-sp-ft{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
-#spModal .mq-spm-f>div{border:0!important;border-top:1px solid var(--line)!important;background:none!important;padding:12px 0!important;margin:0!important;grid-column:1/-1}
 
 /* углы панели расписания — прозрачные, сквозь них видна обложка */
 
@@ -1024,4 +974,5 @@ html.m3bg .mk3-bg{background:var(--coral-hero)!important}
 /* v0.50: абонемент — старая цена и скидка */
 
 /* v0.52: цена абонемента в баннере — как в окне: две строки справа от цены, прижаты к её низу */
-
+/* «ждём» на «Аренде» — переводится вместе со страницей (шаг 5) */
+.mq-wait{color:var(--ink-3)}
