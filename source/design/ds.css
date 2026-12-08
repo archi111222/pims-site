@@ -63,6 +63,9 @@
   --pims-gradient-photo-shade-strong:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(0,0,0,.4));
   --pims-gradient-glow-pink:radial-gradient(closest-side,rgba(255,170,200,.55),transparent);
   --pims-gradient-glow-coral:radial-gradient(closest-side,rgba(255,155,153,.6),transparent);
+  --pims-gradient-page-hero:radial-gradient(38% 46% at 55% 52%,rgba(255,5,0,.9) 0%,rgba(255,5,0,.55) 45%,rgba(255,5,0,0) 100%),radial-gradient(62% 78% at 90% 4%,#FF0500 0%,rgba(255,5,0,.78) 34%,rgba(255,5,0,0) 78%),radial-gradient(58% 70% at 4% 104%,#FF8A80 0%,rgba(255,138,128,0) 74%),#FF5A4C;
+  --pims-gradient-page-hero-shade:linear-gradient(100deg,rgba(226,0,12,.92) 0%,rgba(226,0,12,.78) 38%,rgba(226,0,12,.25) 68%,rgba(226,0,12,0) 85%);
+  --pims-gradient-page-hero-glow:radial-gradient(closest-side,rgba(255,6,0,.8),rgba(255,6,0,.42) 52%,rgba(255,6,0,0));
   --pims-gradient-haze-coral:radial-gradient(60% 80% at 0% 0%,#FFDCD8 0%,rgba(255,220,216,0) 70%),radial-gradient(55% 65% at 100% 100%,#FFE4DE 0%,rgba(255,228,222,0) 70%),#FFF4F1;
   --pims-gradient-coral:radial-gradient(62% 78% at 90% 4%,#FF0500 0%,rgba(255,5,0,.78) 34%,rgba(255,5,0,0) 78%),radial-gradient(58% 70% at 4% 104%,#FF8A80 0%,rgba(255,138,128,0) 74%),#FF5A4C;
   /* шрифты */
@@ -263,6 +266,9 @@
   --pims-color-plate-glow:var(--pims-gradient-glow-pink);      /* блики на красной плашке */
   --pims-color-plate-glow-2:var(--pims-gradient-glow-coral);
   --pims-line-outline:var(--pims-color-line-strong);           /* контур панели «Как можно купить» */
+  --pims-color-plate-page-hero:var(--pims-gradient-page-hero);         /* красная плашка обложек внутренних страниц */
+  --pims-color-page-hero-shade:var(--pims-gradient-page-hero-shade);
+  --pims-color-page-hero-glow:var(--pims-gradient-page-hero-glow);
   --pims-color-haze:var(--pims-gradient-haze-coral);           /* светло-розовая подложка иллюстраций */
   --pims-color-plate:var(--pims-color-coral-500);            /* красная панель секции под переливающимся фоном */
   --pims-color-row-accent:var(--pims-color-rose-100);         /* выделенная строка в карточке-ступени */
@@ -535,6 +541,42 @@
   --pims-about-chip-gap:3px;
   --pims-about-chip-tracking:-.03em;
   --pims-about-chip-word:block;                     /* «мастер-классов»; уже десктопа — только «в месяц» */
+  /* обложка внутренней страницы pims-page-hero: красная плашка с текстом + видео; по высоте содержимого */
+  --pims-page-hero-cols:minmax(0,1.5fr) minmax(0,1fr);   /* плашка и видео рядом; на планшете и телефоне — видео под плашкой */
+  --pims-page-hero-panel-col:1;
+  --pims-page-hero-media-col:2;
+  --pims-page-hero-gap:var(--pims-space-sm);
+  --pims-page-hero-radius:var(--pims-radius-2xl);
+  --pims-page-hero-media-radius:var(--pims-radius-2xl);
+  --pims-page-hero-media-height:auto;                   /* видео по высоте плашки; на планшете и телефоне — полоса */
+  --pims-page-hero-pad:clamp(20px,2vw,32px) 3vw 3vw;
+  --pims-page-hero-flow:88px;                           /* строка с логотипом → текст → плитки */
+  --pims-page-hero-main-gap:var(--pims-space-xl);
+  --pims-page-hero-top-gap:var(--pims-space-md);
+  --pims-page-hero-nav-gap:var(--pims-space-2xs);
+  --pims-page-hero-btns-gap:var(--pims-space-xs);
+  --pims-page-hero-actions-gap:var(--pims-space-sm);
+  --pims-page-hero-play-icon:var(--pims-space-xl);
+  --pims-page-hero-title:clamp(48px,3.5vw,68px);
+  --pims-page-hero-lead-max:540px;
+  --pims-page-hero-nav:flex;                            /* ссылки на страницы в строке обложки; на планшете и телефоне — бургер */
+  --pims-page-hero-wide:inline-flex;                    /* WhatsApp и MAX */
+  --pims-page-hero-burger:none;
+  --pims-page-hero-actions:row;
+  --pims-page-hero-tiles-flow:column;                  /* плитки внизу: в ряд; на ноутбуке — друг под другом, как было */
+  --pims-page-hero-play:64px;
+  --pims-page-hero-play-inset:20px;
+  --pims-page-hero-ring:130vmax;                        /* кольца расходятся из правого нижнего угла плашки */
+  --pims-page-hero-ring-line:var(--pims-color-white-a40);
+  --pims-page-hero-ring-time:16s;
+  --pims-page-hero-ring-step:-2.66s;
+  --pims-page-hero-ring-index:0;                       /* номер кольца ставит разметка */
+  --pims-page-hero-ring-from:.04;
+  --pims-page-hero-ring-to:1;
+  --pims-page-hero-ring-peak:.85;
+  --pims-page-hero-ring-fade:.35;
+  --pims-page-hero-ring-ease:cubic-bezier(.37,0,.63,1);
+  --pims-page-hero-glow:74vmax;
   /* окно с фото: «Заказать звонок», «Покупка аппаратов» */
   --pims-photo-modal-cols:minmax(0,.9fr) minmax(0,1fr);   /* фото слева; на планшете и телефоне — сверху */
   --pims-photo-modal-pics:0px;                          /* фото не задают высоту окна, а тянутся по тексту; на планшете и телефоне — полоса 200 */
@@ -971,6 +1013,7 @@
   --pims-tabs-fill-gap:6px;
   --pims-tabs-fill-cols:minmax(0,1fr);               /* _fill: равные колонки; на телефоне — по ширине текста с прокруткой */
   /* плитки-навигация обложки */
+  --pims-hero-nav-flow:column;                       /* плитки в ряд; блок может поставить друг под другом (row) */
   --pims-hero-nav-item:minmax(0,1fr);                /* ширина плитки; на телефоне — лентой */
   --pims-hero-nav-overflow:visible;
   --pims-hero-nav-radius:22px;
@@ -1197,6 +1240,9 @@
     --pims-home-mk-head-cols:2;                       /* на ноутбуке заголовок и подводка пополам */
     --pims-home-mk-head-span:1;
     --pims-home-mk-head-lead-span:1;
+    --pims-page-hero-flow:64px;
+    --pims-page-hero-title:clamp(36px,3.5vw,50px);
+    --pims-page-hero-tiles-flow:row;
   }
 }
 
@@ -1472,6 +1518,22 @@
     --pims-home-mk-head-cols:1;
     --pims-home-mk-head-span:1;
     --pims-home-mk-head-lead-span:1;
+    --pims-page-hero-cols:var(--pims-layout-edge) minmax(0,1fr) var(--pims-layout-edge);
+    --pims-page-hero-panel-col:1 / -1;
+    --pims-page-hero-media-col:2;
+    --pims-page-hero-radius:0 0 var(--pims-radius-xl) var(--pims-radius-xl);
+    --pims-page-hero-media-radius:var(--pims-radius-xl);
+    --pims-page-hero-nav:none;
+    --pims-page-hero-wide:none;
+    --pims-page-hero-burger:inline-flex;
+    --pims-page-hero-play:56px;
+    --pims-page-hero-play-inset:var(--pims-space-md);
+    --pims-page-hero-media-height:420px;
+    --pims-page-hero-pad:14px var(--pims-layout-gutter) var(--pims-space-2xl);
+    --pims-page-hero-flow:56px;
+    --pims-page-hero-main-gap:20px;
+    --pims-page-hero-title:44px;
+    --pims-page-hero-lead-max:600px;
   }
 }
 
@@ -1531,6 +1593,8 @@
     --pims-tab-fill-pad:12px;
     --pims-hero-nav-item:84%;
     --pims-hero-nav-overflow:auto;
+    --pims-hero-nav-thumb:80px;                       /* на телефоне миниатюра меньше — тексту плитки шире */
+    --pims-hero-nav-thumb-h:74px;
     --pims-hero-nav-title-size:17px;
     --pims-hero-nav-value-size:32px;
     --pims-lead-cols:minmax(0,1fr);
@@ -1814,6 +1878,24 @@
     --pims-home-mk-head-span:1;
     --pims-home-mk-head-lead-span:1;
     --pims-fab-label:none;
+    --pims-page-hero-cols:var(--pims-layout-edge) minmax(0,1fr) var(--pims-layout-edge);
+    --pims-page-hero-panel-col:1 / -1;
+    --pims-page-hero-media-col:2;
+    --pims-page-hero-radius:0 0 var(--pims-radius-xl) var(--pims-radius-xl);
+    --pims-page-hero-media-radius:var(--pims-radius-xl);
+    --pims-page-hero-nav:none;
+    --pims-page-hero-wide:none;
+    --pims-page-hero-burger:inline-flex;
+    --pims-page-hero-play:56px;
+    --pims-page-hero-play-inset:var(--pims-space-md);
+    --pims-page-hero-gap:var(--pims-space-xs);
+    --pims-page-hero-media-height:360px;
+    --pims-page-hero-pad:10px var(--pims-layout-gutter) var(--pims-space-md);
+    --pims-page-hero-flow:40px;
+    --pims-page-hero-main-gap:var(--pims-space-md);
+    --pims-page-hero-title:var(--pims-text-h2-size);
+    --pims-page-hero-lead-max:none;
+    --pims-page-hero-actions:column;
   }
 }
 

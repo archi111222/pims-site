@@ -48,12 +48,12 @@ $("#schS").addEventListener("click",function(e){var b=e.target.closest("button")
 $("#schMore").addEventListener("click",function(){st2.all=true;draw()});
 draw();
 /* обложка: карточка «Ближайший мастер-класс» (прототип: тест длинного названия — html.mknxl) */
-(function(){var c=document.getElementById("mk3nx");if(!c)return;
+(function(){var c=document.getElementById("mkNext");if(!c)return;
 function ini(n){return n.split(" ").map(function(w){return w[0]}).join("").slice(0,2)}
 function r(){var up=L.filter(function(x){return new Date(2026,x.m-1,x.d)>=TODAY}),n=up[0];
  if(document.documentElement.classList.contains("mknxl"))n=up.filter(function(x){return x.t.length>30})[0]||n;if(!n)return;
- c.querySelector(".mk3-nx-d").textContent=n.d+" "+MG[n.m];c.querySelector(".mk3-nx-t").textContent=n.t;
- var CUT={inmode:"dv-inmode3.webp",vol:"dv-vol2.webp",smas:"dv-uf3.webp"},im=c.querySelector(".mk3-nx-im");im.classList.toggle("cut",!!CUT[n.cv]);im.querySelector("img").src="media/"+(CUT[n.cv]||COV[n.cv][1]+".jpg");c.dataset.d=n.d;c.dataset.m=n.m;}
+ c.querySelector("[data-mk-next-date]").textContent=n.d+"\u00a0"+MG[n.m];c.querySelector(".pims-hero-nav__title").textContent=n.t;
+ var CUT={inmode:"dv-inmode3.webp",vol:"dv-vol2.webp",smas:"dv-uf3.webp"};c.querySelector(".pims-hero-nav__img").src="media/"+(CUT[n.cv]||COV[n.cv][1]+".jpg");c.dataset.d=n.d;c.dataset.m=n.m;}
 r();c.addEventListener("click",function(e){if(window.openProtoMK){e.preventDefault();openProtoMK(+c.dataset.d,+c.dataset.m)}});(function(){var up=L.filter(function(x){return new Date(2026,x.m-1,x.d)>=TODAY}),n=up[0],e=document.getElementById("mqCtaNext");if(n&&e)e.textContent="Ближайший — "+n.d+" "+MG[n.m]+", "+WD[n.w]+": "+n.t})();new MutationObserver(r).observe(document.documentElement,{attributes:true,attributeFilter:["class"]})})();
 window.MKD={L:L,TODAY:TODAY,WD:WD,MG:MG,COV:COV,SPX:SPX,AV:AV,tg:tg};
 })();
