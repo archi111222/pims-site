@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta charset="utf-8">
 <title>ПИМС — Мастер-классы</title>
-<meta name="pims-version" content="Мастер-классы · дизайн v0.79">
+<meta name="pims-version" content="Мастер-классы · дизайн v0.80">
 <meta name="description" content="Прототип главной страницы ПИМС">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -597,6 +597,26 @@
   --pims-page-hero-ring-fade:.35;
   --pims-page-hero-ring-ease:cubic-bezier(.37,0,.63,1);
   --pims-page-hero-glow:74vmax;
+  /* окно мастер-класса pims-mk-window */
+  --pims-mk-window-cols:minmax(0,1fr) minmax(0,1fr);   /* галерея и описание рядом; на планшете и телефоне — галерея сверху */
+  --pims-mk-window-gallery-pos:sticky;                 /* галерея стоит, пока прокручивается описание */
+  --pims-mk-window-photo:4 / 4.4;
+  --pims-mk-window-gap:var(--pims-space-xl);
+  --pims-mk-window-pad:var(--pims-space-md) var(--pims-space-sm) var(--pims-space-xl) 0px;
+  --pims-mk-window-stack:var(--pims-space-md);
+  --pims-mk-window-tight:var(--pims-space-xs);
+  --pims-mk-window-thumb:52px;
+  --pims-mk-window-thumb-h:40px;
+  --pims-mk-window-thumb-line:2px;
+  --pims-mk-window-thumbs:flex;                        /* миниатюры поверх фото; на телефоне — только стрелки */
+  --pims-mk-window-bar-pad:var(--pims-space-sm) var(--pims-space-sm) var(--pims-space-sm) var(--pims-space-md);
+  --pims-mk-window-manager:flex;                       /* Марина в панели; на телефоне — только кнопки */
+  --pims-mk-window-call-label:inline;                  /* «Позвонить»; на телефоне — круглая кнопка со значком */
+  --pims-mk-window-call-width:auto;
+  --pims-mk-window-call-pad:var(--pims-btn-pad-lg);
+  --pims-mk-window-bar-prepay:inline-flex;             /* «Внести предоплату» в панели; на телефоне — только во вкладке «Стоимость» */
+  --pims-mk-window-result:220px;                       /* итоги «Что получите»: в ряд, пока помещаются */
+  --pims-mk-window-main-btn:240px;
   /* плавающая кнопка «Смотреть ближайшие мастер-классы» */
   --pims-mk-stick:inline-flex;                          /* на телефоне и планшете скрыта */
   --pims-mk-stick-up:-90deg;                            /* шеврон смотрит вверх */
@@ -1678,6 +1698,10 @@
     --pims-mk-after-chat-span:1 / -1;
     --pims-mk-after-pad:var(--pims-space-xl);
     --pims-mk-stick:none;
+    --pims-mk-window-cols:minmax(0,1fr);
+    --pims-mk-window-gallery-pos:static;
+    --pims-mk-window-photo:16 / 10;
+    --pims-mk-window-pad:var(--pims-space-md) var(--pims-space-xs) var(--pims-space-xl);
   }
 }
 
@@ -2077,6 +2101,18 @@
     --pims-mk-lead-logo:70px;
     --pims-mk-lead-logo-h:25px;
     --pims-mk-stick:none;
+    --pims-mk-window-cols:minmax(0,1fr);
+    --pims-mk-window-gallery-pos:static;
+    --pims-mk-window-photo:16 / 10;
+    --pims-mk-window-pad:var(--pims-space-md) var(--pims-space-xs) var(--pims-space-xl);
+    --pims-mk-window-gap:var(--pims-space-md);
+    --pims-mk-window-thumbs:none;
+    --pims-mk-window-manager:none;
+    --pims-mk-window-call-label:none;
+    --pims-mk-window-call-width:var(--pims-btn-height-lg);
+    --pims-mk-window-call-pad:0px;
+    --pims-mk-window-bar-prepay:none;
+    --pims-mk-window-bar-pad:var(--pims-space-xs);
   }
 }
 
@@ -6887,6 +6923,67 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 
 /* ========== БЛОКИ: раскладка секций из компонентов ========== */
 
+/* ---------- Блок: окно мастер-класса pims-mk-window ----------
+   Где: «Мастер-классы» — «Подробнее» в расписании (#mkModal; разметку собирает mk.js по данным мастер-класса). Каркас pims-modal _size_lg.
+   __body: галерея __gallery (фото __main: __photo, подпись __caption, счётчик __count и стрелки в __nav; миниатюры __thumbs → __thumb (_on), __thumb-img)
+   и описание __content: __head (метки __tags, __title, __lead, __date) и вкладки __tabs (pims-tabs _fill __tablist, панели __pane).
+   В панелях: разделы __sec (__sec-title), список __list → __item, итоги __results → __result (__result-icon, __result-title, __result-text),
+   цены __prices → __price (pims-kv, __price-name, __text, __subprices; __prepay — кнопка предоплаты), __note, расписание дня __timeline → __step (__time), шаги __steps.
+   Внизу панель __bar (+ pims-inverse): Марина __manager (pims-person) и кнопки __actions (__main-btn, __call с __call-label, __bar-prepay).
+   Телефон и планшет: галерея сверху; на телефоне в панели «Записаться» и круглая «Позвонить», предоплата — во вкладке «Стоимость». */
+.pims-mk-window__dialog{grid-template-rows:minmax(0,1fr) auto;row-gap:var(--pims-mk-window-tight)}
+.pims-mk-window__body{display:grid;grid-template-columns:var(--pims-mk-window-cols);align-items:start;gap:var(--pims-mk-window-gap)}
+.pims-mk-window__gallery{position:var(--pims-mk-window-gallery-pos);top:0;display:grid;gap:var(--pims-mk-window-tight)}
+.pims-mk-window__main{position:relative;aspect-ratio:var(--pims-mk-window-photo);overflow:hidden;border-radius:var(--pims-radius-card);background-color:var(--pims-color-surface)}
+.pims-mk-window__photo{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.pims-mk-window__caption{position:absolute;top:var(--pims-media-inset);left:var(--pims-media-inset)}
+.pims-mk-window__nav{position:absolute;right:var(--pims-media-inset);bottom:var(--pims-media-inset);display:flex;align-items:center;gap:var(--pims-mk-window-tight)}
+.pims-mk-window__nav[hidden],.pims-mk-window__thumbs[hidden]{display:none}
+.pims-mk-window__thumbs{position:absolute;left:var(--pims-media-inset);bottom:var(--pims-media-inset);display:var(--pims-mk-window-thumbs);gap:var(--pims-mk-window-tight)}
+.pims-mk-window__thumb{flex:none;width:var(--pims-mk-window-thumb);height:var(--pims-mk-window-thumb-h);margin:0;padding:0;overflow:hidden;border:var(--pims-mk-window-thumb-line) solid transparent;border-radius:var(--pims-radius-small);background:none;cursor:pointer;opacity:var(--pims-disabled-opacity);transition:opacity var(--pims-duration-fast)}
+.pims-mk-window__thumb:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
+.pims-mk-window__thumb_on{border-color:var(--pims-color-accent);opacity:var(--pims-opacity-visible)}
+.pims-mk-window__thumb-img{display:block;width:100%;height:100%;object-fit:cover}
+.pims-mk-window__content{display:flex;flex-direction:column;gap:var(--pims-mk-window-gap);min-width:0;padding:var(--pims-mk-window-pad)}
+.pims-mk-window__head{display:flex;flex-direction:column;align-items:flex-start;gap:var(--pims-mk-window-stack);padding-inline-end:var(--pims-btn-round-size)}
+.pims-mk-window__tags{display:flex;flex-wrap:wrap;gap:var(--pims-mk-window-tight)}
+.pims-mk-window__title,.pims-mk-window__lead,.pims-mk-window__date,.pims-mk-window__text,.pims-mk-window__note{margin:0}
+.pims-mk-window__lead,.pims-mk-window__note{color:var(--pims-color-text-secondary)}
+.pims-mk-window__date{font-weight:var(--pims-text-weight-semibold)}
+.pims-mk-window__tabs{display:flex;flex-direction:column;gap:var(--pims-mk-window-stack)}
+.pims-mk-window__pane{display:flex;flex-direction:column;gap:var(--pims-mk-window-tight)}
+.pims-mk-window__pane[hidden]{display:none}
+.pims-mk-window__sec{display:flex;flex-direction:column;gap:var(--pims-mk-window-stack);padding:var(--pims-mk-window-stack);border-radius:var(--pims-radius-card);background-color:var(--pims-color-surface)}
+.pims-mk-window__sec-title{margin:0;color:var(--pims-color-text-muted)}
+.pims-mk-window__list{display:grid;gap:var(--pims-mk-window-tight);margin:0;padding:0;list-style:none}
+.pims-mk-window__steps{display:grid;gap:var(--pims-mk-window-tight);margin:0;padding-inline-start:var(--pims-mk-window-stack);list-style:decimal}
+.pims-mk-window__item{position:relative}
+.pims-mk-window__item_dash{padding-inline-start:var(--pims-mk-window-stack)}
+.pims-mk-window__item_dash::before{content:"–";position:absolute;left:0;color:var(--pims-color-accent);font-weight:var(--pims-text-weight-semibold)}
+.pims-mk-window__results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--pims-mk-window-result)),1fr));gap:var(--pims-mk-window-tight)}
+.pims-mk-window__result{display:flex;align-items:center;gap:var(--pims-mk-window-stack);padding:var(--pims-mk-window-stack);border-radius:var(--pims-radius-small);background-color:var(--pims-color-bg-page)}
+.pims-mk-window__result-icon{display:grid;flex:none;place-items:center;width:var(--pims-btn-round-size);height:var(--pims-btn-round-size);border-radius:var(--pims-radius-small);background-color:var(--pims-color-surface);color:var(--pims-color-accent)}
+.pims-mk-window__result-title{display:block;font-weight:var(--pims-text-weight-semibold)}
+.pims-mk-window__result-text{display:block;color:var(--pims-color-text-secondary)}
+.pims-mk-window__prices{display:flex;flex-direction:column;gap:var(--pims-mk-window-tight)}
+.pims-mk-window__price{display:flex;flex-direction:column;align-items:stretch;gap:var(--pims-mk-window-tight);padding:var(--pims-mk-window-stack);border-radius:var(--pims-radius-card);background-color:var(--pims-color-surface);--pims-kv-value-wrap:normal;--pims-kv-value-shrink:1;--pims-kv-label-min:min-content}
+.pims-mk-window__price-name{color:var(--pims-color-text);font-weight:var(--pims-text-weight-semibold)}
+.pims-mk-window__subprices{display:grid}
+.pims-mk-window__prepay{align-self:flex-start}
+.pims-mk-window__timeline{display:grid;gap:var(--pims-mk-window-stack);margin:0;padding:0;list-style:none}
+.pims-mk-window__step{display:grid;gap:var(--pims-chip-gap)}
+.pims-mk-window__time{font-weight:var(--pims-text-weight-semibold)}
+.pims-mk-window__bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--pims-mk-window-tight);padding:var(--pims-mk-window-bar-pad);border-radius:var(--pims-radius-card);background-color:var(--pims-color-surface-dark);color:var(--pims-color-text-inverse)}
+.pims-mk-window__manager{display:var(--pims-mk-window-manager);--pims-color-text:var(--pims-color-text-inverse);--pims-color-text-secondary:var(--pims-color-text-inverse-soft)}
+.pims-mk-window__actions{display:flex;flex:1 1 auto;justify-content:flex-end;gap:var(--pims-mk-window-tight)}
+.pims-mk-window__main-btn{flex:1 1 auto;max-width:var(--pims-mk-window-main-btn)}
+.pims-mk-window__call{width:var(--pims-mk-window-call-width);--pims-btn-pad-lg:var(--pims-mk-window-call-pad)}
+.pims-mk-window__call-label{display:var(--pims-mk-window-call-label)}
+.pims-mk-window__bar-prepay{display:var(--pims-mk-window-bar-prepay)}
+@media (hover:hover){
+  .pims-mk-window__thumb:hover{opacity:var(--pims-opacity-visible)}
+}
+
 /* ---------- Блок: плавающая кнопка «Смотреть ближайшие мастер-классы» pims-mk-stick ----------
    Где: «Мастер-классы», внизу по центру экрана (+ pims-btn _color_dark). Видна, когда на экране нет обложки, расписания, лид-магнита и контактов (_on ставит скрипт).
    Точка __live, шеврон вверх __up. На телефоне и планшете скрыта (закрывала текст и кружок Марины — решение 8 декабря). */
@@ -8123,7 +8220,7 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 </div>
 
 <div class="proto min" id="proto">
-  <button class="proto-h" id="protoH">Мастер-классы · дизайн v0.79<i id="protoI">открыть</i></button>
+  <button class="proto-h" id="protoH">Мастер-классы · дизайн v0.80<i id="protoI">открыть</i></button>
   <div class="proto-b">
     <div class="proto-r"><span>Фото и видео<small class="proto-sm">временно, из Telegram ПИМС</small></span><div class="seg" data-k="vis"><button data-v="on" class="on">показать</button><button data-v="off">заглушки</button></div></div>
     <div class="proto-r"><span>Доп. блоки с Главной</span><div class="seg" data-k="mkhm"><button data-v="off" class="on">скрыть</button><button data-v="on">показать</button></div></div>
@@ -9239,7 +9336,7 @@ function tgIcons(root){$$('a.btn[href^="https://t.me"]',root||document).forEach(
 function tgText(x){return TG+"?text="+encodeURIComponent("Здравствуйте! Хочу записаться на мастер-класс «"+(x.n||x.t)+"» "+x.d+" "+MF[x.m]+".")}
 function remText(x){return TG+"?text="+encodeURIComponent("Здравствуйте! Хочу на следующий мастер-класс «"+(x.n||x.t)+"». Напишите, пожалуйста, когда будет дата.")}
 
-function tags(x,dark){var h='<span class="chip '+(dark?"chip-ink":"chip-grey")+'">'+x.f+'</span>';if(x.tag)h+='<span class="chip chip-line">'+x.tag+'</span>';return h}
+function tags(x){var h='<span class="pims-chip pims-chip_color_dark">'+x.f+'</span>';if(x.tag)h+='<span class="pims-chip pims-chip_color_lime">'+x.tag+'</span>';return h}
 
 var SPIMG={ponomareva:"sp-pono",kolke:"sp-kolke",kuzovleva:"sp-kuz2",bendlin:"sp-bend",filatova:"sp-filat"};
 avs=function(list){return '<span class="avs">'+list.map(function(k){return SPIMG[k]?'<img class="ava" src="media/'+SPIMG[k]+'.jpg" alt="">':'<span class="ava">'+ini(SP[k].n)+'</span>'}).join("")+'</span>'};
@@ -9249,61 +9346,50 @@ var GAL={inmode:[["","Практика на Morpheus8","mkc-inmode3.jpg"],["","�
  inj:[["","Препараты","mkc-prep2.jpg"],["","Теория со спикером","bt-theory.jpg"]]};
 GAL.volint=GAL.vol;GAL.ind=GAL.vol;GAL.indm=GAL.inmode;GAL.thr=GAL.inj;GAL.gt=GAL.inj;
 var MEDIA=GAL.inmode,mI=0;
-function mediaGo(i){mI=(i+MEDIA.length)%MEDIA.length;var m=MEDIA[mI];var main=$("#mkL .mk-main");$("img",main).src="media/"+m[2];$("span",main).textContent=m[1];$("#mkL .mk-nav b").textContent=(mI+1)+" / "+MEDIA.length;$$("#mkL .mk-th button").forEach(function(b,k){b.classList.toggle("on",k===mI)})}
+function mediaGo(i){mI=(i+MEDIA.length)%MEDIA.length;var m=MEDIA[mI];var g=$("#mkL");$(".pims-mk-window__photo",g).src="media/"+m[2];$(".pims-mk-window__photo",g).alt=m[1];$(".pims-mk-window__caption",g).textContent=m[1];$(".pims-mk-window__count",g).textContent=(mI+1)+" / "+MEDIA.length;$$(".pims-mk-window__thumb",g).forEach(function(b,k){var on=k===mI;b.classList.toggle("pims-mk-window__thumb_on",on);b.setAttribute("aria-pressed",on)})}
 var WDF=WD,WDS={"пн":"пн","вт":"вт","ср":"ср","чт":"чт","пт":"пт","сб":"сб","вс":"вс"};
-var M=document.createElement("div");M.className="mdl";M.id="mkModal";M.hidden=true;M.setAttribute("role","dialog");M.setAttribute("aria-modal","true");M.setAttribute("aria-labelledby","mkTitle");
-M.innerHTML='<div class="mk-p"><button class="mdl-x" data-x aria-label="Закрыть">×</button><div class="mk-l" id="mkL"></div><div class="mk-r"><div class="mk-sc" id="mkSc"><div class="mk-hd" id="mkHd"></div><div class="mk-bd" id="mkBd"></div></div></div><div class="mk-act dw-cta mk-bar" id="mkAct"></div></div>';
+/* окно мастер-класса: каркас pims-modal, содержимое — блок pims-mk-window; данные — MK, TYPES, GAL */
+var M=document.createElement("div");M.className="pims-modal pims-modal_size_lg pims-mk-window";M.id="mkModal";M.hidden=true;M.setAttribute("data-pims-modal","");
+M.innerHTML='<div class="pims-modal__dialog pims-mk-window__dialog" role="dialog" aria-modal="true" aria-labelledby="mkTitle"><button class="pims-modal__close pims-btn pims-btn_shape_round pims-btn_color_dark" type="button" data-pims-modal-close aria-label="Закрыть"><svg class="pims-icon pims-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>'+
+ '<div class="pims-modal__body pims-mk-window__body"><div class="pims-mk-window__gallery" id="mkL"></div><div class="pims-mk-window__content"><div class="pims-mk-window__head" id="mkHd"></div><div class="pims-mk-window__tabs" id="mkBd"></div></div></div>'+
+ '<div class="pims-mk-window__bar pims-inverse" id="mkAct"></div></div>';
 document.body.appendChild(M);
-M.addEventListener("click",function(e){if(e.target===M||e.target.closest("[data-x]"))closeModal(M)});
+function li(t){return '<li class="pims-mk-window__item">'+t+'</li>'}
+function kvrow(name,price,text,extra){return '<div class="pims-mk-window__price"><div class="pims-kv"><span class="pims-kv__label pims-mk-window__price-name">'+name+'</span><b class="pims-kv__value">'+price+'</b></div>'+(text?'<p class="pims-mk-window__text pims-text-card">'+text+'</p>':'')+(extra||'')+'</div>'}
 function openMK(i){
   var x=MK[i],T=TYPES[x.type];
-  /* left: media of this topic */
-  MEDIA=(GAL[x.type]||GAL.inmode);var mc=MEDIA.length;
-  $("#mkL").classList.toggle("one",mc<2);
-  $("#mkL").innerHTML='<div class="phd mk-main has-v"><img class="vimg" alt=""><span></span><div class="mk-nav"><b></b><button data-m="-1" aria-label="Назад">‹</button><button data-m="1" aria-label="Дальше">›</button></div></div>'+
-    '<div class="mk-th">'+MEDIA.map(function(m,k){return '<button data-mi="'+k+'" aria-label="'+m[1]+'"><img src="media/'+m[2]+'" alt=""></button>'}).join("")+'</div>';
+  MEDIA=(GAL[x.type]||GAL.inmode);
+  $("#mkL").innerHTML='<div class="pims-mk-window__main"><img class="pims-mk-window__photo" alt=""><span class="pims-chip pims-mk-window__caption"></span>'+
+    '<div class="pims-mk-window__nav"'+(MEDIA.length<2?' hidden':'')+'><span class="pims-chip pims-mk-window__count"></span><button class="pims-btn pims-btn_shape_round pims-btn_color_soft" type="button" data-m="-1" aria-label="Предыдущее фото"><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-chev-l"/></svg></button><button class="pims-btn pims-btn_shape_round pims-btn_color_soft" type="button" data-m="1" aria-label="Следующее фото"><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-chev-r"/></svg></button></div>'+
+    '<div class="pims-mk-window__thumbs"'+(MEDIA.length<2?' hidden':'')+'>'+MEDIA.map(function(m,k){return '<button class="pims-mk-window__thumb" type="button" data-mi="'+k+'" aria-label="'+m[1]+'"><img class="pims-mk-window__thumb-img" src="media/'+m[2]+'" alt=""></button>'}).join("")+'</div></div>';
   mediaGo(0);
-  /* head */
-  $("#mkHd").innerHTML='<div class="tg">'+(x.past?'<span class="chip chip-line">Прошёл</span>':'')+tags(x,true)+'</div><h3 id="mkTitle">'+esc(x.n||x.t)+'</h3><p class="mk-lead">'+(x.lead||(T.pre?x.p+". "+T.forw:T.forw))+(x.q?'<span class="pm">'+x.q+'</span>':'')+'</p>'+
-    '<div class="mk-mt mk-dt"><b>'+x.d+' '+MF[x.m]+', '+WDS[x.w]+' · 10:00</b></div>';
-  /* price */
+  $("#mkHd").innerHTML='<div class="pims-mk-window__tags">'+(x.past?'<span class="pims-chip pims-chip_color_grey">Прошёл</span>':'')+tags(x)+'</div><h2 class="pims-mk-window__title pims-text-h3-lg" id="mkTitle">'+esc(x.n||x.t)+'</h2>'+
+    '<p class="pims-mk-window__lead pims-text-body">'+(x.lead||(T.pre?x.p+". "+T.forw:T.forw))+(x.q?'<span class="pm">'+x.q+'</span>':'')+'</p><p class="pims-mk-window__date">'+x.d+'&nbsp;'+MF[x.m]+', '+WDS[x.w]+' · 10:00</p>';
   var pr;
-  if(T.model){pr='<div class="row"><div class="top"><b>С вашей моделью</b><span>0 ₽</span></div><p>Модель платит только за свою процедуру:</p><ul>'+T.model.map(function(r){return '<li><span>'+r[0]+'</span><span>'+r[1]+'</span></li>'}).join("")+'</ul></div>'+
-    '<div class="row"><div class="top"><b>Без модели</b><span>'+T.nomodel+'</span></div><p>Слушаете теорию и смотрите, как коллеги работают со своими моделями.<span class="pm">можно ли руками?</span></p></div>'+
-    '<p class="note">Модель — ваш пациент или знакомый: на нём вы делаете процедуру под контролем спикера. У каждого врача на практике свой час и своя модель.</p>'}
-  else if(T.rows){pr=T.rows.map(function(r){return '<div class="row"><div class="top"><b>'+r[0]+'</b><span>'+r[1]+'</span></div>'+(r[2]?'<p>'+r[2]+'</p>':'')+'</div>'}).join("")}
-  else if(T.solo){pr='<div class="row"><div class="top"><b>Постановка руки</b><span>'+T.solo+'</span></div><p>Один на один со спикером и вашей моделью.<span class="pm">цену уточнить</span></p></div>'}
-  else{pr='<div class="row"><div class="top"><b>'+(x.f||"Под закупку")+'</b><span>0 ₽</span></div><p>Участие без оплаты — при закупке '+(/нит/.test(x.f)?'нитей':'препарата')+' у ПИМС. '+(/Под закупку/.test(T.buy)?'Объём закупки подскажет менеджер.':T.buy+'.')+'<span class="pm">условия по теме — уточнить</span></p></div>'}
-  var dayH=T.solo?'<p>Время согласуете с менеджером. Спикер работает только с вами и вашей моделью — без группы, в спокойном темпе.<span class="pm">уточнить</span></p>':'<ol class="tl"><li><b>10:00–13:00</b><span>Теория — все врачи вместе со спикером: технология, показания и противопоказания, параметры, разбор случаев.</span></li><li><b>13:00</b><span>Кофе и лёгкий обед.</span></li><li><b>13:30–21:00</b><span>Практика. У каждого врача свой час и своя модель, спикер рядом и подсказывает параметры и технику. Врачи без модели смотрят и задают вопросы.</span></li></ol>';
-  var modelH='<p>Напишите менеджеру, кого приведёте и на какую процедуру, — он подберёт вам час на практике. Модель приходит к своему времени.<span class="pm">помогаете ли найти модель?</span></p>';
-  var preH='<p>Закрепляет за вами место и время для модели. На следующий день менеджер свяжется и уточнит детали.<span class="pm">засчитывается ли в оплату, возврат при отмене</span></p>';
-  var bringH='<p>Медицинский костюм и сменную обувь.<span class="pm">уточнить</span></p>';
-  var resH='<div class="mk-res"><div><span class="ill-t"><svg class="ico2" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="18" height="23" rx="3" fill="#FF0500"/><rect x="9" y="9" width="10" height="2.2" rx="1.1" fill="#fff"/><rect x="9" y="13.5" width="7" height="2.2" rx="1.1" fill="#fff" opacity=".7"/><circle cx="22.5" cy="21" r="6.5" fill="#DCFF73" stroke="#fff" stroke-width="2"/><path d="m19.6 21 2 2 3.6-3.8" fill="none" stroke="#1C1919" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p><b>Сертификат ПИМС<span class="pm">уточнить</span></b><span class="s">о прохождении мастер‑класса</span></p></div><div><span class="ill-t ill-tg"><svg class="ico2" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="#1C1919"/><path d="M22.6 10.2 8.9 15.5c-.9.4-.9 1 0 1.2l3.5 1.1 1.3 4.2c.2.5.4.6.8.6.3 0 .5-.1.7-.3l1.8-1.7 3.6 2.7c.7.4 1.1.2 1.3-.6l2.4-11.3c.3-1-.3-1.4-1.1-1.2zm-9.7 7.3 7.4-4.7c.4-.2.7-.1.4.2l-6.2 5.6-.3 2.6z" fill="#fff"/></svg></span><p><b>Чат врачей со спикерами</b><span class="s">вопросы спикерам после обучения</span></p></div></div>';
-  var progH='<div class="mk-sec"><h4>Что разберём'+(T.sample?'<span class="pm">пример</span>':'')+'</h4><ul class="lst">'+T.learn.map(function(l){return "<li>"+l+"</li>"}).join("")+'</ul></div><div class="mk-sec"><h4>Что получите</h4>'+resH+'</div>';
-  var sec=function(h,c){return '<div class="mk-sec"><h4>'+h+'</h4>'+c+'</div>'};
-  var prepay=x.past?'':'<div class="row row-pre"><div class="top"><b>Предоплата при записи</b><span>5 000 ₽</span></div><p>Вносит врач, а не модель, — она бронирует за вами место на мастер-классе. На следующий день менеджер свяжется и уточнит детали.<span class="pm">кто платит и куда засчитывается — уточнить</span></p></div>';
-  var priceH='<div class="mk-pr">'+pr.replace('<p class="note">',prepay+'<p class="note">')+(pr.indexOf('<p class="note">')<0?prepay:'')+'</div>';
-  var stepsH='<ol class="steps"><li><span>Напишите менеджеру, на какой мастер-класс и дату хотите.</span></li><li><span>Скажите, придёте ли с моделью и на какую процедуру, — менеджер подберёт вам час на практике. Модель приходит к своему времени.<span class="pm">помогаете ли найти модель?</span></span></li><li><span>Внесите предоплату 5 000 ₽ — она забронирует за вами место.<span class="pm">с моделью тоже?</span> На следующий день менеджер свяжется и уточнит детали.</span></li></ol>';
-  if(st.mw!=="scroll"){
-    var TB=[["prog","Программа",progH],["price","Стоимость",priceH],["day","Как проходит",sec(T.solo?"Как проходит":"Расписание дня",dayH)+sec("Что взять с собой",bringH)],["rec","Как записаться",stepsH]];
-    $("#mkBd").className="mk-bd mk-tb";
-    $("#mkBd").innerHTML='<div class="mk-tabs" role="tablist">'+TB.map(function(t,k){return '<button role="tab" data-t="'+t[0]+'"'+(k===0?' class="on"':'')+'>'+t[1]+'</button>'}).join("")+'</div>'+
-      TB.map(function(t,k){return '<div class="mk-pane" data-p="'+t[0]+'"'+(k===0?'':' hidden')+'>'+t[2]+'</div>'}).join("");
-  }else{
-    var ACC=[["Как проходит день",dayH],["Как записаться",stepsH],["Что взять с собой",bringH]];
-    $("#mkBd").className="mk-bd";
-    $("#mkBd").innerHTML=progH+sec("Стоимость",priceH)+
-      '<div class="acc mk-acc">'+ACC.map(function(a){return '<details><summary>'+a[0]+'</summary><div class="a">'+a[1]+'</div></details>'}).join("")+'</div>';
-  }
-  $("#mkAct").innerHTML='<div class="dw-iv mk-mgr"><img src="media/av-marina.jpg" alt="Марина"><div><b>Марина, менеджер ПИМС</b><span>'+(x.past?'напомнит, когда тема снова будет в расписании':'запишет вас на мастер-класс')+'</span></div></div><div class="dw-cta-b">'+(x.past
-    ?'<a class="btn btn-red" href="'+remText(x)+'" target="_blank" rel="noopener">Напомнить о следующей дате</a>'
-    :'<a class="btn btn-red" href="'+tgText(x)+'" target="_blank" rel="noopener">Записаться</a>')+'<a class="btn btn-out" href="tel:+79811707828"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Позвонить</a>'+(x.past?'':'<button class="btn btn-out" data-call>Внести предоплату</button>')+'</div>';
-  typo($("#mkModal"));tgIcons($("#mkModal"));$$("#mkModal .mk-pr .top span").forEach(function(s){s.classList.toggle("lg",s.textContent.replace(/\s/g,"").length>9)});
-  openModal($("#mkModal"));
-  $("#mkSc").scrollTop=0;$(".mk-p",$("#mkModal")).scrollTop=0;
+  if(T.model){pr=kvrow("С&nbsp;вашей моделью","0&nbsp;₽","Модель платит только за&nbsp;свою процедуру:",'<div class="pims-mk-window__subprices">'+T.model.map(function(r){return '<div class="pims-kv"><span class="pims-kv__label">'+r[0]+'</span><b class="pims-kv__value">'+r[1]+'</b></div>'}).join("")+'</div>')+
+    kvrow("Без модели",T.nomodel,'Слушаете теорию и&nbsp;смотрите, как коллеги работают со&nbsp;своими моделями.<span class="pm">можно ли руками?</span>')}
+  else if(T.rows){pr=T.rows.map(function(r){return kvrow(r[0],r[1],r[2]||"")}).join("")}
+  else if(T.solo){pr=kvrow("Постановка руки",T.solo,'Один на&nbsp;один со&nbsp;спикером и&nbsp;вашей моделью.<span class="pm">цену уточнить</span>')}
+  else{pr=kvrow(x.f||"Под закупку","0&nbsp;₽",'Участие без оплаты&nbsp;— при закупке '+(/нит/.test(x.f)?'нитей':'препарата')+' у&nbsp;ПИМС. '+(/Под закупку/.test(T.buy)?'Объём закупки подскажет менеджер.':T.buy+'.')+'<span class="pm">условия по теме — уточнить</span>')}
+  var prepay=x.past?'':kvrow("Предоплата при записи","5&nbsp;000&nbsp;₽",'Вносит врач, а&nbsp;не&nbsp;модель,&nbsp;— она бронирует за&nbsp;вами место на&nbsp;мастер‑классе. На&nbsp;следующий день менеджер свяжется и&nbsp;уточнит детали.<span class="pm">кто платит и куда засчитывается — уточнить</span>','<button class="pims-btn pims-btn_size_md pims-btn_color_outline pims-mk-window__prepay" type="button" data-call>Внести предоплату</button>');
+  var note=T.model?'<p class="pims-mk-window__note pims-text-card">Модель&nbsp;— ваш пациент или знакомый: на&nbsp;нём вы делаете процедуру под&nbsp;контролем спикера. У&nbsp;каждого врача на&nbsp;практике свой час и&nbsp;своя модель.</p>':'';
+  var sec=function(h,c){return '<div class="pims-mk-window__sec"><h3 class="pims-mk-window__sec-title pims-text-eyebrow">'+h+'</h3>'+c+'</div>'};
+  var dayH=T.solo?'<p class="pims-mk-window__text pims-text-body">Время согласуете с&nbsp;менеджером. Спикер работает только с&nbsp;вами и&nbsp;вашей моделью&nbsp;— без группы, в&nbsp;спокойном темпе.<span class="pm">уточнить</span></p>':
+    '<ol class="pims-mk-window__timeline">'+[["10:00–13:00","Теория&nbsp;— все врачи вместе со&nbsp;спикером: технология, показания и&nbsp;противопоказания, параметры, разбор случаев."],["13:00","Кофе и&nbsp;лёгкий обед."],["13:30–21:00","Практика. У&nbsp;каждого врача свой час и&nbsp;своя модель, спикер рядом и&nbsp;подсказывает параметры и&nbsp;технику. Врачи без модели смотрят и&nbsp;задают вопросы."]].map(function(r){return '<li class="pims-mk-window__step"><b class="pims-mk-window__time">'+r[0]+'</b><span class="pims-text-card">'+r[1]+'</span></li>'}).join("")+'</ol>';
+  var resH='<div class="pims-mk-window__results"><div class="pims-mk-window__result"><span class="pims-mk-window__result-icon"><svg class="pims-icon" aria-hidden="true"><use href="#i-cert"/></svg></span><span><b class="pims-mk-window__result-title">Сертификат ПИМС<span class="pm">уточнить</span></b><span class="pims-mk-window__result-text pims-text-card">о&nbsp;прохождении мастер‑класса</span></span></div>'+
+    '<div class="pims-mk-window__result"><span class="pims-mk-window__result-icon"><svg class="pims-icon" aria-hidden="true"><use href="#i-tg"/></svg></span><span><b class="pims-mk-window__result-title">Чат врачей со&nbsp;спикерами</b><span class="pims-mk-window__result-text pims-text-card">вопросы спикерам после обучения</span></span></div></div>';
+  var progH=sec("Что разберём"+(T.sample?'<span class="pm">пример</span>':''),'<ul class="pims-mk-window__list pims-text-body">'+T.learn.map(function(t){return '<li class="pims-mk-window__item pims-mk-window__item_dash">'+t+'</li>'}).join("")+'</ul>')+sec("Что получите",resH);
+  var stepsH='<ol class="pims-mk-window__steps pims-text-body">'+li('Напишите менеджеру, на&nbsp;какой мастер‑класс и&nbsp;дату хотите.')+li('Скажите, придёте&nbsp;ли с&nbsp;моделью и&nbsp;на&nbsp;какую процедуру,&nbsp;— менеджер подберёт вам час на&nbsp;практике. Модель приходит к&nbsp;своему времени.<span class="pm">помогаете ли найти модель?</span>')+li('Внесите предоплату 5&nbsp;000&nbsp;₽&nbsp;— она забронирует за&nbsp;вами место.<span class="pm">с моделью тоже?</span> На&nbsp;следующий день менеджер свяжется и&nbsp;уточнит детали.')+'</ol>';
+  var TB=[["prog","Программа",progH],["price","Стоимость",'<div class="pims-mk-window__prices">'+pr+prepay+'</div>'+note],["day","Как проходит",sec(T.solo?"Как проходит":"Расписание дня",dayH)+sec("Что взять с&nbsp;собой",'<p class="pims-mk-window__text pims-text-body">Медицинский костюм и&nbsp;сменную обувь.<span class="pm">уточнить</span></p>')],["rec","Как записаться",stepsH]];
+  $("#mkBd").innerHTML='<div class="pims-tabs pims-tabs_fill pims-mk-window__tablist" role="tablist" aria-label="О мастер-классе" data-pims-tabs>'+TB.map(function(t,k){return '<button class="pims-tabs__tab'+(k===0?' pims-tabs__tab_selected':'')+'" type="button" role="tab" aria-selected="'+(k===0)+'" data-t="'+t[0]+'">'+t[1]+'</button>'}).join("")+'</div>'+
+    TB.map(function(t,k){return '<div class="pims-mk-window__pane" role="tabpanel" data-p="'+t[0]+'"'+(k===0?'':' hidden')+'>'+t[2]+'</div>'}).join("");
+  $("#mkAct").innerHTML='<div class="pims-person pims-mk-window__manager"><span class="pims-person__avatar"><img class="pims-person__photo" src="media/av-marina.jpg" alt=""></span><span class="pims-person__text"><b class="pims-person__name">Марина, менеджер ПИМС</b><span class="pims-person__role">'+(x.past?'напомнит, когда тема снова будет в&nbsp;расписании':'запишет вас на&nbsp;мастер‑класс')+'</span></span></div>'+
+    '<div class="pims-mk-window__actions">'+(x.past?'<a class="pims-btn pims-btn_color_red pims-mk-window__main-btn" href="'+remText(x)+'" target="_blank" rel="noopener">Напомнить о&nbsp;следующей дате</a>':'<a class="pims-btn pims-btn_color_red pims-mk-window__main-btn" href="'+tgText(x)+'" target="_blank" rel="noopener"><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-tg"/></svg>Записаться</a>')+
+    '<a class="pims-btn pims-btn_color_ghost pims-mk-window__call" href="tel:+79811707828"><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-phone"/></svg><span class="pims-mk-window__call-label">Позвонить</span></a>'+(x.past?'':'<button class="pims-btn pims-btn_color_ghost pims-mk-window__bar-prepay" type="button" data-call>Внести предоплату</button>')+'</div>';
+  [].forEach.call($("#mkBd").querySelectorAll("[data-pims-tabs]"),function(t){t.addEventListener("click",function(e){var b=e.target.closest("[role=tab]");if(!b)return;[].forEach.call(t.children,function(x){var on=x===b;x.classList.toggle("pims-tabs__tab_selected",on);x.setAttribute("aria-selected",on)});$$("#mkBd .pims-mk-window__pane").forEach(function(p){p.hidden=p.dataset.p!==b.dataset.t})})});
+  window.pimsModal.open(M);
+  $(".pims-mk-window__body",M).scrollTop=0;
 }
-
-$("#mkBd").addEventListener("click",function(e){var b=e.target.closest(".mk-tabs button");if(!b)return;$$("#mkBd .mk-tabs button").forEach(function(x){x.classList.toggle("on",x===b)});$$("#mkBd .mk-pane").forEach(function(p){p.hidden=p.dataset.p!==b.dataset.t});var sc=$("#mkSc"),tb=$("#mkBd .mk-tabs");if(tb.getBoundingClientRect().top<sc.getBoundingClientRect().top+2)sc.scrollTop=tb.offsetTop-sc.offsetTop});
 $("#mkL").addEventListener("click",function(e){var b=e.target.closest("[data-m]");if(b){mediaGo(mI+ +b.dataset.m);return}var t=e.target.closest("[data-mi]");if(t)mediaGo(+t.dataset.mi)});
 /* карточка расписания дизайна → мастер-класс прототипа по дате */
 var NM={10:"окт",11:"ноя"};

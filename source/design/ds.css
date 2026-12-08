@@ -580,6 +580,26 @@
   --pims-page-hero-ring-fade:.35;
   --pims-page-hero-ring-ease:cubic-bezier(.37,0,.63,1);
   --pims-page-hero-glow:74vmax;
+  /* окно мастер-класса pims-mk-window */
+  --pims-mk-window-cols:minmax(0,1fr) minmax(0,1fr);   /* галерея и описание рядом; на планшете и телефоне — галерея сверху */
+  --pims-mk-window-gallery-pos:sticky;                 /* галерея стоит, пока прокручивается описание */
+  --pims-mk-window-photo:4 / 4.4;
+  --pims-mk-window-gap:var(--pims-space-xl);
+  --pims-mk-window-pad:var(--pims-space-md) var(--pims-space-sm) var(--pims-space-xl) 0px;
+  --pims-mk-window-stack:var(--pims-space-md);
+  --pims-mk-window-tight:var(--pims-space-xs);
+  --pims-mk-window-thumb:52px;
+  --pims-mk-window-thumb-h:40px;
+  --pims-mk-window-thumb-line:2px;
+  --pims-mk-window-thumbs:flex;                        /* миниатюры поверх фото; на телефоне — только стрелки */
+  --pims-mk-window-bar-pad:var(--pims-space-sm) var(--pims-space-sm) var(--pims-space-sm) var(--pims-space-md);
+  --pims-mk-window-manager:flex;                       /* Марина в панели; на телефоне — только кнопки */
+  --pims-mk-window-call-label:inline;                  /* «Позвонить»; на телефоне — круглая кнопка со значком */
+  --pims-mk-window-call-width:auto;
+  --pims-mk-window-call-pad:var(--pims-btn-pad-lg);
+  --pims-mk-window-bar-prepay:inline-flex;             /* «Внести предоплату» в панели; на телефоне — только во вкладке «Стоимость» */
+  --pims-mk-window-result:220px;                       /* итоги «Что получите»: в ряд, пока помещаются */
+  --pims-mk-window-main-btn:240px;
   /* плавающая кнопка «Смотреть ближайшие мастер-классы» */
   --pims-mk-stick:inline-flex;                          /* на телефоне и планшете скрыта */
   --pims-mk-stick-up:-90deg;                            /* шеврон смотрит вверх */
@@ -1661,6 +1681,10 @@
     --pims-mk-after-chat-span:1 / -1;
     --pims-mk-after-pad:var(--pims-space-xl);
     --pims-mk-stick:none;
+    --pims-mk-window-cols:minmax(0,1fr);
+    --pims-mk-window-gallery-pos:static;
+    --pims-mk-window-photo:16 / 10;
+    --pims-mk-window-pad:var(--pims-space-md) var(--pims-space-xs) var(--pims-space-xl);
   }
 }
 
@@ -2060,6 +2084,18 @@
     --pims-mk-lead-logo:70px;
     --pims-mk-lead-logo-h:25px;
     --pims-mk-stick:none;
+    --pims-mk-window-cols:minmax(0,1fr);
+    --pims-mk-window-gallery-pos:static;
+    --pims-mk-window-photo:16 / 10;
+    --pims-mk-window-pad:var(--pims-space-md) var(--pims-space-xs) var(--pims-space-xl);
+    --pims-mk-window-gap:var(--pims-space-md);
+    --pims-mk-window-thumbs:none;
+    --pims-mk-window-manager:none;
+    --pims-mk-window-call-label:none;
+    --pims-mk-window-call-width:var(--pims-btn-height-lg);
+    --pims-mk-window-call-pad:0px;
+    --pims-mk-window-bar-prepay:none;
+    --pims-mk-window-bar-pad:var(--pims-space-xs);
   }
 }
 
