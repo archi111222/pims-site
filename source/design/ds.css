@@ -580,6 +580,27 @@
   --pims-page-hero-ring-fade:.35;
   --pims-page-hero-ring-ease:cubic-bezier(.37,0,.63,1);
   --pims-page-hero-glow:74vmax;
+  /* «Поддержка и практика после мастер-класса» на «Мастер-классах» */
+  --pims-mk-after-cols:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);   /* чат и две карточки в ряд; ноутбук и планшет — чат сверху, карточки рядом; телефон — столбиком */
+  --pims-mk-after-chat-span:auto;
+  --pims-mk-after-gap:var(--pims-space-sm);
+  --pims-mk-after-pad:clamp(24px,2.2vw,32px);
+  --pims-mk-after-flow:var(--pims-space-xl);
+  --pims-mk-after-stack:var(--pims-space-sm);
+  --pims-mk-after-msg-gap:var(--pims-space-xs);
+  --pims-mk-after-bubble-pad:var(--pims-space-sm) var(--pims-space-md);
+  --pims-mk-after-ava:32px;
+  --pims-mk-after-dot:5px;
+  --pims-mk-after-dot-dim:.3;
+  --pims-mk-after-dot-time:1.2s;
+  --pims-mk-after-dot-step:.2s;
+  --pims-mk-after-sale:clamp(48px,4.4vw,64px);          /* «−15%» */
+  --pims-mk-after-ratio:16 / 9;
+  --pims-mk-after-leading:.92;
+  --pims-mk-after-card-pad:var(--pims-space-xs);
+  --pims-mk-after-device-end:var(--pims-space-md);
+  --pims-mk-after-body-pad:var(--pims-space-md) var(--pims-space-md) var(--pims-space-sm);
+  --pims-mk-after-dot-index:0;
   /* «Мастер-классы ведут практикующие врачи» — спикеры на «Мастер-классах» */
   --pims-mk-speakers-item:calc((100% - 4.2 * var(--pims-space-card-gap)) / 5.2);   /* в окне 5,2 / 3,6 / 2,3 / 1,2 карточки */
   --pims-mk-speakers-initials:var(--pims-font-size-4xl);
@@ -1311,6 +1332,8 @@
     --pims-mk-price-plain-row:column;
     --pims-mk-price-day:row;
     --pims-mk-speakers-item:calc((100% - 2.6 * var(--pims-space-card-gap)) / 3.6);
+    --pims-mk-after-cols:repeat(2,minmax(0,1fr));
+    --pims-mk-after-chat-span:1 / -1;
   }
 }
 
@@ -1617,6 +1640,9 @@
     --pims-mk-formats-photo:360px;
     --pims-mk-formats-pad:var(--pims-space-xl);
     --pims-mk-speakers-item:calc((100% - 1.3 * var(--pims-space-card-gap)) / 2.3);
+    --pims-mk-after-cols:repeat(2,minmax(0,1fr));
+    --pims-mk-after-chat-span:1 / -1;
+    --pims-mk-after-pad:var(--pims-space-xl);
   }
 }
 
@@ -2005,6 +2031,10 @@
     --pims-mk-formats-who-pad:var(--pims-space-sm) var(--pims-space-md);
     --pims-mk-formats-value:var(--pims-font-size-xs);
     --pims-mk-speakers-item:calc((100% - .2 * var(--pims-space-card-gap)) / 1.2);
+    --pims-mk-after-cols:minmax(0,1fr);
+    --pims-mk-after-gap:var(--pims-space-xs);
+    --pims-mk-after-pad:var(--pims-space-md);
+    --pims-mk-after-sale:48px;
   }
 }
 

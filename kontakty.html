@@ -597,6 +597,27 @@
   --pims-page-hero-ring-fade:.35;
   --pims-page-hero-ring-ease:cubic-bezier(.37,0,.63,1);
   --pims-page-hero-glow:74vmax;
+  /* «Поддержка и практика после мастер-класса» на «Мастер-классах» */
+  --pims-mk-after-cols:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);   /* чат и две карточки в ряд; ноутбук и планшет — чат сверху, карточки рядом; телефон — столбиком */
+  --pims-mk-after-chat-span:auto;
+  --pims-mk-after-gap:var(--pims-space-sm);
+  --pims-mk-after-pad:clamp(24px,2.2vw,32px);
+  --pims-mk-after-flow:var(--pims-space-xl);
+  --pims-mk-after-stack:var(--pims-space-sm);
+  --pims-mk-after-msg-gap:var(--pims-space-xs);
+  --pims-mk-after-bubble-pad:var(--pims-space-sm) var(--pims-space-md);
+  --pims-mk-after-ava:32px;
+  --pims-mk-after-dot:5px;
+  --pims-mk-after-dot-dim:.3;
+  --pims-mk-after-dot-time:1.2s;
+  --pims-mk-after-dot-step:.2s;
+  --pims-mk-after-sale:clamp(48px,4.4vw,64px);          /* «−15%» */
+  --pims-mk-after-ratio:16 / 9;
+  --pims-mk-after-leading:.92;
+  --pims-mk-after-card-pad:var(--pims-space-xs);
+  --pims-mk-after-device-end:var(--pims-space-md);
+  --pims-mk-after-body-pad:var(--pims-space-md) var(--pims-space-md) var(--pims-space-sm);
+  --pims-mk-after-dot-index:0;
   /* «Мастер-классы ведут практикующие врачи» — спикеры на «Мастер-классах» */
   --pims-mk-speakers-item:calc((100% - 4.2 * var(--pims-space-card-gap)) / 5.2);   /* в окне 5,2 / 3,6 / 2,3 / 1,2 карточки */
   --pims-mk-speakers-initials:var(--pims-font-size-4xl);
@@ -1328,6 +1349,8 @@
     --pims-mk-price-plain-row:column;
     --pims-mk-price-day:row;
     --pims-mk-speakers-item:calc((100% - 2.6 * var(--pims-space-card-gap)) / 3.6);
+    --pims-mk-after-cols:repeat(2,minmax(0,1fr));
+    --pims-mk-after-chat-span:1 / -1;
   }
 }
 
@@ -1634,6 +1657,9 @@
     --pims-mk-formats-photo:360px;
     --pims-mk-formats-pad:var(--pims-space-xl);
     --pims-mk-speakers-item:calc((100% - 1.3 * var(--pims-space-card-gap)) / 2.3);
+    --pims-mk-after-cols:repeat(2,minmax(0,1fr));
+    --pims-mk-after-chat-span:1 / -1;
+    --pims-mk-after-pad:var(--pims-space-xl);
   }
 }
 
@@ -2022,6 +2048,10 @@
     --pims-mk-formats-who-pad:var(--pims-space-sm) var(--pims-space-md);
     --pims-mk-formats-value:var(--pims-font-size-xs);
     --pims-mk-speakers-item:calc((100% - .2 * var(--pims-space-card-gap)) / 1.2);
+    --pims-mk-after-cols:minmax(0,1fr);
+    --pims-mk-after-gap:var(--pims-space-xs);
+    --pims-mk-after-pad:var(--pims-space-md);
+    --pims-mk-after-sale:48px;
   }
 }
 
@@ -5186,7 +5216,7 @@ html.mkhm .mk-home{display:block!important}
 .mq-pz span{font:500 var(--fs-h5)/1.3 var(--head);letter-spacing:-.01em;max-width:22ch}
 
 .mq-pm-ph{position:relative;margin:8px;border-radius:calc(var(--r-xl) - 8px);overflow:hidden}
-.mq-pm-ph img,.mq-pl-ph img,.mq-f-ph img,.mq-ac-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.mq-pm-ph img,.mq-pl-ph img,.mq-f-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .mq-ps{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:12px}
 
 .mq-pl-ph{position:relative;margin:8px 8px 0;border-radius:calc(var(--r-xl) - 8px);overflow:hidden}
@@ -5225,26 +5255,8 @@ html.mkhm .mk-home{display:block!important}
 .mq-inv em{font-style:normal;color:var(--ink);font-weight:500}
 
 /* после мастер-класса */
-.mq-af{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:12px}
-.mq-ch{display:flex;flex-direction:column;gap:24px;padding:clamp(24px,2.2vw,36px);border-radius:var(--r-xl);background:var(--rose-light)}
-.mq-ch-c h3,.mq-ac-c h3{margin:0 0 10px;font:500 var(--fs-h4)/1.2 var(--head);letter-spacing:-.02em}
-.mq-ch-c p,.mq-ac-c p{margin:0;font-size:var(--fs-body);line-height:1.5;color:var(--ink-2)}
-.mq-ch-m{display:grid;gap:10px;margin-top:auto}
-.mq-msg{display:flex;align-items:flex-end;gap:10px}
-.mq-msg i,.mq-msg img{width:32px;height:32px;border-radius:50%;flex:none;background:#fff;display:grid;place-items:center;font:600 12px/1 var(--text);font-style:normal;color:var(--ink-2);object-fit:cover}
-.mq-msg p{margin:0;padding:12px 16px;border-radius:18px 18px 18px 6px;background:#fff;font-size:var(--fs-sm);line-height:1.4;box-shadow:0 8px 24px -18px rgba(60,20,30,.35);max-width:44ch}
-.mq-typ p{color:var(--ink-2);display:flex;align-items:center;gap:8px}
-.mq-dots{display:inline-flex;gap:3px}
-.mq-dots b{width:5px;height:5px;border-radius:50%;background:var(--red);animation:mqd 1.2s infinite ease-in-out}
-.mq-dots b:nth-child(2){animation-delay:.15s}.mq-dots b:nth-child(3){animation-delay:.3s}
+
 @keyframes mqd{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
-.mq-ac{display:flex;flex-direction:column;border-radius:var(--r-xl);background:var(--bg);overflow:hidden;color:var(--ink)}
-.mq-ac-ph{position:relative;aspect-ratio:4/3;margin:8px 8px 0;border-radius:calc(var(--r-xl) - 8px);overflow:hidden}
-.mq-ac-ph .chip{position:absolute;left:12px;top:12px;z-index:2}
-.mq-ac-c{display:flex;flex-direction:column;padding:22px 24px 26px;flex:1}
-.mq-lnk{display:inline-flex;align-items:center;gap:6px;margin-top:auto;padding-top:18px;font:500 var(--fs-body)/1 var(--text)}
-.mq-lnk svg{width:16px;height:16px;transition:transform .2s}
-.mq-ac:hover .mq-lnk{color:var(--red)}.mq-ac:hover .mq-lnk svg{transform:translateX(3px)}
 
 /* FAQ */
 .mq-fq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(32px,5vw,96px);align-items:start}
@@ -5294,12 +5306,12 @@ html.mkhm .mk-home{display:block!important}
 
 @media (max-width:1100px){
  .mq-fq,.mq-ld{grid-template-columns:minmax(0,1fr)}
- .mq-fm,.mq-af{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mq-fm{grid-template-columns:repeat(2,minmax(0,1fr))}
  
  .mq-fq-l{position:static}
 }
 /* карточки на сером фоне страницы — белые */
-.mq-f,.mq-ac,.mq-q,.mq-mar{background:var(--paper)}
+.mq-f,.mq-q,.mq-mar{background:var(--paper)}
 .mq-s-t i{background:var(--bg)}
 
 .mq-q[open]{background:var(--rose-light)}
@@ -5334,9 +5346,9 @@ html.m3bg .mk3-vc .mkh-vt2 span{color:var(--ink-2)}
 /* расписание: разделитель под заголовком */
 
 /* единые стили карточек: заголовок как в карточках расписания */
-.mq-f-c h3,.mq-ac-c h3,.mq-ch-c h3{font:600 var(--fs-h4)/1.12 var(--head)!important;letter-spacing:-.02em!important}
+.mq-f-c h3{font:600 var(--fs-h4)/1.12 var(--head)!important;letter-spacing:-.02em!important}
 
-.mq-f-c>p,.mq-ac-c p,.mq-ch-c p{font-size:var(--fs-sm)!important;line-height:1.45!important;color:var(--ink-2)}
+.mq-f-c>p{font-size:var(--fs-sm)!important;line-height:1.45!important;color:var(--ink-2)}
 .mq-q summary{font:600 var(--fs-h5)/1.3 var(--head)!important;letter-spacing:-.015em!important}
 
 /* стоимость — композиция прототипа */
@@ -5406,10 +5418,6 @@ html.m3bg .mk3-s{color:rgba(255,255,255,.92)}
 /* форматы на розовой панели, как расписание */
 
 /* чат: иконка Telegram */
-.mq-ch{position:relative}
-.mq-ch-tg{position:absolute;top:clamp(24px,2.2vw,36px);right:clamp(24px,2.2vw,36px);width:48px;height:48px;border-radius:50%;background:#2AABEE;color:#fff;display:grid;place-items:center;box-shadow:0 12px 24px -12px rgba(42,171,238,.8)}
-.mq-ch-tg svg{width:22px;height:22px}
-.mq-ch-c{padding-right:64px}
 
 /* лид-магнит */
 .mq-ld{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important}
@@ -5485,10 +5493,6 @@ html.m3bg .mk3-bg .us-w{left:80%;--us-y:28%}
 .mq-s-t{padding-top:12px!important}
 
 /* после обучения — ниже */
-.mq-ac-ph{aspect-ratio:16/10!important}
-.mq-ch{gap:16px!important}
-.mq-ch-m{gap:8px!important}
-.mq-msg p{padding:10px 14px!important}
 
 /* лид-магнит — тёмный */
 .mq-ld{background:var(--dark)!important}
@@ -5498,8 +5502,6 @@ html.m3bg .mk3-bg .us-w{left:80%;--us-y:28%}
 
 .mq-f:first-child .mq-f-ph{aspect-ratio:2/1!important}
 
-.mq-ac-ph{aspect-ratio:16/9!important}
-.mq-ch-c{padding-right:56px}
 /* ===== v0.34 ===== */
 /* форматы: 1 и 2 — широкое фото, 3 — миниатюра */
 .mq-f:nth-child(-n+2){grid-template-columns:minmax(0,1fr)}
@@ -5546,9 +5548,6 @@ html.m3bg .mk3-bg .us-w b{display:none}
 .mq-abn:hover .mq-abn-ill small{color:rgba(255,255,255,.55)}
 
 /* после обучения: −15% вместо фото */
-.mq-ac-big{display:flex;flex-direction:column;justify-content:flex-end;gap:8px;aspect-ratio:16/9;margin:8px 8px 0;padding:20px 16px 4px;border-radius:calc(var(--r-xl) - 8px)}
-.mq-ac-big b{font:var(--fw-h) clamp(96px,9vw,156px)/.85 var(--head);letter-spacing:-.06em;color:var(--red)}
-.mq-ac-big span{font:500 var(--fs-body)/1.35 var(--text);color:var(--ink-2)}
 
 /* форматы: фото + вкладки */
 
@@ -5573,19 +5572,10 @@ html.m3bg .mk3-bg .us-w i{filter:none!important;mix-blend-mode:normal!important;
 /* форматы: описание в строку, «Кому подходит» отдельной плашкой */
 
 /* после обучения: плашка −15% с аппаратом */
-.mq-ac-big{position:relative;flex-direction:row!important;align-items:flex-end;justify-content:flex-start!important;padding:20px 22px!important;background:var(--bg);overflow:hidden}
-.mq-ac-bt{position:relative;z-index:1;display:grid;gap:8px}
-.mq-ac-big b{font-size:clamp(64px,5.6vw,96px)!important}
-.mq-ac-big span{font-size:var(--fs-sm)!important}
-.mq-ac-big img{position:absolute;right:4%;top:10%;height:200%;width:auto;max-width:none}
+
 /* лид-магнит: мягкий градиент на чёрной части */
 .mq-ld{background:radial-gradient(55% 80% at 0% 0%,rgba(255,5,0,.20) 0%,rgba(255,5,0,0) 70%),radial-gradient(45% 70% at 55% 110%,rgba(255,90,76,.16) 0%,rgba(255,90,76,0) 70%),var(--dark)!important}
 
-.mq-ac-big img{right:-4%!important;top:8%!important;height:175%!important}.mq-ac-big b{font-size:clamp(56px,4.6vw,80px)!important}.mq-ac-bt{max-width:52%}
-.mq-ac-big img{right:3%!important;height:165%!important}
-.mq-ac-big b{font-size:clamp(52px,4.2vw,74px)!important}
-
-@media (max-width:1365px){.mq-ac-big img{right:-2%!important;height:150%!important}}
 /* ===== v0.37 — карточка «0 ₽» белая ===== */
 
 /* ===== v0.38 ===== */
@@ -6392,7 +6382,7 @@ html body .mdl-x:hover,html body .mdl .mdl-x.mdl-x:hover{background:var(--red)!i
 .ui-ava-ring,main .mq-mar>img{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--red)!important}
 
 /* Иконка Telegram в плашке — чёрная */
-.ui-ic-tg,main .mq-ch-tg{background:var(--ink)!important;color:#fff!important;box-shadow:none!important}
+.ui-ic-tg{background:var(--ink)!important;color:#fff!important;box-shadow:none!important}
 
 /* Квадраты абонемента — все салатовые */
 
@@ -7323,6 +7313,44 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 .pims-actions{display:flex;flex-direction:var(--pims-actions-direction);flex-wrap:wrap;align-items:stretch;gap:var(--pims-actions-gap)}
 
 /* ========== БЛОКИ: раскладка секций из компонентов ========== */
+
+/* ---------- Блок: «Поддержка и практика после мастер-класса» pims-mk-after ----------
+   Где: «Мастер-классы» (#after). Заголовок pims-section-head; __grid: чат __chat (светло-розовая плашка: __chat-head — __chat-copy (__chat-title, __chat-text) и значок __chat-icon;
+   сообщения __messages → __msg (_typing — «печатает»): __ava (буква или фото __ava-photo), __bubble, точки __dots → __dot)
+   и две карточки-ссылки pims-link-card __card: аренда (__media_sale: «−15%» __sale-value, __sale-text, аппарат __device) и УЗИ (фото; открывает окно Dawei),
+   внизу «Смотреть …» __more (pims-link _strong с шевроном). */
+.pims-mk-after{padding-block-end:var(--pims-space-section-end)}
+.pims-mk-after__in{display:flex;flex-direction:column;gap:var(--pims-space-section-head)}
+.pims-mk-after__grid{display:grid;grid-template-columns:var(--pims-mk-after-cols);gap:var(--pims-mk-after-gap);margin-inline:var(--pims-about-bleed)}
+.pims-mk-after__chat{grid-column:var(--pims-mk-after-chat-span);display:flex;flex-direction:column;justify-content:space-between;gap:var(--pims-mk-after-flow);min-width:0;padding:var(--pims-mk-after-pad);border-radius:var(--pims-radius-panel);background:var(--pims-color-haze)}
+.pims-mk-after__chat-head{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--pims-mk-after-stack)}
+.pims-mk-after__chat-copy{display:grid;gap:var(--pims-mk-after-stack);min-width:0}
+.pims-mk-after__chat-title{margin:0}
+.pims-mk-after__chat-text{margin:0;color:var(--pims-color-text-secondary)}
+.pims-mk-after__chat-icon{flex:none;pointer-events:none}
+.pims-mk-after__messages{display:grid;justify-items:start;gap:var(--pims-mk-after-msg-gap)}
+.pims-mk-after__msg{display:flex;align-items:center;gap:var(--pims-mk-after-msg-gap);max-width:100%}
+.pims-mk-after__ava{display:grid;flex:none;place-items:center;width:var(--pims-mk-after-ava);height:var(--pims-mk-after-ava);overflow:hidden;border-radius:var(--pims-radius-pill);background-color:var(--pims-color-surface);font-size:var(--pims-chip-text-sm);font-weight:var(--pims-text-weight-semibold)}
+.pims-mk-after__ava-photo{display:block;width:100%;height:100%;object-fit:cover}
+.pims-mk-after__bubble{min-width:0;margin:0;padding:var(--pims-mk-after-bubble-pad);border-radius:var(--pims-radius-card);background-color:var(--pims-color-surface)}
+.pims-mk-after__msg_typing .pims-mk-after__bubble{display:flex;align-items:center;gap:var(--pims-mk-after-msg-gap);background-color:var(--pims-color-glass-strong);color:var(--pims-color-text-secondary)}
+.pims-mk-after__dots{display:inline-flex;gap:var(--pims-chip-gap)}
+.pims-mk-after__dot{width:var(--pims-mk-after-dot);height:var(--pims-mk-after-dot);border-radius:var(--pims-radius-pill);background-color:var(--pims-color-accent);animation:pims-mk-after-dot var(--pims-mk-after-dot-time) ease-in-out infinite;animation-delay:calc(var(--pims-mk-after-dot-index) * var(--pims-mk-after-dot-step))}
+.pims-mk-after__card{--pims-link-card-pad:var(--pims-mk-after-card-pad);--pims-link-card-ratio:var(--pims-mk-after-ratio);--pims-link-card-body-pad:var(--pims-mk-after-body-pad);--pims-link-card-body-gap:var(--pims-mk-after-stack);--pims-link-card-title-size:var(--pims-text-h3-size);--pims-link-card-media-bg:var(--pims-color-haze)}
+.pims-mk-after__body{flex:1;grid-template-rows:auto 1fr auto}
+.pims-mk-after__media_sale{display:flex;align-items:center;justify-content:space-between}
+.pims-mk-after__sale{position:relative;z-index:var(--pims-z-raised);display:grid;gap:var(--pims-chip-gap);padding-inline-start:var(--pims-mk-after-pad)}
+.pims-mk-after__sale-value{font-family:var(--pims-text-family-head);font-weight:var(--pims-text-head-weight);font-size:var(--pims-mk-after-sale);line-height:var(--pims-mk-after-leading);letter-spacing:var(--pims-text-h1-tracking);color:var(--pims-color-accent)}
+.pims-mk-after__sale-text{color:var(--pims-color-text-secondary)}
+.pims-mk-after__device{position:absolute;right:var(--pims-mk-after-device-end);bottom:0;height:115%;width:auto;max-width:none}
+.pims-mk-after__more{align-self:end}
+@media (prefers-reduced-motion:reduce){
+  .pims-mk-after__dot{animation:none}
+}
+@keyframes pims-mk-after-dot{50%{opacity:var(--pims-mk-after-dot-dim)}}
+@media (hover:hover){
+  .pims-mk-after__card:hover{translate:0 var(--pims-mk-card-lift);box-shadow:var(--pims-shadow-card-lift)}
+}
 
 /* ---------- Блок: «Мастер-классы ведут практикующие врачи» pims-mk-speakers ----------
    Где: «Мастер-классы» (#speakers). Заголовок pims-section-head, лента pims-ribbon с карточками pims-speaker-card (__card — вся карточка открывает окно спикера).
