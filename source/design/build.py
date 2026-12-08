@@ -24,9 +24,6 @@ for name in ('glavnaya', 'ui-kit', 'mk', 'arenda', 'kontakty'):
     if os.path.exists(mp):
         k = s.rindex('</style>')
         s = s[:k] + '</style>\n<style id="pims-mob">\n' + open(mp, encoding='utf-8').read() + '\n' + s[k:]
-    mj = os.path.join(D, 'pims-mob.js')
-    if os.path.exists(mj):
-        s = s.rstrip() + '\n<script id="pims-mob-js">\n' + open(mj, encoding='utf-8').read() + '\n</script>\n'
     uj = os.path.join(D, 'pims-ui.js')
     if os.path.exists(uj):
         # поведение компонентов pims- (лента, FAQ, вкладки, окно) — цепляется за data-pims-…, на старую разметку не влияет

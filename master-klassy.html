@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta charset="utf-8">
 <title>ПИМС — Мастер-классы</title>
-<meta name="pims-version" content="Мастер-классы · дизайн v0.69">
+<meta name="pims-version" content="Мастер-классы · дизайн v0.70">
 <meta name="description" content="Прототип главной страницы ПИМС">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1120,6 +1120,7 @@
   --pims-fab-inset:16px;                             /* от края экрана */
   --pims-fab-bottom:calc(var(--pims-fab-inset) + env(safe-area-inset-bottom,0px));   /* снизу — над полоской «домой» айфона */
   --pims-fab-gap:10px;
+  --pims-fab-label:flex;                             /* подпись «Менеджер на связи»; на телефоне — только кружок (Артур, 8 дек.) */
   --pims-fab-label-height:28px;
   --pims-fab-label-pad:12px;
   --pims-fab-label-text:12px;
@@ -1829,6 +1830,7 @@
     --pims-home-mk-head-cols:1;
     --pims-home-mk-head-span:1;
     --pims-home-mk-head-lead-span:1;
+    --pims-fab-label:none;
   }
 }
 
@@ -7077,7 +7079,7 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 .pims-fab__toggle{display:flex;align-items:center;gap:var(--pims-fab-gap);margin:0;padding:0;border:0;border-radius:var(--pims-radius-pill);background:none;color:var(--pims-color-text);font:inherit;cursor:pointer;transition:transform var(--pims-duration-fast)}
 .pims-fab__toggle:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
 .pims-fab__toggle:active{transform:translateY(var(--pims-btn-press))}
-.pims-fab__label{display:flex;align-items:center;height:var(--pims-fab-label-height);padding:0 var(--pims-fab-label-pad);border-radius:var(--pims-radius-pill);background-color:var(--pims-color-highlight);font-family:var(--pims-text-family-body);font-weight:var(--pims-text-weight-medium);font-size:var(--pims-fab-label-text);line-height:var(--pims-leading-tight);white-space:nowrap}
+.pims-fab__label{display:var(--pims-fab-label);align-items:center;height:var(--pims-fab-label-height);padding:0 var(--pims-fab-label-pad);border-radius:var(--pims-radius-pill);background-color:var(--pims-color-highlight);font-family:var(--pims-text-family-body);font-weight:var(--pims-text-weight-medium);font-size:var(--pims-fab-label-text);line-height:var(--pims-leading-tight);white-space:nowrap}
 .pims-fab__person{position:relative}
 .pims-fab__badge{position:absolute;right:0;bottom:0;display:grid;place-items:center;width:var(--pims-fab-badge);height:var(--pims-fab-badge);border:var(--pims-person-ring-sm) solid var(--pims-color-surface);border-radius:var(--pims-radius-pill);background-color:var(--pims-color-surface-dark);color:var(--pims-color-text-inverse);--pims-icon-size:var(--pims-tab-text)}
 .pims-fab__pop{position:absolute;right:0;bottom:calc(100% + var(--pims-fab-pop-offset));box-sizing:border-box;display:grid;gap:var(--pims-fab-pop-gap);width:var(--pims-fab-pop-width);max-width:var(--pims-fab-pop-max);padding:var(--pims-fab-pop-pad);border-radius:var(--pims-fab-pop-radius);background-color:var(--pims-color-surface);box-shadow:var(--pims-shadow-floating);color:var(--pims-color-text)}
@@ -8176,7 +8178,7 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 </div>
 
 <div class="proto min" id="proto">
-  <button class="proto-h" id="protoH">Мастер-классы · дизайн v0.69<i id="protoI">открыть</i></button>
+  <button class="proto-h" id="protoH">Мастер-классы · дизайн v0.70<i id="protoI">открыть</i></button>
   <div class="proto-b">
     <div class="proto-r"><span>Фото и видео<small class="proto-sm">временно, из Telegram ПИМС</small></span><div class="seg" data-k="vis"><button data-v="on" class="on">показать</button><button data-v="off">заглушки</button></div></div>
     <div class="proto-r"><span>Доп. блоки с Главной</span><div class="seg" data-k="mkhm"><button data-v="off" class="on">скрыть</button><button data-v="on">показать</button></div></div>
@@ -9588,34 +9590,6 @@ mark();var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(mar
  document.addEventListener("input",function(e){var i=e.target;if(!i.matches||!i.matches('input[type="tel"]'))return;var f=fmt(i.value);i.value=f.length<3?"+7 ":f});
  document.addEventListener("focusin",function(e){var i=e.target;if(i.matches&&i.matches('input[type="tel"]')&&!i.value)i.value="+7 "});
  document.querySelectorAll('input[type="tel"]').forEach(function(i){i.placeholder="+7 (___) ___-__-__";i.setAttribute("maxlength","18");i.setAttribute("pattern",".{18}")})})();
-</script>
-<script id="pims-mob-js">
-/* ПИМС — телефон: стрелки и точки под горизонтальными лентами карточек */
-(function(){
-  var SEL=[];
-  var chev=function(d){return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="'+(d<0?'M15 5l-7 7 7 7':'M9 5l7 7-7 7')+'"/></svg>'};
-  function setup(track,isel){
-    if(!track||track.dataset.mnav)return;track.dataset.mnav='1';
-    var items=[].slice.call(isel?track.querySelectorAll(isel):track.children);if(items.length<2)return;
-    var nav=document.createElement('div');nav.className='mcar-nav';
-    nav.innerHTML='<button type="button" class="mcar-b mcar-p" aria-label="Назад">'+chev(-1)+'</button><div class="mcar-d"></div><button type="button" class="mcar-b mcar-n" aria-label="Вперёд">'+chev(1)+'</button>';
-    var dw=nav.querySelector('.mcar-d'),prev=nav.querySelector('.mcar-p'),next=nav.querySelector('.mcar-n');
-    items.forEach(function(_,i){var d=document.createElement('i');d.onclick=function(){go(i)};dw.appendChild(d)});
-    track.parentNode.insertBefore(nav,track.nextSibling);
-    function pad(){return parseFloat(getComputedStyle(track).scrollPaddingLeft)||parseFloat(getComputedStyle(track).paddingLeft)||0}
-    function cur(){var t=track.getBoundingClientRect().left+pad(),b=0,bd=1e9;items.forEach(function(it,i){var d=Math.abs(it.getBoundingClientRect().left-t);if(d<bd){bd=d;b=i}});
-      if(track.scrollLeft+track.clientWidth>=track.scrollWidth-4)b=items.length-1;return b}
-    function go(i){i=Math.max(0,Math.min(items.length-1,i));var x=track.scrollLeft+items[i].getBoundingClientRect().left-track.getBoundingClientRect().left-pad();track.scrollTo({left:Math.max(0,x),behavior:'smooth'})}
-    function upd(){var c=cur();[].forEach.call(dw.children,function(d,i){d.className=i===c?'on':''});prev.disabled=c===0;next.disabled=c===items.length-1}
-    prev.onclick=function(){go(cur()-1)};next.onclick=function(){go(cur()+1)};
-    var r;track.addEventListener('scroll',function(){cancelAnimationFrame(r);r=requestAnimationFrame(upd)},{passive:true});
-    addEventListener('resize',upd);upd();
-  }
-  function init(){SEL.forEach(function(s){setup(document.querySelector(s[0]),s[1])})}
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
-})();
-
-
 </script>
 <script id="pims-ui-js">
 /* ПИМС — поведение компонентов pims- (ds/components-pravila.md: скрипты цепляются за data-атрибуты, классы меняют только состояние).

@@ -1103,6 +1103,7 @@
   --pims-fab-inset:16px;                             /* от края экрана */
   --pims-fab-bottom:calc(var(--pims-fab-inset) + env(safe-area-inset-bottom,0px));   /* снизу — над полоской «домой» айфона */
   --pims-fab-gap:10px;
+  --pims-fab-label:flex;                             /* подпись «Менеджер на связи»; на телефоне — только кружок (Артур, 8 дек.) */
   --pims-fab-label-height:28px;
   --pims-fab-label-pad:12px;
   --pims-fab-label-text:12px;
@@ -1812,6 +1813,7 @@
     --pims-home-mk-head-cols:1;
     --pims-home-mk-head-span:1;
     --pims-home-mk-head-lead-span:1;
+    --pims-fab-label:none;
   }
 }
 
