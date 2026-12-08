@@ -283,7 +283,7 @@
   --pims-focus-offset:2px;
   --pims-focus-color:var(--pims-color-accent);
   --pims-focus-color-inverse:var(--pims-color-white);
-  --pims-focus-offset-inset:-4px;                              /* обводка внутрь — там, где снаружи её обрежет край (вопрос FAQ) */
+  --pims-focus-offset-inset:-4px;                              /* обводка внутрь — там, где снаружи её обрежет край (вопрос FAQ, миниатюры в окнах) */
   --pims-z-raised:1;                                           /* деталь поверх соседей внутри компонента */
   --pims-z-header:60;                                          /* шапка */
   --pims-z-menu:80;                                            /* меню */
@@ -680,27 +680,64 @@
   --pims-ar-quiz-send-verb:inline;                        /* «Отправить в Telegram»; на телефоне — просто «Telegram» */
   --pims-ar-quiz-shift:-6px;                              /* шаг уходит чуть вверх */
   --pims-ar-quiz-opt-cols-2:repeat(2,minmax(0,1fr));    /* «Когда» и «Какой аппарат» — в две колонки; на телефоне в одну */
-  /* окно мастер-класса pims-mk-window */
-  --pims-mk-window-cols:minmax(0,1fr) minmax(0,1fr);   /* галерея и описание рядом; на планшете и телефоне — галерея сверху */
-  --pims-mk-window-gallery-pos:sticky;                 /* галерея стоит, пока прокручивается описание */
-  --pims-mk-window-photo:4 / 4.4;
-  --pims-mk-window-gap:var(--pims-space-xl);
-  --pims-mk-window-pad:var(--pims-space-md) var(--pims-space-sm) var(--pims-space-xl) 0px;
-  --pims-mk-window-stack:var(--pims-space-md);
-  --pims-mk-window-tight:var(--pims-space-xs);
-  --pims-mk-window-thumb:52px;
-  --pims-mk-window-thumb-h:40px;
-  --pims-mk-window-thumb-line:2px;
-  --pims-mk-window-thumbs:flex;                        /* миниатюры поверх фото; на телефоне — только стрелки */
-  --pims-mk-window-bar-pad:var(--pims-space-sm) var(--pims-space-sm) var(--pims-space-sm) var(--pims-space-md);
-  --pims-mk-window-manager:flex;                       /* Марина в панели; на телефоне — только кнопки */
-  --pims-mk-window-call-label:inline;                  /* «Позвонить»; на телефоне — круглая кнопка со значком */
-  --pims-mk-window-call-width:auto;
-  --pims-mk-window-call-pad:var(--pims-btn-pad-lg);
-  --pims-mk-window-bar-prepay:inline-flex;             /* «Внести предоплату» в панели; на телефоне — только во вкладке «Стоимость» */
-  --pims-mk-window-result:220px;                       /* итоги «Что получите»: в ряд, пока помещаются */
-  --pims-mk-window-main-btn:240px;
-  --pims-mk-window-actions-justify:flex-end;           /* кнопки справа от Марины; на планшете и телефоне — от левого края */
+  /* окно-карточка pims-item-window (мастер-класс, аппарат) */
+  --pims-item-window-cols:minmax(0,1fr) minmax(0,1fr);   /* галерея и описание рядом; на планшете и телефоне — галерея сверху */
+  --pims-item-window-gallery-pos:sticky;                 /* галерея стоит, пока прокручивается описание */
+  --pims-item-window-photo:4 / 4.4;
+  --pims-item-window-gap:var(--pims-space-xl);
+  --pims-item-window-pad:var(--pims-space-md) var(--pims-space-sm) var(--pims-space-xl) 0px;
+  --pims-item-window-stack:var(--pims-space-md);
+  --pims-item-window-tight:var(--pims-space-xs);
+  --pims-item-window-thumb:52px;
+  --pims-item-window-thumb-h:40px;
+  --pims-item-window-thumb-line:2px;
+  --pims-item-window-thumbs:flex;                        /* миниатюры поверх фото; на телефоне — только стрелки */
+  --pims-item-window-thumbs-end:200px;                  /* миниатюры не заходят под счётчик и стрелки справа; длинный ряд листается */
+  --pims-item-window-video-more:inline;                  /* «Видео: экономика Volnewmer — Алёна Кольке»; на телефоне без имени */
+  /* окно каталога препаратов pims-cat-window */
+  --pims-cat-window-cols:repeat(3,minmax(0,1fr));         /* карточки; планшет 2, телефон 1 */
+  --pims-cat-window-gap:var(--pims-space-sm);
+  --pims-cat-window-pad:var(--pims-space-md);             /* поле карточки */
+  --pims-cat-window-photo:16 / 10;                         /* заглушка фото */
+  /* окно видео pims-video-window: горизонтальное 16:9, вертикальное (_vert) 9:16 */
+  --pims-video-window-width:960px;
+  --pims-video-window-vert:440px;
+  --pims-video-window-ratio:16 / 9;
+  --pims-video-window-ratio-vert:9 / 16;
+  --pims-video-window-wait-max:540px;                     /* надпись «видео ждём» */
+  --pims-video-window-pad:var(--pims-space-xl);             /* поле надписи «видео ждём» */
+  /* окно DAWEI pims-dawei: вверху текст и галерея, ниже модели и этапы, внизу панель с Иваном */
+  --pims-dawei-cols:minmax(0,1fr) minmax(0,1fr);         /* текст и галерея рядом; на планшете и телефоне — галерея под текстом */
+  --pims-dawei-pad:var(--pims-space-xl);                  /* поле содержимого окна */
+  --pims-dawei-gap:var(--pims-space-xl);                  /* между частями окна */
+  --pims-dawei-tight:var(--pims-space-xs);                /* мелкие зазоры: карточки, миниатюры */
+  --pims-dawei-stack:var(--pims-space-sm);                /* внутри карточек */
+  --pims-dawei-photo:16 / 10;                             /* пропорция фото галереи */
+  --pims-dawei-facts:repeat(3,minmax(0,1fr));             /* три факта в ряд; на телефоне столбиком */
+  --pims-dawei-models:repeat(5,minmax(0,1fr));            /* пять моделей; ноутбук 3, планшет 2, телефон 1 */
+  --pims-dawei-stages:repeat(3,minmax(0,1fr));            /* три этапа; на телефоне столбиком */
+  --pims-dawei-thumbs:repeat(5,minmax(0,1fr));            /* миниатюры галереи */
+  --pims-dawei-thumb-h:72px;
+  --pims-dawei-value:18px;                                /* значение факта и телефон Ивана */
+  --pims-dawei-num:32px;                                  /* кружок номера этапа */
+  --pims-dawei-main-flex:0 1 auto;                        /* «Записаться на демонстрацию» — по тексту; на телефоне во всю ширину */
+  --pims-dawei-demo-long:inline;                          /* на телефоне — «Записаться» */
+  --pims-dawei-demo-short:none;
+  --pims-dawei-call-label:inline;                         /* «Позвонить Ивану»; на телефоне — только значок */
+  --pims-dawei-person:flex;                               /* Иван в панели; на телефоне скрыт — кнопки во всю ширину */
+  --pims-item-window-caption-max:none;                   /* подпись фото; на телефоне — не под крестик окна */
+  --pims-item-window-bar-pad:var(--pims-space-sm) var(--pims-space-sm) var(--pims-space-sm) var(--pims-space-md);
+  --pims-item-window-manager:flex;                       /* Марина в панели; на телефоне — только кнопки */
+  --pims-item-window-call-label:inline;                  /* «Позвонить»; на телефоне — круглая кнопка со значком */
+  --pims-item-window-call-width:auto;
+  --pims-item-window-call-pad:var(--pims-btn-pad-lg);
+  --pims-item-window-bar-prepay:inline-flex;             /* «Внести предоплату» в панели; на телефоне — только во вкладке «Стоимость» */
+  --pims-item-window-result:220px;                       /* итоги «Что получите»: в ряд, пока помещаются */
+  --pims-item-window-photo-bg:var(--pims-color-surface);   /* окно аппарата: фон фото «аппарат целиком»; скрипт ставит свой цвет фото */
+  --pims-item-window-net:var(--pims-font-size-lg);         /* «остаётся вам за день» — лаймовая плашка */
+  --pims-item-window-net-pad:6px 12px;
+  --pims-item-window-main-btn:240px;
+  --pims-item-window-actions-justify:flex-end;           /* кнопки справа от Марины; на планшете и телефоне — от левого края */
   /* плавающая кнопка «Смотреть ближайшие мастер-классы» */
   --pims-page-stick:inline-flex;                          /* на телефоне и планшете скрыта */
   --pims-page-stick-up:-90deg;                            /* шеврон смотрит вверх */
@@ -1502,6 +1539,8 @@
     --pims-ar-earn-value:18px;
     --pims-ar-how-pad:var(--pims-space-xl);
     --pims-ct-req-cols:repeat(3,minmax(0,1fr));
+    --pims-dawei-models:repeat(3,minmax(0,1fr));
+    --pims-video-window-vert:400px;
   }
 }
 
@@ -1812,12 +1851,12 @@
     --pims-mk-after-chat-span:1 / -1;
     --pims-mk-after-pad:var(--pims-space-xl);
     --pims-page-stick:none;
-    --pims-mk-window-cols:minmax(0,1fr);
-    --pims-mk-window-gallery-pos:static;
-    --pims-mk-window-photo:16 / 10;
-    --pims-mk-window-pad:var(--pims-space-md) var(--pims-space-xs) var(--pims-space-xl);
+    --pims-item-window-cols:minmax(0,1fr);
+    --pims-item-window-gallery-pos:static;
+    --pims-item-window-photo:16 / 10;
+    --pims-item-window-pad:var(--pims-space-md) var(--pims-space-xs) var(--pims-space-xl);
     --pims-page-hero-col-gap:0px;
-    --pims-mk-window-actions-justify:flex-start;
+    --pims-item-window-actions-justify:flex-start;
     --pims-page-hero-bottom-cols:minmax(0,1fr);
     --pims-quiz-title-size:var(--pims-text-h2-size);
     --pims-ar-quiz-cols:minmax(0,1fr);
@@ -1842,6 +1881,10 @@
     --pims-ar-how-pad:var(--pims-space-xl);
     --pims-ct-req-cols:repeat(2,minmax(0,1fr));
     --pims-ct-form-cols:minmax(0,1fr);
+    --pims-dawei-cols:minmax(0,1fr);
+    --pims-dawei-models:repeat(2,minmax(0,1fr));
+    --pims-cat-window-cols:repeat(2,minmax(0,1fr));
+    --pims-dawei-value:17px;
   }
 }
 
@@ -2241,22 +2284,22 @@
     --pims-page-lead-logo:70px;
     --pims-page-lead-logo-h:25px;
     --pims-page-stick:none;
-    --pims-mk-window-cols:minmax(0,1fr);
-    --pims-mk-window-gallery-pos:static;
-    --pims-mk-window-photo:16 / 10;
-    --pims-mk-window-pad:var(--pims-space-md) var(--pims-space-xs) var(--pims-space-xl);
-    --pims-mk-window-gap:var(--pims-space-md);
-    --pims-mk-window-thumbs:none;
-    --pims-mk-window-manager:none;
-    --pims-mk-window-call-label:none;
-    --pims-mk-window-call-width:var(--pims-btn-height-lg);
-    --pims-mk-window-call-pad:0px;
-    --pims-mk-window-bar-prepay:none;
-    --pims-mk-window-bar-pad:var(--pims-space-xs);
+    --pims-item-window-cols:minmax(0,1fr);
+    --pims-item-window-gallery-pos:static;
+    --pims-item-window-photo:16 / 10;
+    --pims-item-window-pad:var(--pims-space-md) var(--pims-space-xs) var(--pims-space-xl);
+    --pims-item-window-gap:var(--pims-space-md);
+    --pims-item-window-thumbs:none;
+    --pims-item-window-manager:none;
+    --pims-item-window-call-label:none;
+    --pims-item-window-call-width:var(--pims-btn-height-lg);
+    --pims-item-window-call-pad:0px;
+    --pims-item-window-bar-prepay:none;
+    --pims-item-window-bar-pad:var(--pims-space-xs);
     --pims-page-lead-doc-bottom:-18%;
     --pims-page-hero-col-gap:0px;
-    --pims-mk-window-actions-justify:flex-start;
-    --pims-mk-window-main-btn:none;
+    --pims-item-window-actions-justify:flex-start;
+    --pims-item-window-main-btn:none;
     --pims-page-hero-bottom-cols:minmax(0,1fr);
     --pims-page-hero-fact-pad:6px 12px 6px 6px;
     --pims-tab-rich-height:56px;
@@ -2306,6 +2349,23 @@
     --pims-ct-req-cols:minmax(0,1fr);
     --pims-ct-form-cols:minmax(0,1fr);
     --pims-ct-req-copy-more:none;
+    --pims-item-window-caption-max:calc(100% - 3 * var(--pims-media-inset) - var(--pims-btn-round-size));
+    --pims-item-window-video-more:none;
+    --pims-dawei-cols:minmax(0,1fr);
+    --pims-dawei-pad:var(--pims-space-md);
+    --pims-dawei-gap:var(--pims-space-lg);
+    --pims-dawei-facts:minmax(0,1fr);
+    --pims-dawei-models:minmax(0,1fr);
+    --pims-dawei-stages:minmax(0,1fr);
+    --pims-dawei-thumb-h:52px;
+    --pims-dawei-call-label:none;
+    --pims-dawei-person:none;
+    --pims-dawei-demo-long:none;
+    --pims-dawei-demo-short:inline;
+    --pims-dawei-main-flex:1 1 auto;
+    --pims-cat-window-cols:minmax(0,1fr);
+    --pims-video-window-vert:100%;
+    --pims-dawei-value:17px;
   }
 }
 
@@ -2321,26 +2381,26 @@
   /* фирменный красный ПИМС (v0.8: вернули); кислоту разбавляем розовым в градиентах */
   --red:var(--pims-color-red-500);
   --red-h:var(--pims-color-red-600);
-  --red-brand:var(--pims-color-red-500);
+ 
   --pink:var(--pims-color-pink-100);
   --pink-2:var(--pims-color-pink-200);
   --lime:var(--pims-color-lime-300);
   /* фирменный градиент: красный → малиновый, для акцентов */
   /* палитра Rosé (референс Rosé Sunrise): вишнёво-красный, коралл, роза, орхидея, румянец */
-  --rs-red:var(--pims-color-red-500);
-  --rs-coral:#E15476;
-  --rs-rose:#F1A3B9;
-  --rs-orchid:#E888D1;
-  --rs-blush:#F7C7D9;
-  --grad:var(--pims-gradient-brand);
+ 
+ 
+ 
+ 
+ 
+ 
   /* градиент кнопок: красный → малиново-розовый */
-  --grad-btn:var(--pims-gradient-button);
+ 
   /* градиент для акцентных слов в заголовках */
   --grad-text:var(--pims-gradient-text);
   /* плашка Rosé: фирменный красный в ядре, роза и орхидея по краям */
-  --rose-plate:var(--pims-gradient-rose-plate);
+ 
   /* светлая подложка Rosé — как фон обложки */
-  --rose-light:var(--pims-gradient-rose-light);
+ 
   /* пастельная дымка Rosé — фон карточек, как в Avina */
   --haze:var(--pims-gradient-haze);
   /* нейтральные */
@@ -2350,15 +2410,15 @@
   --bg:var(--pims-color-ink-50);
   --paper:var(--pims-color-white);
   --soft:var(--pims-color-ink-100);
-  --line:var(--pims-color-ink-a10);
+ 
   --line-2:var(--pims-color-ink-a18);
-  --dark:var(--pims-color-ink-900);
+ 
   --dark-2:var(--pims-color-ink-800);
   --dark-3:var(--pims-color-ink-700);
   --ph:var(--pims-color-ink-200);
   --ph-t:var(--pims-color-ink-400);
   /* старые имена прототипа → новые токены */
-  --red-d:var(--red-h);
+ 
 
   /* шрифты: заголовки и текст; меняются одной строкой */
   --head:var(--pims-font-head);
@@ -2385,7 +2445,7 @@
   /* скругления */
   --r-2xs:4px;
   --r-xs:8px;
-  --r-sm:var(--pims-radius-sm);
+ 
   --r-md:var(--pims-radius-md);
   --r-lg:24px;
   --r-xl:32px;
@@ -2394,10 +2454,10 @@
   /* тени */
   --sh-sm:var(--pims-shadow-sm);
   --sh-md:var(--pims-shadow-md);
-  --sh-lg:var(--pims-shadow-lg);
+ 
 
   /* отступы: шаг 4 */
-  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:20px; --s-6:24px; --s-8:32px; --s-10:40px; --s-12:48px; --s-16:64px; --s-24:96px;
+ 
   --gut:48px;
   --sp:112px;
 

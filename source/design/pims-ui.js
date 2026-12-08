@@ -99,7 +99,8 @@
   /* ---------- окно ---------- */
   var lastFocus = null;
   function openModal(m) {
-    lastFocus = document.activeElement;
+    var a = document.activeElement;
+    if (!(a && a.closest && a.closest('[data-pims-modal]'))) lastFocus = a;   /* из окна в окно — фокус вернётся на кнопку на странице */
     m.hidden = false;
     document.documentElement.style.overflow = 'hidden';
     var d = m.querySelector('[role="dialog"]') || m;
@@ -107,6 +108,7 @@
     d.focus();
   }
   function closeModal(m) {
+    m.querySelectorAll('video').forEach(function (v) { v.pause(); });   /* видео в окне не играет после закрытия */
     m.hidden = true;
     document.documentElement.style.overflow = '';
     if (lastFocus && lastFocus.focus) lastFocus.focus();

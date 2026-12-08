@@ -69,6 +69,7 @@ def main():
     if dead: print('удалить: python execution/css_rm.py --classes ' + ','.join(dead) + ' --dry')
     # анимации и старые переменные: объявлены, но не используются
     allcss = '\n'.join(css for _, css in css_sources())
+    allcss += '\n' + open(os.path.join(ROOT, 'source/design/ds.css'), encoding='utf-8').read()   # старые переменные в ds.css тоже
     body = re.sub(r'/\*.*?\*/', '', allcss, flags=re.S) + '\n' + text
     kf = sorted(set(re.findall(r'@keyframes\s+([\w-]+)', allcss)))
     anim = ' '.join(re.findall(r'animation(?:-name|Name)?\s*[:=]\s*["\']?([^;}"\'\n]*)', body))   # имена анимаций — только в значениях animation

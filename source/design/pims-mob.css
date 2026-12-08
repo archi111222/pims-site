@@ -63,28 +63,8 @@
 
 }
 
-@media (max-width:1000px){
-  /* слайдер аппаратов в карточке «Арендуйте» */
 
-}
 
-@media (max-width:1000px){
-  /* окна-шторки: «Покупка» и «Заказать звонок» — в одну колонку */
-
-  /* нижняя полоса в окнах: две кнопки в ряд */
-  html body .mk-bar{padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px))!important;gap:10px!important}
-  html body .mk-bar .dw-cta-b{flex-direction:row!important;gap:8px!important}
-  html body .mk-bar .dw-cta-b .btn{flex:1 1 0!important;min-width:0!important;height:50px!important;padding:0 12px!important;font-size:15px!important}
-  html body .mk-bar .mk-mgr img{width:36px!important;height:36px!important}
-}
-
-@media (max-width:1000px){
-  html body .mk-bar .dw-cta-b{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
-  html body .mk-bar .dw-cta-b .btn{width:auto!important;min-width:0!important;max-width:none!important}
-  html body .mk-bar .dw-cta-b .btn:nth-child(3){grid-column:1/-1}
-  /* меню */
-
-}
 
 /* ===== обложка главной, телефон — v2 (4 дек) ===== */
 @media (max-width:1000px){

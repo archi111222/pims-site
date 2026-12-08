@@ -36,8 +36,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .phd>span::before{content:"";flex:none;width:16px;height:12px;border:1.5px solid currentColor;border-radius:var(--r-2xs);opacity:.8}
 .phd.v>span::before{width:0;height:0;border:0;border-left:9px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent;border-radius:0}
 .phd>span.chip::before{content:none}
-.phd.dk{background:var(--dark-2)}
-.phd.dk>span{color:rgba(255,255,255,.45)}
+
 .phd.round{border-radius:50%}
 .phd.round>span{padding:0 6px;font-size:var(--fs-2xs)}
 .phd.round>span::before{display:none}
@@ -73,8 +72,6 @@ html.pm-on .pm{display:inline-flex}
 
 .mk{display:grid;grid-template-rows:subgrid;grid-row:span 4;row-gap:0}
 
-.mk-hd .mk-sub{font-size:var(--fs-lead);line-height:1.45;color:var(--ink-2);margin-top:-6px}
-
 /* ---------- conditions ---------- */
 
 .op{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:14px;border-radius:var(--r-xl);padding:clamp(24px,3vw,36px);background:var(--paper)}
@@ -99,8 +96,6 @@ html.pm-on .pm{display:inline-flex}
 .drag.dragging *{pointer-events:none}
 .drag img{-webkit-user-drag:none}
 
-
-
 .vid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);grid-template-areas:"v h" "v r";grid-template-rows:auto 1fr;gap:28px clamp(24px,4vw,56px);align-items:start}
 
 /* ---------- lead magnet ---------- */
@@ -122,18 +117,6 @@ html.pm-on .pm{display:inline-flex}
 .prb-c{background:var(--bg);cursor:pointer;height:36px;padding:0 15px;font-size:var(--fs-sm);transition:background-color .2s,color .2s}
 .prb-c:hover{background:var(--ink);color:#fff}
 /* каталог аппаратов и препаратов во всплывающем окне */
-.cat-p{position:relative;width:min(1240px,100%);max-height:calc(100dvh - 48px);overflow:auto;overscroll-behavior:contain;background:var(--bg);border-radius:var(--r-xl);padding:clamp(24px,3vw,40px)}
-.cat-hd{display:grid;gap:8px;padding-right:56px;margin-bottom:24px}
-.cat-hd h3{font:var(--fw-h) var(--fs-h3)/1.05 var(--head);letter-spacing:var(--ls-h2)}
-.cat-hd p{font-size:var(--fs-body);color:var(--ink-2)}
-.cat-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.cat-c{background:var(--paper);border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column}
-.cat-c .phd{aspect-ratio:16/10}
-.cat-b{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
-.cat-b h4{font:600 var(--fs-h5)/1.2 var(--head);letter-spacing:var(--ls-h4)}
-.cat-b>p{font-size:var(--fs-sm);color:var(--ink-2)}
-
-.cat-b .btn{margin-top:auto;align-self:flex-start}
 
 /* слайдер аппаратов в карточке шага */
 
@@ -160,23 +143,10 @@ html.pm-on .pm{display:inline-flex}
 
 /* окно спикера */
 
-.spm-wait{text-wrap:pretty;padding:14px 16px;border:1px dashed var(--line-2);border-radius:var(--r-sm);font-size:var(--fs-sm);line-height:1.45;color:var(--ink-3)}
-
-.vm-p.vert{width:min(440px,100%,calc((100dvh - 48px)*9/16))}
-.vm-p.vert .vm-v{aspect-ratio:9/16}
 
 /* ---------- formats ---------- */
 
 /* ---------- about ---------- */
-
-.vm-p{position:relative;width:min(1200px,100%)}
-.vm-v{aspect-ratio:16/9;border-radius:var(--r-lg);background:var(--dark-2)}
-.vm-v>span{color:rgba(255,255,255,.6)}
-
-.ab-play{transition:transform .2s}
-
-.ab-play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--paper);box-shadow:var(--sh-md)}
-.ab-play::after{content:"";position:absolute;left:34px;top:28px;border-left:22px solid var(--ink);border-top:14px solid transparent;border-bottom:14px solid transparent}
 
 /* ---------- path ---------- */
 .path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:st}
@@ -192,15 +162,11 @@ html.pm-on .pm{display:inline-flex}
 
 /* ---------- after ---------- */
 
-
-
 /* ---------- sliders ---------- */
 
 /* ---------- faq ---------- */
 .faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:clamp(28px,5vw,80px);align-items:start}
 
-.lst li{padding-left:18px;position:relative}
-.lst li::before{content:"";position:absolute;left:0;top:.7em;width:8px;height:1.5px;background:var(--ink)}
 
 /* ---------- contacts ---------- */
 .ct{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px}
@@ -211,69 +177,8 @@ html.pm-on .pm{display:inline-flex}
 /* ---------- footer ---------- */
 
 /* ---------- modals ---------- */
-.mdl{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;background:rgba(14,14,14,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.mdl-x{position:absolute;top:14px;right:14px;z-index:5;width:44px;height:44px;border-radius:50%;background:var(--paper);display:grid;place-items:center;font:300 var(--fs-h3)/1 var(--text)}
-.mk-p{position:relative;width:min(1280px,100%);height:min(880px,calc(100dvh - 48px));background:var(--bg);border-radius:var(--r-xl);display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);overflow:hidden}
-.mk-l{display:flex;flex-direction:column;gap:8px;padding:12px 0 12px 12px;min-height:0}
-.mk-main{flex:1;min-height:0;border-radius:var(--r-lg)}
-.mk-main>span{font-size:var(--fs-sm)}
-.mk-nav{position:absolute;right:14px;bottom:14px;display:flex;align-items:center;gap:6px}
-.mk-nav b{height:36px;display:inline-flex;align-items:center;padding:0 12px;border-radius:var(--r-pill);background:var(--paper);font:500 var(--fs-xs)/1 var(--text);font-variant-numeric:tabular-nums}
-.mk-nav button{width:36px;height:36px;border-radius:50%;background:var(--paper);display:grid;place-items:center;font:400 var(--fs-h5)/1 var(--text);transition:background-color .2s,color .2s}
-.mk-nav button:hover{background:var(--ink);color:#fff}
-.mk-th{flex:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
-.mk-th button{position:relative;aspect-ratio:4/3;border-radius:var(--r-sm);background:var(--ph);border:2px solid transparent;transition:border-color .2s}
-.mk-th button:hover{border-color:var(--line-2)}
-.mk-th button.on{border-color:var(--ink)}
-.mk-th button.v::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-35%,-50%);border-left:9px solid var(--ph-t);border-top:6px solid transparent;border-bottom:6px solid transparent}
-.mk-r{display:flex;flex-direction:column;min-width:0;min-height:0}
-.mk-sc{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:34px 36px 6px 32px}
-.mk-hd{display:grid;gap:14px;padding-right:52px}
-.mk-hd .tg{display:flex;flex-wrap:wrap;gap:6px}
-.mk-hd h3{font:var(--fw-h) var(--fs-h3)/1.05 var(--head);letter-spacing:var(--ls-h2)}
-.mk-hd .mk-sub{font-size:var(--fs-lead);line-height:1.45;color:var(--ink-2);margin-top:-4px}
-.mk-hd .mk-lead{font-size:var(--fs-lead);line-height:1.5;color:var(--ink-2);margin-top:-2px;max-width:560px}
-.mk-mt{margin:6px -52px 0 0;border-top:1px solid var(--line)}
-.mk-mt>div{border-bottom:1px solid var(--line)}
-.mk-mt i{font:500 var(--fs-xs)/1.2 var(--text);font-style:normal;color:var(--ink-3)}
-.mk-mt b{font:500 var(--fs-body)/1.3 var(--text)}
 
-.mk-mt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.mk-mt>div{display:grid;gap:7px;align-content:start;padding:14px 0}
-.mk-mt>.c2{padding-left:22px;border-left:1px solid var(--line)}
-.mk-mt>.c3{grid-column:1 / -1}
-
-.mk-tabs{position:sticky;top:-1px;z-index:2;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:14px 0;margin-top:-12px;background:var(--bg);border-bottom:1px solid var(--line)}
-.mk-tabs::-webkit-scrollbar{display:none}
-.mk-tabs button{flex:none;height:38px;padding:0 16px;border-radius:var(--r-pill);border:1px solid var(--line-2);font:500 var(--fs-sm)/1 var(--text);transition:border-color .2s,background-color .2s,color .2s}
-.mk-tabs button:hover{border-color:var(--ink)}
-.mk-tabs button.on{background:var(--ink);border-color:var(--ink);color:#fff}
-.mk-pane{display:grid;gap:28px}
-.mk-tb{gap:20px}
-.mk-mc{position:absolute;left:14px;top:14px}
 html:not(.pm-on) .phd>.pm{display:none}
-
-.mk-bd{display:grid;gap:30px;padding:26px 0 28px}
-.mk-bd h4{font:600 var(--fs-xs)/1.2 var(--text);letter-spacing:var(--ls-up);text-transform:uppercase;color:var(--ink-3);margin-bottom:12px}
-.mk-bd>p{font-size:var(--fs-body);line-height:1.55}
-.mk-bd .lst li{padding-top:5px;padding-bottom:5px;font-size:var(--fs-body);line-height:1.45}
-.mk-bd .lst li::before{top:1.05em}
-.mk-pr{display:grid;gap:8px}
-.mk-pr .row{background:var(--paper);border-radius:var(--r-md);padding:18px 20px;display:grid;gap:8px}
-.mk-pr .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.mk-pr .top b{font:600 var(--fs-body)/1.2 var(--text)}
-.mk-pr .top span{font:var(--fw-h) var(--fs-h4)/1 var(--head);letter-spacing:var(--ls-h4);white-space:nowrap}
-.mk-pr .top small{font:500 var(--fs-xs)/1 var(--text);letter-spacing:0;color:var(--ink-3);margin-left:4px}
-.mk-pr .row>p{font-size:var(--fs-sm);line-height:1.45;color:var(--ink-2)}
-.mk-pr ul{margin-top:2px}
-.mk-pr ul li{display:flex;justify-content:space-between;gap:12px;font-size:var(--fs-sm);padding:6px 0;border-top:1px solid var(--line)}
-.mk-pr ul li span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
-
-.mk-pr .note{font-size:var(--fs-sm);line-height:1.45;color:var(--ink-2);padding:4px 2px 0}
-
-.mk-act{display:flex;align-items:center;gap:10px;padding:18px 36px 22px 32px;border-top:1px solid var(--line);background:var(--bg)}
-.mk-act .btn{flex:0 0 auto;padding:0 26px}
-.mk-act .btn-red{flex:1 1 auto;padding:0 30px}
 
 /* ---------- proto plate ---------- */
 .proto{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:90;background:rgba(28,25,25,.93);color:#fff;border-radius:var(--r-md);font:500 var(--fs-xs)/1.2 var(--text);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:var(--sh-md);max-width:calc(100vw - 32px)}
@@ -308,26 +213,13 @@ html:not(.pm-on) .phd>.pm{display:none}
   .vid{grid-template-columns:minmax(0,300px) minmax(0,1fr)}
 
   .faq{grid-template-columns:minmax(0,1fr)}
-  
   .ct{grid-template-columns:minmax(0,1fr)}
-
-  .mdl{padding:0;place-items:end center}
-  .mk-p{width:100%;height:auto;max-height:94dvh;border-radius:var(--r-lg) var(--r-lg) 0 0;display:block;overflow:auto}
-  .mk-l{padding:12px 12px 0}
-  .mk-main{flex:none;aspect-ratio:16/10}
-  .mk-sc{overflow:visible}
-  .mk-act{position:sticky;bottom:0}
 
 }
 @media (max-width:760px){
   .sh{grid-template-columns:minmax(0,1fr);align-items:start}
-  
   .vid{grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "v" "r";grid-template-rows:auto}
 
-  .cat-g{grid-template-columns:minmax(0,1fr)}
-  
-  .cat-p{border-radius:var(--r-lg) var(--r-lg) 0 0;max-height:94dvh}
-  
   .ty{grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:36px}
 
 }
@@ -340,20 +232,11 @@ html:not(.pm-on) .phd>.pm{display:none}
   .st h3{margin-top:14px}
   .st:not(:last-child)::after{display:none}
 
-  .mk-act{padding:12px 16px 16px;gap:6px}
-  .mk-act{flex-wrap:wrap}
-  .mk-act .btn{flex:1 1 100%;height:46px}
-  .mk-th{grid-template-columns:repeat(6,minmax(52px,1fr));overflow-x:auto}
-  
-  .mk-sc{padding:24px 18px 0}
-
 }
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  
   .rv-h{opacity:1;transform:none}
-  
   *{transition-duration:.01ms!important}
 }
 /* ============ АРЕНДА ============ */
@@ -374,15 +257,7 @@ html:not(.pm-on) .phd>.pm{display:none}
 
 /* каталог v0.7: вкладки-переключатель и группы */
 
-.dv-vid{aspect-ratio:16/8;border-radius:var(--r-md);cursor:pointer;place-items:end start;padding:18px 20px;margin-bottom:8px}
-.dv-vid>span{padding:0;text-align:left}
-.dv-vid .ab-play{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%)}
-
 /* окно аппарата */
-.dv-hp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.dv-hp>div{background:var(--paper);border-radius:var(--r-md);padding:16px 18px;display:grid;gap:6px}
-.dv-hp b{font:600 var(--fs-body)/1.25 var(--text)}
-.dv-hp span{font-size:var(--fs-sm);line-height:1.4;color:var(--ink-2)}
 
 /* калькулятор */
 
@@ -403,7 +278,6 @@ html:not(.pm-on) .phd>.pm{display:none}
 
 @media (max-width:760px){
   .pt{grid-template-columns:minmax(0,1fr)}
-  
 }
 
 /* общие: окно звонка, меню, подвал */
@@ -411,18 +285,6 @@ html:not(.pm-on) .phd>.pm{display:none}
 .prb-c{background:var(--bg);cursor:pointer;height:36px;padding:0 15px;font-size:var(--fs-sm);transition:background-color .2s,color .2s}
 .prb-c:hover{background:var(--ink);color:#fff}
 /* каталог аппаратов и препаратов во всплывающем окне */
-.cat-p{position:relative;width:min(1240px,100%);max-height:calc(100dvh - 48px);overflow:auto;overscroll-behavior:contain;background:var(--bg);border-radius:var(--r-xl);padding:clamp(24px,3vw,40px)}
-.cat-hd{display:grid;gap:8px;padding-right:56px;margin-bottom:24px}
-.cat-hd h3{font:var(--fw-h) var(--fs-h3)/1.05 var(--head);letter-spacing:var(--ls-h2)}
-.cat-hd p{font-size:var(--fs-body);color:var(--ink-2)}
-.cat-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.cat-c{background:var(--paper);border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column}
-.cat-c .phd{aspect-ratio:16/10}
-.cat-b{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
-.cat-b h4{font:600 var(--fs-h5)/1.2 var(--head);letter-spacing:var(--ls-h4)}
-.cat-b>p{font-size:var(--fs-sm);color:var(--ink-2)}
-
-.cat-b .btn{margin-top:auto;align-self:flex-start}
 
 /* пометки по контенту: есть / временно / просим */
 .phd>.ctg{position:absolute;top:10px;left:10px;z-index:3;display:inline-flex;align-items:center;gap:6px;max-width:calc(100% - 20px);height:24px;padding:0 10px 0 8px;border-radius:var(--r-pill);background:#fff;color:#1d1d1b;font:500 var(--fs-2xs)/1 var(--text);font-style:normal;letter-spacing:0;text-transform:none;box-shadow:var(--sh-sm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
@@ -473,7 +335,7 @@ html.ct-off .ctg{display:none}
 /* подвал: соцсети в одну строку */
 
 /* метки «Новинка» — салатовые, как на сертификатах */
-.chip.chip-lime{background:var(--lime);color:var(--ink)}
+
 /* короткие подписи без висячих слов */
 
 /* обложка: маленькие карточки — текст слева, фото товара на розовом справа на всю высоту */
@@ -482,10 +344,7 @@ html.ct-off .ctg{display:none}
 
 /* ===== v0.3 ===== */
 /* стрелки — одна иконка везде */
-svg.ic{width:20px;height:20px;flex:none;display:block}
 
-.mk-nav button svg.ic{width:18px;height:18px}
-.mk-nav button{display:grid;place-items:center}
 /* маленькие карточки обложки: заголовок вверху, стрелка внизу */
 
 /* метки */
@@ -511,8 +370,7 @@ svg.ic{width:20px;height:20px;flex:none;display:block}
 /* обложка: плавное появление при загрузке */
 
 /* кнопка «закрыть» одинаковая во всех окнах */
-.mdl-x{box-shadow:inset 0 0 0 1px var(--line-2)}
-.mdl-x:hover{background:var(--pink);color:var(--red)}
+
 /* ===== v0.4 ===== */
 /* заголовки разделов — один уровень H2 */
 
@@ -559,8 +417,6 @@ html.hg-3{--hg-base:linear-gradient(180deg,#FFF6F8 0%,#FFE6EC 100%);--hg1:rgba(2
 
 /* ===== v0.5 ===== */
 /* градиент в акцентах (переключатель в плашке) */
-html.ga .btn-red{background-color:var(--red);background-image:var(--grad);background-size:170% 100%;background-position:0 0;transition:background-position .45s ease,color .2s,border-color .2s}
-html.ga .btn-red:hover{background-position:100% 0;background-color:var(--red)}
 
 /* стрелки на обложке — в круге, как кнопка */
 
@@ -639,10 +495,8 @@ html.hg-rl{--hg1:rgba(247,192,214,.75);--hg2:rgba(232,136,209,.38);--hg3:rgba(25
 /* плашка Rosé (сочная) — акцентные карточки: «Мастер-классы» на обложке, первый отзыв */
 
 /* кнопки: фирменный красный, разбавленный розовым, мягко переливается */
-html.ga .btn-red{background-color:var(--red);background-image:var(--grad-btn);background-size:250% 100%;animation:btnFlow 7s ease-in-out infinite alternate}
-html.ga .btn-red:hover{animation-duration:2.2s}
-@keyframes btnFlow{from{background-position:0% 0}to{background-position:100% 0}}
-@media (prefers-reduced-motion:reduce){html.ga .btn-red{animation:none}}
+
+
 
 /* форма обратного звонка: красная кнопка, красная галочка, выбранный способ — розовый */
 
@@ -656,8 +510,7 @@ html.ga .btn-red:hover{animation-duration:2.2s}
 /* крупное слово шага — ссылка: градиентное слово + стрелка в красном круге */
 
 /* кнопки: перелив заметнее и быстрее */
-html.ga .btn-red{background-size:300% 100%;animation:btnFlow 3.5s ease-in-out infinite alternate}
-html.ga .btn-red:hover{animation-duration:1.4s}
+
 /* «Перезвоните мне», пока форма не заполнена, — спокойная розовая, без перелива */
 
 /* ===== v0.10 ===== */
@@ -681,9 +534,6 @@ main h2.h2{font:var(--fw-h) var(--fs-sec)/var(--lh-sec) var(--head);letter-spaci
 /* карточки вместо кнопок внизу контактов */
 
 /* кнопки: перелив без рывка; при наведении — мягкое свечение */
-html.ga .btn-red:hover{animation-duration:3.5s}
-html.ga .btn-red{transition:box-shadow .3s ease,transform .3s ease,color .2s}
-html.ga .btn-red:not(:disabled):hover{box-shadow:0 12px 28px -12px rgba(255,5,0,.6);transform:translateY(-1px)}
 
 /* ===== v0.11 ===== */
 /* карточки-направления: шеврон рядом с заголовком; при наведении проявляется градиент Rosé */
@@ -695,15 +545,6 @@ html.gl.hg-rl .hero-gr i:nth-child(2){background:radial-gradient(closest-side,rg
 html.gl.hg-rl .hero-gr i:nth-child(4){width:46%;left:52%;top:-20%;background:radial-gradient(closest-side,rgba(255,58,107,.5),transparent)}
 
 /* кнопки: однотонный фирменный красный, при наведении плавно проявляется градиент (без вечного перелива) */
-html.ga .btn-red,html.ga .btn-red:hover{animation:none;background-image:none;background-color:var(--red)}
-.btn-red{position:relative;isolation:isolate;overflow:hidden}
-.btn-red::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(100deg,#FF0500 0%,#FF2D6A 55%,#FF5C9A 100%);opacity:0;transition:opacity .4s ease}
-.btn-red:not(:disabled):hover::before{opacity:1}
-
-.btn-red:disabled::before{display:none}
-.btn svg.ic{width:18px;height:18px;transition:transform .25s}
-.btn:hover svg.ic{transform:translateX(3px)}
-.btn-sm svg.ic{width:16px;height:16px}
 
 /* «Возьмите аппарат в собственность» — без белой подложки, по сетке */
 
@@ -723,7 +564,6 @@ html.ga .btn-red,html.ga .btn-red:hover{animation:none;background-image:none;bac
 /* обложка: «Покупка» и «Препараты» при наведении — пастельная дымка, текст тёмный */
 
 /* кнопки: без тёмной обводки при наведении */
-.btn-red{border-width:0}
 
 /* цифры «О ПИМС»: без плашек, чёрные, разделители между */
 
@@ -735,9 +575,6 @@ html.ga .btn-red,html.ga .btn-red:hover{animation:none;background-image:none;bac
 /* иконки аренды — как в вариантах покупки: розовый фон, красная иконка; тест-драйв — салатовый */
 
 /* кнопки: мягкий перелив фирменного красного (низкий контраст), при наведении — розовый градиент */
-html.ga .btn-red,html.ga .btn-red:hover{background-color:var(--red);background-image:linear-gradient(100deg,#FF0500 0%,#FF1F55 50%,#FF0500 100%);background-size:220% 100%;animation:btnFlow 5s ease-in-out infinite alternate}
-html.bf-off .btn-red,html.bf-off .btn-red:hover{animation:none;background-image:none}
-@media (prefers-reduced-motion:reduce){html.ga .btn-red{animation:none}}
 
 /* «О ПИМС»: видео вписано в белую подложку */
 
@@ -750,7 +587,7 @@ html.bf-off .btn-red,html.bf-off .btn-red:hover{animation:none;background-image:
 /* ===== v0.14: временный визуал из Telegram ПИМС ===== */
 .phd>.vimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:0;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .phd.has-v>span:not(.chip):not(.pm){display:none}
-.phd.has-v>.chip,.phd.has-v>.ctg,.phd.has-v>i,.phd.has-v>.mk-nav{z-index:2}
+.phd.has-v>.chip,.phd.has-v>.ctg,.phd.has-v>i{z-index:2}
 .phd.has-v{background:var(--dark-2)}
 .ctg-v{--c:#E15476}
 /* видео-кадры: лёгкое затемнение снизу, чтобы читалась кнопка «плей» */
@@ -764,19 +601,16 @@ html.bf-off .btn-red,html.bf-off .btn-red:hover{animation:none;background-image:
 .phd.round.has-v{background:var(--ph)}
 .phd.round>.vimg{border-radius:50%}
 /* окно видео с настоящим роликом */
-.vm-v.has-v>span{display:none}
-.vm-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;border-radius:inherit}
+
 /* заглушки вместо кадров (переключатель на плашке) */
 html.vis-off .phd.has-v>.vimg,html.vis-off .phd.has-v>.ctg-v,html.vis-off .phd.has-v::after{display:none}
 html.vis-off .phd.has-v>span:not(.chip):not(.pm){display:inline-flex}
 html.vis-off .phd.has-v{background:var(--ph)}
-html.vis-off .phd.dk.has-v{background:var(--dark-2)}
+
 .proto-sm{display:block;font-size:11px;line-height:1.2;opacity:.6;font-weight:400}
 
 /* ===== v0.15 ===== */
 /* шевроны: плотный значок без пустых полей, размер — от текста рядом */
-svg.ic.chv{width:auto!important;height:.62em!important;aspect-ratio:7.8/13.8;flex:none;overflow:visible}
-.btn svg.ic.chv{height:.72em!important}
 
 /* общий вид: светлая кнопка и кнопки, слитые в полосу по низу карточки */
 
@@ -804,15 +638,11 @@ html.hg-r{--hg1:rgba(255,190,210,.5);--hg2:rgba(232,136,209,.55);--hg3:rgba(255,
 
 /* ---------- «В одном пространстве»: тёмная подложка со свечением, карточки по сетке ---------- */
 
-
-
 /* «Зарабатывайте» — на красном Rosé, как обложка */
 
 /* ---------- контакты: карточка на розовой подложке ---------- */
 
 /* ---------- «С чего начать»: фон на всю ширину, карточки красная и розовая ---------- */
-
-
 
 /* v0.15 — поправки после проверки */
 
@@ -827,9 +657,6 @@ main>section.hero{background:transparent}
   .stick::after{content:"";position:absolute;inset:0;z-index:60;background:#1C1919;opacity:calc(var(--cov,0) * .35);pointer-events:none}
   .stick>.wrap{transform:scale(calc(1 - var(--cov,0) * .035));transform-origin:50% 100%}
 }
-
-
-
 
 /* ---------- шапка: логотип не теряется на красной обложке ---------- */
 
@@ -879,9 +706,6 @@ html.hg-r .hero-gr i:nth-child(4){animation-duration:9s;animation-name:hgL2}
 
 /* ---------- волны ультразвука ---------- */
 
-
-
-
 /* ---------- обложка: препараты ---------- */
 
 /* ---------- «О ПИМС» ---------- */
@@ -908,8 +732,6 @@ html.cv-a .cta-v{gap:2px}
 
 /* ===== v0.18 ===== */
 /* ультразвук тише, пока ждём референс */
-
-
 
 /* обложка: наведение на белые карточки — салатовый */
 
@@ -964,8 +786,6 @@ html.cv-a .cta-v{gap:2px}
 
 /* плитка «Всё расписание»: телефон с расписанием */
 
-
-
 /* плитка «Все аппараты и цены»: карточка прайса */
 
 /* аренда: иконки преимуществ на белом */
@@ -977,8 +797,6 @@ html.cv-a .cta-v{gap:2px}
 /* «В одном пространстве»: «Учитесь» с видео */
 
 /* ультразвук: мягкое свечение (вариант 2) */
-
-
 
 /* «Остались вопросы»: лёгкая обводка и тень */
 
@@ -999,10 +817,6 @@ html.hg-r .hero-gr{background:
 
 /* ультразвук: сильнее размыт, медленнее и плавнее, центр закрыт красным */
 
-
-
-
-
 /* «О ПИМС»: цифры без фото, четыре карточки */
 
 /* плитка «Всё расписание»: универсальный календарь без месяца и тем */
@@ -1017,8 +831,6 @@ html.hg-r .hero-gr{background:
 
 /* ===== v0.22 ===== */
 /* ультразвук: видно 3–4 волны, красный центр под ними */
-
-
 
 /* обложка: препараты — фото вместо вырезок */
 
@@ -1059,11 +871,6 @@ html.hg-r .hero-gr{background:
 
 /* контакты: чат с менеджером в свободном углу карточки */
 
-
-
-
-
-
 /* ===== v0.25 ===== */
 /* обложка: «Аренда аппаратов» — аппараты вместо видео */
 
@@ -1089,20 +896,14 @@ html.hg-r .hero-gr{background:
 
 /* палитры ПИМС: тёплый (по умолчанию), коралл, строгий красный */
 html.pal-w{--pal-a:#FF728C;--pal-a-rgb:255,114,140;--pal-base:#FF4560;--pal-low:#FF3550;   
-  
-  
- --haze:radial-gradient(60% 80% at 0% 0%,#FFD9E0 0%,rgba(255,217,224,0) 70%),radial-gradient(55% 65% at 100% 100%,#FFDDE3 0%,rgba(255,221,227,0) 70%),#FFF2F4;
- --grad:linear-gradient(100deg,#FF0500 0%,#FF2B45 55%,#FF728C 100%)}
+
+ --haze:radial-gradient(60% 80% at 0% 0%,#FFD9E0 0%,rgba(255,217,224,0) 70%),radial-gradient(55% 65% at 100% 100%,#FFDDE3 0%,rgba(255,221,227,0) 70%),#FFF2F4 }
 html.pal-c{--pal-a:#FF9B99;--pal-a-rgb:255,155,153;--pal-base:#FF5A4C;--pal-low:#FF3A2E;   
-  
-  
- --haze:radial-gradient(60% 80% at 0% 0%,#FFDCD8 0%,rgba(255,220,216,0) 70%),radial-gradient(55% 65% at 100% 100%,#FFE4DE 0%,rgba(255,228,222,0) 70%),#FFF4F1;
- --grad:linear-gradient(100deg,#FF0500 0%,#FF3A2E 55%,#FF9B99 100%)}
+
+ --haze:radial-gradient(60% 80% at 0% 0%,#FFDCD8 0%,rgba(255,220,216,0) 70%),radial-gradient(55% 65% at 100% 100%,#FFE4DE 0%,rgba(255,228,222,0) 70%),#FFF4F1 }
 html.pal-r{--pal-a:#FF3B30;--pal-a-rgb:255,59,48;--pal-base:#F50400;--pal-low:#D90300;   
-  
-  
- --haze:#FFF2F4;
- --grad:linear-gradient(100deg,#FF0500 0%,#FF2A1E 100%)}
+
+ --haze:#FFF2F4 }
 :is(html.pal-w,html.pal-c,html.pal-r).hg-r{--hg1:rgba(255,10,20,.42);--hg2:rgba(var(--pal-a-rgb),.5);--hg3:rgba(var(--pal-a-rgb),.42);--hg4:rgba(255,255,255,.08)}
 :is(html.pal-w,html.pal-c,html.pal-r).hg-r .hero-gr{background:
   radial-gradient(40% 56% at 50% 40%,#FF0500 0%,rgba(255,5,0,.92) 40%,rgba(255,5,0,0) 82%),
@@ -1230,7 +1031,7 @@ html.pal-r{--pal-a:#FF3B30;--pal-a-rgb:255,59,48;--pal-base:#F50400;--pal-low:#D
 </div>
 
 <div class="proto min" id="proto">
-  <button class="proto-h" id="protoH">Главная · дизайн v0.81<i id="protoI">открыть</i></button>
+  <button class="proto-h" id="protoH">Главная · дизайн v0.82<i id="protoI">открыть</i></button>
   <div class="proto-b">
     <div class="proto-r"><span>Фото и видео<small class="proto-sm">временно, из Telegram ПИМС</small></span><div class="seg" data-k="vis"><button data-v="on" class="on">показать</button><button data-v="off">заглушки</button></div></div>
     <div class="proto-r"><span>Фото команды</span><div class="seg" data-k="tm2"><button data-v="on">показать</button><button data-v="off" class="on">скрыть</button></div></div>
@@ -1531,63 +1332,71 @@ html.pal-r{--pal-a:#FF3B30;--pal-a-rgb:255,59,48;--pal-base:#F50400;--pal-low:#D
 </main>
 
 <!-- ============ MODALS ============ -->
-<div class="mdl" id="devModal" hidden role="dialog" aria-modal="true" aria-labelledby="devTitle">
-  <div class="mk-p">
-    <button class="mdl-x" data-x aria-label="Закрыть">×</button>
-    <div class="mk-l" id="dvL"></div>
-    <div class="mk-r">
-      <div class="mk-sc" id="dvSc">
-        <div class="mk-hd" id="dvHd"></div>
-        <div class="mk-bd mk-tb" id="dvBd"></div>
-      </div>
-    </div>
-    <div class="mk-act dw-cta mk-bar" id="dvAct"></div>
-  </div>
-</div>
-
-<div class="mdl" id="vidModal" hidden role="dialog" aria-modal="true" aria-label="Видео о ПИМС">
-  <div class="vm-p">
-    <button class="mdl-x" data-x aria-label="Закрыть">×</button>
-    <div class="phd v vm-v"><span>Видео: как проходит аренда — доставка, установка и работа на аппарате</span></div>
-  </div>
-</div>
-
-<div class="mdl" id="dwModal" hidden role="dialog" aria-modal="true" aria-labelledby="dwTitle">
-  <div class="dw-p">
-    <button class="mdl-x" data-x aria-label="Закрыть">×</button>
-    <div class="dw-sc">
-      <div class="dw-hd">
-        <div class="dw-hd-t">
-          <span class="chip chip-lime">ПИМС — официальный дистрибьютор DAWEI в&nbsp;России</span>
-          <h3 id="dwTitle">Беспроводные УЗИ DAWEI</h3>
-          <p>Карманный УЗИ-датчик для косметолога и пластического хирурга: картинка — на&nbsp;смартфоне или планшете, без кабеля. Видите слои кожи, сосуды и&nbsp;ранее введённые филлеры прямо во&nbsp;время приёма.</p>
-          <ul class="dw-f"><li><b>24 месяца</b><span>гарантия производителя</span></li><li><b>10 лет</b><span>срок службы датчика</span></li><li><b>Android и&nbsp;iOS</b><span>приложения на&nbsp;русском</span></li></ul>
-        </div>
-        <div class="dw-gal" id="dwGal">
-          <div class="dw-gm"><img src="media/dw-air.jpg" alt=""><span class="dw-gc"></span><div class="mk-nav"><b></b><button type="button" data-g="-1" aria-label="Назад"><svg class="ic ui-flip"><use href="#i-chev-r"/></svg></button><button type="button" data-g="1" aria-label="Дальше"><svg class="ic"><use href="#i-chev-r"/></svg></button></div></div>
-          <div class="dw-gt"></div>
-        </div>
-      </div>
-      <div class="dw-sec"><div class="dw-sh"><h4>Пять моделей</h4><span>Цены — за&nbsp;датчик с&nbsp;приложением<span class="pm">прайс из презентации DAWEI — сверить</span></span></div>
-        <div class="dw-m">
-          <article><i>Для старта</i><b>DW-L1</b><span>Линейный · 7,5–10 МГц</span><p>Чтобы начать работать с&nbsp;УЗИ в&nbsp;косметологии: кожа, клетчатка, поверхностные ткани.</p><em>350&nbsp;000&nbsp;₽</em></article>
-          <article><i>3-в-1</i><b>DW-X1</b><span>Линейный, конвексный, фазированный</span><p>Три типа сканирования в&nbsp;одном датчике — для разных глубин и&nbsp;зон.</p><em>400&nbsp;000&nbsp;₽</em></article>
-          <article><i>Поверхностные ткани</i><b>DW-L2</b><span>Линейный · 10–15 МГц</span><p>Для регулярной работы с&nbsp;кожей, рубцами и&nbsp;локальными включениями.</p><em>400&nbsp;000&nbsp;₽</em></article>
-          <article><i>3-в-1 · AI+</i><b>DW-X1S</b><span>Универсальный с&nbsp;функциями ИИ</span><p>Для клиники с&nbsp;широким кругом задач; ИИ помогает различать мышцы и&nbsp;жир.</p><em>450&nbsp;000&nbsp;₽</em></article>
-          <article><i>Детально — кожа</i><b>DW-L2S</b><span>Высокочастотный · 16–22 МГц</span><p>Самая высокая частота — слои кожи, мелкие сосуды и&nbsp;структуры.</p><em>500&nbsp;000&nbsp;₽</em></article>
-        </div>
-      </div>
-      <div class="dw-sec"><div class="dw-sh"><h4>УЗИ на&nbsp;всех этапах процедуры</h4></div>
-        <div class="dw-st">
-          <div><i>01</i><b>До процедуры</b><ul><li>Индивидуальная анатомия</li><li>Где проходят сосуды</li><li>Глубина структур</li><li>Ранее введённые материалы</li></ul></div>
-          <div><i>02</i><b>Во время</b><ul><li>Навигация — при соответствующей квалификации врача</li><li>Контроль иглы или канюли</li><li>Ориентация относительно сосудов</li></ul></div>
-          <div><i>03</i><b>После</b><ul><li>Оценка состояния тканей</li><li>Измерение изменений</li><li>Снимки и&nbsp;видео сохраняются</li><li>Контроль в&nbsp;период реабилитации</li></ul></div>
+<div class="pims-modal pims-modal_size_lg pims-item-window" id="devModal" data-pims-modal hidden>
+  <div class="pims-modal__dialog pims-item-window__dialog" role="dialog" aria-modal="true" aria-labelledby="devTitle">
+    <button class="pims-modal__close pims-btn pims-btn_shape_round pims-btn_color_dark" type="button" data-pims-modal-close aria-label="Закрыть"><svg class="pims-icon pims-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <div class="pims-modal__body pims-item-window__body">
+      <div class="pims-item-window__gallery" id="dvL"></div>
+      <div class="pims-item-window__content">
+        <div class="pims-item-window__head"><div class="pims-item-window__tags" data-dv-tags></div><h2 class="pims-item-window__title pims-text-h3-lg" id="devTitle" data-dv-title></h2><p class="pims-item-window__lead pims-text-body" data-dv-sub></p><p class="pims-item-window__text pims-text-body" data-dv-desc></p><span class="pm" data-dv-desc-pm>черновик 17 ноября — на проверку ПИМС</span></div>
+        <div class="pims-item-window__meta" data-dv-meta></div>
+        <div class="pims-item-window__result pims-item-window__own" data-dv-own hidden><span class="pims-item-window__result-icon"><svg class="pims-icon" aria-hidden="true"><use href="#i-wallet"/></svg></span><span><b class="pims-item-window__result-title">Можно купить в&nbsp;клинику&nbsp;— <span data-dv-own-price></span></b><span class="pims-item-window__result-text pims-text-card" data-dv-own-text></span><span class="pm">по презентации BeeLift в Фигме — сверить</span></span></div>
+        <div class="pims-item-window__tabs" id="dvBd">
+          <div class="pims-tabs pims-tabs_fill pims-item-window__tablist" role="tablist" aria-label="Об аппарате" data-dv-tabs><button class="pims-tabs__tab pims-tabs__tab_selected" type="button" role="tab" aria-selected="true" data-t="price">Цены</button><button class="pims-tabs__tab" type="button" role="tab" aria-selected="false" data-t="earn">Заработок</button><button class="pims-tabs__tab" type="button" role="tab" aria-selected="false" data-t="hp" data-dv-hp-tab>Насадки</button><button class="pims-tabs__tab" type="button" role="tab" aria-selected="false" data-t="zone">Задачи и&nbsp;зоны</button></div>
+          <div class="pims-item-window__pane" role="tabpanel" data-p="price"><div class="pims-item-window__prices" data-dv-prices data-tips-title="Насадки&nbsp;— оплачиваются отдельно"></div></div>
+          <div class="pims-item-window__pane" role="tabpanel" data-p="earn" hidden>
+            <div class="pims-item-window__prices" data-dv-calcs></div>
+            <button class="pims-btn pims-btn_color_dark pims-item-window__video" type="button" data-dv-vid data-video="Видео: «Экономика RF-лифтинга на Volnewmer» — Алёна Кольке рассказывает, сколько можно заработать за 15 минут почасовой аренды" data-vert hidden><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-play"/></svg><span>Видео: экономика Volnewmer<span class="pims-item-window__video-more">&nbsp;— Алёна Кольке</span></span></button>
+            <p class="pims-item-window__note pims-text-card" data-dv-note="calc" hidden>Пример&nbsp;— у&nbsp;каждого врача свои цены и&nbsp;число пациентов.<span class="pm">цифры сверить</span></p>
+            <p class="pims-item-window__note pims-text-card" data-dv-note="earn" hidden>Цифры ПИМС, в&nbsp;среднем&nbsp;— у&nbsp;каждого врача свои цены и&nbsp;число пациентов.</p>
+            <p class="pims-item-window__note pims-text-card" data-dv-note="wait" hidden>Пример дня на&nbsp;этом аппарате&nbsp;— ждём от&nbsp;ПИМС цену процедуры для&nbsp;пациента и&nbsp;расход на&nbsp;одного пациента.</p>
+            <template data-dv-calc-tpl><div class="pims-item-window__price pims-item-window__calc"><div class="pims-item-window__calc-head"><b class="pims-item-window__price-name pims-item-window__calc-name" data-c-name></b><span class="pims-item-window__calc-label pims-text-caption" data-c-label>остаётся вам за&nbsp;день</span><b class="pims-item-window__calc-net" data-c-net></b></div><div class="pims-item-window__subprices" data-c-rows></div><div class="pims-kv" data-c-month><span class="pims-kv__label">В&nbsp;месяц при&nbsp;2&nbsp;днях&nbsp;аренды</span><b class="pims-kv__value" data-c-month-v></b></div></div></template>
+          </div>
+          <div class="pims-item-window__pane" role="tabpanel" data-p="hp" hidden><div class="pims-item-window__sec"><h3 class="pims-item-window__sec-title pims-text-eyebrow">Манипулы<span class="pm">состав сверить</span></h3><div class="pims-item-window__hps" data-dv-hps></div></div></div>
+          <div class="pims-item-window__pane" role="tabpanel" data-p="zone" hidden><div class="pims-item-window__prices" data-dv-zones></div><p class="pims-item-window__note pims-text-card" data-dv-zone-note>Длительность процедуры и&nbsp;цена для&nbsp;пациента&nbsp;— у&nbsp;менеджера.<span class="pm">по сайтам производителей — на проверку ПИМС</span></p><p class="pims-item-window__note pims-text-card" data-dv-zone-wait hidden>Какие задачи решает аппарат и&nbsp;на&nbsp;каких зонах работает&nbsp;— ждём описание от&nbsp;ПИМС.</p></div>
         </div>
       </div>
     </div>
-    <div class="dw-cta">
-      <div class="dw-iv"><img src="media/av-ivan-buy2.jpg" alt="Иван"><div><span>Иван покажет датчики и&nbsp;поможет выбрать</span><b class="dw-tel">+7&nbsp;911&nbsp;258-07-84</b></div></div>
-      <div class="dw-cta-b"><a class="btn btn-red" href="https://t.me/marina_pims?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B5%D1%82%D1%8C%20%D0%A3%D0%97%D0%98%20DAWEI." target="_blank" rel="noopener"><svg class="ic"><use href="#i-tg"/></svg>Записаться на демонстрацию</a><a class="btn btn-out" href="tel:+79112580784"><svg class="ic"><use href="#i-phone"/></svg>Позвонить Ивану</a></div>
+    <div class="pims-item-window__bar pims-inverse">
+      <div class="pims-person pims-item-window__manager"><span class="pims-person__avatar"><img class="pims-person__photo" src="media/av-marina.jpg" alt=""></span><span class="pims-person__text"><b class="pims-person__name">Марина, менеджер ПИМС</b><span class="pims-person__role">поможет с&nbsp;арендой и&nbsp;подберёт дату</span></span></div>
+      <div class="pims-item-window__actions"><a class="pims-btn pims-btn_color_red pims-item-window__main-btn" href="https://t.me/marina_pims" target="_blank" rel="noopener" data-dv-rent><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-tg"/></svg><span data-dv-rent-day>Арендовать</span><span data-dv-rent-hour hidden>Забронировать</span></a><a class="pims-btn pims-btn_color_ghost pims-item-window__call" href="tel:+79811707828"><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-phone"/></svg><span class="pims-item-window__call-label">Позвонить</span></a><a class="pims-btn pims-btn_color_ghost pims-item-window__bar-prepay" href="https://t.me/marina_pims" target="_blank" rel="noopener" data-dv-buy hidden><span>Купить <span data-dv-buy-name></span></span></a></div>
+    </div>
+  </div>
+</div>
+
+<div class="pims-modal pims-video-window" id="vidModal" data-pims-modal hidden>
+  <div class="pims-modal__dialog pims-video-window__dialog" role="dialog" aria-modal="true" aria-label="Видео о&nbsp;ПИМС">
+    <button class="pims-modal__close pims-btn pims-btn_shape_round pims-btn_color_dark" type="button" data-pims-modal-close aria-label="Закрыть"><svg class="pims-icon pims-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <div class="pims-video-window__frame" data-vid-frame><p class="pims-video-window__wait pims-text-body" data-vid-wait>Видео: как проходит аренда&nbsp;— доставка, установка и&nbsp;работа на&nbsp;аппарате</p></div>
+  </div>
+</div>
+
+<div class="pims-modal pims-modal_size_lg pims-dawei" id="dwModal" data-pims-modal hidden>
+  <div class="pims-modal__dialog pims-dawei__dialog" role="dialog" aria-modal="true" aria-labelledby="dwTitle">
+    <button class="pims-modal__close pims-btn pims-btn_shape_round pims-btn_color_dark" type="button" data-pims-modal-close aria-label="Закрыть"><svg class="pims-icon pims-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <div class="pims-modal__body pims-dawei__body">
+      <div class="pims-dawei__top">
+        <div class="pims-dawei__intro">
+          <div class="pims-dawei__head"><span class="pims-chip pims-chip_color_lime pims-dawei__badge">ПИМС&nbsp;— официальный дистрибьютор DAWEI в&nbsp;России</span>
+          <h2 class="pims-dawei__title pims-text-h2" id="dwTitle">Беспроводные УЗИ DAWEI</h2>
+          <p class="pims-dawei__text pims-text-body">Карманный УЗИ‑датчик для косметолога и пластического хирурга: картинка — на&nbsp;смартфоне или планшете, без кабеля. Видите слои кожи, сосуды и&nbsp;ранее введённые филлеры прямо во&nbsp;время приёма.</p></div>
+          <ul class="pims-dawei__facts"><li class="pims-dawei__fact"><b class="pims-dawei__fact-value">24 месяца</b><span class="pims-dawei__fact-label pims-text-caption">гарантия производителя</span></li><li class="pims-dawei__fact"><b class="pims-dawei__fact-value">10 лет</b><span class="pims-dawei__fact-label pims-text-caption">срок службы датчика</span></li><li class="pims-dawei__fact"><b class="pims-dawei__fact-value">Android и&nbsp;iOS</b><span class="pims-dawei__fact-label pims-text-caption">приложения на&nbsp;русском</span></li></ul>
+        </div>
+        <div class="pims-dawei__gallery" data-dw-gallery>
+          <div class="pims-dawei__main pims-dawei__main_contain"><img class="pims-dawei__photo" src="media/dw-air.jpg" alt="Серия DW Air — линейные и конвексные датчики" data-dw-photo><span class="pims-chip pims-dawei__caption" data-dw-caption>Серия DW Air — линейные и конвексные датчики</span><div class="pims-dawei__nav"><span class="pims-chip pims-dawei__count" data-dw-count>1 / 5</span><button class="pims-btn pims-btn_shape_round pims-btn_color_soft" type="button" data-dw-step="-1" aria-label="Предыдущее фото"><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-chev-l"/></svg></button><button class="pims-btn pims-btn_shape_round pims-btn_color_soft" type="button" data-dw-step="1" aria-label="Следующее фото"><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-chev-r"/></svg></button></div></div>
+          <div class="pims-dawei__thumbs"><button class="pims-dawei__thumb pims-dawei__thumb_on" type="button" aria-pressed="true" aria-label="Серия DW Air — линейные и конвексные датчики" data-dw-src="media/dw-air.jpg" data-dw-fit="c"><img class="pims-dawei__thumb-img" src="media/dw-air.jpg" alt="" loading="lazy"></button><button class="pims-dawei__thumb" type="button" aria-pressed="false" aria-label="Серия DW AI+ — с функциями ИИ" data-dw-src="media/dw-aip.jpg" data-dw-fit="c"><img class="pims-dawei__thumb-img" src="media/dw-aip.jpg" alt="" loading="lazy"></button><button class="pims-dawei__thumb" type="button" aria-pressed="false" aria-label="Дополнительная линейка" data-dw-src="media/dw-dark.jpg" data-dw-fit="c"><img class="pims-dawei__thumb-img" src="media/dw-dark.jpg" alt="" loading="lazy"></button><button class="pims-dawei__thumb" type="button" aria-pressed="false" aria-label="Датчик в работе — сканирование лица" data-dw-src="media/fg-uzi-face.jpg" data-dw-fit=""><img class="pims-dawei__thumb-img" src="media/fg-uzi-face.jpg" alt="" loading="lazy"></button><button class="pims-dawei__thumb" type="button" aria-pressed="false" aria-label="DAWEI в руке — размер смартфона" data-dw-src="media/fg-dawei.jpg" data-dw-fit="p"><img class="pims-dawei__thumb-img" src="media/fg-dawei.jpg" alt="" loading="lazy"></button></div>
+        </div>
+      </div>
+      <div class="pims-dawei__sec"><div class="pims-dawei__sec-head"><h3 class="pims-dawei__sec-title pims-text-h3">Пять моделей</h3><span class="pims-dawei__sec-note pims-text-card">Цены — за&nbsp;датчик с&nbsp;приложением<span class="pm">прайс из презентации DAWEI — сверить</span></span></div>
+        <div class="pims-dawei__models"><article class="pims-dawei__model"><span class="pims-chip pims-chip_size_sm pims-dawei__model-tag">Для старта</span><h4 class="pims-dawei__model-name pims-text-h3">DW-L1</h4><span class="pims-dawei__model-type pims-text-caption">Линейный · 7,5–10 МГц</span><p class="pims-dawei__model-text pims-text-card">Чтобы начать работать с&nbsp;УЗИ в&nbsp;косметологии: кожа, клетчатка, поверхностные ткани.</p><b class="pims-dawei__model-price">350&nbsp;000&nbsp;₽</b></article><article class="pims-dawei__model"><span class="pims-chip pims-chip_size_sm pims-dawei__model-tag">3-в-1</span><h4 class="pims-dawei__model-name pims-text-h3">DW-X1</h4><span class="pims-dawei__model-type pims-text-caption">Линейный, конвексный, фазированный</span><p class="pims-dawei__model-text pims-text-card">Три типа сканирования в&nbsp;одном датчике — для разных глубин и&nbsp;зон.</p><b class="pims-dawei__model-price">400&nbsp;000&nbsp;₽</b></article><article class="pims-dawei__model"><span class="pims-chip pims-chip_size_sm pims-dawei__model-tag">Поверхностные ткани</span><h4 class="pims-dawei__model-name pims-text-h3">DW-L2</h4><span class="pims-dawei__model-type pims-text-caption">Линейный · 10–15 МГц</span><p class="pims-dawei__model-text pims-text-card">Для регулярной работы с&nbsp;кожей, рубцами и&nbsp;локальными включениями.</p><b class="pims-dawei__model-price">400&nbsp;000&nbsp;₽</b></article><article class="pims-dawei__model"><span class="pims-chip pims-chip_size_sm pims-dawei__model-tag">3-в-1 · AI+</span><h4 class="pims-dawei__model-name pims-text-h3">DW-X1S</h4><span class="pims-dawei__model-type pims-text-caption">Универсальный с&nbsp;функциями ИИ</span><p class="pims-dawei__model-text pims-text-card">Для клиники с&nbsp;широким кругом задач; ИИ помогает различать мышцы и&nbsp;жир.</p><b class="pims-dawei__model-price">450&nbsp;000&nbsp;₽</b></article><article class="pims-dawei__model"><span class="pims-chip pims-chip_size_sm pims-dawei__model-tag">Детально — кожа</span><h4 class="pims-dawei__model-name pims-text-h3">DW-L2S</h4><span class="pims-dawei__model-type pims-text-caption">Высокочастотный · 16–22 МГц</span><p class="pims-dawei__model-text pims-text-card">Самая высокая частота — слои кожи, мелкие сосуды и&nbsp;структуры.</p><b class="pims-dawei__model-price">500&nbsp;000&nbsp;₽</b></article></div>
+      </div>
+      <div class="pims-dawei__sec"><div class="pims-dawei__sec-head"><h3 class="pims-dawei__sec-title pims-text-h3">УЗИ на&nbsp;всех этапах процедуры</h3></div>
+        <div class="pims-dawei__stages"><div class="pims-dawei__stage"><span class="pims-dawei__stage-num">01</span><b class="pims-dawei__stage-title">До процедуры</b><ul class="pims-dawei__list pims-text-card"><li class="pims-dawei__item">Индивидуальная анатомия</li><li class="pims-dawei__item">Где проходят сосуды</li><li class="pims-dawei__item">Глубина структур</li><li class="pims-dawei__item">Ранее введённые материалы</li></ul></div><div class="pims-dawei__stage"><span class="pims-dawei__stage-num">02</span><b class="pims-dawei__stage-title">Во время</b><ul class="pims-dawei__list pims-text-card"><li class="pims-dawei__item">Навигация — при соответствующей квалификации врача</li><li class="pims-dawei__item">Контроль иглы или канюли</li><li class="pims-dawei__item">Ориентация относительно сосудов</li></ul></div><div class="pims-dawei__stage"><span class="pims-dawei__stage-num">03</span><b class="pims-dawei__stage-title">После</b><ul class="pims-dawei__list pims-text-card"><li class="pims-dawei__item">Оценка состояния тканей</li><li class="pims-dawei__item">Измерение изменений</li><li class="pims-dawei__item">Снимки и&nbsp;видео&nbsp;сохраняются</li><li class="pims-dawei__item">Контроль в&nbsp;период&nbsp;реабилитации</li></ul></div></div>
+      </div>
+    </div>
+    <div class="pims-dawei__bar pims-inverse">
+      <div class="pims-person pims-dawei__person"><span class="pims-person__avatar"><img class="pims-person__photo" src="media/av-ivan-buy2.jpg" alt="Иван"></span><span class="pims-person__text"><span class="pims-person__role">Иван покажет датчики и&nbsp;поможет выбрать</span><a class="pims-dawei__phone" href="tel:+79112580784">+7&nbsp;911&nbsp;258-07-84</a></span></div>
+      <div class="pims-dawei__actions"><a class="pims-btn pims-btn_color_red pims-dawei__main-btn" href="https://t.me/marina_pims?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B5%D1%82%D1%8C%20%D0%A3%D0%97%D0%98%20DAWEI." target="_blank" rel="noopener"><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-tg"/></svg><span class="pims-dawei__demo-long">Записаться на&nbsp;демонстрацию</span><span class="pims-dawei__demo-short">Записаться</span></a><a class="pims-btn pims-btn_color_ghost pims-dawei__call" href="tel:+79112580784"><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-phone"/></svg><span class="pims-dawei__call-label">Позвонить Ивану</span></a></div>
     </div>
   </div>
 </div>
@@ -1606,8 +1415,14 @@ html.pal-r{--pal-a:#FF3B30;--pal-a-rgb:255,59,48;--pal-base:#F50400;--pal-low:#D
     </div>
   </div>
 </div>
-<div class="mdl" id="catModal" hidden role="dialog" aria-modal="true" aria-labelledby="catTitle">
-  <div class="cat-p"><button class="mdl-x" data-x aria-label="Закрыть">×</button><div id="catBody"></div></div>
+<div class="pims-modal pims-modal_size_lg pims-cat-window" id="catModal" data-pims-modal hidden>
+  <div class="pims-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="catTitle">
+    <button class="pims-modal__close pims-btn pims-btn_shape_round pims-btn_color_dark" type="button" data-pims-modal-close aria-label="Закрыть"><svg class="pims-icon pims-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <div class="pims-modal__body pims-cat-window__body">
+      <div class="pims-cat-window__head"><h2 class="pims-cat-window__title pims-text-h2" id="catTitle">Препараты</h2><p class="pims-cat-window__text pims-text-body">Заказ&nbsp;— через менеджера, доставка и&nbsp;самовывоз ежедневно.<span class="pm">сверить список и описания</span></p></div>
+      <div class="pims-cat-window__grid"><article class="pims-cat-window__card"><div class="pims-cat-window__ph"><span class="pims-cat-window__ph-text pims-text-caption">Фото препарата Сферогель</span></div><div class="pims-cat-window__info"><h3 class="pims-cat-window__name pims-text-h3">Сферогель</h3><p class="pims-cat-window__desc pims-text-card">Инъекционный имплантат с&nbsp;микросферами</p><a class="pims-btn pims-btn_size_md pims-btn_color_outline pims-cat-window__order" href="https://t.me/marina_pims?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D0%A1%D1%84%D0%B5%D1%80%D0%BE%D0%B3%D0%B5%D0%BB%D1%8C." target="_blank" rel="noopener"><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-tg"/></svg>Заказать через менеджера</a></div></article><article class="pims-cat-window__card"><div class="pims-cat-window__ph"><span class="pims-cat-window__ph-text pims-text-caption">Фото препарата Exo-PDRN и Exo Peel</span></div><div class="pims-cat-window__info"><h3 class="pims-cat-window__name pims-text-h3">Exo-PDRN и&nbsp;Exo Peel</h3><p class="pims-cat-window__desc pims-text-card">Терапия и&nbsp;пилинг с&nbsp;экзосомами и&nbsp;ПДРН</p><a class="pims-btn pims-btn_size_md pims-btn_color_outline pims-cat-window__order" href="https://t.me/marina_pims?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20Exo-PDRN%20%D0%B8%20Exo%20Peel." target="_blank" rel="noopener"><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-tg"/></svg>Заказать через менеджера</a></div></article><article class="pims-cat-window__card"><div class="pims-cat-window__ph"><span class="pims-cat-window__ph-text pims-text-caption">Фото препарата Нити Gruzdev Trend</span></div><div class="pims-cat-window__info"><h3 class="pims-cat-window__name pims-text-h3">Нити Gruzdev Trend</h3><p class="pims-cat-window__desc pims-text-card">Рассасывающиеся лифтинговые нити</p><a class="pims-btn pims-btn_size_md pims-btn_color_outline pims-cat-window__order" href="https://t.me/marina_pims?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D0%9D%D0%B8%D1%82%D0%B8%20Gruzdev%20Trend." target="_blank" rel="noopener"><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-tg"/></svg>Заказать через менеджера</a></div></article><article class="pims-cat-window__card"><div class="pims-cat-window__ph"><span class="pims-cat-window__ph-text pims-text-caption">Фото препарата Bellarti</span></div><div class="pims-cat-window__info"><h3 class="pims-cat-window__name pims-text-h3">Bellarti</h3><p class="pims-cat-window__desc pims-text-card">Препарат с&nbsp;гиалуроновой кислотой</p><a class="pims-btn pims-btn_size_md pims-btn_color_outline pims-cat-window__order" href="https://t.me/marina_pims?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20Bellarti." target="_blank" rel="noopener"><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-tg"/></svg>Заказать через менеджера</a></div></article><article class="pims-cat-window__card"><div class="pims-cat-window__ph"><span class="pims-cat-window__ph-text pims-text-caption">Фото препарата Juvelook и Lenisna</span></div><div class="pims-cat-window__info"><h3 class="pims-cat-window__name pims-text-h3">Juvelook и&nbsp;Lenisna</h3><p class="pims-cat-window__desc pims-text-card">Препараты для&nbsp;коррекции контуров и&nbsp;объёма</p><a class="pims-btn pims-btn_size_md pims-btn_color_outline pims-cat-window__order" href="https://t.me/marina_pims?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20Juvelook%20%D0%B8%20Lenisna." target="_blank" rel="noopener"><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-tg"/></svg>Заказать через менеджера</a></div></article><article class="pims-cat-window__card"><div class="pims-cat-window__ph"><span class="pims-cat-window__ph-text pims-text-caption">Фото препарата Collost</span></div><div class="pims-cat-window__info"><h3 class="pims-cat-window__name pims-text-h3">Collost</h3><p class="pims-cat-window__desc pims-text-card">Коллагеновый биоматериал</p><a class="pims-btn pims-btn_size_md pims-btn_color_outline pims-cat-window__order" href="https://t.me/marina_pims?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20Collost." target="_blank" rel="noopener"><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-tg"/></svg>Заказать через менеджера</a></div></article><article class="pims-cat-window__card"><div class="pims-cat-window__ph"><span class="pims-cat-window__ph-text pims-text-caption">Фото препарата Nucleoform</span></div><div class="pims-cat-window__info"><h3 class="pims-cat-window__name pims-text-h3">Nucleoform</h3><p class="pims-cat-window__desc pims-text-card">Биоактивные нуклеотиды</p><a class="pims-btn pims-btn_size_md pims-btn_color_outline pims-cat-window__order" href="https://t.me/marina_pims?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20Nucleoform." target="_blank" rel="noopener"><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-tg"/></svg>Заказать через менеджера</a></div></article></div>
+    </div>
+  </div>
 </div>
 <div class="pims-modal pims-photo-modal" id="cbModal" data-pims-modal hidden>
   <div class="pims-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="cbTitle">
@@ -1696,12 +1511,8 @@ var DEVS=[
     rows:[["В вашей клинике",[["2 недели","35 000 ₽"],["Месяц","60 000 ₽"]]]]}
 ];
 
-/* modals */
-var lastFocus=null,VDEF=$("#vidModal .vm-v>span").textContent;
-function openModal(m){lastFocus=document.activeElement;m.hidden=false;document.documentElement.style.overflow="hidden";var x=$("[data-x]",m);if(x)x.focus({preventScroll:true})}
-function closeModal(m){var vd=m.querySelector("video.vm-vid");if(vd){vd.pause();vd.remove()}m.hidden=true;document.documentElement.style.overflow="";if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})}
-$$(".mdl").forEach(function(m){m.addEventListener("click",function(e){if(e.target===m||e.target.closest("[data-x]"))closeModal(m)})});
-document.addEventListener("keydown",function(e){if(e.key==="Escape"){$$(".mdl").forEach(function(m){if(!m.hidden)closeModal(m)})}});
+/* окна: каркас pims-modal, открытие и закрытие — pims-ui.js (window.pimsModal) */
+var VDEF=$("#vidModal [data-vid-wait]").textContent;
 
 /* лента карточек уходит за край экрана, как на «Мастер-классах» */
 function setBleed(){var w=$("main .sec .wrap");if(!w)return;var cs=getComputedStyle(w),inner=w.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);document.documentElement.style.setProperty("--bleed",Math.max(0,(document.documentElement.clientWidth-inner)/2)+"px")}
@@ -1714,20 +1525,24 @@ function dragScroll(el){if(!el)return;var down=false,x0=0,s0=0,moved=0;el.classL
   el.addEventListener("click",function(e){if(moved>6){e.preventDefault();e.stopPropagation();moved=0}},true);
   el.addEventListener("dragstart",function(e){e.preventDefault()})}
 /* окно аппарата */
-var DMED={"Morpheus8":[["dm-m8-1","Платформа InMode — на ней Morpheus8 и Lumecca","c","#f4cccf"],["dm-m8-2","Консоль и манипулы","",""],["dm-m8-3","Манипула Morpheus8","c","#ffffff"],["dm-m8-4","Игольчатая насадка","c","#f8cbce"],["dm-m8-5","Насадки для лица и тела","c","#f4c9cc"],["rc-m8","Процедура Morpheus8","",""],["dm-m8-6","До и после · Morpheus8","b",""],["dm-m8-7","До и после · Morpheus8","b",""],["dm-m8-8","До и после · Morpheus8","b",""],["dm-m8-9","До и после · Morpheus8","b",""]],"Lumecca":[["dm-lum-1","Lumecca на платформе InMode","c","#f1c6c8"],["dm-lum-2","Манипула Lumecca","c","#f3c9cc"],["dm-lum-3","Оптическое окно манипулы","c","#f1c6c9"],["rc-lum","Процедура Lumecca","",""],["dm-lum-4","До и после · Lumecca","b",""],["dm-lum-5","До и после · Lumecca","b",""],["dm-lum-6","До и после · Lumecca","b",""],["dm-lum-7","До и после · Lumecca","b",""]],"Ultraformer III":[["sl-uf3","Ultraformer III","c","#efc9cb"],["mkc-smas","Манипула и картриджи","",""],["rc-uf3","Процедура на Ultraformer III","",""],["dm-uf3-1","До и после · Ultraformer III","b",""],["dm-uf3-2","До и после · Ultraformer III","b",""],["dm-uf3-3","До и после · Ultraformer III","b",""],["dm-uf3-4","До и после · Ultraformer III","b",""],["dm-uf3-5","До и после · Ultraformer III","b",""]],"Volnewmer":[["dm-vol-1","Volnewmer","c","#f4dada"],["dm-vol-2","Экран и манипулы","",""],["dm-vol-3","Манипула с водяным охлаждением","",""],["dm-vol-4","Процедура на лице","",""],["dm-vol-5","Настройка процедуры","",""]],"BeeLift":[["dm-bee-1","BeeLift","c","#edcfd1"],["dm-bee-2","Панель управления","",""],["dm-bee-3","Картриджи 1,5, 3 и 4,5 мм","",""],["dm-bee-4","Манипула","c","#e9d0d2"],["dm-bee-5","Процедура на лице","",""],["dm-bee-6","Процедура на теле","",""]],"Heleo 4":[["sl-heleo","Heleo 4","c","#f0c9cc"],["dv-heleo","Heleo 4 — LED-панель","c","#e9e9e9"],["dm-hel-1","Heleo 4 — красный спектр","",""],["dm-hel-2","Сеанс фотодинамической терапии","",""]],"Ultraformer MPT":[["dv-ufmpt","Ultraformer MPT","c","#f3f3f3"],["dm-mpt-1","Манипула Ultraformer MPT","c","#f2dfe1"]]},DMEDIA=[],dmI=0;
-function dmGo(i){if(!DMEDIA.length)return;dmI=(i+DMEDIA.length)%DMEDIA.length;var m=DMEDIA[dmI],main=$("#dvL .mk-main"),u="media/"+m[0]+".jpg";main.className="mk-main dm-v"+(m[2]==="c"?" dm-c":"")+(m[2]==="b"?" dm-ba":"")+(m[2]===""?" dm-p":"");main.style.setProperty("--dm-bg",m[2]==="c"?m[3]:"#fff");$(".dm-bl",main).style.backgroundImage='url("'+u+'")';var im=$(".dm-im",main);im.src=u;im.alt=m[1];$(".dm-cap",main).textContent=m[1];$("#dvL .mk-nav b").textContent=(dmI+1)+" / "+DMEDIA.length;$$("#dvL .mk-th button").forEach(function(b,k){b.classList.toggle("on",k===dmI)});var t=$$("#dvL .mk-th button")[dmI];if(t&&t.scrollIntoView&&t.parentNode.scrollWidth>t.parentNode.clientWidth)t.parentNode.scrollTo({left:t.offsetLeft-t.parentNode.clientWidth/2+t.offsetWidth/2,behavior:"smooth"})}
+var DMED={"Morpheus8":[["dm-m8-1","Платформа InMode — на ней Morpheus8 и Lumecca","c","#f4cccf"],["dm-m8-2","Консоль и манипулы","",""],["dm-m8-3","Манипула Morpheus8","c","#ffffff"],["dm-m8-4","Игольчатая насадка","c","#f8cbce"],["dm-m8-5","Насадки для лица и тела","c","#f4c9cc"],["rc-m8","Процедура Morpheus8","",""],["dm-m8-6","До и после · Morpheus8","b",""],["dm-m8-7","До и после · Morpheus8","b",""],["dm-m8-8","До и после · Morpheus8","b",""],["dm-m8-9","До и после · Morpheus8","b",""]],"Lumecca":[["dm-lum-1","Lumecca на платформе InMode","c","#f1c6c8"],["dm-lum-2","Манипула Lumecca","c","#f3c9cc"],["dm-lum-3","Оптическое окно манипулы","c","#f1c6c9"],["rc-lum","Процедура Lumecca","",""],["dm-lum-4","До и после · Lumecca","b",""],["dm-lum-5","До и после · Lumecca","b",""],["dm-lum-6","До и после · Lumecca","b",""],["dm-lum-7","До и после · Lumecca","b",""]],"Ultraformer III":[["sl-uf3","Ultraformer III","c","#efc9cb"],["mkc-smas","Манипула и картриджи","",""],["rc-uf3","Процедура на Ultraformer III","",""],["dm-uf3-1","До и после · Ultraformer III","b",""],["dm-uf3-2","До и после · Ultraformer III","b",""],["dm-uf3-3","До и после · Ultraformer III","b",""],["dm-uf3-4","До и после · Ultraformer III","b",""],["dm-uf3-5","До и после · Ultraformer III","b",""]],"Volnewmer":[["dm-vol-1","Volnewmer","c","#f4dada"],["dm-vol-2","Экран и манипулы","",""],["dm-vol-3","Манипула с водяным охлаждением","",""],["dm-vol-4","Процедура на лице","",""],["dm-vol-5","Настройка процедуры","",""]],"BeeLift":[["dm-bee-1","BeeLift","c","#edcfd1"],["dm-bee-2","Панель управления","",""],["dm-bee-3","Картриджи 1,5, 3 и 4,5 мм","",""],["dm-bee-4","Манипула","c","#e9d0d2"],["dm-bee-5","Процедура на лице","",""],["dm-bee-6","Процедура на теле","",""]],"Heleo 4":[["sl-heleo","Heleo 4","c","#f0c9cc"],["dv-heleo","Heleo 4 — LED-панель","c","#e9e9e9"],["dm-hel-1","Heleo 4 — красный спектр","",""],["dm-hel-2","Сеанс фотодинамической терапии","",""]],"Ultraformer MPT":[["dv-ufmpt","Ultraformer MPT","c","#f3f3f3"],["dm-mpt-1","Манипула Ultraformer MPT","c","#f2dfe1"]]},DMEDIA=[],dmI=0;
+function dmGo(i){if(!DMEDIA.length)return;dmI=(i+DMEDIA.length)%DMEDIA.length;var m=DMEDIA[dmI],L=$("#dvL"),main=$(".pims-item-window__main",L),im=$(".pims-item-window__photo",L);
+  main.classList.toggle("pims-item-window__main_contain",m[2]==="c"||m[2]==="b");   /* «аппарат целиком» — на цвете фото, «до и после» — целиком на белом */
+  if(m[2]==="c")main.style.setProperty("--pims-item-window-photo-bg",m[3]);else main.style.removeProperty("--pims-item-window-photo-bg");
+  im.src="media/"+m[0]+".jpg";im.alt=m[1];$(".pims-item-window__caption",L).textContent=m[1];$(".pims-item-window__count",L).textContent=(dmI+1)+" / "+DMEDIA.length;
+  $$(".pims-item-window__thumb",L).forEach(function(b,k){var on=k===dmI;b.classList.toggle("pims-item-window__thumb_on",on);b.setAttribute("aria-pressed",on)});
+  var t=$$(".pims-item-window__thumb",L)[dmI];if(t&&t.parentNode.scrollWidth>t.parentNode.clientWidth)t.parentNode.scrollTo({left:t.offsetLeft-t.parentNode.clientWidth/2+t.offsetWidth/2,behavior:"smooth"})}
 
-/* окно DAWEI */
+/* окно DAWEI (pims-dawei): фото галереи — в разметке, скрипт переключает; открывается по data-dawei */
 (function(){var M=document.getElementById("dwModal");if(!M)return;document.body.appendChild(M);
- function op(){[].forEach.call(document.querySelectorAll(".mdl,[data-pims-modal]"),function(x){if(x!==M)x.hidden=true});M.hidden=false;document.documentElement.style.overflow="hidden";var p=M.querySelector(".dw-p");if(p)p.scrollTop=0}
- function cl(){M.hidden=true;document.documentElement.style.overflow=""}
+ var th=[].slice.call(M.querySelectorAll(".pims-dawei__thumb")),gi=0,main=M.querySelector(".pims-dawei__main"),im=M.querySelector("[data-dw-photo]");
+ function go(i){gi=(i+th.length)%th.length;var b=th[gi];im.src=b.dataset.dwSrc;im.alt=b.getAttribute("aria-label");main.classList.toggle("pims-dawei__main_contain",b.dataset.dwFit==="c");
+  M.querySelector("[data-dw-caption]").textContent=b.getAttribute("aria-label");M.querySelector("[data-dw-count]").textContent=(gi+1)+" / "+th.length;
+  th.forEach(function(x,k){x.classList.toggle("pims-dawei__thumb_on",k===gi);x.setAttribute("aria-pressed",k===gi)})}
+ M.addEventListener("click",function(e){var s=e.target.closest("[data-dw-step]");if(s){go(gi+ +s.dataset.dwStep);return}var t=e.target.closest(".pims-dawei__thumb");if(t)go(th.indexOf(t))});
+ function op(){[].forEach.call(document.querySelectorAll("[data-pims-modal]"),function(x){if(x!==M)x.hidden=true});go(0);window.pimsModal.open(M);M.querySelector(".pims-dawei__body").scrollTop=0}
  document.addEventListener("click",function(e){if(e.target.closest("[data-dawei]")){e.preventDefault();op()}});
- document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!M.hidden)cl();if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches("[data-dawei]")){e.preventDefault();op()}});
- M.addEventListener("click",function(e){if(e.target===M||e.target.closest("[data-x]"))cl()});
- var G=[["dw-air","Серия DW Air — линейные и конвексные датчики","c"],["dw-aip","Серия DW AI+ — с функциями ИИ","c"],["dw-dark","Дополнительная линейка","c"],["fg-uzi-face","Датчик в работе — сканирование лица",""],["fg-dawei","DAWEI в руке — размер смартфона","p"]],gi=0,gal=M.querySelector("#dwGal");if(!gal)return;
- gal.querySelector(".dw-gt").innerHTML=G.map(function(g,i){return '<button type="button" class="'+g[2]+'" data-gi="'+i+'" aria-label="'+g[1]+'"><img src="media/'+g[0]+'.jpg" alt="" loading="lazy"></button>'}).join("");
- function go(i){gi=(i+G.length)%G.length;var g=G[gi],m=gal.querySelector(".dw-gm"),im=m.querySelector("img");im.src="media/"+g[0]+".jpg";im.alt=g[1];m.className="dw-gm "+g[2];m.querySelector(".dw-gc").textContent=g[1];m.querySelector(".mk-nav b").textContent=(gi+1)+" / "+G.length;[].forEach.call(gal.querySelectorAll("[data-gi]"),function(b,k){b.classList.toggle("on",k===gi)})}
- gal.addEventListener("click",function(e){var b=e.target.closest("[data-g]");if(b){go(gi+ +b.dataset.g);return}var t=e.target.closest("[data-gi]");if(t)go(+t.dataset.gi)});go(0)})();
+ document.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches("[data-dawei]")){e.preventDefault();op()}})})();
 
 /* описания аппаратов — черновик 17 ноября (посты ПИМС и сайты производителей), на проверку клиенту */
 var DDESC={
@@ -1746,32 +1561,43 @@ var DZN={
  "Volnewmer":[["Задачи",["Лифтинг и уплотнение кожи","Морщины и потеря тонуса","Нависание век","Дряблость кожи тела"]],["Зоны",["Лицо и подбородок","Веки","Шея","Тело"]]],
  "BeeLift":[["Задачи",["SMAS-лифтинг без реабилитации","Птоз и нечёткий овал","Тонус и плотность кожи"]],["Зоны",["Лицо","Шея","Тело"]]],
  "Heleo 4":[["Задачи",["Воспаления и акне","Anti-age и выработка коллагена","Лимфодренаж и отёки","Восстановление после инвазивных процедур"]],["Зоны",["Лицо","Шея и декольте","Чувствительная кожа"]]]};
-function dZone(n){var z=DZN[n];if(!z)return '<p class="spm-wait">Какие задачи решает аппарат и на каких зонах работает — ждём описание от ПИМС.</p>';
-  return '<div class="dv-zn">'+z.map(function(g){return '<div class="mk-sec"><h4>'+g[0]+'</h4><ul class="lst">'+g[1].map(function(x){return '<li>'+x+'</li>'}).join("")+'</ul></div>'}).join("")+'</div><p class="note">Длительность процедуры и цена для пациента — у менеджера.<span class="pm">по сайтам производителей — на проверку ПИМС</span></p>'}
 var DBUY={"BeeLift":["2,3 млн ₽","Сразу, в рассрочку на 12 месяцев — около 210 000 ₽ в месяц — или в лизинг. Перед покупкой — неделя тест-драйва в вашей клинике."]};
-function openDev(k){var d=DEVS[k];
+/* окно аппарата: каркас и постоянные тексты — в разметке #devModal; скрипт подставляет данные аппарата (DEVS, DMED, DDESC, DZN, DBUY, CALC) */
+function dvKv(x){return '<div class="pims-kv"><span class="pims-kv__label">'+x[0]+'</span><b class="pims-kv__value">'+x[1]+'</b></div>'}
+function dvSec(t,body){return '<div class="pims-item-window__sec"><h3 class="pims-item-window__sec-title pims-text-eyebrow">'+t+'</h3>'+body+'</div>'}
+function dvCalc(name,label,net,rows,month){var M=$("#devModal"),c=document.createElement("div");c.innerHTML=$("[data-dv-calc-tpl]",M).innerHTML;
+  $("[data-c-name]",c).textContent=name;if(label)$("[data-c-label]",c).innerHTML=label;$("[data-c-net]",c).innerHTML=net;$("[data-c-rows]",c).innerHTML=rows.map(dvKv).join("");
+  if(month)$("[data-c-month-v]",c).innerHTML=month;else $("[data-c-month]",c).remove();return c.innerHTML}
+function openDev(k){var d=DEVS[k],M=$("#devModal");
   DMEDIA=DMED[d.n]||[[DVIMG[k]||"rc-m8",d.n,"",""]];dmI=0;
-  $("#dvL").innerHTML='<div class="mk-main dm-v"><i class="dm-bl" aria-hidden="true"></i><img class="dm-im" src="" alt=""><span class="dm-cap"></span><span class="pm mk-mc">фото из материалов ПИМС; видео процедур — ждём</span><div class="mk-nav"><b></b><button data-m="-1" aria-label="Назад"><svg class="ic ui-flip"><use href="#i-chev-r"/></svg></button><button data-m="1" aria-label="Дальше"><svg class="ic chv"><use href="#i-chev-r"/></svg></button></div></div>'+
-    '<div class="mk-th dm-th">'+DMEDIA.map(function(m,i){return '<button class="'+(m[2]==="b"?"ba":"")+'" data-mi="'+i+'" aria-label="'+m[1]+'"><img src="media/'+m[0]+'.jpg" alt="" loading="lazy"></button>'}).join("")+'</div>';
+  $("#dvL").innerHTML='<div class="pims-item-window__main"><img class="pims-item-window__photo" alt=""><span class="pims-chip pims-item-window__caption"></span><span class="pm pims-item-window__pm">фото из материалов ПИМС; видео процедур — ждём</span>'+
+    '<div class="pims-item-window__nav"'+(DMEDIA.length<2?' hidden':'')+'><span class="pims-chip pims-item-window__count"></span><button class="pims-btn pims-btn_shape_round pims-btn_color_soft" type="button" data-m="-1" aria-label="Предыдущее фото"><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-chev-l"/></svg></button><button class="pims-btn pims-btn_shape_round pims-btn_color_soft" type="button" data-m="1" aria-label="Следующее фото"><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-chev-r"/></svg></button></div>'+
+    '<div class="pims-item-window__thumbs"'+(DMEDIA.length<2?' hidden':'')+'>'+DMEDIA.map(function(m,i){return '<button class="pims-item-window__thumb" type="button" data-mi="'+i+'" aria-label="'+m[1]+'"><img class="pims-item-window__thumb-img" src="media/'+m[0]+'.jpg" alt="" loading="lazy"></button>'}).join("")+'</div></div>';
   dmGo(0);
-  var fs=Object.keys(d.m);
-  $("#dvHd").innerHTML='<div class="tg">'+(d.badge?'<span class="chip chip-lime">'+d.badge+'</span>':'')+fs.map(function(x){return '<span class="chip chip-line">'+(x==="day"&&d.long?"На 2 недели или месяц":F[x])+'</span>'}).join("")+'</div><h3 id="devTitle">'+d.n+'</h3>'+(d.sub?'<p class="mk-sub">'+d.sub+'</p>':'')+
-    '<p class="mk-lead">'+(DDESC[d.n]?DDESC[d.n]+'<span class="pm">черновик 17 ноября — на проверку ПИМС</span>':d.t+'. Описание — ждём от ПИМС.')+'</p>'+
-    '<div class="mk-mt">'+fs.map(function(x,i){return '<div class="'+(fs.length===1?"c3":(i?"c2":"c1"))+'"><i>'+(x==="day"&&d.long?"В вашей клинике":F[x])+'</i><b>'+d.m[x][0]+' '+d.m[x][1]+'</b></div>'}).join("")+'</div>'+
-    (DBUY[d.n]?'<div class="dv-own"><i aria-hidden="true"><svg><use href="#i-wallet"/></svg></i><div><b>Можно купить в&nbsp;клинику — '+DBUY[d.n][0]+'</b><span>'+DBUY[d.n][1]+'<span class="pm">по презентации BeeLift в Фигме — сверить</span></span></div></div>':'');
-  var priceH='<div class="mk-pr">'+d.rows.map(function(r){return '<div class="row"><div class="top"><b>'+r[0]+'</b></div><ul>'+r[1].map(function(x){return '<li><span>'+x[0]+'</span><span>'+x[1]+'</span></li>'}).join("")+'</ul>'+(r[2]?'<p>'+r[2]+(r[3]?'<span class="pm">'+r[3]+'</span>':'')+'</p>':'')+'</div>'}).join("")+
-    (d.tips?'<div class="row"><div class="top"><b>Насадки — оплачиваются отдельно</b></div><ul>'+d.tips.map(function(x){return '<li><span>'+x[0]+'</span><span>'+x[1]+'</span></li>'}).join("")+'</ul></div>':'')+'</div>';
-  var exH=d.calcs?'<div class="dv-ers">'+d.calcs.map(function(c){var e=ex(c);return '<div class="dv-er"><div class="dv-er-hd"><span>'+CALC[c].n+'</span><small>остаётся вам за&nbsp;день</small><b>'+fmt(e.net)+'&nbsp;₽</b></div><ul><li><span>'+e.l1+'</span><b>'+fmt(e.rev)+'&nbsp;₽</b></li><li><span>'+e.l2+'</span><b>−'+fmt(e.cost)+'&nbsp;₽</b></li><li class="m"><span>В&nbsp;месяц при&nbsp;2&nbsp;днях аренды</span><b>≈&nbsp;'+fmt(e.net*2)+'&nbsp;₽</b></li></ul></div>'}).join("")+'<p class="note">Пример — у&nbsp;каждого врача свои цены и&nbsp;число пациентов.<span class="pm">цифры сверить</span></p></div>':(d.vid?'<button class="phd dk v dv-vid" data-video="Видео: «Экономика RF-лифтинга на Volnewmer» — Алёна Кольке рассказывает, сколько можно заработать за 15 минут почасовой аренды" data-vert><span>Видео: экономика Volnewmer — Алёна Кольке</span><i class="ab-play" aria-hidden="true"></i></button>':'')+(d.earn?'<div class="dv-ers"><div class="dv-er"><div class="dv-er-hd"><span>'+d.n+'</span><small>'+d.earn.k+'</small><b>'+d.earn.b+'</b></div><ul>'+d.earn.li.map(function(l){return '<li><span>'+l[0]+'</span><b>'+l[1]+'</b></li>'}).join("")+'</ul></div><p class="note">Цифры ПИМС, в&nbsp;среднем — у&nbsp;каждого врача свои цены и&nbsp;число пациентов.</p></div>':'<p class="spm-wait">Пример дня на этом аппарате — ждём от ПИМС цену процедуры для пациента и расход на одного пациента.</p>');
-  var TB=[["price","Цены",priceH],["earn","Заработок",exH]];
-  if(d.hp)TB.push(["hp","Насадки",'<div class="mk-sec"><h4>Манипулы<span class="pm">состав сверить</span></h4><div class="dv-hp">'+d.hp.map(function(h){return '<div><b>'+h[0]+'</b><span>'+h[1]+'</span></div>'}).join("")+'</div></div>']);
-  TB.push(["zone","Задачи и зоны",dZone(d.n)]);
-  $("#dvBd").innerHTML='<div class="mk-tabs" role="tablist">'+TB.map(function(t,i){return '<button role="tab" data-t="'+t[0]+'"'+(i===0?' class="on"':'')+'>'+t[1]+'</button>'}).join("")+'</div>'+
-    TB.map(function(t,i){return '<div class="mk-pane" data-p="'+t[0]+'"'+(i===0?'':' hidden')+'>'+t[2]+'</div>'}).join("");
-  var md=d.m.day?"day":"hour";$("#dvAct").innerHTML='<div class="dw-iv mk-mgr"><img src="media/av-marina.jpg" alt="Марина"><div><b>Марина, менеджер ПИМС</b><span>поможет с&nbsp;арендой и&nbsp;подберёт дату</span></div></div><div class="dw-cta-b"><a class="btn btn-red" href="'+tg("Здравствуйте! "+FT[md].replace("%s",d.n))+'" target="_blank" rel="noopener">'+(md==="day"?"Арендовать":"Забронировать")+'</a><a class="btn btn-out" href="tel:+79811707828"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Позвонить</a>'+(DBUY[d.n]?'<a class="btn btn-out" href="'+tg("Здравствуйте! Хочу купить "+d.n+". Расскажите об условиях покупки и рассрочки.")+'" target="_blank" rel="noopener">Купить '+d.n+'</a>':'')+'</div>';
-  typo($("#devModal"));tgIcons($("#devModal"));
-  $$(".mdl,[data-pims-modal]").forEach(function(x){x.hidden=true});openModal($("#devModal"));$("#dvSc").scrollTop=0}
-$("#dvBd").addEventListener("click",function(e){var b=e.target.closest(".mk-tabs button");if(b){$$("#dvBd .mk-tabs button").forEach(function(x){x.classList.toggle("on",x===b)});$$("#dvBd .mk-pane").forEach(function(p){p.hidden=p.dataset.p!==b.dataset.t});return}
-  var c=e.target.closest("[data-calc]");if(c){window.open(RENT+"#earn","_blank","noopener")}});
+  var fs=Object.keys(d.m),lab=function(x){return x==="day"&&d.long?"В вашей клинике":F[x]};
+  $("[data-dv-tags]",M).innerHTML=(d.badge?'<span class="pims-chip pims-chip_color_lime">'+d.badge+'</span>':'')+fs.map(function(x){return '<span class="pims-chip pims-chip_color_outline">'+(x==="day"&&d.long?"На 2 недели или месяц":F[x])+'</span>'}).join("");
+  $("[data-dv-title]",M).textContent=d.n;var sb=$("[data-dv-sub]",M);sb.hidden=!d.sub;sb.innerHTML=d.sub||"";
+  $("[data-dv-desc]",M).innerHTML=DDESC[d.n]||d.t+". Описание — ждём от ПИМС.";$("[data-dv-desc-pm]",M).hidden=!DDESC[d.n];
+  $("[data-dv-meta]",M).innerHTML=fs.map(function(x){return '<div class="pims-item-window__meta-item"><span class="pims-item-window__meta-label pims-text-caption">'+lab(x)+'</span><b class="pims-item-window__meta-value">'+d.m[x][0]+' '+d.m[x][1]+'</b></div>'}).join("");
+  var own=$("[data-dv-own]",M);own.hidden=!DBUY[d.n];if(DBUY[d.n]){$("[data-dv-own-price]",own).textContent=DBUY[d.n][0];$("[data-dv-own-text]",own).textContent=DBUY[d.n][1]}
+  var pr=$("[data-dv-prices]",M);
+  pr.innerHTML=d.rows.map(function(r){return dvSec(r[0],'<div class="pims-item-window__subprices">'+r[1].map(dvKv).join("")+'</div>'+(r[2]?'<p class="pims-item-window__note pims-text-card">'+r[2]+(r[3]?'<span class="pm">'+r[3]+'</span>':'')+'</p>':''))}).join("")+
+    (d.tips?dvSec(pr.dataset.tipsTitle,'<div class="pims-item-window__subprices">'+d.tips.map(dvKv).join("")+'</div>'):'');
+  var cl=$("[data-dv-calcs]",M),kind=d.calcs?"calc":(d.earn?"earn":(d.vid?"":"wait"));
+  cl.innerHTML=d.calcs?d.calcs.map(function(c){var e=ex(c);return dvCalc(CALC[c].n,"",fmt(e.net)+"&nbsp;₽",[[e.l1,fmt(e.rev)+"&nbsp;₽"],[e.l2,"−"+fmt(e.cost)+"&nbsp;₽"]],"≈&nbsp;"+fmt(e.net*2)+"&nbsp;₽")}).join(""):
+    (d.earn?dvCalc(d.n,d.earn.k,d.earn.b,d.earn.li,""):"");
+  cl.hidden=!cl.innerHTML;$("[data-dv-vid]",M).hidden=!d.vid;
+  $$("[data-dv-note]",M).forEach(function(n){n.hidden=n.dataset.dvNote!==kind||(kind==="wait"&&!!d.vid)});
+  var hpTab=$("[data-dv-hp-tab]",M);hpTab.hidden=!d.hp;$("[data-dv-hps]",M).innerHTML=(d.hp||[]).map(function(h){return '<div class="pims-item-window__hp"><b class="pims-item-window__hp-name">'+h[0]+'</b><span class="pims-item-window__hp-text pims-text-card">'+h[1]+'</span></div>'}).join("");
+  var z=DZN[d.n];$("[data-dv-zones]",M).innerHTML=z?z.map(function(gq){return dvSec(gq[0],'<ul class="pims-item-window__list pims-text-body">'+gq[1].map(function(x){return '<li class="pims-item-window__item pims-item-window__item_dash">'+x+'</li>'}).join("")+'</ul>')}).join(""):"";
+  $("[data-dv-zone-note]",M).hidden=!z;$("[data-dv-zone-wait]",M).hidden=!!z;
+  dvTab("price");
+  var md=d.m.day?"day":"hour",rent=$("[data-dv-rent]",M);rent.href=tg("Здравствуйте! "+FT[md].replace("%s",d.n));$("[data-dv-rent-day]",rent).hidden=md!=="day";$("[data-dv-rent-hour]",rent).hidden=md==="day";
+  var buy=$("[data-dv-buy]",M);buy.hidden=!DBUY[d.n];if(DBUY[d.n]){buy.href=tg("Здравствуйте! Хочу купить "+d.n+". Расскажите об условиях покупки и рассрочки.");$("[data-dv-buy-name]",buy).textContent=d.n}
+  typo(M);
+  $$("[data-pims-modal]").forEach(function(x){if(x!==M)x.hidden=true});window.pimsModal.open(M);$(".pims-item-window__body",M).scrollTop=0}
+function dvTab(t){var M=$("#devModal");$$("[data-dv-tabs] [data-t]",M).forEach(function(x){var on=x.dataset.t===t;x.classList.toggle("pims-tabs__tab_selected",on);x.setAttribute("aria-selected",on)});$$("#dvBd .pims-item-window__pane",M).forEach(function(p){p.hidden=p.dataset.p!==t})}
+$("#dvBd").addEventListener("click",function(e){var b=e.target.closest("[data-dv-tabs] [data-t]");if(b)dvTab(b.dataset.t)});
 $("#dvL").addEventListener("click",function(e){var b=e.target.closest("[data-m]");if(b){dmGo(dmI+ +b.dataset.m);return}var t=e.target.closest("[data-mi]");if(t)dmGo(+t.dataset.mi)});
 document.addEventListener("click",function(e){if(e.target.closest("a"))return;var b=e.target.closest("[data-dev]");if(!b||b.closest("[data-way-slider]"))return;openDev(+b.dataset.dev)});
 document.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches("[data-dev][role=button]")){e.preventDefault();openDev(+e.target.dataset.dev)}});
@@ -1805,14 +1631,17 @@ function ex(k){var c=CALC[k],rev=c.pt*c.p,cost=c.fix.reduce(function(a,f){return
 /* формы */
 document.addEventListener("click",function(e){
   var c=e.target.closest("[data-call]");
-  if(c){e.preventDefault();$$(".mdl,[data-pims-modal]").forEach(function(m){m.hidden=true});if(!$("#mnav").hidden)toggleNav(false);$("#cbForm").hidden=false;$("#cbModal .pims-photo-modal__done").hidden=true;pimsModal.open($("#cbModal"));setTimeout(function(){var i=$("#cbForm input[name=name]");if(i)i.focus()},60)}
+  if(c){e.preventDefault();$$("[data-pims-modal]").forEach(function(m){m.hidden=true});if(!$("#mnav").hidden)toggleNav(false);$("#cbForm").hidden=false;$("#cbModal .pims-photo-modal__done").hidden=true;pimsModal.open($("#cbModal"));setTimeout(function(){var i=$("#cbForm input[name=name]");if(i)i.focus()},60)}
   if(e.target.closest("[data-wa],[data-max]"))e.preventDefault();
   var vv=e.target.closest("[data-video]");
-  if(vv){e.preventDefault();var vp=$("#vidModal .vm-p"),vb=$("#vidModal .vm-v"),old=$("video",vb);if(old)old.remove();vp.classList.toggle("vert",vv.hasAttribute("data-vert"));$("span",vb).textContent=vv.getAttribute("data-video")||VDEF;var src=vv.getAttribute("data-src");vb.classList.toggle("has-v",!!src);if(src){vb.insertAdjacentHTML("afterbegin",'<video class="vm-vid" src="'+src+'" controls autoplay playsinline></video>')}openModal($("#vidModal"))}
+  if(vv){e.preventDefault();var M=$("#vidModal"),fr=$("[data-vid-frame]",M),old=$("video",fr);if(old)old.remove();M.classList.toggle("pims-video-window_vert",vv.hasAttribute("data-vert"));
+    $("[data-vid-wait]",M).textContent=vv.getAttribute("data-video")||VDEF;var src=vv.getAttribute("data-src");$("[data-vid-wait]",M).hidden=!!src;
+    if(src)fr.insertAdjacentHTML("afterbegin",'<video class="pims-video-window__video" src="'+src+'" controls autoplay playsinline></video>');
+    $$("[data-pims-modal]").forEach(function(x){if(x!==M)x.hidden=true});window.pimsModal.open(M)}
 });
 $("#cbForm").addEventListener("submit",function(e){e.preventDefault();$("#cbForm").hidden=true;$("#cbModal .pims-photo-modal__done").hidden=false});
 /* «Покупка аппаратов» в меню и подвале — окно */
-document.addEventListener("click",function(e){var b=e.target.closest("[data-buy]");if(!b)return;e.preventDefault();$$(".mdl,[data-pims-modal]").forEach(function(m){m.hidden=true});if(!$("#mnav").hidden)toggleNav(false);typo($("#buyModal"));pimsModal.open($("#buyModal"))});
+document.addEventListener("click",function(e){var b=e.target.closest("[data-buy]");if(!b)return;e.preventDefault();$$("[data-pims-modal]").forEach(function(m){m.hidden=true});if(!$("#mnav").hidden)toggleNav(false);typo($("#buyModal"));pimsModal.open($("#buyModal"))});
 (function(){var f=$("#ctForm");if(!f)return;var inp=$("#cbIn"),btn=$("#cbBtn"),ag=$("input[name=agree]",f);
   var M={call:["tel","+7 (___) ___-__-__","Телефон для звонка","Перезвоните мне","tel"],tg:["text","@username или номер в Telegram","Telegram","Напишите мне в Telegram","text"],wa:["tel","Номер в WhatsApp","Номер WhatsApp","Напишите мне в WhatsApp","tel"]};
   function sync(){var v=$("input[name=ch]:checked",f).value,m=M[v];inp.type=m[0];inp.placeholder=m[1];inp.setAttribute("aria-label",m[2]);inp.inputMode=m[4];btn.textContent=m[3];btn.disabled=!ag.checked}
@@ -1900,9 +1729,7 @@ var PREPS=[
   {n:"Collost",t:"Коллагеновый биоматериал"},
   {n:"Nucleoform",t:"Биоактивные нуклеотиды"}];
 if($("#preps")){$("#preps").style.setProperty("--n",PREPS.length);$("#preps").innerHTML=PREPS.map(function(p,i){return '<a class="chip prb-c" style="--k:'+i+'" href="'+tg("Здравствуйте! Хочу заказать "+p.n+".")+'" target="_blank" rel="noopener">'+p.n+'</a>'}).join("")}
-function openCat(){$("#catBody").innerHTML='<div class="cat-hd"><h3 id="catTitle">Препараты</h3><p>Заказ — через менеджера, доставка и самовывоз ежедневно.<span class="pm">сверить список и описания</span></p></div><div class="cat-g">'+
-    PREPS.map(function(d){return '<article class="cat-c"><div class="phd"><span>Фото препарата '+d.n+'</span></div><div class="cat-b"><h4>'+d.n+'</h4><p>'+d.t+'</p><a class="btn btn-out btn-sm" href="'+tg("Здравствуйте! Хочу заказать "+d.n+".")+'" target="_blank" rel="noopener">Заказать через менеджера</a></div></article>'}).join("")+'</div>';
-  typo($("#catModal"));tgIcons($("#catModal"));$$(".mdl,[data-pims-modal]").forEach(function(m){m.hidden=true});openModal($("#catModal"));$(".cat-p").scrollTop=0}
+function openCat(){var M=$("#catModal");$$("[data-pims-modal]").forEach(function(x){if(x!==M)x.hidden=true});if(!$("#mnav").hidden)toggleNav(false);window.pimsModal.open(M);$(".pims-cat-window__body",M).scrollTop=0}   /* карточки препаратов — в разметке #catModal */
 document.addEventListener("click",function(e){var b=e.target.closest("[data-cat]");if(!b)return;e.preventDefault();openCat()});
 /* ленты: листаются мышью и стрелками */
 function strip(tr,nav){if(!tr||!nav)return;dragScroll(tr);var bs=$$("button",nav);
@@ -2023,9 +1850,6 @@ mark();var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(mar
 </script>
 
 <script>
-/* градиент под элементами управления на фото в окнах */
-(function(){function add(){document.querySelectorAll("#devModal .mk-main,#dwModal .dw-gm").forEach(function(m){if(!m.querySelector(".mk-shade")){var i=document.createElement("i");i.className="mk-shade";i.setAttribute("aria-hidden","true");m.appendChild(i)}})}
- add();new MutationObserver(add).observe(document.body,{childList:true,subtree:true})})();
 </script>
 <script>
 /* маска телефона: +7 (___) ___-__-__ */

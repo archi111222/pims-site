@@ -1,5 +1,5 @@
 """Текст не шире своей рамки и нет одного слова на последней строке — на телефонных и промежуточных ширинах, где общая проверка сайта молчит.
-Запуск: python execution/text_fit.py <страница|all> [--widths 360,375,390,414,430,768,1024,1280,1440] [--scope "section#start"] [--no-widows]
+Запуск: python execution/text_fit.py <страница|all> [--click "кнопка;tab=вкладка1,вкладка2|кнопка2"] [--widths 360,375,390,414,430,768,1024,1280,1440] [--scope "section#start"] [--no-widows]
   страница — index, master-klassy, arenda, kontakty или all; --scope — проверять только внутри этого селектора (блок).
 Что ищет:
   - «обрезан» (ошибка): строка текста выходит за свой блок и за край, который её срезает (overflow hidden/clip), или за экран —
@@ -80,6 +80,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('page'); ap.add_argument('--widths', default=','.join(map(str, WIDTHS)))
     ap.add_argument('--scope', default=''); ap.add_argument('--no-widows', action='store_true')
+    ap.add_argument('--click', default='', help='сначала нажать (открыть окно): селектор кнопки; можно несколько через |, тогда каждое — отдельный прогон; ;tab=… — ещё нажать вкладки окна по очереди')
     a = ap.parse_args()
     pages = PAGES if a.page == 'all' else [a.page]
     ws = [int(x) for x in a.widths.split(',')]
@@ -88,14 +89,23 @@ def main():
         b = pw.chromium.launch()
         for pg in pages:
             for w in ws:
+              for clk in (a.click.split('|') if a.click else ['']):
                 mob = w < 761
                 p = b.new_page(viewport={'width': w, 'height': 900}, is_mobile=mob, has_touch=mob)
                 p.goto(BASE + pg + '.html'); p.wait_for_timeout(1500)
                 # появление при прокрутке — сразу в конечное состояние, иначе текст ещё сдвинут и сжат
                 p.evaluate("()=>{document.querySelectorAll('.rv-h').forEach(e=>e.classList.remove('rv-h'));}"); p.wait_for_timeout(900)
-                res = p.evaluate(JS, [a.scope, not a.no_widows]); p.close()
-                if 'err' in res: print(f'{pg} {w}: {res["err"]}'); continue
-                for o in res['out']:
+                outs = []
+                btn, _, tabs = clk.partition(';tab=')
+                if btn:
+                    p.evaluate("(s)=>{const e=[...document.querySelectorAll(s)].find(x=>x.offsetParent)||document.querySelector(s);if(e)e.click()}", btn); p.wait_for_timeout(700)
+                for t in ([''] + tabs.split(',')) if tabs else ['']:
+                    if t: p.evaluate("(s)=>{const e=document.querySelector(s);if(e)e.click()}", t); p.wait_for_timeout(250)
+                    r = p.evaluate(JS, [a.scope, not a.no_widows])
+                    if 'err' in r: print(f'{pg} {w}: {r["err"]}'); continue
+                    outs += [o for o in r['out'] if o not in outs]
+                p.close()
+                for o in outs:
                     warn = o['kind'] == 'заходит за свой блок'   # виден целиком — проверить глазом, в счёт не идёт
                     total += 0 if warn else 1
                     extra = f'строк {o["px"]}' if o['kind'] == 'висячее слово' else f'+{o["px"]} px'

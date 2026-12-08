@@ -6,25 +6,17 @@
 
 /* ---------- 1. Токены ---------- */
 :root{
-  /* цвет: бренд */
-  --red:#FF0500;
-   
-  --pink:#FFEAED;
-  --pink-2:#FFD9E0;
-  --lime:#DCFF73;
-   
+  /* цвет: бренд */ ;
   /* цвет: нейтральные */
   --ink:#1C1919;
   --ink-2:#5F5959;
   --ink-3:#8E8888;
   --bg:#F6F6F6;
   --paper:#FFFFFF;
-  --soft:#F1EEEE;
-  --line:rgba(28,25,25,.10);
+  --soft:#F1EEEE ;
   --line-2:rgba(28,25,25,.18);
   /* градиенты */
     /* заливка красной кнопки при наведении */
-   
 
   /* шрифты */
   --head:"Vela Sans","Onest",system-ui,sans-serif;
@@ -34,34 +26,29 @@
       /* H1 обложки */
   --fs-sec:clamp(40px,3.3vw,56px);    /* заголовок раздела (H2) */
   --fs-h3:32px;                       /* заголовок большой плашки */
-  --fs-h4:24px;                       /* заголовок карточки */
-  --fs-h6:18px;                       /* заголовок маленькой карточки */
-  --fs-lead:18px;                     /* подзаголовок раздела */
+  --fs-h4:24px;                       /* заголовок карточки */ ;                       /* заголовок маленькой карточки */ ;                     /* подзаголовок раздела */
   --fs-body:16px;
   --fs-sm:14px;
   --fs-xs:13px;                       /* метки, подписи */
   --fs-2xs:12px;                      /* надзаголовок капсом */
-  --lh-tight:1;      --lh-text:1.55;  
+  --lh-tight:1 ;  
   --ls-sec:-.045em;    
   --fw-h:600;
 
   /* скругления — 4 ступени */
   --r-xl:32px;   /* плашка раздела */
   --r-lg:24px;   /* карточка */
-  --r-md:16px;   /* фото и вложенные плашки внутри карточки */
-  --r-sm:12px;   /* мелкие плашки: дата, иконка */
+  --r-md:16px;   /* фото и вложенные плашки внутри карточки */ ;   /* мелкие плашки: дата, иконка */
   --r-pill:999px;
 
   /* внутренние отступы — 3 ступени */
     /* плашка раздела */
     /* карточка */
     /* маленькая карточка, вложенная плашка */
-   
     /* от заголовка раздела до контента */
 
   /* контролы */
-  --btn-l:56px; --btn-m:48px; --btn-s:40px;
-    --tab-m:44px;
+  --btn-l:56px; --btn-m:48px  ;
   --chip-h:32px;
 }
 
@@ -72,13 +59,9 @@ main .sh .h2{font:var(--fw-h) var(--fs-sec)/var(--lh-tight) var(--head)!importan
 
 /* Кнопки: 3 размера, 6 видов. Тени у кнопок нет. */
 .btn{height:var(--btn-l);padding:0 28px;border-radius:var(--r-pill);font:500 var(--fs-body)/1 var(--text);gap:10px;box-shadow:none!important}
-main .btn,body>.btn,.mdl .btn{height:var(--btn-l)!important;box-shadow:none!important}
+main .btn,body>.btn{height:var(--btn-l)!important;box-shadow:none!important}
 main .cta-v .btn{height:var(--btn-m)!important;font-size:15px!important}
-.btn.btn-sm{height:var(--btn-s)!important;font-size:var(--fs-sm)!important;padding:0 18px!important}
-.btn-red{background-color:var(--red);color:#fff}
 
-.btn-out{background:transparent;color:var(--ink);border:1.5px solid var(--line-2)!important}
-.btn-out:hover{background:var(--ink)!important;border-color:var(--ink)!important;color:#fff!important}
 .btn-white{background:#fff;color:var(--ink)}
 
 /* Метки (chips): одна высота 32 */
@@ -96,10 +79,6 @@ main .cta-v .btn svg{width:16px!important;height:16px!important}
 main .cta-v>.btn:only-child{grid-column:1/-1}
 
 /* Крестик закрытия окна: чёрный круг, белый крест по центру */
-html body .mdl-x,html body .mdl .mdl-x.mdl-x{width:44px!important;height:44px!important;border-radius:50%!important;background:var(--ink)!important;color:#fff!important;font-size:0!important;box-shadow:none!important;border:0!important;display:block!important;padding:0!important}
-.mdl-x::before,.mdl-x::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:2px;border-radius:2px;background:#fff;transform:translate(-50%,-50%) rotate(45deg)}
-.mdl-x::after{transform:translate(-50%,-50%) rotate(-45deg)}
-html body .mdl-x:hover,html body .mdl .mdl-x.mdl-x:hover{background:var(--red)!important}
 
 /* Кнопка «смотреть видео»: чёрный круг, салатовый треугольник */
 
@@ -115,114 +94,15 @@ html body .mdl-x:hover,html body .mdl .mdl-x.mdl-x:hover{background:var(--red)!i
 
 /* Стрелки слайдера: чёрный круг 52, неактивная — контурная */
 
-.ui-flip{transform:scaleX(-1)}
 /* вкладки окна аппарата — как в окне мастер-класса */
-html body #devModal .mk-tabs{display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px!important;width:100%;padding:0!important;background:transparent!important;border:0!important}
-html body #devModal .mk-tabs button{height:var(--tab-m)!important;padding:0 8px!important;background:#fff!important;color:var(--ink)!important;box-shadow:none!important;border:0!important;border-radius:var(--r-pill)!important;font:500 var(--fs-sm)/1 var(--text)!important;white-space:nowrap}
-html body #devModal .mk-tabs button.on{background:var(--ink)!important;color:#fff!important}
 
 /* ---------- Окно DAWEI ---------- */
 
-#dwModal .dw-p{position:relative;width:min(1180px,100%);max-height:calc(100dvh - 48px);display:flex;flex-direction:column;overflow:hidden;background:#fff;border-radius:var(--r-xl)}
-#dwModal .mdl-x{position:absolute;top:20px;right:20px;z-index:3}
-.dw-sc{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain}
-.dw-hd{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px;padding:12px}
-.dw-hd-t{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:28px 20px 20px 28px}
-.dw-hd-t h3{margin:0;font:600 var(--fs-sec)/1 var(--head);letter-spacing:var(--ls-sec)}
-.dw-hd-t p{margin:0;font:400 var(--fs-lead)/var(--lh-text) var(--text);color:var(--ink-2);max-width:36em}
-.dw-f{list-style:none;margin:auto 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
-.dw-f li{display:grid;gap:2px;padding:14px 16px;border-radius:var(--r-md);background:var(--bg)}
-.dw-f b{font:600 var(--fs-h6)/1.2 var(--head)}
-.dw-f span{font:400 var(--fs-xs)/1.3 var(--text);color:var(--ink-2)}
-.dw-gal{display:flex;flex-direction:column;gap:8px;min-width:0}
-.dw-gm{position:relative;flex:1;min-height:380px;border-radius:var(--r-lg);overflow:hidden;background:#FAFAFA}
-.dw-gm.p{background:#F6CDD2}
-.dw-gm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.dw-gm.c img{object-fit:contain;padding:28px 24px 64px}
-.dw-gm.p img{object-fit:contain;padding:20px 20px 60px}
-.dw-gc{position:absolute;left:14px;bottom:14px;max-width:calc(100% - 170px);padding:9px 12px;border-radius:var(--r-pill);background:rgba(255,255,255,.92);font:500 var(--fs-xs)/1.2 var(--text);color:var(--ink)}
-.dw-gt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.dw-gt button{position:relative;aspect-ratio:4/3;border-radius:var(--r-sm);overflow:hidden;background:#FAFAFA;border:2px solid transparent;padding:0;cursor:pointer;transition:border-color .2s}
-.dw-gt button img{width:100%;height:100%;object-fit:cover;display:block}
-.dw-gt button.c img,.dw-gt button.p img{object-fit:contain;padding:4px}
-.dw-gt button.p{background:#F6CDD2}
-.dw-gt button:hover{border-color:var(--line-2)}
-.dw-gt button.on{border-color:var(--ink)}
-.dw-sec{display:grid;gap:18px;margin:0 12px;padding:28px 16px 32px;border-top:1px solid var(--line)}
-.dw-sh{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.dw-sh h4{margin:0;font:600 var(--fs-h4)/1.12 var(--head);letter-spacing:-.02em}
-.dw-sh>span{font:400 var(--fs-sm)/1.4 var(--text);color:var(--ink-3)}
-.dw-m{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.dw-m article{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:var(--r-md);background:var(--bg)}
-.dw-m i{align-self:flex-start;font:500 12px/1 var(--text);font-style:normal;padding:6px 9px;border-radius:var(--r-pill);background:#fff}
-.dw-m b{margin-top:6px;font:600 var(--fs-h4)/1.1 var(--head);letter-spacing:-.02em}
-.dw-m span{font:500 var(--fs-xs)/1.3 var(--text);color:var(--ink-2)}
-.dw-m p{margin:0 0 8px;font:400 var(--fs-xs)/1.4 var(--text);color:var(--ink-3)}
-.dw-m em{margin-top:auto;align-self:flex-start;font:600 var(--fs-body)/1 var(--head);font-style:normal;padding:8px 10px;border-radius:var(--r-sm);background:var(--lime)}
-.dw-st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.dw-st>div{display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:var(--r-md);background:var(--bg)}
-.dw-st i{align-self:flex-start;font:600 var(--fs-xs)/1 var(--text);font-style:normal;color:var(--red)}
-.dw-st b{font:600 var(--fs-h6)/1.2 var(--head)}
-.dw-st ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.dw-st li{position:relative;padding-left:16px;font:400 var(--fs-sm)/1.4 var(--text);color:var(--ink-2)}
-.dw-st li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--red)}
-.dw-cta{flex:none;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 16px 14px 20px;background:var(--ink);color:#fff}
-.dw-iv{display:flex;align-items:center;gap:14px;min-width:0}
-.dw-iv img{flex:none;width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:2px solid rgba(255,255,255,.2)}
-.dw-iv>div{display:grid;gap:2px;min-width:0}
-.dw-iv span{font:400 var(--fs-sm)/1.35 var(--text);color:rgba(255,255,255,.7)}
-.dw-tel{font:600 var(--fs-h5)/1.15 var(--head);letter-spacing:-.01em;color:#fff;white-space:nowrap;user-select:all}
-.dw-cta-b{display:flex;gap:10px;flex:none}
-.dw-cta .btn svg.ic{width:18px;height:18px}
-.dw-cta .btn-out{color:#fff!important;border-color:rgba(255,255,255,.35)!important}
-.dw-cta .btn-out:hover{background:#fff!important;color:var(--ink)!important}
-@media (max-width:900px){
-  .dw-hd{grid-template-columns:minmax(0,1fr)}
-  .dw-hd-t .chip{white-space:normal;height:auto;padding-top:8px;padding-bottom:8px;line-height:1.25}
-  .dw-gal{order:-1}
-  .dw-gm{min-height:0;aspect-ratio:4/3;flex:none}
-  .dw-hd-t{padding:8px 8px 4px}
-  .dw-m{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .dw-st{grid-template-columns:1fr}
-  .dw-sec{padding:22px 4px 24px}
-  .dw-cta{flex-direction:column;align-items:stretch;gap:12px;padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px))}
-  .dw-cta-b{flex-direction:column}
-  .dw-cta-b .btn{width:100%}
-  #dwModal .dw-p{max-height:calc(100dvh - 12px);border-radius:var(--r-xl) var(--r-xl) 0 0}
-}
-@media (max-width:560px){
-  .dw-f{grid-template-columns:1fr}
-  .dw-m{grid-template-columns:1fr}
-  .dw-gt{grid-template-columns:repeat(5,minmax(0,1fr))}
-  .dw-gc{max-width:calc(100% - 150px)}
-  .dw-iv span{display:none}
-  .dw-iv img{width:44px;height:44px}
-  .dw-cta-b .btn{height:48px}
-}
-
 /* окно аппарата: настоящие фото и «до/после» */
-#dvL .mk-main.dm-v{position:relative;overflow:hidden;background:var(--dm-bg,#1d1d1d)}
-.dm-bl{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(26px) saturate(1.05) brightness(.82);transform:scale(1.08)}
-.dm-im{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.dm-c .dm-bl{filter:blur(34px);transform:scale(1.15)}
-.dm-cap{position:absolute;left:14px;bottom:14px;z-index:2;max-width:calc(100% - 180px);padding:9px 12px;border-radius:var(--r-pill);background:rgba(255,255,255,.92);font:500 var(--fs-xs)/1.2 var(--text)!important;color:var(--ink)}
-#dvL .mk-main.dm-v .mk-mc{z-index:2}
-#dvL .mk-main.dm-v .mk-nav{z-index:2}
-.dm-th button{overflow:hidden;padding:0}
-.dm-th button img{width:100%;height:100%;object-fit:cover;display:block}
-.dm-th button.ba::after{content:"до/после";position:absolute;left:4px;bottom:4px;padding:2px 5px;border-radius:6px;background:rgba(14,14,14,.7);color:#fff;font:500 9px/1.2 var(--text)}
-.mk-th.dm-th{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}
-@media (min-width:901px){.mk-th.dm-th{display:flex;overflow-x:auto;scrollbar-width:none}.mk-th.dm-th button{flex:0 0 84px}.mk-th.dm-th::-webkit-scrollbar{display:none}}
+
 /* BeeLift: можно купить */
-.dv-own{display:flex;gap:14px;align-items:flex-start;margin-top:14px;padding:16px 18px;border-radius:var(--r-md);background:var(--lime)}
-.dv-own>i{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#fff;color:var(--ink)}
-.dv-own>i svg{width:20px;height:20px}
-.dv-own>div{display:grid;gap:4px}
-.dv-own b{font:600 var(--fs-body)/1.3 var(--text)}
-.dv-own span{font:400 var(--fs-sm)/1.4 var(--text);color:var(--ink-2)}
 
 /* «Задачи и зоны» в окне аппарата */
-.dv-zn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 
 /* ---------- Круг 1 (23 ноября): правки Артура по главной ---------- */
 /* надзаголовок обложки — капс с разрядкой, как на «Аренде» */
@@ -250,8 +130,7 @@ html body #devModal .mk-tabs button.on{background:var(--ink)!important;color:#ff
 /* подвал: заголовки колонок — ссылки на страницы */
 
 /* табы в окнах мастер-класса и аппарата: у неактивных подложка не пропадает, ховер одинаковый */
-html body #devModal .mk-tabs button:not(.on){background:#fff!important;color:var(--ink)!important}
-html body #devModal .mk-tabs button:not(.on):hover{background:var(--pink-2)!important;color:var(--ink)!important}
+
 /* видео в блоке «Приведите свою модель»: ховер */
 
 /* «Обучение индивидуально или в вашей клинике»: без разделителя */
@@ -262,74 +141,25 @@ html body #devModal .mk-tabs button:not(.on):hover{background:var(--pink-2)!impo
 
 /* окно мастер-класса: нижняя закреплённая полоса, как у Dawei; миниатюры меньше; дата без подписи */
 
-.dw-tel{text-decoration:none}
-a.dw-tel:hover{color:var(--lime)}
-.dw-iv img{box-shadow:0 0 0 2px var(--ink),0 0 0 4px var(--red);border:0!important}
-
-#dwModal .dw-p{width:min(1260px,100%)}
-
 /* окно мастер-класса: миниатюры поверх фото, полоса — «Марина, менеджер ПИМС» и три кнопки */
 
-.mk-mgr>div{display:grid;gap:2px}
-.mk-mgr b{font:600 var(--fs-body)/1.2 var(--text);color:#fff}
-.mk-mgr span{font:400 var(--fs-sm)/1.3 var(--text);color:rgba(255,255,255,.7)}
-
 /* фото в окнах: мягкий тёмный градиент снизу — под миниатюрами, счётчиком и стрелками */
-html body #devModal .mk-main,#dwModal .dw-gm{position:relative}
-.mk-shade{position:absolute;left:0;right:0;bottom:0;height:34%;z-index:1;pointer-events:none;border-radius:0 0 inherit inherit;background:linear-gradient(180deg,rgba(14,14,14,0) 0%,rgba(14,14,14,.18) 45%,rgba(14,14,14,.46) 100%)}
-html body #devModal .mk-main .mk-nav,#dwModal .dw-gm .mk-nav,#dwModal .dw-gc,.dm-cap{z-index:2}
-#dwModal .dw-gm .mk-nav{position:absolute;right:14px;bottom:14px}
-html body .mk-shade{z-index:1!important}
-html body #devModal .mk-main .mk-nav,html body #dwModal .dw-gm .mk-nav{z-index:4!important}
-html body #devModal .mk-main .mk-nav b,html body #devModal .mk-main .mk-nav button,html body #dwModal .dw-gm .mk-nav b,html body #dwModal .dw-gm .mk-nav button{background:#fff!important;color:var(--ink)!important;opacity:1!important;box-shadow:0 4px 14px rgba(0,0,0,.18)}
-html body #devModal .mk-main .mk-nav button:hover,html body #dwModal .dw-gm .mk-nav button:hover{background:var(--ink)!important;color:#fff!important}
-html body .dm-cap,html body #dwModal .dw-gc{z-index:4!important}
 
 /* окно аппарата — как окно мастер-класса: полоса на всю ширину, миниатюры на фото */
-html body #devModal .mk-p{grid-template-rows:minmax(0,1fr) auto}
-html body #devModal .mk-bar{grid-column:1 / -1;border-top:0!important;padding:14px 16px 14px 20px!important;justify-content:space-between}
-html body #devModal .mk-bar .dw-cta-b{flex:none}
-html body #devModal .mk-bar .dw-cta-b .btn{flex:0 0 auto!important;padding:0 22px!important}
-html body #devModal .mk-bar .dw-cta-b .btn-red{min-width:220px;padding:0 36px!important}
-html body #devModal .mk-bar .btn svg.ic,html body #devModal .mk-bar .btn>svg{width:18px;height:18px}
-html body #devModal .mk-l{position:relative;padding-bottom:12px}
-html body #devModal .mk-th{position:absolute;left:28px;bottom:28px;z-index:4!important;display:flex!important;gap:6px;max-width:calc(100% - 230px);overflow-x:auto;scrollbar-width:none;padding:2px}
-html body #devModal .mk-th::-webkit-scrollbar{display:none}
-html body #devModal .mk-th button{flex:0 0 56px!important;width:56px;height:42px;aspect-ratio:auto;border-radius:9px;border:2px solid rgba(255,255,255,.55)!important;box-shadow:0 4px 14px rgba(0,0,0,.18)}
-html body #devModal .mk-th button.on,html body #devModal .mk-th button:hover{border-color:#fff!important}
-html body #devModal .mk-th button.ba::after{display:none}
-html body #devModal .dm-cap{bottom:auto!important;top:14px}
-html body .mk-main .mk-nav button svg.ic{width:8px!important;height:14px!important}
-@media (max-width:900px){html body #devModal .mk-bar{flex-direction:column;align-items:stretch}html body #devModal .mk-bar .dw-cta-b{flex-direction:column}html body #devModal .mk-bar .dw-cta-b .btn{width:100%}html body #devModal .mk-th{max-width:calc(100% - 56px)}}
+
 /* окно аппарата: заработок */
-.dv-ers{display:grid;gap:8px}
-.dv-er{padding:18px 20px;border-radius:var(--r-md);background:#fff}
-.dv-er-hd{display:grid;grid-template-columns:1fr auto;align-items:end;gap:2px 16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
-.dv-er-hd span{grid-column:1;font:600 var(--fs-body)/1.2 var(--text)}
-.dv-er-hd small{grid-column:1;font:400 var(--fs-xs)/1.3 var(--text);color:var(--ink-3)}
-.dv-er-hd b{grid-column:2;grid-row:1 / 3;align-self:center;padding:8px 14px;border-radius:var(--r-sm);background:var(--lime);font:600 22px/1 var(--head);letter-spacing:-.01em;white-space:nowrap}
-.dv-er ul{list-style:none;margin:0;padding:0}
-.dv-er li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font:400 var(--fs-sm)/1.35 var(--text);color:var(--ink-2)}
-.dv-er li b{font-weight:600;color:var(--ink);white-space:nowrap}
-.dv-er li.m{border-bottom:0;padding-bottom:0}
-.dv-ers .note{margin:4px 0 0;font-size:var(--fs-xs);color:var(--ink-3)}
+
 /* иконка Telegram — только в окнах, не в кнопках карточек */
-.cta-v a.btn-red>svg{display:none!important}
+
 /* гайды: листы «раскрываются» при появлении и на наведении */
 
 /* фото в окнах: миниатюры, счётчик и стрелки — на одной линии, одной высоты */
-html body #devModal .mk-main .mk-nav{right:14px!important;bottom:14px!important;align-items:center}
-html body #devModal .mk-main .mk-nav b{height:40px!important;padding:0 14px}
-html body #devModal .mk-main .mk-nav button{width:40px!important;height:40px!important}
-html body #devModal .mk-th{left:26px!important;bottom:26px!important;align-items:center;padding:0!important}
-html body #devModal .mk-th button{flex:0 0 54px!important;width:54px!important;height:40px!important;box-sizing:border-box}
+
 /* гайды: разводим чуть-чуть; бейдж PDF — чёрный */
 
 /* окно «Заказать звонок»: фото Марины */
 
 /* окно аппарата: фото процедур — на весь кадр; «до/после» и аппараты — целиком на светлом фоне, без размытия */
-html body #devModal .dm-bl{display:none!important}
-html body #devModal .dm-p .dm-im{object-fit:cover!important}
 
 /* ноутбуки 1280–1440: адаптив, круг 1 */
 
@@ -732,7 +562,7 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 .pims-modal{position:fixed;inset:0;z-index:var(--pims-z-modal);display:grid;align-items:var(--pims-modal-align);justify-items:center;padding:var(--pims-modal-pad);background-color:var(--pims-color-overlay);-webkit-backdrop-filter:blur(var(--pims-modal-blur));backdrop-filter:blur(var(--pims-modal-blur))}
 .pims-modal[hidden]{display:none}
 .pims-modal__dialog:focus{outline:none}
-.pims-modal__dialog{position:relative;box-sizing:border-box;display:grid;width:100%;max-width:var(--pims-modal-width);max-height:var(--pims-modal-max-height);overflow:hidden;padding:var(--pims-modal-inner);border-radius:var(--pims-modal-radius) var(--pims-modal-radius) var(--pims-modal-radius-bottom) var(--pims-modal-radius-bottom);background-color:var(--pims-color-bg-page);color:var(--pims-color-text);--pims-field-bg:var(--pims-color-surface);--pims-field-border:var(--pims-color-line-strong)}
+.pims-modal__dialog{position:relative;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);width:100%;max-width:var(--pims-modal-width);max-height:var(--pims-modal-max-height);overflow:hidden;padding:var(--pims-modal-inner);border-radius:var(--pims-modal-radius) var(--pims-modal-radius) var(--pims-modal-radius-bottom) var(--pims-modal-radius-bottom);background-color:var(--pims-color-bg-page);color:var(--pims-color-text);--pims-field-bg:var(--pims-color-surface);--pims-field-border:var(--pims-color-line-strong)}
 .pims-modal_size_lg .pims-modal__dialog{max-width:var(--pims-modal-width-lg)}
 .pims-modal__close{position:absolute;top:var(--pims-modal-close-inset);right:var(--pims-modal-close-inset);z-index:var(--pims-z-raised)}
 .pims-modal__body{min-height:0;overflow:auto;overscroll-behavior:contain}
@@ -993,65 +823,87 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 
 /* ========== БЛОКИ: раскладка секций из компонентов ========== */
 
-/* ---------- Блок: окно мастер-класса pims-mk-window ----------
-   Где: «Мастер-классы» — «Подробнее» в расписании (#mkModal; разметку собирает mk.js по данным мастер-класса). Каркас pims-modal _size_lg.
+/* ---------- Блок: окно-карточка pims-item-window (мастер-класс, аппарат) ----------
+   Где: «Мастер-классы» — «Подробнее» в расписании (#mkModal; разметку собирает mk.js по данным мастер-класса); все страницы — окно аппарата (#devModal: каркас и постоянные тексты в разметке,
+   данные подставляет скрипт). Каркас pims-modal _size_lg. Для аппарата ещё: фото на цветном фоне __main_contain (цвет — --pims-item-window-photo-bg), строка форматов __meta → __meta-item
+   (__meta-label, __meta-value), «Можно купить» __own (как __result), расчёт дня __calc (__calc-head: __calc-name, __calc-label, __calc-net), насадки __hps → __hp (__hp-name, __hp-text), кнопка видео __video.
    __body: галерея __gallery (фото __main: __photo, подпись __caption, счётчик __count и стрелки в __nav; миниатюры __thumbs → __thumb (_on), __thumb-img)
    и описание __content: __head (метки __tags, __title, __lead, __date) и вкладки __tabs (pims-tabs _fill __tablist, панели __pane).
    В панелях: разделы __sec (__sec-title), список __list → __item, итоги __results → __result (__result-icon, __result-title, __result-text),
    цены __prices → __price (pims-kv, __price-name, __text, __subprices; __prepay — кнопка предоплаты), __note, расписание дня __timeline → __step (__time), шаги __steps.
    Внизу панель __bar (+ pims-inverse): Марина __manager (pims-person) и кнопки __actions (__main-btn, __call с __call-label, __bar-prepay).
    Телефон и планшет: галерея сверху; на телефоне в панели «Записаться» и круглая «Позвонить», предоплата — во вкладке «Стоимость». */
-.pims-mk-window__dialog{grid-template-rows:minmax(0,1fr) auto;row-gap:var(--pims-mk-window-tight)}
-.pims-mk-window__body{display:grid;grid-template-columns:var(--pims-mk-window-cols);align-items:start;gap:var(--pims-mk-window-gap)}
-.pims-mk-window__gallery{position:var(--pims-mk-window-gallery-pos);top:0;display:grid;gap:var(--pims-mk-window-tight)}
-.pims-mk-window__main{position:relative;aspect-ratio:var(--pims-mk-window-photo);overflow:hidden;border-radius:var(--pims-radius-card);background-color:var(--pims-color-surface)}
-.pims-mk-window__photo{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
-.pims-mk-window__caption{position:absolute;top:var(--pims-media-inset);left:var(--pims-media-inset)}
-.pims-mk-window__nav{position:absolute;right:var(--pims-media-inset);bottom:var(--pims-media-inset);display:flex;align-items:center;gap:var(--pims-mk-window-tight)}
-.pims-mk-window__nav[hidden],.pims-mk-window__thumbs[hidden]{display:none}
-.pims-mk-window__thumbs{position:absolute;left:var(--pims-media-inset);bottom:var(--pims-media-inset);display:var(--pims-mk-window-thumbs);gap:var(--pims-mk-window-tight)}
-.pims-mk-window__thumb{flex:none;width:var(--pims-mk-window-thumb);height:var(--pims-mk-window-thumb-h);margin:0;padding:0;overflow:hidden;border:var(--pims-mk-window-thumb-line) solid transparent;border-radius:var(--pims-radius-small);background:none;cursor:pointer;opacity:var(--pims-disabled-opacity);transition:opacity var(--pims-duration-fast)}
-.pims-mk-window__thumb:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
-.pims-mk-window__thumb_on{border-color:var(--pims-color-accent);opacity:var(--pims-opacity-visible)}
-.pims-mk-window__thumb-img{display:block;width:100%;height:100%;object-fit:cover}
-.pims-mk-window__content{display:flex;flex-direction:column;gap:var(--pims-mk-window-gap);min-width:0;padding:var(--pims-mk-window-pad)}
-.pims-mk-window__head{display:flex;flex-direction:column;align-items:flex-start;gap:var(--pims-mk-window-stack);padding-inline-end:var(--pims-btn-round-size)}
-.pims-mk-window__tags{display:flex;flex-wrap:wrap;gap:var(--pims-mk-window-tight)}
-.pims-mk-window__title,.pims-mk-window__lead,.pims-mk-window__date,.pims-mk-window__text,.pims-mk-window__note{margin:0}
-.pims-mk-window__lead,.pims-mk-window__note{color:var(--pims-color-text-secondary)}
-.pims-mk-window__date{font-weight:var(--pims-text-weight-semibold)}
-.pims-mk-window__tabs{display:flex;flex-direction:column;gap:var(--pims-mk-window-stack)}
-.pims-mk-window__pane{display:flex;flex-direction:column;gap:var(--pims-mk-window-tight)}
-.pims-mk-window__pane[hidden]{display:none}
-.pims-mk-window__sec{display:flex;flex-direction:column;gap:var(--pims-mk-window-stack);padding:var(--pims-mk-window-stack);border-radius:var(--pims-radius-card);background-color:var(--pims-color-surface)}
-.pims-mk-window__sec-title{margin:0;color:var(--pims-color-text-muted)}
-.pims-mk-window__list{display:grid;gap:var(--pims-mk-window-tight);margin:0;padding:0;list-style:none}
-.pims-mk-window__steps{display:grid;gap:var(--pims-mk-window-tight);margin:0;padding-inline-start:var(--pims-mk-window-stack);list-style:decimal}
-.pims-mk-window__item{position:relative}
-.pims-mk-window__item_dash{padding-inline-start:var(--pims-mk-window-stack)}
-.pims-mk-window__item_dash::before{content:"–";position:absolute;left:0;color:var(--pims-color-accent);font-weight:var(--pims-text-weight-semibold)}
-.pims-mk-window__results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--pims-mk-window-result)),1fr));gap:var(--pims-mk-window-tight)}
-.pims-mk-window__result{display:flex;align-items:center;gap:var(--pims-mk-window-stack);padding:var(--pims-mk-window-stack);border-radius:var(--pims-radius-small);background-color:var(--pims-color-bg-page)}
-.pims-mk-window__result-icon{display:grid;flex:none;place-items:center;width:var(--pims-btn-round-size);height:var(--pims-btn-round-size);border-radius:var(--pims-radius-small);background-color:var(--pims-color-surface);color:var(--pims-color-accent)}
-.pims-mk-window__result-title{display:block;font-weight:var(--pims-text-weight-semibold)}
-.pims-mk-window__result-text{display:block;color:var(--pims-color-text-secondary)}
-.pims-mk-window__prices{display:flex;flex-direction:column;gap:var(--pims-mk-window-tight)}
-.pims-mk-window__price{display:flex;flex-direction:column;align-items:stretch;gap:var(--pims-mk-window-tight);padding:var(--pims-mk-window-stack);border-radius:var(--pims-radius-card);background-color:var(--pims-color-surface);--pims-kv-value-wrap:normal;--pims-kv-value-shrink:1;--pims-kv-label-min:min-content}
-.pims-mk-window__price-name{color:var(--pims-color-text);font-weight:var(--pims-text-weight-semibold)}
-.pims-mk-window__subprices{display:grid}
-.pims-mk-window__prepay{align-self:flex-start}
-.pims-mk-window__timeline{display:grid;gap:var(--pims-mk-window-stack);margin:0;padding:0;list-style:none}
-.pims-mk-window__step{display:grid;gap:var(--pims-chip-gap)}
-.pims-mk-window__time{font-weight:var(--pims-text-weight-semibold)}
-.pims-mk-window__bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--pims-mk-window-tight);padding:var(--pims-mk-window-bar-pad);border-radius:var(--pims-radius-card);background-color:var(--pims-color-surface-dark);color:var(--pims-color-text-inverse)}
-.pims-mk-window__manager{display:var(--pims-mk-window-manager);--pims-color-text:var(--pims-color-text-inverse);--pims-color-text-secondary:var(--pims-color-text-inverse-soft)}
-.pims-mk-window__actions{display:flex;flex:1 1 auto;justify-content:var(--pims-mk-window-actions-justify);gap:var(--pims-mk-window-tight)}
-.pims-mk-window__main-btn{flex:1 1 auto;max-width:var(--pims-mk-window-main-btn)}
-.pims-mk-window__call{width:var(--pims-mk-window-call-width);--pims-btn-pad-lg:var(--pims-mk-window-call-pad)}
-.pims-mk-window__call-label{display:var(--pims-mk-window-call-label)}
-.pims-mk-window__bar-prepay{display:var(--pims-mk-window-bar-prepay)}
+.pims-item-window__dialog{grid-template-rows:minmax(0,1fr) auto;row-gap:var(--pims-item-window-tight)}
+.pims-item-window__body{display:grid;grid-template-columns:var(--pims-item-window-cols);align-items:start;gap:var(--pims-item-window-gap)}
+.pims-item-window__gallery{position:var(--pims-item-window-gallery-pos);top:0;display:grid;gap:var(--pims-item-window-tight)}
+.pims-item-window__main{position:relative;aspect-ratio:var(--pims-item-window-photo);overflow:hidden;border-radius:var(--pims-radius-card);background-color:var(--pims-color-surface)}
+.pims-item-window__photo{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.pims-item-window__caption{position:absolute;top:var(--pims-media-inset);left:var(--pims-media-inset);max-width:var(--pims-item-window-caption-max);height:auto;min-height:var(--pims-chip-height-md);padding-block:var(--pims-chip-gap);white-space:normal;text-wrap:balance}
+.pims-item-window__nav{position:absolute;right:var(--pims-media-inset);bottom:var(--pims-media-inset);display:flex;align-items:center;gap:var(--pims-item-window-tight)}
+.pims-item-window__nav[hidden],.pims-item-window__thumbs[hidden]{display:none}
+.pims-item-window__thumbs{position:absolute;left:var(--pims-media-inset);bottom:var(--pims-media-inset);display:var(--pims-item-window-thumbs);gap:var(--pims-item-window-tight);right:var(--pims-item-window-thumbs-end);overflow-x:auto;scrollbar-width:none}
+.pims-item-window__thumbs::-webkit-scrollbar{display:none}
+.pims-item-window__thumb{flex:none;width:var(--pims-item-window-thumb);height:var(--pims-item-window-thumb-h);margin:0;padding:0;overflow:hidden;border:var(--pims-item-window-thumb-line) solid transparent;border-radius:var(--pims-radius-small);background:none;cursor:pointer;opacity:var(--pims-disabled-opacity);transition:opacity var(--pims-duration-fast)}
+.pims-item-window__thumb:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset-inset)}
+.pims-item-window__thumb_on{border-color:var(--pims-color-accent);opacity:var(--pims-opacity-visible)}
+.pims-item-window__thumb-img{display:block;width:100%;height:100%;object-fit:cover}
+.pims-item-window__content{display:flex;flex-direction:column;gap:var(--pims-item-window-gap);min-width:0;padding:var(--pims-item-window-pad)}
+.pims-item-window__head{display:flex;flex-direction:column;align-items:flex-start;gap:var(--pims-item-window-stack);padding-inline-end:var(--pims-btn-round-size)}
+.pims-item-window__tags{display:flex;flex-wrap:wrap;gap:var(--pims-item-window-tight)}
+.pims-item-window__title,.pims-item-window__lead,.pims-item-window__date,.pims-item-window__text,.pims-item-window__note{margin:0}
+.pims-item-window__lead,.pims-item-window__note{color:var(--pims-color-text-secondary)}
+.pims-item-window__date{font-weight:var(--pims-text-weight-semibold)}
+.pims-item-window__tabs{display:flex;flex-direction:column;gap:var(--pims-item-window-stack)}
+.pims-item-window__pane{display:flex;flex-direction:column;gap:var(--pims-item-window-tight)}
+.pims-item-window__pane[hidden]{display:none}
+.pims-item-window__sec{display:flex;flex-direction:column;gap:var(--pims-item-window-stack);padding:var(--pims-item-window-stack);border-radius:var(--pims-radius-card);background-color:var(--pims-color-surface)}
+.pims-item-window__sec-title{margin:0;color:var(--pims-color-text-muted)}
+.pims-item-window__list{display:grid;gap:var(--pims-item-window-tight);margin:0;padding:0;list-style:none}
+.pims-item-window__steps{display:grid;gap:var(--pims-item-window-tight);margin:0;padding-inline-start:var(--pims-item-window-stack);list-style:decimal}
+.pims-item-window__item{position:relative}
+.pims-item-window__item_dash{padding-inline-start:var(--pims-item-window-stack)}
+.pims-item-window__item_dash::before{content:"–";position:absolute;left:0;color:var(--pims-color-accent);font-weight:var(--pims-text-weight-semibold)}
+.pims-item-window__results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--pims-item-window-result)),1fr));gap:var(--pims-item-window-tight)}
+.pims-item-window__result{display:flex;align-items:center;gap:var(--pims-item-window-stack);padding:var(--pims-item-window-stack);border-radius:var(--pims-radius-small);background-color:var(--pims-color-bg-page)}
+.pims-item-window__result-icon{display:grid;flex:none;place-items:center;width:var(--pims-btn-round-size);height:var(--pims-btn-round-size);border-radius:var(--pims-radius-small);background-color:var(--pims-color-surface);color:var(--pims-color-accent)}
+.pims-item-window__result-title{display:block;font-weight:var(--pims-text-weight-semibold)}
+.pims-item-window__result-text{display:block;color:var(--pims-color-text-secondary);text-wrap:pretty}
+.pims-item-window__prices{display:flex;flex-direction:column;gap:var(--pims-item-window-tight);--pims-kv-value-wrap:normal;--pims-kv-value-shrink:1;--pims-kv-label-min:min-content}
+.pims-item-window__price{display:flex;flex-direction:column;align-items:stretch;gap:var(--pims-item-window-tight);padding:var(--pims-item-window-stack);border-radius:var(--pims-radius-card);background-color:var(--pims-color-surface);--pims-kv-value-wrap:normal;--pims-kv-value-shrink:1;--pims-kv-label-min:min-content}
+.pims-item-window__price-name{color:var(--pims-color-text);font-weight:var(--pims-text-weight-semibold)}
+.pims-item-window__subprices{display:grid}
+.pims-item-window__prepay{align-self:flex-start}
+.pims-item-window__timeline{display:grid;gap:var(--pims-item-window-stack);margin:0;padding:0;list-style:none}
+.pims-item-window__step{display:grid;gap:var(--pims-chip-gap)}
+.pims-item-window__time{font-weight:var(--pims-text-weight-semibold)}
+.pims-item-window__main_contain{background-color:var(--pims-item-window-photo-bg)}
+.pims-item-window__main_contain .pims-item-window__photo{object-fit:contain}
+.pims-item-window__pm{position:absolute;top:var(--pims-media-inset);right:var(--pims-media-inset)}
+.pims-item-window__meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--pims-item-window-result)),1fr));gap:var(--pims-item-window-tight);padding-block:var(--pims-item-window-stack);border-block:1px solid var(--pims-color-line)}
+.pims-item-window__meta-item{display:grid;gap:var(--pims-chip-gap)}
+.pims-item-window__meta-label{color:var(--pims-color-text-muted)}
+.pims-item-window__meta-value{font-weight:var(--pims-text-weight-semibold)}
+.pims-item-window__own{align-self:stretch;background-color:var(--pims-color-highlight)}
+.pims-item-window__calc-head{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name net" "label net";align-items:center;column-gap:var(--pims-item-window-stack)}
+.pims-item-window__calc-name{grid-area:name}
+.pims-item-window__calc-label{grid-area:label;color:var(--pims-color-text-muted)}
+.pims-item-window__calc-net{grid-area:net;padding:var(--pims-item-window-net-pad);border-radius:var(--pims-radius-small);background-color:var(--pims-color-highlight);font-family:var(--pims-text-family-head);font-weight:var(--pims-text-weight-medium);font-size:var(--pims-item-window-net)}
+.pims-item-window__hps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--pims-item-window-result)),1fr));gap:var(--pims-item-window-tight)}
+.pims-item-window__hp{display:grid;gap:var(--pims-chip-gap);padding:var(--pims-item-window-stack);border-radius:var(--pims-radius-small);background-color:var(--pims-color-bg-page)}
+.pims-item-window__hp-name{font-weight:var(--pims-text-weight-semibold)}
+.pims-item-window__hp-text{color:var(--pims-color-text-secondary)}
+.pims-item-window__video{align-self:flex-start;max-width:100%;height:auto;min-height:var(--pims-btn-height-lg);padding-block:var(--pims-chip-gap);white-space:normal;text-align:start}
+.pims-item-window__video-more{display:var(--pims-item-window-video-more)}
+.pims-item-window__note[hidden],.pims-item-window__prices[hidden],.pims-item-window__video[hidden],.pims-item-window__own[hidden],.pims-item-window__bar-prepay[hidden]{display:none}
+.pims-item-window__bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--pims-item-window-tight);padding:var(--pims-item-window-bar-pad);border-radius:var(--pims-radius-card);background-color:var(--pims-color-surface-dark);color:var(--pims-color-text-inverse)}
+.pims-item-window__manager{display:var(--pims-item-window-manager);--pims-color-text:var(--pims-color-text-inverse);--pims-color-text-secondary:var(--pims-color-text-inverse-soft)}
+.pims-item-window__actions{display:flex;flex:1 1 auto;justify-content:var(--pims-item-window-actions-justify);gap:var(--pims-item-window-tight)}
+.pims-item-window__main-btn{flex:1 1 auto;max-width:var(--pims-item-window-main-btn)}
+.pims-item-window__call{width:var(--pims-item-window-call-width);--pims-btn-pad-lg:var(--pims-item-window-call-pad)}
+.pims-item-window__call-label{display:var(--pims-item-window-call-label)}
+.pims-item-window__bar-prepay{display:var(--pims-item-window-bar-prepay)}
 @media (hover:hover){
-  .pims-mk-window__thumb:hover{opacity:var(--pims-opacity-visible)}
+  .pims-item-window__thumb:hover{opacity:var(--pims-opacity-visible)}
 }
 
 /* ---------- Блок: плавающая кнопка внизу экрана pims-page-stick ----------
@@ -1467,6 +1319,7 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
    карточка аппарата __card (строит скрипт из данных аппаратов): __dev (__thumb → __img, __name: __dev-title, __dev-sub), группы цен __groups → __group
    (__group-title, строки pims-kv, __note), кнопки pims-actions; сноска __foot. */
 .pims-ar-price__body{display:flex;flex-direction:column;gap:var(--pims-ar-price-gap)}
+.pims-ar-price__tabs{flex:none}   /* в прокручиваемом теле окна ряд вкладок не сжимается */
 .pims-ar-price__head{display:grid;gap:var(--pims-ar-price-tight);padding-inline-end:var(--pims-btn-height-lg)}
 .pims-ar-price__title,.pims-ar-price__text{margin:0}
 .pims-ar-price__text{color:var(--pims-color-text-secondary)}
@@ -1484,6 +1337,92 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 .pims-ar-price__group-title{margin:0;padding-block-end:var(--pims-ar-price-hair);color:var(--pims-color-text-muted)}
 .pims-ar-price__note{margin:0;padding-block-start:var(--pims-ar-price-tight);color:var(--pims-color-text-muted);text-wrap:pretty}
 .pims-ar-price__foot{margin:0;color:var(--pims-color-text-muted)}
+
+/* ---------- Блок окна: каталог препаратов pims-cat-window ----------
+   Где: все страницы — «Смотреть препараты» и «Препараты» на «Контактах» (data-cat). Каркас pims-modal _size_lg; __head (__title, __text), сетка __grid → карточка __card:
+   заглушка фото __ph (__ph-text), __info (__name, __desc, кнопка __order). Карточки — в разметке. Сетка 3 / 3 / 2 / 1. */
+.pims-cat-window__body{display:flex;flex-direction:column;gap:var(--pims-cat-window-gap)}
+.pims-cat-window__head{display:grid;gap:var(--pims-chip-gap);padding-inline-end:var(--pims-btn-round-size)}
+.pims-cat-window__title,.pims-cat-window__text{margin:0}
+.pims-cat-window__text{color:var(--pims-color-text-secondary)}
+.pims-cat-window__grid{display:grid;grid-template-columns:var(--pims-cat-window-cols);gap:var(--pims-cat-window-gap)}
+.pims-cat-window__card{display:flex;flex-direction:column;overflow:hidden;border-radius:var(--pims-radius-card);background-color:var(--pims-color-surface)}
+.pims-cat-window__ph{display:grid;place-items:center;aspect-ratio:var(--pims-cat-window-photo);padding:var(--pims-cat-window-pad);background-color:var(--pims-color-placeholder)}
+.pims-cat-window__ph-text{color:var(--pims-color-placeholder-text);text-align:center}
+.pims-cat-window__info{display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:var(--pims-chip-gap);padding:var(--pims-cat-window-pad)}
+.pims-cat-window__name,.pims-cat-window__desc{margin:0}
+.pims-cat-window__desc{flex:1;color:var(--pims-color-text-secondary)}
+
+/* ---------- Блок окна: видео pims-video-window ----------
+   Где: все страницы — кнопки «Смотреть видео» (data-video, data-src; data-vert — вертикальное). Каркас pims-modal; _vert — узкое окно 9:16.
+   __frame: видео __video (вставляет скрипт) или надпись __wait, пока видео нет. При закрытии видео останавливается (pims-ui.js). */
+.pims-video-window{--pims-modal-width:var(--pims-video-window-width);--pims-video-window-r:var(--pims-video-window-ratio)}
+.pims-video-window_vert{--pims-modal-width:var(--pims-video-window-vert);--pims-video-window-r:var(--pims-video-window-ratio-vert)}
+.pims-video-window__frame{position:relative;display:grid;place-items:center;aspect-ratio:var(--pims-video-window-r);max-height:var(--pims-modal-max-height);overflow:hidden;border-radius:var(--pims-radius-card);background-color:var(--pims-color-surface-dark)}
+.pims-video-window__video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;background-color:var(--pims-color-surface-dark)}
+.pims-video-window__wait{max-width:var(--pims-video-window-wait-max);margin:0;padding:var(--pims-video-window-pad);color:var(--pims-color-text-inverse-soft);text-align:center}
+.pims-video-window__wait[hidden]{display:none}
+
+/* ---------- Блок окна: DAWEI pims-dawei ----------
+   Где: все страницы — «Беспроводные УЗИ DAWEI» (data-dawei: «После мастер-класса» на «Мастер-классах», покупка). Каркас pims-modal _size_lg; __dialog: прокрутка __body и панель __bar.
+   __top: __intro (шапка __head с полем под крестик: метка, __title, __text; факты __facts → __fact: __fact-value, __fact-label) и галерея __gallery (__main (_contain — фото целиком на белом): __photo, __caption, __nav с __count;
+   миниатюры __thumbs → __thumb (_on), __thumb-img). Разделы __sec (__sec-head: __sec-title, __sec-note): модели __models → __model (__model-tag, __model-name, __model-type, __model-text, __model-price),
+   этапы __stages → __stage (__stage-num, __stage-title, __list → __item). Панель __bar (+ pims-inverse): Иван __person (pims-person, телефон __phone) и кнопки __actions (__main-btn: __demo-long / __demo-short на телефоне; __call с __call-label — на телефоне круглая).
+   Фото, подписи и тексты — в разметке; скрипт переключает фото. */
+.pims-dawei__dialog{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;row-gap:var(--pims-dawei-tight)}
+.pims-dawei__body{display:flex;flex-direction:column;min-width:0;gap:var(--pims-dawei-gap);padding:var(--pims-dawei-pad)}
+.pims-dawei__top{display:grid;grid-template-columns:var(--pims-dawei-cols);align-items:start;gap:var(--pims-dawei-gap)}
+.pims-dawei__intro{display:flex;flex-direction:column;align-items:flex-start;min-width:0;gap:var(--pims-dawei-stack)}
+.pims-dawei__head{display:flex;flex-direction:column;align-items:flex-start;gap:var(--pims-dawei-stack);padding-inline-end:var(--pims-btn-round-size)}
+.pims-dawei__badge{max-width:100%;height:auto;min-height:var(--pims-chip-height-md);padding-block:var(--pims-chip-gap);white-space:normal}
+.pims-dawei__title,.pims-dawei__text{margin:0}
+.pims-dawei__text{color:var(--pims-color-text-secondary);text-wrap:pretty}
+.pims-dawei__facts{display:grid;grid-template-columns:var(--pims-dawei-facts);gap:var(--pims-dawei-tight);align-self:stretch;margin:0;padding:0;list-style:none}
+.pims-dawei__fact{display:grid;gap:var(--pims-chip-gap);padding:var(--pims-dawei-stack);border-radius:var(--pims-radius-small);background-color:var(--pims-color-surface)}
+.pims-dawei__fact-value{font-family:var(--pims-text-family-head);font-weight:var(--pims-text-weight-medium);font-size:var(--pims-dawei-value)}
+.pims-dawei__fact-label{color:var(--pims-color-text-muted)}
+.pims-dawei__gallery{display:grid;gap:var(--pims-dawei-tight);min-width:0}
+.pims-dawei__main{position:relative;aspect-ratio:var(--pims-dawei-photo);overflow:hidden;border-radius:var(--pims-radius-card);background-color:var(--pims-color-bg-page)}
+.pims-dawei__main_contain{background-color:var(--pims-color-surface)}
+.pims-dawei__photo{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.pims-dawei__main_contain .pims-dawei__photo{object-fit:contain}
+.pims-dawei__caption{position:absolute;top:var(--pims-media-inset);left:var(--pims-media-inset);max-width:var(--pims-item-window-caption-max);height:auto;min-height:var(--pims-chip-height-md);padding-block:var(--pims-chip-gap);white-space:normal;text-wrap:balance}
+.pims-dawei__nav{position:absolute;right:var(--pims-media-inset);bottom:var(--pims-media-inset);display:flex;align-items:center;gap:var(--pims-dawei-tight)}
+.pims-dawei__thumbs{display:grid;grid-template-columns:var(--pims-dawei-thumbs);gap:var(--pims-dawei-tight)}
+.pims-dawei__thumb{height:var(--pims-dawei-thumb-h);margin:0;padding:0;overflow:hidden;border:var(--pims-item-window-thumb-line) solid transparent;border-radius:var(--pims-radius-small);background-color:var(--pims-color-surface);cursor:pointer;transition:border-color var(--pims-duration-fast)}
+.pims-dawei__thumb:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset-inset)}
+.pims-dawei__thumb_on{border-color:var(--pims-color-accent)}
+.pims-dawei__thumb-img{display:block;width:100%;height:100%;object-fit:cover}
+.pims-dawei__sec{display:flex;flex-direction:column;gap:var(--pims-dawei-stack);padding-block-start:var(--pims-dawei-gap);border-top:1px solid var(--pims-color-line)}
+.pims-dawei__sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--pims-dawei-tight)}
+.pims-dawei__sec-title{margin:0}
+.pims-dawei__sec-note{color:var(--pims-color-text-muted)}
+.pims-dawei__models{display:grid;grid-template-columns:var(--pims-dawei-models);gap:var(--pims-dawei-tight)}
+.pims-dawei__model{display:flex;flex-direction:column;align-items:flex-start;gap:var(--pims-chip-gap);padding:var(--pims-dawei-stack);border-radius:var(--pims-radius-card);background-color:var(--pims-color-surface)}
+.pims-dawei__model-tag{background-color:var(--pims-color-bg-page)}
+.pims-dawei__model-name{margin:0}
+.pims-dawei__model-type{color:var(--pims-color-text-secondary)}
+.pims-dawei__model-text{flex:1;margin:0;color:var(--pims-color-text-secondary);text-wrap:pretty}
+.pims-dawei__model-price{padding:var(--pims-item-window-net-pad);border-radius:var(--pims-radius-small);background-color:var(--pims-color-highlight);font-weight:var(--pims-text-weight-semibold);white-space:nowrap}
+.pims-dawei__stages{display:grid;grid-template-columns:var(--pims-dawei-stages);gap:var(--pims-dawei-tight)}
+.pims-dawei__stage{display:flex;flex-direction:column;align-items:flex-start;gap:var(--pims-chip-gap);padding:var(--pims-dawei-stack);border-radius:var(--pims-radius-card);background-color:var(--pims-color-surface)}
+.pims-dawei__stage-num{display:grid;place-items:center;width:var(--pims-dawei-num);height:var(--pims-dawei-num);border-radius:var(--pims-radius-pill);background-color:var(--pims-color-bg-page);font-weight:var(--pims-text-weight-semibold);font-size:var(--pims-text-caption-size)}
+.pims-dawei__list{display:grid;gap:var(--pims-chip-gap);margin:0;padding:0;list-style:none;color:var(--pims-color-text-secondary)}
+.pims-dawei__item{position:relative;padding-inline-start:var(--pims-dawei-stack)}
+.pims-dawei__item::before{content:"–";position:absolute;left:0;color:var(--pims-color-accent)}
+.pims-dawei__bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--pims-dawei-tight);padding:var(--pims-item-window-bar-pad);border-radius:var(--pims-radius-card);background-color:var(--pims-color-surface-dark);color:var(--pims-color-text-inverse)}
+.pims-dawei__person{display:var(--pims-dawei-person);--pims-color-text:var(--pims-color-text-inverse);--pims-color-text-muted:var(--pims-color-text-inverse-soft)}
+.pims-dawei__phone{color:var(--pims-color-text-inverse);font-family:var(--pims-text-family-head);font-weight:var(--pims-text-weight-medium);font-size:var(--pims-dawei-value);text-decoration:none}
+.pims-dawei__phone:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
+.pims-dawei__actions{display:flex;flex:1 1 auto;justify-content:var(--pims-item-window-actions-justify);min-width:0;gap:var(--pims-dawei-tight)}
+.pims-dawei__main-btn{flex:var(--pims-dawei-main-flex)}
+.pims-dawei__demo-long{display:var(--pims-dawei-demo-long)}
+.pims-dawei__demo-short{display:var(--pims-dawei-demo-short)}
+.pims-dawei__call{width:var(--pims-item-window-call-width);--pims-btn-pad-lg:var(--pims-item-window-call-pad)}
+.pims-dawei__call-label{display:var(--pims-dawei-call-label)}
+@media (hover:hover){
+  .pims-dawei__thumb:hover{border-color:var(--pims-color-line-strong)}
+}
 
 /* ---------- Блок: окно с фото pims-photo-modal ----------
    Где: окна «Заказать звонок» (#cbModal) и «Покупка аппаратов» (#buyModal) на всех страницах. Каркас — pims-modal; внутри __body: фото __pics (__img, одно или два)
