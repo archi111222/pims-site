@@ -74,26 +74,7 @@ var L=MKD.L,TODAY=MKD.TODAY,WD=MKD.WD;
   document.getElementById("spRole").textContent=c.querySelector(".pims-speaker-card__role").textContent;var b=document.getElementById("spBio");b.innerHTML=bio?bio.outerHTML:"";if(b.firstChild)b.firstChild.hidden=false;
   window.pimsModal.open(M)}
  sp.addEventListener("click",function(e){var c=e.target.closest("[data-sp]");if(c&&!e.target.closest("[data-pims-ribbon-prev],[data-pims-ribbon-next]"))openSp(c)})})();
-var DAYL='<ul><li><b>10:00–13:00</b> — теория: технология, показания и противопоказания, параметры, разбор случаев.</li><li><b>13:00</b> — кофе и лёгкий обед.</li><li><b>13:30</b> — практика: каждый врач работает со своей моделью, спикер рядом. Модели записаны по часу, время согласует менеджер.</li></ul>';
-var FQ=[
- ["Как проходит мастер-класс?","<p>Начало в 10:00.</p>"+DAYL],
- ["Сколько стоит мастер-класс?","<p>С моделью — для вас бесплатно, модель оплачивает только процедуру: от 7 500 ₽ за Lumecca до 26 000 ₽ за Morpheus8 на тело. Без модели — 10 000 ₽.</p>"],
- ["У меня нет модели. Можно прийти?",'<p>Да. Без модели участие стоит 10 000 ₽ — вы слушаете теорию и смотрите практику. Если хотите поработать руками, лучше прийти со своей моделью.<span class="pm">помогаете ли найти модель?</span></p>'],
- ["Я только начинаю работать на аппаратах. Мне подойдёт?","<p>Да. Многие врачи приходят без опыта на конкретном аппарате. На практике спикер подбирает параметры вместе с вами и поправляет технику. Если хотите спокойнее — выберите индивидуальную постановку руки.</p>"],
- ["Что, если на нужную дату нет мест?","<p>Менеджер предложит ближайшую. Популярные темы повторяются несколько раз в месяц — например, Morpheus8 + Lumecca.</p>"],
- ["Как работает предоплата 5 000 ₽?",'<p>Закрепляет за вами место и время для модели. На следующий день менеджер свяжется и уточнит детали.<span class="pm">засчитывается ли, возврат</span></p>'],
- ["Что я получу в конце?",'<p>Сертификат о прохождении мастер-класса.<span class="pm">диплом после абонемента?</span></p>'],
- ["Своего аппарата нет. Где потом работать?","<p>В ПИМС — почасово, с расходниками и документами на месте. Или берите аппарат посуточно: привезём и установим в вашей клинике.</p>"],
- ["Будет ли поддержка после обучения?","<p>Да. Вы попадаете в чат врачей ПИМС — там можно задать вопрос спикерам по параметрам и пациентам.</p>"],
- ["Можно отправить на обучение нескольких врачей клиники?","<p>Да. Подойдёт абонемент — 6 мастер-классов за 3 месяца, посещения можно распределить между врачами одной клиники. Или выездной мастер-класс в вашей клинике.</p>"]];
-var fq=document.getElementById("mqFaq");
-if(fq){fq.innerHTML=FQ.map(function(q,i){return '<details class="mq-q'+(i===0?' on':'')+'"'+(i===0?' open':'')+'><summary>'+q[0]+'<i aria-hidden="true"></i></summary><div class="mq-q-a"><div class="mq-q-i">'+q[1]+'</div></div></details>'}).join("");
- var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,D=420,E="cubic-bezier(.22,.61,.36,1)";
- function shut(d){if(!d.open)return;var a=d.querySelector(".mq-q-a");d.classList.remove("on");if(RM){d.open=false;return}
-  var h=a.offsetHeight;var an=a.animate([{height:h+"px",opacity:1},{height:"0px",opacity:0}],{duration:D,easing:E});an.onfinish=function(){if(!d.classList.contains("on"))d.open=false}}
- function show(d){var a=d.querySelector(".mq-q-a");d.open=true;d.classList.add("on");if(RM)return;var h=a.offsetHeight;a.animate([{height:"0px",opacity:0},{height:h+"px",opacity:1}],{duration:D,easing:E})}
- fq.addEventListener("click",function(e){var sm=e.target.closest("summary");if(!sm)return;e.preventDefault();var d=sm.parentNode;
-  if(d.classList.contains("on"))shut(d);else{[].forEach.call(fq.querySelectorAll("details.on"),shut);show(d)}})}
+
 })();
 
 /* закреплённая кнопка «Смотреть ближайшие мастер-классы» */

@@ -5951,6 +5951,13 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 
 /* ========== БЛОКИ: раскладка секций из компонентов ========== */
 
+/* ---------- Блок: частые вопросы pims-page-faq ----------
+   Где: «Мастер-классы» (#faq); дальше «Аренда». Компонент pims-faq; своё — подводка __lead и разметка ответа: абзац __p, список __list. */
+.pims-page-faq{padding-block-end:var(--pims-space-section-end)}
+.pims-page-faq__lead{margin:0;color:var(--pims-color-text-secondary)}
+.pims-page-faq__p{margin:0;text-wrap:pretty}
+.pims-page-faq__list{display:grid;gap:var(--pims-chip-gap);margin:0;padding-block-start:var(--pims-chip-gap);padding-inline-start:var(--pims-chip-pad-md)}
+
 /* ---------- Блок: «Поддержка и практика после мастер-класса» pims-mk-after ----------
    Где: «Мастер-классы» (#after). Заголовок pims-section-head; __grid: чат __chat (светло-розовая плашка: __chat-head — __chat-copy (__chat-title, __chat-text) и значок __chat-icon;
    сообщения __messages → __msg (_typing — «печатает»): __ava (буква или фото __ava-photo), __bubble, точки __dots → __dot)

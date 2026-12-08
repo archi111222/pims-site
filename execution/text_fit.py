@@ -22,7 +22,7 @@ JS = r"""([scope, widows]) => {
   const out = [];
   const name = e => { let s = e.tagName.toLowerCase(); if (e.id) s += '#' + e.id; const c = [...e.classList].filter(x => !/^rv-/.test(x)).slice(0, 2); if (c.length) s += '.' + c.join('.'); return s; };
   const path = e => { const p = []; let x = e; for (let i = 0; i < 3 && x && x !== document.body; i++, x = x.parentElement) p.unshift(name(x)); return p.join(' > '); };
-  const visible = e => { const r = e.getBoundingClientRect(); if (r.width < 2 || r.height < 2) return false; for (let x = e; x; x = x.parentElement) { const c = getComputedStyle(x); if (c.display === 'none' || c.visibility === 'hidden' || +c.opacity === 0) return false; } return true; };
+  const visible = e => { const r = e.getBoundingClientRect(); if (r.width < 2 || r.height < 2) return false; for (let x = e; x; x = x.parentElement) { const c = getComputedStyle(x); if (c.display === 'none' || c.visibility === 'hidden' || +c.opacity === 0) return false; if (x.tagName === 'DETAILS' && !x.open && !e.closest('summary')) return false; } return true; };   // свёрнутый ответ <details> не виден
   const blockOf = n => { let x = n.parentElement; while (x && getComputedStyle(x).display.startsWith('inline')) x = x.parentElement; return x; };
   const skipX = e => { for (let x = e; x && x !== document.body; x = x.parentElement) { const c = getComputedStyle(x); if (c.textOverflow === 'ellipsis' || /auto|scroll/.test(c.overflowX)) return true; } return false; };
   // 1) вылезание: строки текста шире блочного родителя
