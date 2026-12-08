@@ -7,7 +7,7 @@ s=open(D+'glavnaya.src.html',encoding='utf-8').read()
 def rr(a,b,n=1):
     global s
     c=s.count(a); assert c==n,(c,a[:120]); s=s.replace(a,b)
-s=re.sub(r'Главная · дизайн v0\.\d+','Контакты · дизайн v0.16',s)
+s=re.sub(r'Главная · дизайн v0\.\d+','Контакты · дизайн v0.17',s)
 s=re.sub(r'<title>[^<]*</title>','<title>ПИМС — Контакты</title>',s,count=1)
 # шапка и меню (компоненты pims-header, pims-menu): шапка появляется после прокрутки, текущая страница — своя
 rr('<header class="pims-header pims-header_fixed" id="hdr" data-pims-header>','<header class="pims-header pims-header_fixed pims-header_after-hero" id="hdr" data-pims-header>')
@@ -31,7 +31,9 @@ c=_re.sub(r'\s*<div class="cphone".*?</div></div></div>\n','\n',c,count=1,flags=
 assert 'cphone' not in c
 c=c.replace('<button class="pims-contacts__callback" type="button" data-call><svg class="pims-icon pims-contacts__callback-icon" aria-hidden="true"><use href="#i-phone"/></svg>Обратный звонок</button>','')
 assert 'pims-contacts__callback' not in c
-c=c.replace('<section class="pims-home-contacts" id="contacts" data-pims-fab-stop>','<section class="pims-home-contacts ct-pg" id="contacts" data-pims-fab-stop>')
+# «Препараты» в шапке, меню и подвале: блока препаратов на «Контактах» нет — ссылка открывает окно каталога препаратов
+assert s.count('href="#preps-b">Препараты')>=1
+s=s.replace('href="#preps-b">Препараты','href="#" data-cat>Препараты')
 BL=open(S+'ct/blocks.html',encoding='utf-8').read()
 k=s.index('</section>',s.index('id="cthero"'))+len('</section>\n')
 s=s[:k]+c+'\n'+BL+'\n'+s[k:]
@@ -41,7 +43,6 @@ s=s[:i]+'\n'+CSS+'\n'+s[i:]
 JS=open(S+'ct/ct.js',encoding='utf-8').read()
 j=s.rindex('})();',0,s.index('</script>',s.index('var $=function')))
 s=s[:j]+'\n'+JS+'\n'+s[j:]
-rr('h.classList.toggle("team-off",st.tm2!=="on");','h.classList.toggle("team-off",st.tm2!=="on");h.classList.add("mkx-l","m3bg","mk3sw");h.classList.remove("mkx-d");')
 s=s.replace('pims-home-v21','pims-ct-v1')
 open(D+'kontakty.src.html','w',encoding='utf-8').write(s)
 print('ok',len(s))

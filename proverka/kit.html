@@ -596,16 +596,27 @@
   --pims-page-hero-ring-fade:.35;
   --pims-page-hero-ring-ease:cubic-bezier(.37,0,.63,1);
   --pims-page-hero-glow:74vmax;
-  /* обложка «Аренды»: внизу плитка «До 140 000 ₽» и карточка из трёх фактов */
-  --pims-ar-hero-bottom-cols:minmax(0,1.1fr) minmax(0,1fr);   /* рядом; на ноутбуке, планшете и телефоне — друг под другом */
-  --pims-ar-hero-facts-pad:8px;
-  --pims-ar-hero-facts-gap:6px;
-  --pims-ar-hero-fact-pad:6px 14px 6px 6px;
-  --pims-ar-hero-fact-radius:14px;
-  --pims-ar-hero-fact-icon:32px;                     /* белый квадрат со значком */
-  --pims-ar-hero-fact-icon-size:18px;
-  --pims-ar-hero-fact-gap:12px;
-  --pims-ar-hero-fact-wrap:nowrap;                     /* значение факта в строку; на телефоне переносится */
+  /* низ обложки «Аренды» и «Контактов»: плитка и карточка из трёх фактов */
+  --pims-page-hero-bottom-cols:minmax(0,1.1fr) minmax(0,1fr);   /* рядом; на ноутбуке, планшете и телефоне — друг под другом */
+  --pims-page-hero-facts-pad:8px;
+  --pims-page-hero-facts-gap:6px;
+  --pims-page-hero-fact-pad:6px 14px 6px 6px;
+  --pims-page-hero-fact-radius:14px;
+  --pims-page-hero-fact-icon:32px;                     /* белый квадрат со значком */
+  --pims-page-hero-fact-icon-size:18px;
+  --pims-page-hero-fact-gap:12px;
+  --pims-page-hero-pin:40px;                         /* «Контакты»: значок адреса в плитке */
+  --pims-page-hero-after:var(--pims-space-section-end);   /* _gap: отступ под обложкой, если ниже карточки, а не панель во всю ширину («Контакты») — как между секциями */
+  /* «Контакты»: форма обратного звонка и реквизиты */
+  --pims-ct-form-gap:var(--pims-space-md);               /* между частями формы обратного звонка */
+  --pims-ct-form-tight:var(--pims-space-2xs);             /* заголовок формы → текст */
+  --pims-ct-form-cols:repeat(2,minmax(0,1fr));         /* имя и телефон рядом; на планшете и телефоне друг под другом */
+  --pims-ct-req-cols:repeat(5,minmax(0,1fr));          /* реквизиты в строку; ноутбук 3, планшет 2, телефон 1 */
+  --pims-ct-req-item-pad:var(--pims-space-md);             /* ячейка реквизита; на столько же уже поле карточки — текст на линии карточек выше */
+  --pims-ct-req-gap:var(--pims-space-md);                  /* шапка реквизитов → список */
+  --pims-ct-req-copy-more:inline;                         /* «Скопировать реквизиты»; на телефоне — «Скопировать» */
+  --pims-ct-req-tight:var(--pims-space-2xs);               /* название реквизита → значение */
+  --pims-page-hero-fact-wrap:nowrap;                     /* значение факта в строку; на телефоне переносится */
   /* каталог «Аренды»: строка фильтра и «Весь прайс» над лентой */
   --pims-ar-rent-bar-gap:var(--pims-space-sm);
   /* квиз «Забронируйте аппарат на свою дату» на «Аренде»: тёмная плашка, слева текст, справа шаги */
@@ -1496,7 +1507,7 @@
     --pims-mk-formats-photo:300px;
     --pims-mk-schedule-bar:column;
     --pims-mk-schedule-bar-align:flex-start;
-    --pims-ar-hero-bottom-cols:minmax(0,1fr);
+    --pims-page-hero-bottom-cols:minmax(0,1fr);
     --pims-quiz-title-size:var(--pims-font-size-4xl);
     --pims-ar-quiz-pad:var(--pims-space-2xl);
     --pims-ar-quiz-box-pad:var(--pims-space-lg);
@@ -1504,6 +1515,7 @@
     --pims-ar-earn-cell-pad:0 var(--pims-space-xs) 0 var(--pims-space-md);
     --pims-ar-earn-value:18px;
     --pims-ar-how-pad:var(--pims-space-xl);
+    --pims-ct-req-cols:repeat(3,minmax(0,1fr));
   }
 }
 
@@ -1820,7 +1832,7 @@
     --pims-mk-window-pad:var(--pims-space-md) var(--pims-space-xs) var(--pims-space-xl);
     --pims-page-hero-col-gap:0px;
     --pims-mk-window-actions-justify:flex-start;
-    --pims-ar-hero-bottom-cols:minmax(0,1fr);
+    --pims-page-hero-bottom-cols:minmax(0,1fr);
     --pims-quiz-title-size:var(--pims-text-h2-size);
     --pims-ar-quiz-cols:minmax(0,1fr);
     --pims-ar-quiz-pad:var(--pims-space-2xl);
@@ -1842,6 +1854,8 @@
     --pims-ar-how-cols:minmax(0,1fr);
     --pims-ar-how-photo:360px;
     --pims-ar-how-pad:var(--pims-space-xl);
+    --pims-ct-req-cols:repeat(2,minmax(0,1fr));
+    --pims-ct-form-cols:minmax(0,1fr);
   }
 }
 
@@ -2257,8 +2271,8 @@
     --pims-page-hero-col-gap:0px;
     --pims-mk-window-actions-justify:flex-start;
     --pims-mk-window-main-btn:none;
-    --pims-ar-hero-bottom-cols:minmax(0,1fr);
-    --pims-ar-hero-fact-pad:6px 12px 6px 6px;
+    --pims-page-hero-bottom-cols:minmax(0,1fr);
+    --pims-page-hero-fact-pad:6px 12px 6px 6px;
     --pims-tab-rich-height:56px;
     --pims-tab-rich-pad:0 18px 0 6px;
     --pims-tab-rich-gap:10px;
@@ -2300,9 +2314,12 @@
     --pims-ar-price-btn-name:none;
     --pims-ar-price-pad:var(--pims-space-md);
     --pims-ar-price-thumb:56px;
-    --pims-ar-hero-fact-wrap:normal;
+    --pims-page-hero-fact-wrap:normal;
     --pims-faq-q-size:min(20px,4.8vw);                   /* вопрос FAQ на узком телефоне чуть меньше: без одного слова в строке */
     --pims-ar-quiz-send-verb:none;
+    --pims-ct-req-cols:minmax(0,1fr);
+    --pims-ct-form-cols:minmax(0,1fr);
+    --pims-ct-req-copy-more:none;
   }
 }
 
@@ -2529,11 +2546,11 @@ a{color:inherit}
 :root{
   /* цвет: бренд */
   --red:#FF0500;
-  --red-h:#E00400;
+   
   --pink:#FFEAED;
   --pink-2:#FFD9E0;
   --lime:#DCFF73;
-  --coral:#FF5A4C;
+   
   /* цвет: нейтральные */
   --ink:#1C1919;
   --ink-2:#5F5959;
@@ -2544,16 +2561,15 @@ a{color:inherit}
   --line:rgba(28,25,25,.10);
   --line-2:rgba(28,25,25,.18);
   /* градиенты */
-  --grad-hover:linear-gradient(100deg,#FF0500 0%,#FF2D6A 55%,#FF5C9A 100%); /* заливка красной кнопки при наведении */
-  --grad-text:linear-gradient(95deg,#FF0500 0%,#FF1F55 55%,#FF4D8A 100%);
-  --coral-hero:radial-gradient(62% 78% at 90% 4%,#FF0500 0%,rgba(255,5,0,.78) 34%,rgba(255,5,0,0) 78%),radial-gradient(58% 70% at 4% 104%,#FF8A80 0%,rgba(255,138,128,0) 74%),#FF5A4C;
+    /* заливка красной кнопки при наведении */
+   
 
   /* шрифты */
   --head:"Vela Sans","Onest",system-ui,sans-serif;
   --text:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;
 
   /* шкала текста — 9 ступеней, других размеров на сайте нет */
-  --fs-hero:clamp(44px,3.5vw,60px);   /* H1 обложки */
+      /* H1 обложки */
   --fs-sec:clamp(40px,3.3vw,56px);    /* заголовок раздела (H2) */
   --fs-h3:32px;                       /* заголовок большой плашки */
   --fs-h4:24px;                       /* заголовок карточки */
@@ -2563,8 +2579,8 @@ a{color:inherit}
   --fs-sm:14px;
   --fs-xs:13px;                       /* метки, подписи */
   --fs-2xs:12px;                      /* надзаголовок капсом */
-  --lh-tight:1;   --lh-head:1.1;  --lh-text:1.55; --lh-small:1.45;
-  --ls-sec:-.045em; --ls-h:-.025em; --ls-caps:.1em;
+  --lh-tight:1;      --lh-text:1.55;  
+  --ls-sec:-.045em;    
   --fw-h:600;
 
   /* скругления — 4 ступени */
@@ -2575,15 +2591,15 @@ a{color:inherit}
   --r-pill:999px;
 
   /* внутренние отступы — 3 ступени */
-  --pad-xl:40px; /* плашка раздела */
-  --pad-lg:24px; /* карточка */
-  --pad-md:16px; /* маленькая карточка, вложенная плашка */
-  --gap-card:12px;
-  --gap-sec:clamp(28px,3vw,48px); /* от заголовка раздела до контента */
+    /* плашка раздела */
+    /* карточка */
+    /* маленькая карточка, вложенная плашка */
+   
+    /* от заголовка раздела до контента */
 
   /* контролы */
   --btn-l:56px; --btn-m:48px; --btn-s:40px;
-  --tab-l:52px; --tab-m:44px;
+    --tab-m:44px;
   --chip-h:32px;
 }
 
@@ -2591,8 +2607,6 @@ a{color:inherit}
 
 /* Текст */
 main .sh .h2{font:var(--fw-h) var(--fs-sec)/var(--lh-tight) var(--head)!important;letter-spacing:var(--ls-sec)!important}
-
-main .sh-r.lead-t,main .lead-t{font-size:var(--fs-lead)!important;line-height:var(--lh-text)!important}
 
 /* Кнопки: 3 размера, 6 видов. Тени у кнопок нет. */
 .btn{height:var(--btn-l);padding:0 28px;border-radius:var(--r-pill);font:500 var(--fs-body)/1 var(--text);gap:10px;box-shadow:none!important}
@@ -2636,8 +2650,6 @@ html body .mdl-x:hover,html body .mdl .mdl-x.mdl-x:hover{background:var(--red)!i
 /* Квадраты абонемента — все салатовые */
 
 /* ---------- 3. Привязка старых блоков к системе (сильнее блочных правил) ---------- */
-
-html.m3bg body main .mk3-b,html body main .mk3-b{box-shadow:none!important}
 
 /* Стрелки слайдера: чёрный круг 52, неактивная — контурная */
 
@@ -2785,8 +2797,7 @@ html body #devModal .mk-tabs button:not(.on):hover{background:var(--pink-2)!impo
 /* окно спикера: стаж — плашкой на фото */
 
 /* обложки «Мастер-классов» и «Аренды»: больше красного по центру, кольца медленнее и мягче */
-html.m3bg .mk3-bg{background:radial-gradient(38% 46% at 55% 52%,rgba(255,5,0,.9) 0%,rgba(255,5,0,.55) 45%,rgba(255,5,0,0) 100%),var(--coral-hero)!important}
-html.m3bg .mk3-bg .us-w i{animation-duration:16s!important;animation-timing-function:cubic-bezier(.37,0,.63,1)!important;animation-delay:calc(var(--k) * -2.66s)!important;border-color:rgba(255,255,255,.5)!important}
+
 /* окно мастер-класса: нижняя закреплённая полоса, как у Dawei; миниатюры меньше; дата без подписи */
 
 .dw-tel{text-decoration:none}
@@ -2859,9 +2870,6 @@ html body #devModal .dm-bl{display:none!important}
 html body #devModal .dm-p .dm-im{object-fit:cover!important}
 
 /* ноутбуки 1280–1440: адаптив, круг 1 */
-@media (max-height:820px) and (min-width:1001px){html body .mk3-mid{padding:8px 0!important;transform:none!important}}
-
-@media (max-height:760px) and (min-width:1001px){html body .arh .mk3-t{font-size:44px!important}html body .mk3-mid .mk3-t{margin-top:18px!important}}
 
 /* карточки мастер-классов: спикер и кнопки — по низу, в ряду на одной линии */
 
@@ -3784,13 +3792,14 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 .pims-mk-schedule__more[hidden]{display:none}
 
 /* ---------- Блок: обложка внутренней страницы pims-page-hero ----------
-   Где: «Мастер-классы» (#mkhero); дальше «Аренда» и «Контакты». Высота — по содержимому.
-   __grid: красная плашка __panel (+ pims-inverse) и видео __media рядом; на планшете и телефоне видео под плашкой.
+   Где: «Мастер-классы» (#mkhero), «Аренда» (#arhero), «Контакты» (#cthero). Высота — по содержимому. _gap — отступ под обложкой («Контакты»: ниже карточки, а не панель во всю ширину).
+   __grid: красная плашка __panel (+ pims-inverse) и __media рядом — видео __video или фото __photo («Контакты»); на планшете и телефоне — под плашкой.
    __panel: фон __bg с кольцами __ring (расходятся из правого нижнего угла) и свечением __glow; строка __top (__logo, ссылки __nav → __link (_current),
    мессенджеры __btn (_wide — WhatsApp, MAX; на планшете и телефоне скрыты), бургер __burger — только планшет и телефон);
    текст __main: надзаголовок-H1 __eyebrow, заголовок __title, подводка __lead, кнопки __actions; внизу плитки __tiles (pims-hero-nav; на ноутбуке друг под другом).
    __media: видео __video, кнопка «Смотреть со звуком» __play. Ссылок в __nav столько, сколько помещается в строку (лишние уходят на скрытую вторую строку). */
 .pims-page-hero{padding:var(--pims-header-inset) var(--pims-header-inset) 0}
+.pims-page-hero_gap{padding-block-end:var(--pims-page-hero-after)}
 .pims-page-hero__grid{display:grid;grid-template-columns:var(--pims-page-hero-cols);row-gap:var(--pims-page-hero-gap);column-gap:var(--pims-page-hero-col-gap)}
 .pims-page-hero__panel{position:relative;isolation:isolate;grid-column:var(--pims-page-hero-panel-col);display:flex;flex-direction:column;gap:var(--pims-page-hero-flow);min-width:0;overflow:hidden;padding:var(--pims-page-hero-pad);border-radius:var(--pims-page-hero-radius);background:var(--pims-color-plate-page-hero);color:var(--pims-color-text-inverse)}
 .pims-page-hero__bg{position:absolute;inset:0;z-index:var(--pims-z-behind);overflow:hidden;pointer-events:none}
@@ -3816,7 +3825,7 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 .pims-page-hero__lead{max-width:var(--pims-page-hero-lead-max);margin:0;color:var(--pims-color-text-inverse-soft)}
 .pims-page-hero__actions{display:flex;flex-direction:var(--pims-page-hero-actions);flex-wrap:wrap;align-self:stretch;gap:var(--pims-page-hero-actions-gap)}
 .pims-page-hero__media{position:relative;grid-column:var(--pims-page-hero-media-col);height:var(--pims-page-hero-media-height);overflow:hidden;border-radius:var(--pims-page-hero-media-radius);background-color:var(--pims-color-surface-dark-2)}
-.pims-page-hero__video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.pims-page-hero__video,.pims-page-hero__photo{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
 .pims-page-hero__play{position:absolute;right:var(--pims-page-hero-play-inset);bottom:var(--pims-page-hero-play-inset);--pims-btn-round-size:var(--pims-page-hero-play);--pims-icon-size:var(--pims-page-hero-play-icon);color:var(--pims-color-highlight)}
 @media (prefers-reduced-motion:reduce){
   .pims-page-hero__ring{animation:none}
@@ -3826,16 +3835,44 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
   .pims-page-hero__link:hover{background-color:var(--pims-color-glass)}
 }
 
-/* ---------- Блок: обложка «Аренды» pims-ar-hero ----------
-   Где: «Аренда» (#arhero). Блок pims-page-hero; своё — низ __bottom: плитка «До 140 000 ₽ в день» (pims-hero-nav, __nav) и карточка фактов __facts
+/* ---------- Блок: обложка внутренней страницы pims-page-hero — низ с фактами ----------
+   Где: «Аренда» (#arhero: плитка «До 140 000 ₽ в день»), «Контакты» (#cthero: плитка адреса, значок __pin). Низ __bottom: плитка pims-hero-nav (__tile-nav) и карточка фактов __facts
    (строки __fact: белый квадрат со значком __fact-icon, подпись __fact-label, значение __fact-value). На ноутбуке и телефоне плитка и факты друг под другом. */
-.pims-ar-hero__bottom{display:grid;grid-template-columns:var(--pims-ar-hero-bottom-cols);gap:var(--pims-hero-nav-gap)}
-.pims-ar-hero__nav{--pims-hero-nav-item:minmax(0,1fr);--pims-hero-nav-overflow:visible}
-.pims-ar-hero__facts{box-sizing:border-box;display:grid;align-content:center;gap:var(--pims-ar-hero-facts-gap);margin:0;padding:var(--pims-ar-hero-facts-pad);list-style:none;border:1px solid var(--pims-color-glass-line);border-radius:var(--pims-hero-nav-radius);background-color:var(--pims-color-glass)}
-.pims-ar-hero__fact{display:grid;grid-template-columns:auto minmax(min-content,1fr) auto;align-items:center;gap:var(--pims-ar-hero-fact-gap);padding:var(--pims-ar-hero-fact-pad);border-radius:var(--pims-ar-hero-fact-radius);background-color:var(--pims-color-glass)}
-.pims-ar-hero__fact-icon{display:grid;place-items:center;width:var(--pims-ar-hero-fact-icon);height:var(--pims-ar-hero-fact-icon);border-radius:var(--pims-radius-small);background-color:var(--pims-color-surface);color:var(--pims-color-accent);--pims-icon-size:var(--pims-ar-hero-fact-icon-size)}
-.pims-ar-hero__fact-label{min-width:0;color:var(--pims-color-text-inverse-soft)}
-.pims-ar-hero__fact-value{font-family:var(--pims-text-family-head);font-weight:var(--pims-text-weight-medium);font-size:var(--pims-text-card-size);line-height:var(--pims-leading-tight);text-align:end;white-space:var(--pims-ar-hero-fact-wrap)}
+.pims-page-hero__bottom{display:grid;grid-template-columns:var(--pims-page-hero-bottom-cols);gap:var(--pims-hero-nav-gap)}
+.pims-page-hero__tile-nav{--pims-hero-nav-item:minmax(0,1fr);--pims-hero-nav-overflow:visible}
+.pims-page-hero__facts{box-sizing:border-box;display:grid;align-content:center;gap:var(--pims-page-hero-facts-gap);margin:0;padding:var(--pims-page-hero-facts-pad);list-style:none;border:1px solid var(--pims-color-glass-line);border-radius:var(--pims-hero-nav-radius);background-color:var(--pims-color-glass)}
+.pims-page-hero__fact{display:grid;grid-template-columns:auto minmax(min-content,1fr) auto;align-items:center;gap:var(--pims-page-hero-fact-gap);padding:var(--pims-page-hero-fact-pad);border-radius:var(--pims-page-hero-fact-radius);background-color:var(--pims-color-glass)}
+.pims-page-hero__fact-icon{display:grid;place-items:center;width:var(--pims-page-hero-fact-icon);height:var(--pims-page-hero-fact-icon);border-radius:var(--pims-radius-small);background-color:var(--pims-color-surface);color:var(--pims-color-accent);--pims-icon-size:var(--pims-page-hero-fact-icon-size)}
+.pims-page-hero__fact-label{min-width:0;color:var(--pims-color-text-inverse-soft)}
+.pims-page-hero__pin{color:var(--pims-color-accent);--pims-icon-size:var(--pims-page-hero-pin)}
+.pims-page-hero__fact-value{font-family:var(--pims-text-family-head);font-weight:var(--pims-text-weight-medium);font-size:var(--pims-text-card-size);line-height:var(--pims-leading-tight);text-align:end;white-space:var(--pims-page-hero-fact-wrap)}
+
+/* ---------- Блок: форма обратного звонка pims-ct-form ----------
+   Где: «Контакты» — в блоке контактов вместо карты. Белая карточка; форма __form (как окно «Заказать звонок»): __head (__title, __text), __fields (имя и телефон — pims-field), согласие pims-field_type_check, кнопка.
+   После отправки форма прячется, показывается второй __head «Спасибо» (фокус на заголовок). На планшете и телефоне поля друг под другом. */
+.pims-ct-form{display:flex;flex-direction:column;gap:var(--pims-ct-form-gap);min-width:0;padding:var(--pims-space-panel-pad);border-radius:var(--pims-radius-panel);background-color:var(--pims-color-surface)}
+.pims-ct-form__head{display:grid;gap:var(--pims-ct-form-tight)}
+.pims-ct-form__head[hidden]{display:none}
+.pims-ct-form__title:focus{outline:none}
+.pims-ct-form__title,.pims-ct-form__text{margin:0}
+.pims-ct-form__text{color:var(--pims-color-text-secondary);text-wrap:pretty}
+.pims-ct-form__form{display:flex;flex-direction:column;align-items:flex-start;gap:var(--pims-ct-form-gap);margin:0}
+.pims-ct-form__fields{display:grid;grid-template-columns:var(--pims-ct-form-cols);gap:var(--pims-ct-form-gap);align-self:stretch}
+.pims-ct-form__form[hidden]{display:none}
+
+/* ---------- Блок: реквизиты pims-ct-requisites ----------
+   Где: «Контакты» (#requisites). Белая карточка __card (текст — на линии больших плашек: поле карточки уже на поле ячейки; на телефоне ячейки до края карточки): __head (заголовок pims-section-head в столбик __heading; кнопка «Скопировать реквизиты», на телефоне «Скопировать» — __copy-more),
+   список __list → __item (__label, __value).
+   Линии между реквизитами — тень ячейки в зазоре 1px (пустая ячейка в конце ряда — без линий). Десктоп — в строку, ноутбук 3, планшет 2, телефон 1 колонка. */
+.pims-ct-requisites{padding-block-end:var(--pims-space-section-end)}
+.pims-ct-requisites__card{display:flex;flex-direction:column;gap:var(--pims-ct-req-gap);padding:var(--pims-space-panel-pad) calc(var(--pims-space-panel-pad) - var(--pims-ct-req-item-pad));border-radius:var(--pims-radius-panel);background-color:var(--pims-color-surface)}
+.pims-ct-requisites__head{display:flex;padding-inline:var(--pims-ct-req-item-pad);flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--pims-ct-req-gap)}
+.pims-ct-requisites__heading{flex:1 1 auto;--pims-section-head-cols:1;--pims-section-head-title-span:1}
+.pims-ct-requisites__copy-more{display:var(--pims-ct-req-copy-more)}
+.pims-ct-requisites__list{display:grid;grid-template-columns:var(--pims-ct-req-cols);gap:1px;overflow:hidden;margin:0;border-top:1px solid var(--pims-color-line)}
+.pims-ct-requisites__item{display:grid;align-content:start;gap:var(--pims-ct-req-tight);padding:var(--pims-ct-req-item-pad);box-shadow:1px 0 0 var(--pims-color-line),0 1px 0 var(--pims-color-line)}
+.pims-ct-requisites__label{color:var(--pims-color-text-muted)}
+.pims-ct-requisites__value{margin:0;font-family:var(--pims-text-family-body);font-weight:var(--pims-text-weight-semibold);font-size:var(--pims-text-body-size)}
 
 /* ---------- Блок: каталог «Косметологические аппараты в аренду» pims-ar-rent ----------
    Где: «Аренда» (#rent). Блок pims-home-rent (лента карточек аппаратов); своё — строка __bar над лентой: фильтр pims-tabs_rich (__filter) и «Весь прайс».
@@ -4056,7 +4093,7 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 .pims-home-reviews__in{display:flex;flex-direction:column;gap:var(--pims-space-section-head)}
 
 /* ---------- Блок: «Учитесь / Арендуйте / Зарабатывайте» pims-way ----------
-   Где: главная, «Мастер-классы», «Аренда» (#way). Красная панель __panel (переливающийся фон — общий .hero-gr, переводится в шаге 5), заголовок pims-section-head слева (решение 7).
+   Где: главная, «Мастер-классы», «Аренда» (#way). Красная панель __panel (переливающийся фон — .hero-gr главной: остаётся до перевода панели прототипа, решение 8 декабря), заголовок pims-section-head слева (решение 7).
    Ступени __stack из карточек __card (номер --pims-way-index в разметке): __main (__head: крупное слово-ссылка __word с шевроном, __text; __body: список __facts с __fact (_accent, _total), подпись __calc, ссылка __more) и справа __media (видео или фото __media-img)
    или слайдер аппаратов __slider (скрипт: __slides с __slide, полоса __bar: __name, __desc, «Подробнее» __bar-more, стрелки; метка __mode).
    Ноутбук и десктоп: карточки прилипают под шапкой и наезжают друг на друга, нижняя темнеет (скрипт ставит --pims-way-dim); телефон: заголовок, фото, список, ссылка. */
@@ -4335,7 +4372,7 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 
 /* ---------- Блок: обложка главной pims-home-hero ----------
    Где: главная, первый экран (#hm). Высота — по содержимому.
-   Рамка __frame (микс pims-inverse): красный фон — общий с обложками внутренних страниц (.hero-gr, переводится в шаге 5), свет за курсором __glow.
+   Рамка __frame (микс pims-inverse): красный фон — .hero-gr (остаётся до перевода панели прототипа, решение 8 декабря), свет за курсором __glow.
    Текст __top: надзаголовок-H1 __eyebrow (__brand «ПИМС —» только с 1440), заголовок __title (#offer, слова __word ставит скрипт), подводка __lead.
    Карточки __nav: две большие __card (pims-link-card) и колонка __more из двух маленьких __small (pims-link-card_glass _size_sm).
    Три колонки 1,2 : 1,2 : 1,1 — где помещаются (от 1200); уже — большие в строку, маленькие рядом под ними; на телефоне большие во всю ширину.
@@ -4396,13 +4433,13 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 
 @media (max-width:1000px){
   /* ---------- общее ---------- */
-  :root{--gut:16px;--pm:8px;--sp:64px;--fs-sec:32px;--r-xl:24px;--r-lg:20px}
+  :root{--gut:16px; --sp:64px;--fs-sec:32px;--r-xl:24px;--r-lg:20px}
   html,body{overflow-x:clip}
   .wrap{padding-inline:var(--gut)!important;max-width:none!important}
   .sec{padding-bottom:var(--sp)}
   .sh{grid-template-columns:minmax(0,1fr)!important;gap:12px!important;margin-bottom:24px!important;align-items:start!important}
   .sh .h2,.h2{font-size:32px!important;line-height:1.08!important;letter-spacing:-.02em}
-  .sh-r,.lead-t{font-size:16px!important;line-height:1.5!important;max-width:none!important}
+  .sh-r{font-size:16px!important;line-height:1.5!important;max-width:none!important}
   .rv-h{opacity:1!important;transform:none!important;filter:none!important}
 
   /* ---------- шапка ---------- */
@@ -4435,8 +4472,6 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
   /* «Учитесь → Арендуйте → Зарабатывайте» */
 
   /* Контакты */
-  
-  html body .ct2-ph{min-height:420px}
 
   /* С чего начать */
 
@@ -4504,7 +4539,7 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
    --m-num   40px  крупные цифры (500+, 2 500+ …)
    --m-chev  20px  стрелка-шеврон в карточках-ссылках                        */
 @media (max-width:1000px){
-  :root{--m-edge:8px;--m-pad:16px;--m-h2:min(32px,8.6vw);--m-body:16px;--m-sm:14px;--m-xs:13px;--m-num:min(40px,10.4vw);--m-chev:20px}
+  :root{  --m-h2:min(32px,8.6vw) }
 
   /* заголовки секций — один размер везде */
   html body .h2,html body .sh .h2{font-size:var(--m-h2)!important;line-height:1.08!important;letter-spacing:-.02em!important}
@@ -4536,7 +4571,7 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
   /* розовые подложки блоков: скругление как у карточек, заголовок ближе к верху */
   
   /* лиды под заголовками секций — как текст в «Пространстве» */
-  html body .sh .sh-r.lead-t,html body .sh .lead-t,html body .sh-r.lead-t{font-size:var(--m-body)!important;line-height:1.5!important;color:var(--ink-2,#5F5959)!important}
+  
   /* основатели — с отступом, не внахлёст */
 
   /* ленты: место под тень карточек */
@@ -4581,8 +4616,6 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
   /* «Остались вопросы» */
 
   /* карта: заметная карточка, карта видна, адрес под ней */
-  html body .ct2-ph{display:flex!important;flex-direction:column!important;min-height:0!important;height:auto!important;padding:var(--m-edge)!important;background:#fff!important;border:0!important;border-radius:var(--r-xl)!important;box-shadow:0 12px 40px -20px rgba(110,30,60,.18)!important;overflow:hidden}
-  html body .ct2-ph>svg{top:var(--m-edge)!important;left:var(--m-edge)!important;right:var(--m-edge)!important;width:calc(100% - 2 * var(--m-edge))!important;height:280px!important;bottom:auto!important;border-radius:calc(var(--r-xl) - var(--m-edge));background:#FFF4F1}
 
   /* «С чего начать» */
 
@@ -4592,7 +4625,7 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 
 /* ===== 4 дек, круг 5 ===== */
 @media (max-width:1000px){
-  :root{--m-h2:min(34px,9vw);--m-h3:24px}
+  :root{--m-h2:min(34px,9vw) }
 
   /* «Арендуйте»: тест-драйв — плашка пошире, текст в 3 строки */
 
@@ -4681,7 +4714,7 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
    Основа — телефонная система (правила выше действуют до 1000 px),
    здесь — крупнее отступы и шрифты, карточки в 2 колонки, без наложения блоков. */
 @media (min-width:761px) and (max-width:1000px){
-  :root{--gut:32px;--m-edge:16px;--m-pad:16px;--m-h2:44px;--m-h3:26px;--m-num:44px;--sp:80px}
+  :root{--gut:32px;  --m-h2:44px;  --sp:80px}
 
   /* без наложения блоков и «липких» шагов */
   html body main>section,html body main>footer{margin-top:0!important;visibility:visible!important}
@@ -4708,8 +4741,6 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
   /* отзывы — карточки уже, листаются */
 
   /* «Остались вопросы»: контакты и карта рядом */
-  
-  html body .ct2-ph>svg{height:300px!important}
 
   /* «С чего начать»: две карточки рядом */
 
@@ -4726,11 +4757,11 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 
 /* узкие телефоны 375 и меньше: всё на ступень мельче */
 @media (max-width:389px){
-  :root{--m-body:15px;--m-sm:13px;--m-h2:min(30px,8.6vw);--m-h3:22px;--m-chev:18px}
+  :root{  --m-h2:min(30px,8.6vw) }
 
 }
 @media (max-width:340px){
-  :root{--m-h2:26px;--m-h3:21px}
+  :root{--m-h2:26px }
 }
 
 /* ===== планшет, круг 2 (4 дек) ===== */
@@ -4752,8 +4783,6 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
   /* шаги: условия и ссылка прижаты к низу */
 
   /* контакты: карта ниже, без пустоты в левой карточке */
-  
-  html body .ct2-ph>svg{height:210px!important}
 
   /* «С чего начать»: заголовки размером H3+ */
 
@@ -4765,14 +4794,9 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 @media (min-width:761px) and (max-width:1000px){
 
   /* контакты: карточки одной высоты, карта заполняет место над адресом */
-  
-  html body .ct2-ph{position:relative!important;display:block!important;min-height:0!important}
-  html body .ct2-ph>svg{height:auto!important;bottom:var(--adr-h,170px)!important}
-  
+
 }
-@media (min-width:761px) and (max-width:1000px){
-  html body .ct2-ph>svg{height:calc(100% - var(--adr-h,170px) - var(--m-edge))!important;bottom:auto!important;top:var(--m-edge)!important}
-}
+
 /* размер заголовков секций берётся из --m-h2 везде (pims-ui задаёт --fs-sec с более сильным селектором) */
 @media (max-width:1000px){ :root{--fs-sec:var(--m-h2)!important} }
 

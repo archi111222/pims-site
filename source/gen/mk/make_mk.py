@@ -6,7 +6,7 @@ s=open(D+'glavnaya.src.html',encoding='utf-8').read()
 def rr(a,b,n=1):
     global s
     c=s.count(a); assert c==n,(c,a[:120]); s=s.replace(a,b)
-VER='Мастер-классы · дизайн v0.85'
+VER='Мастер-классы · дизайн v0.86'
 s=re.sub(r'Главная · дизайн v0\.\d+',VER,s)
 s=re.sub(r'<title>[^<]*</title>','<title>ПИМС — Мастер-классы</title>',s,count=1)
 # шапка и меню (компоненты pims-header, pims-menu): шапка появляется после прокрутки, текущая страница — своя
@@ -43,9 +43,9 @@ s=s[:i]+'\n'+CSS+'\n'+s[i:]
 JS=open(SRC+'gen/mk/mk.js',encoding='utf-8').read()
 j=s.rindex('})();',0,s.index('</script>',s.index('var $=function')))
 s=s[:j]+'\n'+JS+'\n'+s[j:]
-rr('<div class="proto-r"><span>Фото команды</span>','<div class="proto-r"><span>Доп. блоки с Главной</span><div class="seg" data-k="mkhm"><button data-v="off" class="on">скрыть</button><button data-v="on">показать</button></div></div>\n    <div class="proto-r"><span>Карточка «Ближайший»</span><div class="seg" data-k="mknx"><button data-v="auto" class="on">из расписания</button><button data-v="long">длинное название</button></div></div>\n    <div class="proto-r"><span>Фон обложки</span><div class="seg" data-k="m3bg"><button data-v="on" class="on">красный</button><button data-v="off">белый</button></div></div>\n    <div class="proto-r"><span>Аппарат на обложке</span><div class="seg" data-k="mkdv"><button data-v="off" class="on">нет</button><button data-v="on">InMode</button></div></div>\n    <div class="proto-r"><span>Видео на обложке</span><div class="seg" data-k="mksw"><button data-v="on" class="on">справа</button><button data-v="off">слева</button></div></div>\n    <div class="proto-r"><span>Фото команды</span>')
-rr('tm2:"off",min:true};','tm2:"off",mkx:"l",m3bg:"on",mksw:"on",mkdv:"off",mknx:"auto",mkhm:"off",min:true};')
-rr('h.classList.toggle("team-off",st.tm2!=="on");','h.classList.toggle("team-off",st.tm2!=="on");h.classList.add("mkx-l");h.classList.remove("mkx-d");h.classList.toggle("m3bg",st.m3bg!=="off");h.classList.toggle("mk3sw",st.mksw!=="off");h.classList.toggle("mkdv",st.mkdv==="on");h.classList.toggle("mknxl",st.mknx==="long");h.classList.toggle("mkhm",st.mkhm==="on");')
+rr('<div class="proto-r"><span>Фото команды</span>','<div class="proto-r"><span>Доп. блоки с Главной</span><div class="seg" data-k="mkhm"><button data-v="off" class="on">скрыть</button><button data-v="on">показать</button></div></div>\n    <div class="proto-r"><span>Карточка «Ближайший»</span><div class="seg" data-k="mknx"><button data-v="auto" class="on">из расписания</button><button data-v="long">длинное название</button></div></div>\n    <div class="proto-r"><span>Фото команды</span>')
+rr('tm2:"off",min:true};','tm2:"off",mknx:"auto",mkhm:"off",min:true};')
+rr('h.classList.toggle("team-off",st.tm2!=="on");','h.classList.toggle("team-off",st.tm2!=="on");h.classList.toggle("mknxl",st.mknx==="long");h.classList.toggle("mkhm",st.mkhm==="on");')
 s=s.replace('pims-home-v21','pims-mk-v30')
 open(D+'mk.src.html','w',encoding='utf-8').write(s)
 print('ok',len(css_add))

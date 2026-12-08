@@ -3,13 +3,13 @@
 
 @media (max-width:1000px){
   /* ---------- общее ---------- */
-  :root{--gut:16px;--pm:8px;--sp:64px;--fs-sec:32px;--r-xl:24px;--r-lg:20px}
+  :root{--gut:16px; --sp:64px;--fs-sec:32px;--r-xl:24px;--r-lg:20px}
   html,body{overflow-x:clip}
   .wrap{padding-inline:var(--gut)!important;max-width:none!important}
   .sec{padding-bottom:var(--sp)}
   .sh{grid-template-columns:minmax(0,1fr)!important;gap:12px!important;margin-bottom:24px!important;align-items:start!important}
   .sh .h2,.h2{font-size:32px!important;line-height:1.08!important;letter-spacing:-.02em}
-  .sh-r,.lead-t{font-size:16px!important;line-height:1.5!important;max-width:none!important}
+  .sh-r{font-size:16px!important;line-height:1.5!important;max-width:none!important}
   .rv-h{opacity:1!important;transform:none!important;filter:none!important}
 
   /* ---------- шапка ---------- */
@@ -42,8 +42,6 @@
   /* «Учитесь → Арендуйте → Зарабатывайте» */
 
   /* Контакты */
-  
-  html body .ct2-ph{min-height:420px}
 
   /* С чего начать */
 
@@ -111,7 +109,7 @@
    --m-num   40px  крупные цифры (500+, 2 500+ …)
    --m-chev  20px  стрелка-шеврон в карточках-ссылках                        */
 @media (max-width:1000px){
-  :root{--m-edge:8px;--m-pad:16px;--m-h2:min(32px,8.6vw);--m-body:16px;--m-sm:14px;--m-xs:13px;--m-num:min(40px,10.4vw);--m-chev:20px}
+  :root{  --m-h2:min(32px,8.6vw) }
 
   /* заголовки секций — один размер везде */
   html body .h2,html body .sh .h2{font-size:var(--m-h2)!important;line-height:1.08!important;letter-spacing:-.02em!important}
@@ -143,7 +141,7 @@
   /* розовые подложки блоков: скругление как у карточек, заголовок ближе к верху */
   
   /* лиды под заголовками секций — как текст в «Пространстве» */
-  html body .sh .sh-r.lead-t,html body .sh .lead-t,html body .sh-r.lead-t{font-size:var(--m-body)!important;line-height:1.5!important;color:var(--ink-2,#5F5959)!important}
+  
   /* основатели — с отступом, не внахлёст */
 
   /* ленты: место под тень карточек */
@@ -188,8 +186,6 @@
   /* «Остались вопросы» */
 
   /* карта: заметная карточка, карта видна, адрес под ней */
-  html body .ct2-ph{display:flex!important;flex-direction:column!important;min-height:0!important;height:auto!important;padding:var(--m-edge)!important;background:#fff!important;border:0!important;border-radius:var(--r-xl)!important;box-shadow:0 12px 40px -20px rgba(110,30,60,.18)!important;overflow:hidden}
-  html body .ct2-ph>svg{top:var(--m-edge)!important;left:var(--m-edge)!important;right:var(--m-edge)!important;width:calc(100% - 2 * var(--m-edge))!important;height:280px!important;bottom:auto!important;border-radius:calc(var(--r-xl) - var(--m-edge));background:#FFF4F1}
 
   /* «С чего начать» */
 
@@ -199,7 +195,7 @@
 
 /* ===== 4 дек, круг 5 ===== */
 @media (max-width:1000px){
-  :root{--m-h2:min(34px,9vw);--m-h3:24px}
+  :root{--m-h2:min(34px,9vw) }
 
   /* «Арендуйте»: тест-драйв — плашка пошире, текст в 3 строки */
 
@@ -288,7 +284,7 @@
    Основа — телефонная система (правила выше действуют до 1000 px),
    здесь — крупнее отступы и шрифты, карточки в 2 колонки, без наложения блоков. */
 @media (min-width:761px) and (max-width:1000px){
-  :root{--gut:32px;--m-edge:16px;--m-pad:16px;--m-h2:44px;--m-h3:26px;--m-num:44px;--sp:80px}
+  :root{--gut:32px;  --m-h2:44px;  --sp:80px}
 
   /* без наложения блоков и «липких» шагов */
   html body main>section,html body main>footer{margin-top:0!important;visibility:visible!important}
@@ -315,8 +311,6 @@
   /* отзывы — карточки уже, листаются */
 
   /* «Остались вопросы»: контакты и карта рядом */
-  
-  html body .ct2-ph>svg{height:300px!important}
 
   /* «С чего начать»: две карточки рядом */
 
@@ -333,11 +327,11 @@
 
 /* узкие телефоны 375 и меньше: всё на ступень мельче */
 @media (max-width:389px){
-  :root{--m-body:15px;--m-sm:13px;--m-h2:min(30px,8.6vw);--m-h3:22px;--m-chev:18px}
+  :root{  --m-h2:min(30px,8.6vw) }
 
 }
 @media (max-width:340px){
-  :root{--m-h2:26px;--m-h3:21px}
+  :root{--m-h2:26px }
 }
 
 /* ===== планшет, круг 2 (4 дек) ===== */
@@ -359,8 +353,6 @@
   /* шаги: условия и ссылка прижаты к низу */
 
   /* контакты: карта ниже, без пустоты в левой карточке */
-  
-  html body .ct2-ph>svg{height:210px!important}
 
   /* «С чего начать»: заголовки размером H3+ */
 
@@ -372,14 +364,9 @@
 @media (min-width:761px) and (max-width:1000px){
 
   /* контакты: карточки одной высоты, карта заполняет место над адресом */
-  
-  html body .ct2-ph{position:relative!important;display:block!important;min-height:0!important}
-  html body .ct2-ph>svg{height:auto!important;bottom:var(--adr-h,170px)!important}
-  
+
 }
-@media (min-width:761px) and (max-width:1000px){
-  html body .ct2-ph>svg{height:calc(100% - var(--adr-h,170px) - var(--m-edge))!important;bottom:auto!important;top:var(--m-edge)!important}
-}
+
 /* размер заголовков секций берётся из --m-h2 везде (pims-ui задаёт --fs-sec с более сильным селектором) */
 @media (max-width:1000px){ :root{--fs-sec:var(--m-h2)!important} }
 

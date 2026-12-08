@@ -4,6 +4,7 @@
 Где ищет использование: 4 собранные страницы целиком без <style> (разметка + встроенные скрипты), кит proverka/kit.html,
   source/design/*.js, source/gen/*/*.js, генераторы make_*.py и их куски *.html — имя класса целым словом где угодно.
 Классы, которые скрипт собирает склейкой строк ("ctg-"+код), выглядят мёртвыми — такие проверить глазами и передать в --ignore.
+Ещё печатает анимации (@keyframes), на которые нет ни одного animation, и старые переменные (без pims-), которые объявлены, но нигде не читаются через var().
 Код выхода 1, если мёртвые классы есть."""
 import argparse, glob, os, re, sys
 
@@ -66,6 +67,16 @@ def main():
     if glued: print('проверить глазами — возможно, собираются склейкой в скрипте: ' + ', '.join(glued))
     print(f'классов в CSS: {len(defs)}, мёртвых: {len(dead)}' + (f', под вопросом: {len(glued)}' if glued else ''))
     if dead: print('удалить: python execution/css_rm.py --classes ' + ','.join(dead) + ' --dry')
+    # анимации и старые переменные: объявлены, но не используются
+    allcss = '\n'.join(css for _, css in css_sources())
+    body = re.sub(r'/\*.*?\*/', '', allcss, flags=re.S) + '\n' + text
+    kf = sorted(set(re.findall(r'@keyframes\s+([\w-]+)', allcss)))
+    anim = ' '.join(re.findall(r'animation(?:-name|Name)?\s*[:=]\s*["\']?([^;}"\'\n]*)', body))   # имена анимаций — только в значениях animation
+    kf_dead = [k for k in kf if not re.search(r'(?<![\w-])' + re.escape(k) + r'(?![\w-])', anim)]
+    vs = sorted(set(re.findall(r'(?<![\w-])(--(?!pims-)[\w-]+)\s*:', allcss)))
+    v_dead = [v for v in vs if not re.search(r'var\(\s*' + re.escape(v) + r'(?![\w-])', body) and not re.search(r'setProperty\(\s*["\']' + re.escape(v), body)]
+    if kf_dead: print('анимации без использования: ' + ', '.join(kf_dead))
+    if v_dead: print('старые переменные без использования: ' + ', '.join(v_dead))
     return 1 if dead else 0
 
 

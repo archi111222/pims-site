@@ -6,16 +6,11 @@
 
 /* расписание */
 
-@keyframes schIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
 
 /* v0.2 — фото справа, текст слева; видео квадратом без подписей */
 
 /* v0.3 — фото на всю ширину без чёрной плашки; видео под кнопками */
-
-.mkh-vt2{display:grid;gap:8px;min-width:0}
-.mkh-vt2 b{font:500 var(--fs-h5)/1.2 var(--head);letter-spacing:-.01em}
-.mkh-vt2 b em{font-style:normal;color:var(--lime)}
-.mkh-vt2 span{font-size:var(--fs-sm);line-height:1.45;color:rgba(255,255,255,.78)}
 
 /* v0.4 — обработанное фото */
 
@@ -23,12 +18,7 @@
 
 /* v0.6 — текст на обложке: светлая вуаль + тёмный текст (mkx-l) или тёплая тень + белый (mkx-d) */
 
-html.mkx-l .mkh-vt2 span{color:var(--ink-2)}
-html.mkx-l .mkh-vt2 b em{color:var(--red)}
-
 /* v0.7 — фото отдельной карточкой справа, текст слева на чистом фоне, весь заголовок чёрный */
-
-@media (max-width:1599px){.mkh-vt2 b{font-size:18px}.mkh-vt2 span{font-size:13.5px}}
 
 /* v0.8 — бенто: карточка с текстом + карточка с фото, без общей подложки */
 
@@ -36,132 +26,37 @@ html.mkx-l .mkh-vt2 b em{color:var(--red)}
 
 /* v0.10 — меню в карточке; шапка появляется только при прокрутке; текст 55%, фото 45%; текст по сетке */
 
-.mkh-nav{display:flex;flex-wrap:nowrap;gap:2px;margin-left:auto}
-.mkh-nav a{display:inline-flex;align-items:center;height:38px;padding:0 clamp(8px,.8vw,14px);border-radius:var(--r-pill);font:500 var(--fs-sm)/1 var(--text);color:var(--ink);opacity:.68;white-space:nowrap;transition:background-color .2s,opacity .2s}
-.mkh-nav a:hover{opacity:1}
-.mkh-nav a.on{opacity:1;background:var(--bg)}
-
-@media (max-width:1439px){.mkh-nav a{font-size:13px;padding:0 8px}}
-@media (max-width:1300px){.mkh-nav a[data-buy]{display:none}}
-
-.mkh-nav{min-width:0}
-
 /* v0.11 — справа: фото сверху + карточка «Врачу с моделью» с видео снизу */
 
 /* v0.12 — фото шире (50/50), заголовок крупнее, перенос по словам */
 
-@media (max-width:1599px){.mkh-nav a[data-buy]{display:none}}
 /* v0.13 — фото слева, текст справа */
-.mkh3{padding:12px 12px 0;margin-bottom:var(--sp)}
-.mk3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;height:max(700px,min(calc(100svh - 24px),1040px))}
-.mk3-ph{position:relative;border-radius:var(--r-xl);overflow:hidden;background:#E9E1DA}
-.mk3-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 50%}
 
-.mk3-tx{--pd:clamp(32px,3.4vw,64px);background:var(--paper);border-radius:var(--r-xl);padding:clamp(20px,2vw,32px) var(--pd) var(--pd);display:flex;flex-direction:column;min-width:0}
-.mk3-nav{margin-left:0!important}
-.mk3-nav a:first-child{margin-left:-14px}
-.mk3-mid{margin:auto 0;padding:32px 0}
-.mk3-k{display:flex;align-items:center;gap:10px;font:500 var(--fs-sm)/1.3 var(--text);color:var(--ink-2)}
-.mk3-k::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red);flex:none}
-.mk3-t{margin:20px 0 22px;font:var(--fw-h) min(84px,calc((50vw - 18px - 2 * clamp(32px,3.4vw,64px)) / 10.8))/1 var(--head);letter-spacing:var(--ls-h1);white-space:nowrap;color:var(--ink)}
-.mk3-s{font-size:var(--fs-lead);line-height:1.5;color:var(--ink-2);max-width:30em}
-.mk3-b{margin-top:28px}
-
-@media (max-width:1439px){.mk3-nav a{font-size:13px;padding:0 9px}.mk3-nav a:first-child{margin-left:-9px}.mk3-nav a[data-buy]{display:none}}
 /* v0.14 — фото уже, текст шире и чуть мельче */
-.mk3{grid-template-columns:minmax(0,44fr) minmax(0,56fr)}
-.mk3-ph img{object-position:80% 50%}
-.mk3-t{font-size:min(76px,calc((56vw - 18px - 2 * clamp(32px,3.4vw,64px)) / 12.6))!important}
-.mk3-t{font-size:min(70px,calc((56vw - 18px - 2 * clamp(32px,3.4vw,64px)) / 15.4))!important;line-height:1.02!important}
-/* v0.16 — заголовок крупнее: текст 60%, фото 40% */
-.mk3{grid-template-columns:minmax(0,40fr) minmax(0,60fr)}
-.mk3-tx{--pd:clamp(32px,3vw,56px)}
-.mk3-t{letter-spacing:-.035em!important;font-size:min(84px,calc((60vw - 18px - 2 * clamp(32px,3vw,56px)) / 15.1))!important}
-.mk3-ph img{object-position:82% 50%}
-/* v0.17 — фон текстовой карточки как на обложке главной: розовый градиент + волны */
-.mk3-tx{position:relative;overflow:hidden;isolation:isolate}
-.mk3-tx>*:not(.mk3-bg){position:relative;z-index:2}
-.mk3-bg{display:none;position:absolute;inset:0;z-index:0;pointer-events:none}
-html.m3bg .mk3-bg{display:block}
-.mk3-bg .hero-gr{display:block!important}
-.mk3-bg .us-w{--us-y:42%;left:62%}
 
-html.m3bg .mk3-nav a.on{background:rgba(255,255,255,.8)}
-html.m3bg .mk3-tx{color:#fff}
-html.m3bg .mk3-t{color:#fff}
-html.m3bg .mk3-k,html.m3bg .mk3-s{color:rgba(255,255,255,.86)}
-html.m3bg .mk3-k::before{background:#fff}
-html.m3bg .mk3-nav a{color:#fff;opacity:.82}
-html.m3bg .mk3-nav a:hover{opacity:1}
-html.m3bg .mk3-nav a.on{background:#fff;color:var(--ink);opacity:1}
-html.m3bg .mk3-b{background:#fff!important;color:var(--red)!important;box-shadow:0 12px 28px -14px rgba(120,0,0,.5)}
-html.m3bg .mk3-b::before,html.m3bg .mk3-b::after{display:none!important}
-html.m3bg .mk3-b:hover{background:var(--ink)!important;color:#fff!important}
+/* v0.16 — заголовок крупнее: текст 60%, фото 40% */
+
+/* v0.17 — фон текстовой карточки как на обложке главной: розовый градиент + волны */
 
 /* v0.18 — белая карточка, InMode в правом нижнем углу, баннер компактнее */
 
 /* v0.19 — InMode верхушкой в серой плашке рядом с баннером */
-.mk3-bot{display:flex;gap:12px;align-items:stretch;width:100%}
 
 /* v0.20 — без красного фона; баннер компактный; InMode стоит на белом, обрезан низом карточки */
-.mk3-bot{display:block}
 
 /* v0.21 — слева видео-луп с кнопкой в углу; в баннере фото 16:9 без кнопки */
-.mk3-ph .mk3-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
 
-.mk3-tx{--dvw:min(clamp(200px,17vw,330px),30vh)}
-
-@media (max-width:1150px){.mk3-tx{--dvw:min(170px,30vh)}}
 /* v0.22 — верхняя строка карточки: (лого) меню + телефон/мессенджеры; видео справа по умолчанию; фото в баннере крупнее */
-.mk3-top{display:flex;align-items:center;gap:16px}
-.mk3-top .mk3-nav{margin:0!important}
-.mk3-lg2{display:none;flex:none;margin-right:8px}
-.mk3-lg2 .logo-s{--lg-b:var(--red-brand);--lg-f:#fff}
 
-html.mk3sw .mk3{grid-template-columns:minmax(0,60fr) minmax(0,40fr)}
-html.mk3sw .mk3-ph{order:2}
-
-html.mk3sw .mk3-lg2{display:block}
-.mk3-ph .mk3-vid{object-position:50% 50%}
-
-@media (max-width:1200px){html.mk3sw .mk3-nav a:first-child{display:none}}
 /* v0.23 — без контактов; аппарат выключается переключателем (по умолчанию выкл) */
 
 /* v0.24 — вторая карточка «Ближайший мастер-класс» рядом с баннером */
-.mk3-bot{display:flex!important;gap:12px;align-items:stretch}
 
-.mk3-nx{position:relative;flex:1 1 0;min-width:220px;display:grid;align-content:center;gap:8px;padding:16px 64px 16px 22px;border-radius:22px;background:var(--bg);color:var(--ink);overflow:hidden;isolation:isolate;transition:background-color .25s}
-.mk3-nx::before{content:"";position:absolute;z-index:-1;right:-40px;top:50%;width:220px;height:220px;margin-top:-110px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,5,0,.16),rgba(255,5,0,0));animation:mk3pulse 3.2s ease-in-out infinite}
-@keyframes mk3pulse{0%,100%{transform:scale(.85);opacity:.7}50%{transform:scale(1.15);opacity:1}}
-.mk3-nx-l{display:flex;align-items:center;gap:8px;font:500 var(--fs-2xs)/1 var(--text);color:var(--ink-2);text-transform:none}
 
-@keyframes mk3ring{0%{transform:scale(.5);opacity:.8}100%{transform:scale(1.6);opacity:0}}
-.mk3-nx-t{font:500 var(--fs-h5)/1.2 var(--head);letter-spacing:-.01em}
 
-.mk3-nx-go{position:absolute;right:16px;top:50%;margin-top:-20px;width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--ink);transition:background-color .25s,color .25s,transform .25s}
-.mk3-nx-go svg{width:18px;height:18px}
-.mk3-nx:hover .mk3-nx-go{background:var(--red);color:#fff;transform:translateX(3px)}
-@media (prefers-reduced-motion:reduce){.mk3-nx::before{animation:none}}
 
-.mk3-nx{flex:1 1 44%;min-width:0;padding:16px 60px 16px 20px}
-.mk3-nx-t{font-size:var(--fs-h5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mk3-nx-l{white-space:nowrap}
-
-.mk3-nx{flex:1 1 40%}
-
-@media (max-width:1200px){.mk3-bot{flex-wrap:wrap}.mk3-nx{flex:1 1 100%!important}.mk3-nx{padding-block:14px}}
-
-.mk3-nx-t{font-size:min(var(--fs-h5),1.32vw)}
-@media (max-width:1200px){.mk3-nx-t{font-size:var(--fs-h5)}}
 
 /* v0.25 — «Ближайший» первым; шеврон; длинное название в 2 строки */
-.mk3-nx{flex:1 1 44%!important}
-
-.mk3-nx-t{white-space:normal!important;overflow:hidden;text-overflow:clip;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.2;text-wrap:balance}
-.mk3-nx-go svg{width:16px;height:16px}
-
-.mk3-mid{transform:translateY(calc(-1 * clamp(16px,4vh,48px)))}
-.mk3-nx{flex:1 1 41%!important}
 
 /* панель прототипа: не выше экрана, шапка с «свернуть» всегда видна, переключатели прокручиваются */
 .proto:not(.min){display:flex;flex-direction:column;max-height:calc(100dvh - 32px)}
@@ -179,7 +74,7 @@ html.mkhm .mk-home{display:block!important}
 
 /* после мастер-класса */
 
-@keyframes mqd{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+
 
 /* FAQ */
 
@@ -191,12 +86,6 @@ html.mkhm .mk-home{display:block!important}
 
 /* ===== v0.28 ===== */
 /* обложка: красный фон с пульсацией, нижние карточки серые с лёгкой тенью */
-html.m3bg .mk3-lg2 .logo-s{--lg-b:#fff;--lg-f:var(--red-brand)}
-html.m3bg .mk3-nx{background:#F4F2F2!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 22px 44px -26px rgba(120,0,16,.55)!important;color:var(--ink)}
-
-.mk3-nx{flex:1 1 57%!important}
-
-.mk3-nx-t{font-size:min(var(--fs-h4),1.6vw)}
 
 /* расписание: разделитель под заголовком */
 
@@ -218,11 +107,7 @@ html.m3bg .mk3-nx{background:#F4F2F2!important;border:0!important;-webkit-backdr
 
 /* ===== v0.29 ===== */
 /* обложка: статичный тёмно-красный фон без анимации, кнопка чёрная */
-html.m3bg .mk3-bg{background:radial-gradient(90% 70% at 88% 12%,rgba(255,70,60,.55) 0%,rgba(255,70,60,0) 60%),radial-gradient(70% 60% at 0% 100%,rgba(150,0,20,.55) 0%,rgba(150,0,20,0) 70%),linear-gradient(155deg,#EE0A06 0%,#D60212 55%,#B5000F 100%)!important}
-html.m3bg .mk3-bg .hero-gr,html.m3bg .mk3-bg .us-w{display:none!important}
-html.m3bg .mk3-b{background:var(--ink)!important;color:#fff!important;box-shadow:0 14px 30px -14px rgba(40,0,0,.6)!important}
-html.m3bg .mk3-b:hover{background:#fff!important;color:var(--ink)!important}
-html.m3bg .mk3-s{color:rgba(255,255,255,.92)}
+
 /* карточка «Врачу с моделью»: фото во всю высоту карточки */
 
 /* стоимость */
@@ -235,82 +120,17 @@ html.m3bg .mk3-s{color:rgba(255,255,255,.92)}
 
 /* если блоки Главной скрыты — «Препараты» не прилипает */
 html:not(.mkhm) #preps-b.stick{position:static!important}
-.mk3-nx{flex:1 1 47%!important}
 
 /* ===== v0.31 ===== */
 /* обложка: градиент как на Главной, но без пульсации; под текстом — ровный красный */
-html.m3bg .mk3-bg{background:#E3000B!important}
-html.m3bg .mk3-bg .hero-gr{display:block!important;--hg-base:linear-gradient(170deg,#FF2F4E 0%,#FF0500 48%,#D8000F 100%);--hg1:rgba(255,140,165,.5);--hg2:rgba(255,0,92,.62);--hg3:rgba(190,0,10,.55);--hg4:rgba(255,214,224,.55)}
-html.m3bg .mk3-bg .hero-gr i{animation:none!important}
-html.m3bg .mk3-bg .us-w{display:block!important;left:86%;--us-y:30%}
-html.m3bg .mk3-bg .us-w b{animation:none!important}
-html.m3bg .mk3-bg::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(100deg,rgba(226,0,12,.92) 0%,rgba(226,0,12,.78) 38%,rgba(226,0,12,.25) 68%,rgba(226,0,12,0) 85%)}
+
 /* лид-магнит: ровные отступы со всех сторон, воздух между пунктами */
 
 /* ===== v0.32 — коралловый градиент как на Главной ===== */
-:root{--coral-grad:radial-gradient(46% 62% at 30% 46%,#FF0500 0%,rgba(255,5,0,.92) 40%,rgba(255,5,0,0) 82%),radial-gradient(40% 80% at 106% 30%,#FF9B99 0%,rgba(255,155,153,0) 76%),radial-gradient(70% 40% at 60% 112%,#FF3A2E 0%,rgba(255,5,0,0) 70%),#FF5A4C}
-html.m3bg .mk3-bg{background:var(--coral-grad)!important}
-html.m3bg .mk3-bg::after{display:none!important}
-html.m3bg .mk3-bg .hero-gr{display:none!important}
-html.m3bg .mk3-bg .us-w{left:80%;--us-y:28%}
-
-/* «С вашей моделью» — коралловая карточка */
-
-/* «Без модели» — тёмная */
-
-/* ===== v0.33 ===== */
-/* стоимость */
-
-/* абонемент — карточка-кнопка */
-
-/* форматы — компактные карточки, как в прототипе */
-
-/* спикеры — имя на фото в плашке */
-
-/* после обучения — ниже */
-
-/* лид-магнит — тёмный */
-
-/* ===== v0.34 ===== */
-/* форматы: 1 и 2 — широкое фото, 3 — миниатюра */
-
-/* спикеры: одна строка роли и описания, теги в одну строку */
-
-/* стоимость: «Без модели» белая, плашка слушателя розовая с красным */
-
-/* абонемент: ховер — чёрная заливка */
-
-/* лид-магнит: мягкий градиент под брошюрой */
-
-/* ===== v0.35 ===== */
-/* обложка: пульсация из правого нижнего угла */
-html.m3bg .mk3-bg .us-w{display:block!important;left:100%!important;--us-y:100%!important;top:100%!important}
-html.m3bg .mk3-bg .us-w i{animation:usW 10s cubic-bezier(.25,.6,.4,1) infinite!important;animation-delay:calc(var(--k) * -1.66s)!important;border:1.5px solid rgba(255,255,255,.7)!important;box-shadow:none!important}
-html.m3bg .mk3-bg .us-w b{display:none}
-@media (prefers-reduced-motion:reduce){html.m3bg .mk3-bg .us-w i{animation:none!important}}
-/* обложка: плитка «0 ₽» */
-
-/* стоимость: видео и фото прижаты к краям, play по центру */
-
-/* абонемент: квадратики — иллюстрация по центру */
-
-/* после обучения: −15% вместо фото */
-
-/* форматы: фото + вкладки */
-
-/* лид-магнит: чёрный слева, коралловая плитка справа */
-
-@keyframes mk3Ring{0%{transform:translate(-50%,-50%) scale(.04);opacity:0}10%{opacity:.85}65%{opacity:.35}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
-html.m3bg .mk3-bg .us-w i{width:130vmax!important;animation:mk3Ring 9s cubic-bezier(.25,.6,.4,1) infinite!important;animation-delay:calc(var(--k) * -1.5s)!important;border:2px solid rgba(255,255,255,.75)!important}
-html.m3bg .mk3-bg .us-w i{filter:none!important;mix-blend-mode:normal!important;height:auto!important;aspect-ratio:1!important;border-width:1.5px!important}
-/* ===== v0.36 ===== */
-/* обложка: точка у «Ближайший» не прижата */
-.mk3-nx-l{gap:10px!important}
-
-/* 0 ₽ — тёмная карточка, красная цифра и кнопка; отступы видео и фото как раньше */
+:root{ отступы видео и фото как раньше */
 
 /* абонемент: квадратики заполняются по очереди */
-@keyframes mqSq{0%,8%{background:var(--pink-2)}14%,86%{background:var(--lime)}92%,100%{background:var(--pink-2)}}
+
 
 /* форматы: описание в строку, «Кому подходит» отдельной плашкой */
 
@@ -327,51 +147,28 @@ html.m3bg .mk3-bg .us-w i{filter:none!important;mix-blend-mode:normal!important;
 
 /* ===== v0.39 ===== */
 
-@keyframes mqSq2{0%,8%{background:rgba(255,255,255,.14)}14%,86%{background:var(--lime)}92%,100%{background:rgba(255,255,255,.14)}}
+
 
 /* «Без модели»: слушатель — через разделитель, справа мини-расписание дня */
 
 /* метки карточек — серые; play — маленький внизу справа */
 
 /* обложка: подзаголовок капсом без точки, заголовок ниже от него */
-.mk3-k::before{display:none!important}
-.mk3-k{font:600 var(--fs-2xs)/1.3 var(--text)!important;letter-spacing:.1em;text-transform:uppercase}
-.mk3-t{margin-top:clamp(28px,3.4vh,44px)!important}
+
 /* шаг 3 — розовый, без зелёного акцента */
 
 /* обложка: «Ближайший» — белая, «Обучение с моделью» — стеклянная, как на Главной */
-html.m3bg .mk3-nx{background:#fff!important}
 
 /* обложка: вторая кнопка — в мессенджер; зелёный акцент — «0 ₽» */
-.mk3-bb{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
-.mk3-bb .mk3-b{margin:0!important}
-.mk3-b2{border:1px solid rgba(255,255,255,.5);color:#fff;background:transparent}
-.mk3-b2 .ic{width:18px;height:18px}
-.mk3-b2:hover{background:#fff;color:var(--ink);border-color:#fff}
 
-.mk3-bb{margin-top:clamp(24px,2.6vh,34px)!important}
 /* обложка: активный пункт меню — полупрозрачный, как на Главной; контакты справа */
-html.m3bg .mk3-nav a.on{background:rgba(255,255,255,.16)!important;color:#fff!important;opacity:1}
-.mk3-ct3{display:none}
-html.m3bg .mk3-ct3{display:flex;align-items:center;gap:8px;margin-left:auto;flex:none}
-.mk3-tel3{display:grid;gap:4px;margin-right:6px;color:#fff;line-height:1;text-align:left}
-.mk3-tel3 b{font:600 var(--fs-body)/1 var(--text);white-space:nowrap}
-.mk3-tel3 small{font:500 var(--fs-2xs)/1 var(--text);opacity:.72;white-space:nowrap}
-.mk3-ic3{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;transition:background-color .2s,color .2s}
-.mk3-ic3 svg{width:19px;height:19px}
-.mk3-ic3:hover{background:#fff;color:var(--ink)}
-@media (max-width:1439px){html.m3bg .mk3-tel3 small{display:none}}
-@media (max-width:1300px){html.m3bg .mk3-tel3{display:none}}
-@media (max-width:1599px){html.m3bg .mk3-tel3{display:none!important}}
+
 /* единый переключатель: подложка-трек + тёмная активная пилюля */
 
 /* поп-ап абонемента */
 
 /* «Ближайший»: шеврон без кружка */
-.mk3-nx-go{background:none!important;width:24px!important;height:24px!important;margin-top:-12px!important;right:20px!important}
-.mk3-nx-go svg{width:20px!important;height:20px!important}
-.mk3-nx:hover .mk3-nx-go{background:none!important;color:var(--red)!important}
-.mk3-nx{padding-right:52px!important}
+
 /* окно мастер-класса */
 
 /* форматы: плашка цены розовая */
@@ -382,7 +179,6 @@ html.m3bg .mk3-ct3{display:flex;align-items:center;gap:8px;margin-left:auto;flex
 
 /* окно мастер-класса v0.43 */
 
-#mkSc{padding-right:24px!important;scrollbar-width:thin;scrollbar-color:rgba(28,25,25,.2) transparent}
 
 /* цены в окне — компактнее */
 
@@ -406,32 +202,12 @@ html.m3bg .mk3-ct3{display:flex;align-items:center;gap:8px;margin-left:auto;flex
    Не перекрашивать .btn-red в блоках: background-shorthand убивает градиент. */
 
 /* обложка: обе карточки стеклянные; при наведении — белые; точка «Ближайший» зелёная */
-html.m3bg .mk3-nx{background:rgba(255,255,255,.14)!important;border:1px solid rgba(255,255,255,.26)!important;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:none!important;color:#fff!important}
-html.m3bg .mk3-nx::before{display:none}
-html.m3bg .mk3-nx .mk3-nx-l{color:rgba(255,255,255,.82)!important}
-html.m3bg .mk3-nx .mk3-nx-t{color:#fff}
-html.m3bg .mk3-nx .mk3-nx-go{color:#fff!important}
-
-html.m3bg .mk3-nx{transition:background-color .3s,color .3s,border-color .3s!important;cursor:pointer}
-html.m3bg .mk3-nx:hover{background:#fff!important;border-color:#fff!important;color:var(--ink)!important}
-html.m3bg .mk3-nx:hover .mk3-nx-t{color:var(--ink)!important}
-html.m3bg .mk3-nx:hover .mk3-nx-l{color:var(--ink-2)!important}
-html.m3bg .mk3-nx:hover .mk3-nx-go{color:var(--red)!important}
 
 /* «Ближайший»: картинка-плитка слева, дата и название; клик — окно мастер-класса */
-.mk3-nx{display:flex!important;align-items:center;gap:16px!important;padding:8px 52px 8px 8px!important}
-
-.mk3-nx-tx{display:grid;gap:8px;min-width:0;padding:10px 0}
 
 /* обложка: обе карточки — одна типографика (заголовок сверху, подпись снизу) */
-.mk3-bot .mkh-vt2 b,.mk3-nx-t{font:500 clamp(17px,1.25vw,20px)/1.2 var(--head)!important;letter-spacing:-.01em!important;white-space:normal!important;-webkit-line-clamp:2}
-.mk3-bot .mkh-vt2>span,.mk3-nx-l{font:400 var(--fs-sm)/1.45 var(--text)!important;letter-spacing:0!important;text-transform:none!important}
-.mk3-nx-tx{gap:8px!important;padding:12px 0!important}
-.mk3-nx-l{display:flex!important;align-items:center;gap:8px!important;white-space:normal!important}
-.mk3-nx-l{display:block!important;white-space:nowrap!important}
 
 /* v0.44 — правки 23 ноября */
-html.m3bg .mk3-bg{background:var(--coral-hero)!important}
 
 /* спикеры — слайдер на всю ширину экрана, 5 карточек в контейнере, стрелки снизу */
 
@@ -442,5 +218,4 @@ html.m3bg .mk3-bg{background:var(--coral-hero)!important}
 /* v0.50: абонемент — старая цена и скидка */
 
 /* v0.52: цена абонемента в баннере — как в окне: две строки справа от цены, прижаты к её низу */
-/* «ждём» на «Аренде» — переводится вместе со страницей (шаг 5) */
 

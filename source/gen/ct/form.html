@@ -1,13 +1,9 @@
-<div class="ct2-ph ct-fm">
-        <div class="ct-fm-b">
-          <div class="ct-fm-h"><h3>Перезвоним и&nbsp;ответим на&nbsp;вопросы</h3>
-          <p>Оставьте телефон — перезвоним в&nbsp;рабочее время: ежедневно, 10:00–20:00.</p></div>
-          <form class="ct-cb-f" id="ctCbForm">
-            <label class="fld"><span>Имя</span><input name="name" autocomplete="name" required></label>
-            <label class="fld"><span>Телефон</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
-            <label class="cb1-ok"><input type="checkbox" name="agree" required><span>Соглашаюсь с <a href="#" onclick="return false">политикой конфиденциальности</a> и&nbsp;даю <a href="#" onclick="return false">согласие на&nbsp;обработку персональных данных</a></span></label>
-            <button class="btn btn-red" type="submit">Жду звонка</button>
-          </form>
-          <div class="ok ct-cb-ok" hidden><b>Спасибо, заявка у&nbsp;Марины</b><p>Она перезвонит и&nbsp;ответит на&nbsp;вопросы.</p></div>
-        </div>
+<div class="pims-ct-form">
+        <form class="pims-ct-form__form" id="ctCbForm" data-ct-form>
+          <div class="pims-ct-form__head"><h3 class="pims-ct-form__title pims-text-h3">Перезвоним и&nbsp;ответим на&nbsp;вопросы</h3><p class="pims-ct-form__text pims-text-body">Оставьте телефон&nbsp;— перезвоним в&nbsp;рабочее время: ежедневно,&nbsp;10:00–20:00.</p></div>
+          <div class="pims-ct-form__fields"><label class="pims-field"><span class="pims-field__label">Имя</span><input class="pims-field__input" name="name" autocomplete="name" required></label><label class="pims-field"><span class="pims-field__label">Телефон</span><input class="pims-field__input" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7" required></label></div>
+          <label class="pims-field pims-field_type_check"><input class="pims-field__check" type="checkbox" name="agree" required><span class="pims-field__text">Соглашаюсь с&nbsp;<a class="pims-link pims-link_underline" href="#" onclick="return false">политикой конфиденциальности</a> и&nbsp;даю <a class="pims-link pims-link_underline" href="#" onclick="return false">согласие на&nbsp;обработку персональных&nbsp;данных</a></span></label>
+          <button class="pims-btn pims-btn_color_red" type="submit">Жду звонка</button>
+        </form>
+        <div class="pims-ct-form__head" data-ct-done hidden><h3 class="pims-ct-form__title pims-text-h3" tabindex="-1" data-ct-done-title>Спасибо, заявка у&nbsp;Марины</h3><p class="pims-ct-form__text pims-text-body">Она перезвонит и&nbsp;ответит на&nbsp;вопросы.</p></div>
       </div>

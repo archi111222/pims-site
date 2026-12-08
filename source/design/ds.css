@@ -582,16 +582,27 @@
   --pims-page-hero-ring-fade:.35;
   --pims-page-hero-ring-ease:cubic-bezier(.37,0,.63,1);
   --pims-page-hero-glow:74vmax;
-  /* обложка «Аренды»: внизу плитка «До 140 000 ₽» и карточка из трёх фактов */
-  --pims-ar-hero-bottom-cols:minmax(0,1.1fr) minmax(0,1fr);   /* рядом; на ноутбуке, планшете и телефоне — друг под другом */
-  --pims-ar-hero-facts-pad:8px;
-  --pims-ar-hero-facts-gap:6px;
-  --pims-ar-hero-fact-pad:6px 14px 6px 6px;
-  --pims-ar-hero-fact-radius:14px;
-  --pims-ar-hero-fact-icon:32px;                     /* белый квадрат со значком */
-  --pims-ar-hero-fact-icon-size:18px;
-  --pims-ar-hero-fact-gap:12px;
-  --pims-ar-hero-fact-wrap:nowrap;                     /* значение факта в строку; на телефоне переносится */
+  /* низ обложки «Аренды» и «Контактов»: плитка и карточка из трёх фактов */
+  --pims-page-hero-bottom-cols:minmax(0,1.1fr) minmax(0,1fr);   /* рядом; на ноутбуке, планшете и телефоне — друг под другом */
+  --pims-page-hero-facts-pad:8px;
+  --pims-page-hero-facts-gap:6px;
+  --pims-page-hero-fact-pad:6px 14px 6px 6px;
+  --pims-page-hero-fact-radius:14px;
+  --pims-page-hero-fact-icon:32px;                     /* белый квадрат со значком */
+  --pims-page-hero-fact-icon-size:18px;
+  --pims-page-hero-fact-gap:12px;
+  --pims-page-hero-pin:40px;                         /* «Контакты»: значок адреса в плитке */
+  --pims-page-hero-after:var(--pims-space-section-end);   /* _gap: отступ под обложкой, если ниже карточки, а не панель во всю ширину («Контакты») — как между секциями */
+  /* «Контакты»: форма обратного звонка и реквизиты */
+  --pims-ct-form-gap:var(--pims-space-md);               /* между частями формы обратного звонка */
+  --pims-ct-form-tight:var(--pims-space-2xs);             /* заголовок формы → текст */
+  --pims-ct-form-cols:repeat(2,minmax(0,1fr));         /* имя и телефон рядом; на планшете и телефоне друг под другом */
+  --pims-ct-req-cols:repeat(5,minmax(0,1fr));          /* реквизиты в строку; ноутбук 3, планшет 2, телефон 1 */
+  --pims-ct-req-item-pad:var(--pims-space-md);             /* ячейка реквизита; на столько же уже поле карточки — текст на линии карточек выше */
+  --pims-ct-req-gap:var(--pims-space-md);                  /* шапка реквизитов → список */
+  --pims-ct-req-copy-more:inline;                         /* «Скопировать реквизиты»; на телефоне — «Скопировать» */
+  --pims-ct-req-tight:var(--pims-space-2xs);               /* название реквизита → значение */
+  --pims-page-hero-fact-wrap:nowrap;                     /* значение факта в строку; на телефоне переносится */
   /* каталог «Аренды»: строка фильтра и «Весь прайс» над лентой */
   --pims-ar-rent-bar-gap:var(--pims-space-sm);
   /* квиз «Забронируйте аппарат на свою дату» на «Аренде»: тёмная плашка, слева текст, справа шаги */
@@ -1482,7 +1493,7 @@
     --pims-mk-formats-photo:300px;
     --pims-mk-schedule-bar:column;
     --pims-mk-schedule-bar-align:flex-start;
-    --pims-ar-hero-bottom-cols:minmax(0,1fr);
+    --pims-page-hero-bottom-cols:minmax(0,1fr);
     --pims-quiz-title-size:var(--pims-font-size-4xl);
     --pims-ar-quiz-pad:var(--pims-space-2xl);
     --pims-ar-quiz-box-pad:var(--pims-space-lg);
@@ -1490,6 +1501,7 @@
     --pims-ar-earn-cell-pad:0 var(--pims-space-xs) 0 var(--pims-space-md);
     --pims-ar-earn-value:18px;
     --pims-ar-how-pad:var(--pims-space-xl);
+    --pims-ct-req-cols:repeat(3,minmax(0,1fr));
   }
 }
 
@@ -1806,7 +1818,7 @@
     --pims-mk-window-pad:var(--pims-space-md) var(--pims-space-xs) var(--pims-space-xl);
     --pims-page-hero-col-gap:0px;
     --pims-mk-window-actions-justify:flex-start;
-    --pims-ar-hero-bottom-cols:minmax(0,1fr);
+    --pims-page-hero-bottom-cols:minmax(0,1fr);
     --pims-quiz-title-size:var(--pims-text-h2-size);
     --pims-ar-quiz-cols:minmax(0,1fr);
     --pims-ar-quiz-pad:var(--pims-space-2xl);
@@ -1828,6 +1840,8 @@
     --pims-ar-how-cols:minmax(0,1fr);
     --pims-ar-how-photo:360px;
     --pims-ar-how-pad:var(--pims-space-xl);
+    --pims-ct-req-cols:repeat(2,minmax(0,1fr));
+    --pims-ct-form-cols:minmax(0,1fr);
   }
 }
 
@@ -2243,8 +2257,8 @@
     --pims-page-hero-col-gap:0px;
     --pims-mk-window-actions-justify:flex-start;
     --pims-mk-window-main-btn:none;
-    --pims-ar-hero-bottom-cols:minmax(0,1fr);
-    --pims-ar-hero-fact-pad:6px 12px 6px 6px;
+    --pims-page-hero-bottom-cols:minmax(0,1fr);
+    --pims-page-hero-fact-pad:6px 12px 6px 6px;
     --pims-tab-rich-height:56px;
     --pims-tab-rich-pad:0 18px 0 6px;
     --pims-tab-rich-gap:10px;
@@ -2286,9 +2300,12 @@
     --pims-ar-price-btn-name:none;
     --pims-ar-price-pad:var(--pims-space-md);
     --pims-ar-price-thumb:56px;
-    --pims-ar-hero-fact-wrap:normal;
+    --pims-page-hero-fact-wrap:normal;
     --pims-faq-q-size:min(20px,4.8vw);                   /* вопрос FAQ на узком телефоне чуть меньше: без одного слова в строке */
     --pims-ar-quiz-send-verb:none;
+    --pims-ct-req-cols:minmax(0,1fr);
+    --pims-ct-form-cols:minmax(0,1fr);
+    --pims-ct-req-copy-more:none;
   }
 }
 
