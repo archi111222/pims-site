@@ -199,17 +199,8 @@ html.pm-on .pm{display:inline-flex}
 /* ---------- faq ---------- */
 .faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:clamp(28px,5vw,80px);align-items:start}
 
-.fq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
-
-.acc details{border-top:1px solid var(--line)}
-.acc details:last-child{border-bottom:1px solid var(--line)}
-.acc summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:21px 0;cursor:pointer;font:500 var(--fs-h5)/1.35 var(--text)}
-.acc summary::-webkit-details-marker{display:none}
-.acc summary::after{content:"+";font:300 var(--fs-h3)/1 var(--text);color:var(--ink-2);flex:none;transition:transform .25s}
-.acc details[open] summary::after{transform:rotate(45deg)}
-.acc .a{padding:0 48px 22px 0;color:var(--ink-2);font-size:var(--fs-body);display:grid;gap:10px}
-.acc .a ul li,.lst li{padding-left:18px;position:relative}
-.acc .a ul li::before,.lst li::before{content:"";position:absolute;left:0;top:.7em;width:8px;height:1.5px;background:var(--ink)}
+.lst li{padding-left:18px;position:relative}
+.lst li::before{content:"";position:absolute;left:0;top:.7em;width:8px;height:1.5px;background:var(--ink)}
 
 /* ---------- contacts ---------- */
 .ct{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px}
@@ -344,7 +335,7 @@ html:not(.pm-on) .phd>.pm{display:none}
   
   .vid{grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "v" "r";grid-template-rows:auto}
 
-  .fq,.cat-g{grid-template-columns:minmax(0,1fr)}
+  .cat-g{grid-template-columns:minmax(0,1fr)}
   .ct2-ph{min-height:420px}
   .cat-p{border-radius:var(--r-lg) var(--r-lg) 0 0;max-height:94dvh}
   
@@ -359,8 +350,6 @@ html:not(.pm-on) .phd>.pm{display:none}
   .st{min-height:0}
   .st h3{margin-top:14px}
   .st:not(:last-child)::after{display:none}
-
-  .acc .a{padding-right:0}
 
   .mk-act{padding:12px 16px 16px;gap:6px}
   .mk-act{flex-wrap:wrap}
@@ -385,25 +374,14 @@ html:not(.pm-on) .phd>.pm{display:none}
 /* преимущества */
 
 /* каталог */
-.rg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 
-#hours[hidden]{display:none!important}
-.fmt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}
-
-#hours{margin-top:12px}
 /* блок «написать менеджеру» под каталогом */
-.mg2{margin-top:12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,3vw,56px);padding:clamp(26px,3vw,44px);border-radius:var(--r-xl);background:var(--ink);color:#fff}
-
-.mg2 .pm{color:var(--ink)}
 
 /* мини-квиз: три вопроса по одному, в конце — отправка */
 
 /* каталог v0.12: «Все аппараты» + фильтр по формату, сетка в 3 колонки */
 
 /* каталог v0.8: большие вкладки с ценой, слайдер карточек */
-
-#rcNav{margin-top:0}
-#rcNav[hidden]{display:none!important}
 
 /* каталог v0.7: вкладки-переключатель и группы */
 
@@ -418,19 +396,14 @@ html:not(.pm-on) .phd>.pm{display:none}
 .dv-hp span{font-size:var(--fs-sm);line-height:1.4;color:var(--ink-2)}
 
 /* калькулятор */
-.calc{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:12px}
-/* заработок по аппаратам — как таблица, но строки-кнопки: нажали — калькулятор ниже подставил аппарат */
-.er{background:var(--paper);border-radius:var(--r-xl);padding:clamp(18px,2vw,26px);display:grid;gap:8px}
 
-.cl{background:var(--paper);border-radius:var(--r-xl);padding:clamp(24px,2.6vw,36px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3vw,44px)}
+/* заработок по аппаратам — как таблица, но строки-кнопки: нажали — калькулятор ниже подставил аппарат */
 
 /* почасово */
 
 /* условия */
 
 /* условия и цены v0.15: две карточки, цены по аппаратам */
-
-#quiz .mg2{margin-top:0}
 
 /* как проходит */
 
@@ -439,13 +412,8 @@ html:not(.pm-on) .phd>.pm{display:none}
 
 /* отзывы */
 
-@media (max-width:1100px){
-  .rg{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .calc{grid-template-columns:minmax(0,1fr)}
-  
-}
 @media (max-width:760px){
-  .rg,.pt,.cl{grid-template-columns:minmax(0,1fr)}
+  .pt{grid-template-columns:minmax(0,1fr)}
   
 }
 
@@ -739,10 +707,10 @@ html.gl.hg-rl .hero-gr i:nth-child(4){width:46%;left:52%;top:-20%;background:rad
 
 /* кнопки: однотонный фирменный красный, при наведении плавно проявляется градиент (без вечного перелива) */
 html.ga .btn-red,html.ga .btn-red:hover{animation:none;background-image:none;background-color:var(--red)}
-.btn-red,.btn-ink{position:relative;isolation:isolate;overflow:hidden}
-.btn-red::before,.btn-ink::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(100deg,#FF0500 0%,#FF2D6A 55%,#FF5C9A 100%);opacity:0;transition:opacity .4s ease}
-.btn-red:not(:disabled):hover::before,.btn-ink:not(:disabled):hover::before{opacity:1}
-.btn-ink:hover{background:var(--ink)}
+.btn-red{position:relative;isolation:isolate;overflow:hidden}
+.btn-red::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(100deg,#FF0500 0%,#FF2D6A 55%,#FF5C9A 100%);opacity:0;transition:opacity .4s ease}
+.btn-red:not(:disabled):hover::before{opacity:1}
+
 .btn-red:disabled::before{display:none}
 .btn svg.ic{width:18px;height:18px;transition:transform .25s}
 .btn:hover svg.ic{transform:translateX(3px)}
@@ -766,7 +734,7 @@ html.ga .btn-red,html.ga .btn-red:hover{animation:none;background-image:none;bac
 /* обложка: «Покупка» и «Препараты» при наведении — пастельная дымка, текст тёмный */
 
 /* кнопки: без тёмной обводки при наведении */
-.btn-red,.btn-ink{border-width:0}
+.btn-red{border-width:0}
 
 /* цифры «О ПИМС»: без плашек, чёрные, разделители между */
 
@@ -1286,7 +1254,7 @@ html.pal-r{--pal-a:#FF3B30;--pal-a-rgb:255,59,48;--pal-base:#F50400;--pal-low:#D
 </div>
 
 <div class="proto min" id="proto">
-  <button class="proto-h" id="protoH">Главная · дизайн v0.79<i id="protoI">открыть</i></button>
+  <button class="proto-h" id="protoH">Главная · дизайн v0.80<i id="protoI">открыть</i></button>
   <div class="proto-b">
     <div class="proto-r"><span>Фото и видео<small class="proto-sm">временно, из Telegram ПИМС</small></span><div class="seg" data-k="vis"><button data-v="on" class="on">показать</button><button data-v="off">заглушки</button></div></div>
     <div class="proto-r"><span>Фото команды</span><div class="seg" data-k="tm2"><button data-v="on">показать</button><button data-v="off" class="on">скрыть</button></div></div>
@@ -1366,7 +1334,7 @@ html.pal-r{--pal-a:#FF3B30;--pal-a-rgb:255,59,48;--pal-base:#F50400;--pal-low:#D
     -->
     <div class="pims-about__stats">
       <div class="pims-about__stat"><b class="pims-about__num">500+</b><span class="pims-about__label">мастер‑классов провели</span><span class="pims-about__chip"><b class="pims-about__chip-num">10–12</b><span class="pims-about__chip-word">мастер‑классов</span><span>в&nbsp;месяц</span></span></div>
-      <div class="pims-about__stat"><b class="pims-about__num">2 500+</b><span class="pims-about__label">врачей прошли обучение</span></div>
+      <div class="pims-about__stat"><b class="pims-about__num">2 500+</b><span class="pims-about__label">врачей прошли&nbsp;обучение</span></div>
       <div class="pims-about__stat"><b class="pims-about__num">400+</b><span class="pims-about__label"><span class="pims-about__long">клиник в Петербурге, Москве и регионах</span><span class="pims-about__short">клиник в СПб, Москве и регионах</span></span></div>
       <div class="pims-about__stat"><b class="pims-about__num">10 000+</b><span class="pims-about__label">врачей в базе ПИМС<span class="pm">цифра со созвона — сверить</span></span></div>
     </div>
@@ -1552,7 +1520,7 @@ html.pal-r{--pal-a:#FF3B30;--pal-a-rgb:255,59,48;--pal-base:#F50400;--pal-low:#D
         <div class="pims-contacts__view"><svg class="pims-home-contacts__map-svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMin slice" role="img" aria-label="Схема: ПИМС на Кременчугской улице, между метро «Площадь Восстания» и «Площадь Александра Невского»"><rect width="800" height="600" fill="#F7EEF1"/><path d="M690 0 C700 120 760 210 800 260 L800 0Z" fill="#FFDCD8"/><g fill="#EFE3E8"><rect x="70" y="190" width="150" height="90" rx="10"/><rect x="250" y="190" width="160" height="90" rx="10"/><rect x="460" y="200" width="140" height="80" rx="10"/><rect x="60" y="330" width="170" height="110" rx="10"/><rect x="480" y="360" width="200" height="120" rx="10"/><rect x="620" y="210" width="120" height="110" rx="10"/></g><g stroke="#fff" stroke-linecap="round" fill="none"><path d="M40 140 L760 178" stroke-width="20"/><path d="M240 150 L232 600" stroke-width="10"/><path d="M440 162 L452 600" stroke-width="10"/><path d="M610 170 L640 600" stroke-width="10"/><path d="M60 310 L760 330" stroke-width="10"/><path d="M290 318 L600 344" stroke-width="14"/></g><g stroke="#D9C9D0" stroke-width="2" stroke-dasharray="10 7" fill="none"><path d="M150 158 L420 600"/><path d="M168 158 L438 600"/><path d="M186 158 L456 600"/></g><text font-family="Onest,system-ui,sans-serif" font-size="15" font-weight="500" fill="#8E7F86" letter-spacing=".15" x="300" y="128" transform="rotate(3 300 128)">Невский проспект</text><text font-family="Onest,system-ui,sans-serif" font-size="15" font-weight="500" fill="#8E7F86" letter-spacing=".15" x="318" y="322" transform="rotate(4.8 318 322)">Кременчугская ул.</text><g class="pims-home-contacts__walk" fill="none" stroke="#FF0500" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"><path d="M172 148 C200 230 260 300 410 318"/><path d="M640 178 C610 250 560 300 452 322"/></g><g font-family="Onest,system-ui,sans-serif" font-size="15" font-weight="700"><circle cx="172" cy="146" r="15" fill="#1C1919"/><text x="172" y="151" text-anchor="middle" fill="#fff">М</text><text font-family="Onest,system-ui,sans-serif" font-size="14" font-weight="600" fill="#1C1919" x="150" y="105" text-anchor="middle">пл. Восстания</text><circle cx="642" cy="176" r="15" fill="#1C1919"/><text x="642" y="181" text-anchor="middle" fill="#fff">М</text><text font-family="Onest,system-ui,sans-serif" font-size="14" font-weight="600" fill="#1C1919" x="704" y="222" text-anchor="end">пл. Александра Невского</text></g><g class="pims-home-contacts__pin"><g transform="translate(430 330) scale(.68) translate(-430 -330)"><ellipse cx="430" cy="330" rx="16" ry="5" fill="rgba(60,0,10,.18)"/><path d="M430 328 C410 300 398 288 398 270 a32 32 0 1 1 64 0 C462 288 450 300 430 328Z" fill="#FF0500"/><circle cx="430" cy="270" r="11" fill="#fff"/></g></g><g font-family="Onest,system-ui,sans-serif" font-size="15" font-weight="700" letter-spacing=".9"><rect x="470" y="244" width="72" height="30" rx="8" fill="#1C1919"/><text x="506" y="264" text-anchor="middle" fill="#fff">ПИМС</text></g><text font-family="Onest,system-ui,sans-serif" font-size="13" font-weight="600" fill="#FF0500" x="300" y="262" transform="rotate(32 300 262)">15 мин пешком</text></svg></div>
         <span class="pims-contacts__tag pims-chip pims-chip_color_lime">Пространство ПИМС</span>
         <a class="pims-contacts__map-link" href="https://yandex.ru/maps/?text=%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%2C%20%D0%9A%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D1%87%D1%83%D0%B3%D1%81%D0%BA%D0%B0%D1%8F%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%2C%2011%D0%BA1" target="_blank" rel="noopener"><svg class="pims-icon" aria-hidden="true"><use href="#i-pin"/></svg>Яндекс Карты</a>
-        <a class="pims-contacts__address" href="https://yandex.ru/maps/?text=%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%2C%20%D0%9A%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D1%87%D1%83%D0%B3%D1%81%D0%BA%D0%B0%D1%8F%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%2C%2011%D0%BA1" target="_blank" rel="noopener"><span class="pims-contacts__address-title">Кременчугская ул., 11, к.&nbsp;1&#8288;<svg class="pims-chevron" aria-hidden="true"><use href="#i-chev-r"/></svg></span><span class="pims-contacts__address-text">Вход со&nbsp;стороны дома 13&nbsp;— между «Диалогом» и&nbsp;«Гастрономической лавкой». 15&nbsp;минут пешком от&nbsp;метро «Площадь Восстания» и&nbsp;«Площадь Александра Невского».</span></a>
+        <a class="pims-contacts__address" href="https://yandex.ru/maps/?text=%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%2C%20%D0%9A%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D1%87%D1%83%D0%B3%D1%81%D0%BA%D0%B0%D1%8F%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%2C%2011%D0%BA1" target="_blank" rel="noopener"><span class="pims-contacts__address-title">Кременчугская ул., 11, к.&nbsp;1&#8288;<svg class="pims-chevron" aria-hidden="true"><use href="#i-chev-r"/></svg></span><span class="pims-contacts__address-text">Вход со&nbsp;стороны дома 13&nbsp;— между «Диалогом» и&nbsp;«Гастрономической лавкой». 15&nbsp;минут пешком от&nbsp;метро «Площадь Восстания» и&nbsp;«Площадь Александра&nbsp;Невского».</span></a>
       </div>
     </div>
   </div>
@@ -1942,7 +1910,7 @@ var RCF=function(k){var d=DEVS[k],fs=["day","hour"].filter(function(x){return d.
   return '<div class="pims-ribbon__item"><article class="pims-device-card" data-dev="'+k+'" tabindex="0">'+(im?'<div class="pims-device-card__media"><img class="pims-device-card__photo" src="media/rc-inm3.jpg" alt="Аппарат InMode" loading="lazy"><div class="pims-device-card__hps" role="group" aria-label="Манипула"><button class="pims-device-card__hp pims-device-card__hp_selected" type="button" data-msw="0" aria-pressed="true"><img class="pims-device-card__hp-img" src="media/hp-m8.webp" alt="" loading="lazy"><span>Morpheus8</span></button><button class="pims-device-card__hp" type="button" data-msw="1" aria-pressed="false"><img class="pims-device-card__hp-img" src="media/hp-lum.webp" alt="" loading="lazy"><span>Lumecca</span></button></div>':'<div class="pims-device-card__media pims-device-card__media_cutout"><img class="pims-device-card__cutout" src="media/'+RCIMG[k]+'.webp" alt="'+d.n+'" loading="lazy" style="--pims-device-cut-h:'+DVZ[k][0]+'%;--pims-device-cut-top:'+DVZ[k][1]+'%">')+
     (d.badge?'<span class="pims-device-card__tags"><span class="pims-chip pims-chip_color_lime">'+d.badge+'</span></span>':'')+'</div>'+
     '<div class="pims-device-card__body"><h3 class="pims-device-card__title pims-text-h3">'+(im?'InMode':d.n)+'</h3><p class="pims-device-card__text pims-text-card">'+d.t.replace(/(\S+-\S+)/g,'<span class="nw">$1</span>')+'</p>'+
-    '<div class="pims-device-card__prices">'+fs.map(function(x){var p=d.m[x],u=/^в (сутки|час)$/.test(p[1])?"":' <small class="pims-kv__note">('+p[1]+')</small>';return '<div class="pims-kv"><span class="pims-kv__label">'+(x==="day"&&d.long?"В вашей клинике":FLH[x])+u+'</span><b class="pims-kv__value">'+p[0]+'</b></div>'}).join("")+'</div></div>'+
+    '<div class="pims-device-card__prices">'+fs.map(function(x){var p=d.m[x],u=/^в (сутки|час)$/.test(p[1])?"":' <small class="pims-kv__note">('+p[1].replace(/ /g," ")+')</small>';return '<div class="pims-kv"><span class="pims-kv__label">'+(x==="day"&&d.long?"В вашей клинике":FLH[x])+u+'</span><b class="pims-kv__value">'+p[0]+'</b></div>'}).join("")+'</div></div>'+
     '<div class="pims-device-card__actions"><a class="pims-btn pims-btn_size_md pims-btn_color_red" href="'+tg("Здравствуйте! Хочу арендовать "+d.n+". Подскажите условия.")+'" target="_blank" rel="noopener" data-rent>Арендовать</a><button class="pims-btn pims-btn_size_md pims-btn_color_outline" type="button" data-dev="'+k+'">Подробнее</button></div></article></div>'};window.RCF=RCF;
 $("#hmRent").innerHTML=[0,2,3].map(RCF).join("")+
   '<div class="pims-ribbon__item"><a class="pims-link-card pims-link-card_accent pims-home-rent__all" href="'+RENT+'" target="_blank" rel="noopener"><span class="pims-link-card__body"><span class="pims-home-rent__kicker">Аренда</span><span class="pims-link-card__title">Все аппараты <span class="nw">и&nbsp;цены&#8288;<svg class="pims-chevron" aria-hidden="true"><use href="#i-chev-r"/></svg></span></span><span class="pims-link-card__text pims-text-card">Почасово у нас и посуточно в вашей клинике — с&nbsp;тест‑драйвом перед покупкой</span></span><span class="pims-home-rent__pc" aria-hidden="true"><span class="pims-home-rent__sw"><i class="pims-home-rent__sw-item pims-home-rent__sw-item_on">Почасово</i><i class="pims-home-rent__sw-item">Посуточно</i></span><span class="pims-home-rent__rows"><span class="pims-home-rent__row" style="--pims-home-rent-row-index:0"><b class="pims-home-rent__row-name">Morpheus8</b><em class="pims-home-rent__row-price">7 500 ₽<small class="pims-home-rent__row-unit">в час</small></em></span><span class="pims-home-rent__row" style="--pims-home-rent-row-index:1"><b class="pims-home-rent__row-name">Lumecca</b><em class="pims-home-rent__row-price">7 500 ₽<small class="pims-home-rent__row-unit">в час</small></em></span><span class="pims-home-rent__row" style="--pims-home-rent-row-index:2"><b class="pims-home-rent__row-name">Ultraformer III</b><em class="pims-home-rent__row-price">от 18 ₽<small class="pims-home-rent__row-unit">за линию</small></em></span><span class="pims-home-rent__row" style="--pims-home-rent-row-index:3"><b class="pims-home-rent__row-name">Volnewmer</b><em class="pims-home-rent__row-price">от 85 ₽<small class="pims-home-rent__row-unit">за импульс</small></em></span><span class="pims-home-rent__row" style="--pims-home-rent-row-index:4"><b class="pims-home-rent__row-name">BeeLift</b><em class="pims-home-rent__row-price">14 ₽<small class="pims-home-rent__row-unit">за линию</small></em></span></span><span class="pims-home-rent__pc-tag">Тест-драйв перед покупкой</span></span></a></div>';
@@ -2082,11 +2050,6 @@ mark();var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(mar
 /* градиент под элементами управления на фото в окнах */
 (function(){function add(){document.querySelectorAll("#devModal .mk-main,#dwModal .dw-gm").forEach(function(m){if(!m.querySelector(".mk-shade")){var i=document.createElement("i");i.className="mk-shade";i.setAttribute("aria-hidden","true");m.appendChild(i)}})}
  add();new MutationObserver(add).observe(document.body,{childList:true,subtree:true})})();
-</script>
-<script>
-/* гайды: листы раскрываются, когда блок появляется на экране */
-(function(){var v=document.querySelectorAll(".mq-ld-v");if(!v.length)return;if(!("IntersectionObserver" in window)){v.forEach(function(x){x.classList.add("in")});return}
- var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.35});v.forEach(function(x){io.observe(x)})})();
 </script>
 <script>
 /* маска телефона: +7 (___) ___-__-__ */

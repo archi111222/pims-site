@@ -582,6 +582,93 @@
   --pims-page-hero-ring-fade:.35;
   --pims-page-hero-ring-ease:cubic-bezier(.37,0,.63,1);
   --pims-page-hero-glow:74vmax;
+  /* обложка «Аренды»: внизу плитка «До 140 000 ₽» и карточка из трёх фактов */
+  --pims-ar-hero-bottom-cols:minmax(0,1.1fr) minmax(0,1fr);   /* рядом; на ноутбуке, планшете и телефоне — друг под другом */
+  --pims-ar-hero-facts-pad:8px;
+  --pims-ar-hero-facts-gap:6px;
+  --pims-ar-hero-fact-pad:6px 14px 6px 6px;
+  --pims-ar-hero-fact-radius:14px;
+  --pims-ar-hero-fact-icon:32px;                     /* белый квадрат со значком */
+  --pims-ar-hero-fact-icon-size:18px;
+  --pims-ar-hero-fact-gap:12px;
+  --pims-ar-hero-fact-wrap:nowrap;                     /* значение факта в строку; на телефоне переносится */
+  /* каталог «Аренды»: строка фильтра и «Весь прайс» над лентой */
+  --pims-ar-rent-bar-gap:var(--pims-space-sm);
+  /* квиз «Забронируйте аппарат на свою дату» на «Аренде»: тёмная плашка, слева текст, справа шаги */
+  --pims-ar-quiz-glow:radial-gradient(60% 90% at 100% 0%,rgba(255,5,0,.32) 0%,rgba(255,5,0,0) 70%);   /* красное свечение в углу */
+  --pims-ar-quiz-cols:minmax(0,1fr) minmax(0,1.1fr);   /* на планшете и телефоне — друг под другом */
+  --pims-ar-quiz-gap:clamp(24px,3vw,56px);
+  --pims-ar-quiz-pad:var(--pims-space-3xl);
+  --pims-ar-quiz-box-pad:var(--pims-space-xl);
+  --pims-ar-quiz-intro-gap:var(--pims-space-md);
+  --pims-ar-quiz-step-gap:18px;
+  --pims-ar-quiz-h:auto;                               /* высота шагов: скрипт ставит по самому длинному шагу */
+  --pims-ar-quiz-opt-height:72px;
+  --pims-ar-quiz-opt-pad:10px 18px 10px 10px;
+  --pims-ar-quiz-opt-gap:var(--pims-space-xs);
+  --pims-ar-quiz-ic:52px;                              /* квадрат значка или фото аппарата в варианте */
+  --pims-ar-quiz-ic-icon:22px;
+  --pims-ar-quiz-seg:28px;                             /* отрезок полосы шагов */
+  --pims-ar-quiz-seg-h:4px;
+  --pims-ar-quiz-q:var(--pims-font-size-xl);           /* вопрос шага */
+  --pims-ar-quiz-opt-cols:minmax(0,1fr);
+  /* таблица заработка «До 140 000 ₽ в день» на «Аренде»: строка-карточка на аппарат; на планшете и телефоне — карточки */
+  --pims-ar-earn-cols:minmax(0,1.5fr) repeat(3,minmax(0,1fr)) auto;   /* аппарат, три значения, стрелка */
+  --pims-ar-earn-list-cols:minmax(0,1fr);              /* на планшете — две колонки карточек */
+  --pims-ar-earn-head:grid;                            /* подписи колонок сверху; в карточках — у каждого значения */
+  --pims-ar-earn-label:none;
+  --pims-ar-earn-cell-col:auto;
+  --pims-ar-earn-go-order:1;                          /* стрелка в конце строки; в карточке — справа от аппарата */
+  --pims-ar-earn-head-pad:0 20px 0 14px;
+  --pims-ar-earn-gap:var(--pims-space-sm);
+  --pims-ar-earn-cell-cols:minmax(0,1fr);
+  --pims-ar-earn-cell-areas:"value" "hint";
+  --pims-ar-earn-cell-start:1px solid var(--pims-color-line);   /* разделитель колонок */
+  --pims-ar-earn-cell-top:0;
+  --pims-ar-earn-cell-pad:0 var(--pims-space-sm) 0 var(--pims-space-xl);
+  --pims-ar-earn-row-gap:0px;
+  --pims-ar-earn-row-align:center;
+  --pims-ar-earn-row-pad:14px 20px 14px 14px;
+  --pims-ar-earn-list-gap:var(--pims-space-xs);
+  --pims-ar-earn-thumb:72px;
+  --pims-ar-earn-thumb-img:165%;                       /* верх аппарата крупно, без колёс */
+  --pims-ar-earn-value:20px;
+  --pims-ar-earn-net-pad:6px 12px;
+  --pims-ar-earn-go:44px;
+  --pims-ar-earn-go-bg:var(--pims-color-bg-page);      /* стрелка; при наведении на строку — красная */
+  --pims-ar-earn-go-fg:var(--pims-color-text);
+  --pims-ar-earn-tight:3px;
+  /* «Как проходит аренда» на «Аренде»: фото и карточка со вкладками и шагами */
+  --pims-ar-how-cols:minmax(0,1fr) minmax(0,1fr);     /* рядом; на планшете и телефоне фото сверху */
+  --pims-ar-how-photo:auto;                           /* фото по высоте карточки; на планшете и телефоне — полоса */
+  --pims-ar-how-pad:var(--pims-space-2xl);
+  --pims-ar-how-flow:var(--pims-space-md);
+  --pims-ar-how-step-pad:14px 16px;
+  --pims-ar-how-num:32px;
+  --pims-ar-how-gap:var(--pims-space-sm);
+  --pims-ar-how-tight:4px;
+  /* окно «Весь прайс» на «Аренде» */
+  --pims-ar-price-cols:2;                               /* группы цен в две колонки (столбцами, без дыр); на телефоне в одну */
+  --pims-ar-price-actions:row;                          /* кнопки; на телефоне столбиком */
+  --pims-ar-price-btn-name:inline;                      /* «Арендовать InMode»; на телефоне — просто «Арендовать» */
+  --pims-ar-price-pad:var(--pims-space-xl);
+  --pims-ar-price-gap:var(--pims-space-md);
+  --pims-ar-price-thumb:72px;
+  --pims-ar-price-inner:var(--pims-space-sm);
+  --pims-ar-price-tight:var(--pims-space-xs);
+  --pims-ar-price-hair:var(--pims-space-2xs);
+  --pims-page-faq-p-gap:var(--pims-chip-gap);           /* после абзаца ответа — до следующего абзаца или списка */
+  --pims-page-faq-group-gap:var(--pims-space-md);      /* «Аренда»: над подписью группы вопросов */
+  --pims-ar-quiz-selected-fg:var(--pims-color-ink-900);   /* выбранный вариант — белый, текст тёмный */
+  --pims-ar-quiz-selected-note:var(--pims-color-ink-500);
+  --pims-ar-quiz-tight:var(--pims-space-2xs);            /* мелкие зазоры: полоса шагов, «Назад», текст варианта */
+  --pims-ar-quiz-inner:var(--pims-space-sm);             /* зазоры внутри варианта и строки шага */
+  --pims-ar-quiz-back-flip:scaleX(-1);                    /* шеврон «Назад» */
+  --pims-ar-quiz-swap:var(--pims-duration-fast);          /* смена шага: уход и появление */
+  --pims-ar-quiz-pick:340ms;                              /* выбранный вариант виден, прежде чем шаг сменится */
+  --pims-ar-quiz-send-verb:inline;                        /* «Отправить в Telegram»; на телефоне — просто «Telegram» */
+  --pims-ar-quiz-shift:-6px;                              /* шаг уходит чуть вверх */
+  --pims-ar-quiz-opt-cols-2:repeat(2,minmax(0,1fr));    /* «Когда» и «Какой аппарат» — в две колонки; на телефоне в одну */
   /* окно мастер-класса pims-mk-window */
   --pims-mk-window-cols:minmax(0,1fr) minmax(0,1fr);   /* галерея и описание рядом; на планшете и телефоне — галерея сверху */
   --pims-mk-window-gallery-pos:sticky;                 /* галерея стоит, пока прокручивается описание */
@@ -604,23 +691,25 @@
   --pims-mk-window-main-btn:240px;
   --pims-mk-window-actions-justify:flex-end;           /* кнопки справа от Марины; на планшете и телефоне — от левого края */
   /* плавающая кнопка «Смотреть ближайшие мастер-классы» */
-  --pims-mk-stick:inline-flex;                          /* на телефоне и планшете скрыта */
-  --pims-mk-stick-up:-90deg;                            /* шеврон смотрит вверх */
+  --pims-page-stick:inline-flex;                          /* на телефоне и планшете скрыта */
+  --pims-page-stick-up:-90deg;                            /* шеврон смотрит вверх */
   --pims-z-stick:80;                                    /* ниже «Менеджера на связи» и окон */
-  /* лид-магнит «Заберите рабочие параметры спикеров» на «Мастер-классах»: превью брошюры */
-  --pims-mk-lead-doc:60%;                              /* ширина листа брошюры в красном превью */
-  --pims-mk-lead-doc-top:6%;
-  --pims-mk-lead-doc-bottom:6%;                         /* брошюра целиком; на телефоне уходит за низ превью */
-  --pims-mk-lead-tilt:-3deg;
-  --pims-mk-lead-tilt-back:5deg;
-  --pims-mk-lead-tilt-far:10deg;
-  --pims-mk-lead-back:var(--pims-color-white-a60);
-  --pims-mk-lead-far:var(--pims-color-white-a40);
-  --pims-mk-lead-pad:var(--pims-space-xl);
-  --pims-mk-lead-gap:var(--pims-space-sm);
-  --pims-mk-lead-title:var(--pims-font-size-xl);
-  --pims-mk-lead-logo:90px;
-  --pims-mk-lead-logo-h:32px;
+  /* лид-магнит pims-page-lead («Мастер-классы», «Аренда»): превью брошюры */
+  --pims-page-lead-doc:60%;                              /* ширина листа брошюры в красном превью */
+  --pims-page-lead-doc-top:6%;
+  --pims-page-lead-list-gap:6px;                        /* «Аренда»: строки цифр в брошюре */
+  --pims-page-lead-row-pad:10px 12px;
+  --pims-page-lead-doc-bottom:6%;                         /* брошюра целиком; на телефоне уходит за низ превью */
+  --pims-page-lead-tilt:-3deg;
+  --pims-page-lead-tilt-back:5deg;
+  --pims-page-lead-tilt-far:10deg;
+  --pims-page-lead-back:var(--pims-color-white-a60);
+  --pims-page-lead-far:var(--pims-color-white-a40);
+  --pims-page-lead-pad:var(--pims-space-xl);
+  --pims-page-lead-gap:var(--pims-space-sm);
+  --pims-page-lead-title:var(--pims-font-size-xl);
+  --pims-page-lead-logo:90px;
+  --pims-page-lead-logo-h:32px;
   /* «Поддержка и практика после мастер-класса» на «Мастер-классах» */
   --pims-mk-after-cols:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);   /* чат и две карточки в ряд; ноутбук и планшет — чат сверху, карточки рядом; телефон — столбиком */
   --pims-mk-after-chat-span:auto;
@@ -1132,6 +1221,13 @@
   --pims-tab-icon:20px;
   --pims-tab-text:14px;
   --pims-tab-bg:var(--pims-color-surface);           /* невыбранная вкладка; _fill — серая */
+  --pims-tab-rich-height:64px;                       /* _rich: значок в круге и две строки («Аренда»: фильтр каталога, «Как проходит») */
+  --pims-tab-rich-pad:0 24px 0 8px;
+  --pims-tab-rich-gap:12px;
+  --pims-tab-badge:48px;
+  --pims-tab-rich-label:15px;
+  --pims-tab-rich-text-gap:2px;
+  --pims-tabs-fill-note:block;                       /* _fill + _rich: на телефоне вторая строка не помещается — только название */
   --pims-tabs-fill-gap:6px;
   --pims-tabs-fill-cols:minmax(0,1fr);               /* _fill: равные колонки; на телефоне — по ширине текста с прокруткой */
   /* плитки-навигация обложки */
@@ -1304,7 +1400,7 @@
   --pims-contacts-addr-inset:12px;               /* адрес поверх карты, от краёв */
   --pims-contacts-map-pad:8px;
   /* квиз «подбор аппарата» */
-  --pims-quiz-title-size:var(--pims-font-size-5xl);  /* заголовок шага */
+  --pims-quiz-title-size:var(--pims-font-size-5xl);  /* заголовок квиза «Забронируйте аппарат» */
 }
 
 /* ноутбук 1001–1439 */
@@ -1386,6 +1482,14 @@
     --pims-mk-formats-photo:300px;
     --pims-mk-schedule-bar:column;
     --pims-mk-schedule-bar-align:flex-start;
+    --pims-ar-hero-bottom-cols:minmax(0,1fr);
+    --pims-quiz-title-size:var(--pims-font-size-4xl);
+    --pims-ar-quiz-pad:var(--pims-space-2xl);
+    --pims-ar-quiz-box-pad:var(--pims-space-lg);
+    --pims-ar-earn-thumb:60px;
+    --pims-ar-earn-cell-pad:0 var(--pims-space-xs) 0 var(--pims-space-md);
+    --pims-ar-earn-value:18px;
+    --pims-ar-how-pad:var(--pims-space-xl);
   }
 }
 
@@ -1695,13 +1799,35 @@
     --pims-mk-after-cols:repeat(2,minmax(0,1fr));
     --pims-mk-after-chat-span:1 / -1;
     --pims-mk-after-pad:var(--pims-space-xl);
-    --pims-mk-stick:none;
+    --pims-page-stick:none;
     --pims-mk-window-cols:minmax(0,1fr);
     --pims-mk-window-gallery-pos:static;
     --pims-mk-window-photo:16 / 10;
     --pims-mk-window-pad:var(--pims-space-md) var(--pims-space-xs) var(--pims-space-xl);
     --pims-page-hero-col-gap:0px;
     --pims-mk-window-actions-justify:flex-start;
+    --pims-ar-hero-bottom-cols:minmax(0,1fr);
+    --pims-quiz-title-size:var(--pims-text-h2-size);
+    --pims-ar-quiz-cols:minmax(0,1fr);
+    --pims-ar-quiz-pad:var(--pims-space-2xl);
+    --pims-ar-quiz-box-pad:var(--pims-space-lg);
+    --pims-ar-earn-cols:minmax(0,1fr) auto;
+    --pims-ar-earn-head:none;
+    --pims-ar-earn-label:block;
+    --pims-ar-earn-cell-col:1 / -1;
+    --pims-ar-earn-go-order:0;
+    --pims-ar-earn-cell-cols:minmax(0,1fr) auto;
+    --pims-ar-earn-cell-areas:"label value" "hint hint";
+    --pims-ar-earn-cell-start:0;
+    --pims-ar-earn-cell-top:1px solid var(--pims-color-line);
+    --pims-ar-earn-cell-pad:var(--pims-space-sm) 0 0;
+    --pims-ar-earn-row-gap:var(--pims-space-sm);
+    --pims-ar-earn-row-align:start;
+    --pims-ar-earn-list-cols:repeat(2,minmax(0,1fr));
+    --pims-ar-earn-row-pad:var(--pims-space-sm) var(--pims-space-md) var(--pims-space-md) var(--pims-space-sm);
+    --pims-ar-how-cols:minmax(0,1fr);
+    --pims-ar-how-photo:360px;
+    --pims-ar-how-pad:var(--pims-space-xl);
   }
 }
 
@@ -2094,13 +2220,13 @@
     --pims-mk-after-gap:var(--pims-space-xs);
     --pims-mk-after-pad:var(--pims-space-md);
     --pims-mk-after-sale:48px;
-    --pims-mk-lead-doc:72%;
-    --pims-mk-lead-doc-top:10%;
-    --pims-mk-lead-pad:var(--pims-space-md);
-    --pims-mk-lead-title:var(--pims-font-size-lg);
-    --pims-mk-lead-logo:70px;
-    --pims-mk-lead-logo-h:25px;
-    --pims-mk-stick:none;
+    --pims-page-lead-doc:72%;
+    --pims-page-lead-doc-top:10%;
+    --pims-page-lead-pad:var(--pims-space-md);
+    --pims-page-lead-title:var(--pims-font-size-lg);
+    --pims-page-lead-logo:70px;
+    --pims-page-lead-logo-h:25px;
+    --pims-page-stick:none;
     --pims-mk-window-cols:minmax(0,1fr);
     --pims-mk-window-gallery-pos:static;
     --pims-mk-window-photo:16 / 10;
@@ -2113,10 +2239,56 @@
     --pims-mk-window-call-pad:0px;
     --pims-mk-window-bar-prepay:none;
     --pims-mk-window-bar-pad:var(--pims-space-xs);
-    --pims-mk-lead-doc-bottom:-18%;
+    --pims-page-lead-doc-bottom:-18%;
     --pims-page-hero-col-gap:0px;
     --pims-mk-window-actions-justify:flex-start;
     --pims-mk-window-main-btn:none;
+    --pims-ar-hero-bottom-cols:minmax(0,1fr);
+    --pims-ar-hero-fact-pad:6px 12px 6px 6px;
+    --pims-tab-rich-height:56px;
+    --pims-tab-rich-pad:0 18px 0 6px;
+    --pims-tab-rich-gap:10px;
+    --pims-tab-badge:42px;
+    --pims-tab-rich-label:14px;
+    --pims-quiz-title-size:var(--pims-text-h2-size);
+    --pims-ar-quiz-cols:minmax(0,1fr);
+    --pims-ar-quiz-pad:var(--pims-space-lg) var(--pims-space-md);
+    --pims-ar-quiz-box-pad:var(--pims-space-md);
+    --pims-ar-quiz-opt-height:64px;
+    --pims-ar-quiz-opt-pad:8px 14px 8px 8px;
+    --pims-ar-quiz-ic:44px;
+    --pims-ar-quiz-q:var(--pims-font-size-lg);
+    --pims-ar-quiz-opt-cols-2:minmax(0,1fr);
+    --pims-ar-earn-cols:minmax(0,1fr) auto;
+    --pims-ar-earn-head:none;
+    --pims-ar-earn-label:block;
+    --pims-ar-earn-cell-col:1 / -1;
+    --pims-ar-earn-go-order:0;
+    --pims-ar-earn-cell-cols:minmax(0,1fr) auto;
+    --pims-ar-earn-cell-areas:"label value" "hint hint";
+    --pims-ar-earn-cell-start:0;
+    --pims-ar-earn-cell-top:1px solid var(--pims-color-line);
+    --pims-ar-earn-cell-pad:var(--pims-space-sm) 0 0;
+    --pims-ar-earn-row-gap:var(--pims-space-sm);
+    --pims-ar-earn-row-align:start;
+    --pims-ar-earn-row-pad:var(--pims-space-sm) var(--pims-space-md) var(--pims-space-md) var(--pims-space-sm);
+    --pims-ar-earn-thumb:64px;
+    --pims-ar-earn-value:18px;
+    --pims-ar-earn-go:40px;
+    --pims-ar-how-cols:minmax(0,1fr);
+    --pims-ar-how-photo:240px;
+    --pims-ar-how-pad:var(--pims-space-md);
+    --pims-ar-how-step-pad:12px 12px;
+    --pims-ar-how-num:28px;
+    --pims-tabs-fill-note:none;
+    --pims-ar-price-cols:1;
+    --pims-ar-price-actions:column;
+    --pims-ar-price-btn-name:none;
+    --pims-ar-price-pad:var(--pims-space-md);
+    --pims-ar-price-thumb:56px;
+    --pims-ar-hero-fact-wrap:normal;
+    --pims-faq-q-size:min(20px,4.8vw);                   /* вопрос FAQ на узком телефоне чуть меньше: без одного слова в строке */
+    --pims-ar-quiz-send-verb:none;
   }
 }
 

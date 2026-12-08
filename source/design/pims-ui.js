@@ -1,5 +1,5 @@
 /* ПИМС — поведение компонентов pims- (ds/components-pravila.md: скрипты цепляются за data-атрибуты, классы меняют только состояние).
-   Лента: data-pims-ribbon (+ -viewport, -prev, -next, -dots). FAQ: data-pims-faq. Вкладки и манипулы: data-pims-tabs.
+   Лента: data-pims-ribbon (+ -viewport, -prev, -next, -dots); карточки поменялись — событие pims-ribbon-change на ленте. FAQ: data-pims-faq. Вкладки и манипулы: data-pims-tabs.
    Окно и меню: data-pims-modal-open="id", data-pims-modal-close; фото меню — data-pims-menu-photo / data-pims-menu-img.
    Шапка: data-pims-header (светлая после прокрутки, прячется вниз). «Менеджер на связи»: data-pims-fab (="auto" — появляется после обложки).
    Подключает build.py на все страницы и в кит. */
@@ -11,13 +11,17 @@
     var vp = root.querySelector('[data-pims-ribbon-viewport]');
     if (!vp) return;
     var track = vp.firstElementChild;
-    var items = track ? Array.prototype.slice.call(track.children) : [];
+    var items = [];
     var prev = root.querySelector('[data-pims-ribbon-prev]');
     var next = root.querySelector('[data-pims-ribbon-next]');
     var dotsBox = root.querySelector('[data-pims-ribbon-dots]');
     var nav = root.querySelector('.pims-ribbon__nav');
     var dots = [];
-    if (dotsBox) {
+    /* карточки и точки; скрипт страницы, который меняет карточки (фильтр каталога «Аренды»), шлёт событие pims-ribbon-change */
+    function build() {
+      items = track ? Array.prototype.slice.call(track.children) : [];
+      dots = [];
+      if (!dotsBox) return;
       dotsBox.innerHTML = '';
       items.forEach(function (it, i) {
         var d = document.createElement('button');
@@ -29,6 +33,8 @@
         dots.push(d);
       });
     }
+    build();
+    root.addEventListener('pims-ribbon-change', function () { build(); vp.scrollLeft = 0; update(); });
     function step() {
       if (items.length < 2) return vp.clientWidth;
       return items[1].offsetLeft - items[0].offsetLeft;

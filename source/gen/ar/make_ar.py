@@ -8,7 +8,7 @@ s=open(D+'glavnaya.src.html',encoding='utf-8').read()
 def rr(a,b,n=1):
     global s
     c=s.count(a); assert c==n,(c,a[:120]); s=s.replace(a,b)
-VER='Аренда · дизайн v0.27'
+VER='Аренда · дизайн v0.28'
 s=re.sub(r'Главная · дизайн v0\.\d+',VER,s)
 s=re.sub(r'<title>[^<]*</title>','<title>ПИМС — Аренда</title>',s,count=1)
 # шапка и меню (компоненты pims-header, pims-menu): шапка появляется после прокрутки, текущая страница — своя
@@ -25,7 +25,7 @@ for sid in ['hm','mk','model','about','atm','reviews','start']:
     s=s.replace(m.group(0),'<section class="%s mk-off"%s'%(m.group(1),m.group(2)),1)
 HERO=open(A+'hero.html',encoding='utf-8').read()
 rr('<main id="top">\n','<main id="top">\n'+HERO)
-rr('</main>','</main>\n<a class="mq-stk" id="mqStk" href="#rent"><i class="mk3-live" aria-hidden="true"></i>Выбрать аппарат<svg class="ic"><use href="#i-chev-r"/></svg></a>')
+rr('</main>','</main>\n<a class="pims-btn pims-btn_color_dark pims-page-stick" id="mqStk" href="#rent"><i class="pims-page-stick__live" aria-hidden="true"></i>Выбрать аппарат<svg class="pims-chevron pims-chevron_size_sm pims-chevron_dir_down pims-page-stick__up" aria-hidden="true"><use href="#i-chev-r"/></svg></a>')
 # каталог = блок аренды с главной: заголовок, фильтр, лента, стрелки
 blk={}
 for sid in ['rent','way','buy','preps-b','contacts']:
@@ -33,18 +33,18 @@ for sid in ['rent','way','buy','preps-b','contacts']:
     blk[sid]=mm.group(0); s=s.replace(mm.group(0),'',1)
 r=blk['rent']
 r=re.sub(r'<h2 class="pims-section-head__title pims-text-h2">Арендуйте аппарат<br><span class="pims-text-accent">без вложений</span></h2>','<h2 class="pims-section-head__title pims-text-h2">Косметологические<br>аппараты <span class="pims-text-accent">в&nbsp;аренду</span></h2>',r); assert 'в&nbsp;аренду' in r
-r=re.sub(r'<ul class="pims-home-rent__features">.*?</ul>','<p class="pims-section-head__lead pims-text-lead" id="rcD"></p>',r,flags=re.S); assert 'id="rcD"' in r
+r=re.sub(r'<ul class="pims-home-rent__features">.*?</ul>','<p class="pims-section-head__lead pims-text-lead" data-rc-lead="all">Посуточно&nbsp;— привезём аппарат в&nbsp;вашу клинику. Почасово&nbsp;— приходите со&nbsp;своим пациентом в&nbsp;пространство ПИМС на&nbsp;Кременчугской.</p><p class="pims-section-head__lead pims-text-lead" data-rc-lead="day" hidden>Привезём аппарат в&nbsp;вашу клинику утром, установим и&nbsp;проверим при&nbsp;вас. Он у&nbsp;вас 24&nbsp;часа, оплата&nbsp;— после рабочего дня.</p><p class="pims-section-head__lead pims-text-lead" data-rc-lead="hour" hidden>Приходите со&nbsp;своим пациентом в&nbsp;пространство ПИМС на&nbsp;Кременчугской&nbsp;— расходники и&nbsp;документы на&nbsp;месте. Удобно, чтобы попробовать аппарат или проверить спрос.</p>',r,flags=re.S); assert 'data-rc-lead="all"' in r
 r=r.replace('<div class="pims-section-head pims-home-rent__head">','<div class="pims-section-head">',1)
-r=re.sub(r'\n      <div class="pims-ribbon__nav">.*?\n      </div>\n(?=    </div>\n  </div>)','\n',r,count=1,flags=re.S); assert 'pims-ribbon__nav' not in r
+assert 'pims-ribbon__nav' in r   # стрелки и точки ленты — как на главной (проверяльщик, 8 дек.)
 r=r.replace('<div class="pims-ribbon pims-ribbon_grid_tablet pims-ribbon_grid_desktop pims-home-rent__ribbon" data-pims-ribbon>','<div class="pims-ribbon pims-ribbon_grid_tablet pims-home-rent__ribbon pims-home-rent__ribbon_catalog" data-pims-ribbon>',1)
-r=r.replace('<div class="pims-ribbon pims-ribbon_grid_tablet pims-home-rent__ribbon pims-home-rent__ribbon_catalog" data-pims-ribbon>','<div class="pims-ribbon pims-ribbon_grid_tablet pims-home-rent__ribbon pims-home-rent__ribbon_catalog" data-pims-ribbon>\n      <div class="ar-rbar"><div class="ar-bt2" id="rcF" role="tablist" aria-label="Формат аренды"><button role="tab" data-f="all" class="on" aria-selected="true"><i><svg><use href="#i-grid"/></svg></i><span><b>Все аппараты</b><small>6 аппаратов</small></span></button><button role="tab" data-f="day" aria-selected="false"><i><svg><use href="#i-truck"/></svg></i><span><b>Посуточно</b><small>от 14&nbsp;000&nbsp;₽ в&nbsp;сутки</small></span></button><button role="tab" data-f="hour" aria-selected="false"><i><svg><use href="#i-clock"/></svg></i><span><b>Почасово</b><small>от 7&nbsp;500&nbsp;₽ в&nbsp;час</small></span></button></div><button type="button" class="btn btn-out btn-m" data-pr>Весь прайс</button></div>',1); assert 'ar-rbar' in r
-r=r.replace('<section class="pims-home-rent" id="rent"','<section class="pims-home-rent" id="rent" data-pims-stack',1); assert 'data-pims-stack' in r
+r=r.replace('<div class="pims-ribbon pims-ribbon_grid_tablet pims-home-rent__ribbon pims-home-rent__ribbon_catalog" data-pims-ribbon>','<div class="pims-ribbon pims-ribbon_grid_tablet pims-home-rent__ribbon pims-home-rent__ribbon_catalog" data-pims-ribbon>\n      <div class="pims-ar-rent__bar"><div class="pims-tabs pims-tabs_rich pims-ar-rent__filter" id="rcF" role="tablist" aria-label="Формат аренды"><button class="pims-tabs__tab pims-tabs__tab_selected" type="button" role="tab" aria-selected="true" data-f="all"><span class="pims-tabs__badge" aria-hidden="true"><svg class="pims-icon"><use href="#i-grid"/></svg></span><span class="pims-tabs__text"><b class="pims-tabs__label">Все аппараты</b><span class="pims-tabs__note">6 аппаратов</span></span></button><button class="pims-tabs__tab" type="button" role="tab" aria-selected="false" data-f="day"><span class="pims-tabs__badge" aria-hidden="true"><svg class="pims-icon"><use href="#i-truck"/></svg></span><span class="pims-tabs__text"><b class="pims-tabs__label">Посуточно</b><span class="pims-tabs__note">от 14&nbsp;000&nbsp;₽ в&nbsp;сутки</span></span></button><button class="pims-tabs__tab" type="button" role="tab" aria-selected="false" data-f="hour"><span class="pims-tabs__badge" aria-hidden="true"><svg class="pims-icon"><use href="#i-clock"/></svg></span><span class="pims-tabs__text"><b class="pims-tabs__label">Почасово</b><span class="pims-tabs__note">от 7&nbsp;500&nbsp;₽ в&nbsp;час</span></span></button></div><button class="pims-btn pims-btn_size_md pims-btn_color_outline" type="button" data-pr>Весь прайс</button></div>',1); assert 'pims-ar-rent__bar' in r
+# каталог без наложения на обложку: отступ не зависит от высоты окна (vh) — как расписание на «Мастер-классах»
 blk['rent']=r
 # покупка: на «Аренде» без «Как можно купить»
 b_=blk['buy']; b_=re.sub(r'\n      <div class="pims-home-buy__how">.*?\n      </div>\n(?=    </div>\n  </div>\n</section>)','\n',b_,count=1,flags=re.S); assert 'pims-home-buy__how' not in b_; blk['buy']=b_
 BL=open(A+'blocks.html',encoding='utf-8').read()
 for mm in re.finditer(r'<section[^>]*id="([^"]+)"[^>]*>.*?\n</section>\n',BL,flags=re.S): blk[mm.group(1)]=mm.group(0)
-PR=re.search(r'<div class="mdl" id="prModal".*',BL,flags=re.S).group(0)
+PR=re.search(r'<div class="pims-modal[^"]*" id="prModal".*',BL,flags=re.S).group(0)
 SEQ=['rent','quiz','earn','arrev','how','buy','faq','guide','way','preps-b','contacts']
 k=s.index('</section>',s.index('id="arhero"'))+len('</section>\n')
 s=s[:k]+'\n'.join(blk[x] for x in SEQ)+'\n'+PR+'\n'+s[k:]

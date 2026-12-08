@@ -81,7 +81,7 @@ var L=MKD.L,TODAY=MKD.TODAY,WD=MKD.WD;
 (function(){var b=document.getElementById("mqStk");if(!b||!("IntersectionObserver" in window))return;
  var vis={},ids=["mkhero","schedule","lead","contacts","mqFmB","mqAbn"];
  /* прилипшая и уже закрытая следующими секциями обложка (visibility:hidden) не считается видимой */
- function upd(){b.classList.toggle("pims-mk-stick_on",!ids.some(function(k){var el=document.getElementById(k);return vis[k]&&el&&el.style.visibility!=="hidden"}))}
+ function upd(){b.classList.toggle("pims-page-stick_on",!ids.some(function(k){var el=document.getElementById(k);return vis[k]&&el&&el.style.visibility!=="hidden"}))}
  window.addEventListener("scroll",function(){requestAnimationFrame(upd)},{passive:true});
  var io=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.id]=e.isIntersecting});upd()},{threshold:0,rootMargin:"0px 0px -10% 0px"});
  ids.forEach(function(k){var el=document.getElementById(k);if(el)io.observe(el)});})();

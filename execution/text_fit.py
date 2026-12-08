@@ -50,9 +50,11 @@ JS = r"""([scope, widows]) => {
   }
   // 2) висячее слово на последней строке
   if (widows) {
-    const SEL = 'h1,h2,h3,h4,h5,h6,p,li,blockquote,figcaption,dd,dt,[class*="__title"],[class*="__text"],[class*="__lead"],[class*="__note"]';
+    const SEL = 'h1,h2,h3,h4,h5,h6,p,li,blockquote,figcaption,dd,dt,summary,[class*="title"],[class*="text"],[class*="lead"],[class*="note"],[class*="caption"],[class*="label"],[class*="role"]';
     for (const e of root.querySelectorAll(SEL)) {
       if (!visible(e) || e.querySelector('h1,h2,h3,h4,h5,h6,p,li,ul,ol')) continue;
+      // строки из разных блоков (имя и должность в подписи) — это не перенос одного текста
+      if ([...e.querySelectorAll('*')].some(x => { const d = getComputedStyle(x).display; return d !== 'none' && !d.startsWith('inline') && x.textContent.trim(); })) continue;
       const words = [];
       const w2 = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); let t;
       while ((t = w2.nextNode())) {
@@ -61,7 +63,7 @@ JS = r"""([scope, widows]) => {
         const re = /[^\s]+/g; let m;   // \s в JS — и неразрывный пробел: «в&nbsp;одном» считается двумя словами
         while ((m = re.exec(t.nodeValue))) { const r = document.createRange(); r.setStart(t, m.index); r.setEnd(t, m.index + m[0].length); const q = [...r.getClientRects()].filter(z => z.width > 0); if (q.length) words.push({w: m[0], top: q[q.length - 1].top, h: q[q.length - 1].height, split: new Set(q.map(z => Math.round(z.top))).size > 1, node: t, at: m.index}); }
       }
-      if (words.length < 3) continue;
+      if (words.length < 4) continue;   // фраза из 2–3 слов («Кто может арендовать?») по-другому не перенести
       const lines = []; for (const w of words) { const last = lines[lines.length - 1]; if (last && Math.abs(w.top - last.top) < w.h * 0.5) last.n++; else lines.push({top: w.top, n: 1, w: w.w}); }
       const lw = words[words.length - 1], pw = words[words.length - 2];
       // не висячее: перенос задан <br> («Как проходят<br>мастер‑классы») или слово разорвано по дефису (разрешено на телефоне и планшете)
