@@ -408,15 +408,6 @@ html.mkhm .mk-home{display:block!important}
 .mq-ld-b .btn{flex:0 0 auto}
 .mq-ld-b .ic{width:18px;height:18px}
 .mq-ld-v{position:relative;height:clamp(360px,30vw,460px)}
-.mq-pdf{position:absolute;left:50%;top:50%;width:min(300px,70%);aspect-ratio:210/297;border-radius:14px;background:#fff;box-shadow:0 30px 60px -30px rgba(80,0,20,.55)}
-.mq-pdf-3{transform:translate(-50%,-50%) rotate(9deg) translate(40px,6px);opacity:.55}
-.mq-pdf-2{transform:translate(-50%,-50%) rotate(4deg) translate(18px,2px);opacity:.8}
-.mq-pdf-1{transform:translate(-50%,-50%) rotate(-3deg);display:flex;flex-direction:column;gap:8px;padding:22px;color:var(--ink);overflow:hidden}
-.mq-pdf-lg{width:80px;height:28px;--lg-b:var(--red-brand);--lg-f:#fff}
-.mq-pdf-1 b{margin-top:10px;font:600 22px/1.1 var(--head);letter-spacing:-.03em}
-.mq-pdf-1 span{font-size:12px;color:var(--ink-2)}
-.mq-pdf-1 img{margin-top:auto;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
-.mq-pdf-1 i{position:absolute;right:16px;top:20px;font:600 11px/1 var(--text);font-style:normal;padding:6px 8px;border-radius:6px;background:var(--red);color:#fff}
 
 @media (max-width:1100px){
  .mq-fq,.mq-ld{grid-template-columns:minmax(0,1fr)}
@@ -537,13 +528,8 @@ html.m3bg .mk3-s{color:rgba(255,255,255,.92)}
 .mq-ld{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important}
 .mq-ld-c .h2{max-width:none!important}
 .mq-ld-c>p{max-width:none!important}
-.mq-ld-n{margin:4px 0 0!important;font:600 var(--fs-lead)/1.4 var(--text)!important;color:#fff!important}
+
 .mq-ld-v{height:clamp(420px,36vw,560px)!important}
-.mq-pdf{width:min(380px,82%)!important}
-.mq-pdf-1{padding:26px!important;gap:10px!important}
-.mq-pdf-1 b{font-size:28px!important}
-.mq-pdf-1 span{font-size:13px!important}
-.mq-pdf-lg{width:96px!important;height:34px!important}
 
 /* если блоки Главной скрыты — «Препараты» не прилипает */
 html:not(.mkhm) #preps-b.stick{position:static!important}
@@ -567,7 +553,7 @@ html.m3bg .mk3-bg::after{content:"";position:absolute;inset:0;z-index:2;backgrou
 .mq-ld-c li::before{top:3px}
 .mq-ld-c li::after{top:7px}
 .mq-ld-v{height:auto!important;min-height:0;align-self:stretch}
-.mq-pdf{width:auto!important;height:min(92%,500px);max-width:86%}
+
 /* ===== v0.32 — коралловый градиент как на Главной ===== */
 :root{--coral-grad:radial-gradient(46% 62% at 30% 46%,#FF0500 0%,rgba(255,5,0,.92) 40%,rgba(255,5,0,0) 82%),radial-gradient(40% 80% at 106% 30%,#FF9B99 0%,rgba(255,155,153,0) 76%),radial-gradient(70% 40% at 60% 112%,#FF3A2E 0%,rgba(255,5,0,0) 70%),#FF5A4C}
 html.m3bg .mk3-bg{background:var(--coral-grad)!important}
@@ -612,7 +598,6 @@ html.m3bg .mk3-bg .us-w{left:80%;--us-y:28%}
 .mq-ld{background:var(--dark)!important}
 .mq-ld-b .btn-ghost{border-color:rgba(255,255,255,.3)}
 .mq-ld-c>p{color:rgba(255,255,255,.72)!important}
-.mq-pdf-3,.mq-pdf-2{opacity:.35!important}
 
 .mq-f:first-child .mq-f-ph{aspect-ratio:2/1!important}
 
@@ -638,7 +623,7 @@ html.m3bg .mk3-bg .us-w{left:80%;--us-y:28%}
 
 /* лид-магнит: мягкий градиент под брошюрой */
 .mq-ld{background:radial-gradient(38% 70% at 78% 50%,rgba(255,5,0,.42) 0%,rgba(255,5,0,0) 70%),radial-gradient(30% 55% at 92% 95%,rgba(255,155,153,.28) 0%,rgba(255,155,153,0) 70%),radial-gradient(40% 60% at 60% 0%,rgba(255,58,46,.18) 0%,rgba(255,58,46,0) 70%),var(--dark)!important}
-.mq-pdf-3,.mq-pdf-2{opacity:.55!important;background:rgba(255,255,255,.92)}
+
 /* ===== v0.35 ===== */
 /* обложка: пульсация из правого нижнего угла */
 html.m3bg .mk3-bg .us-w{display:block!important;left:100%!important;--us-y:100%!important;top:100%!important}
@@ -668,8 +653,7 @@ html.m3bg .mk3-bg .us-w b{display:none}
 /* лид-магнит: чёрный слева, коралловая плитка справа */
 .mq-ld{--pp:clamp(40px,4vw,64px);background:var(--dark)!important;padding:var(--pp)!important}
 .mq-ld-v{margin:calc(8px - var(--pp)) calc(8px - var(--pp)) calc(8px - var(--pp)) 0;border-radius:calc(var(--r-xl) - 8px);background:var(--coral-grad);overflow:hidden}
-.mq-pdf-3,.mq-pdf-2{opacity:.5!important;background:#fff}
-.mq-pdf{box-shadow:0 30px 60px -28px rgba(110,0,10,.6)!important}
+
 @keyframes mk3Ring{0%{transform:translate(-50%,-50%) scale(.04);opacity:0}10%{opacity:.85}65%{opacity:.35}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
 html.m3bg .mk3-bg .us-w i{width:130vmax!important;animation:mk3Ring 9s cubic-bezier(.25,.6,.4,1) infinite!important;animation-delay:calc(var(--k) * -1.5s)!important;border:2px solid rgba(255,255,255,.75)!important}
 html.m3bg .mk3-bg .us-w i{filter:none!important;mix-blend-mode:normal!important;height:auto!important;aspect-ratio:1!important;border-width:1.5px!important}
@@ -702,7 +686,7 @@ html.m3bg .mk3-bg .us-w i{filter:none!important;mix-blend-mode:normal!important;
 .mq-ld-c .h2{color:var(--ink)!important}
 .mq-ld-c>p{color:var(--ink-2)!important}
 .mq-ld-c li{color:var(--ink)}
-.mq-ld-n{color:var(--ink)!important}
+
 .mq-ld-b .btn-ghost{border-color:var(--line-2)!important;color:var(--ink)!important}
 .mq-ld-b .btn-ghost:hover{background:var(--ink)!important;border-color:var(--ink)!important;color:#fff!important}
 /* ===== v0.39 ===== */

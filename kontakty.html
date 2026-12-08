@@ -597,6 +597,19 @@
   --pims-page-hero-ring-fade:.35;
   --pims-page-hero-ring-ease:cubic-bezier(.37,0,.63,1);
   --pims-page-hero-glow:74vmax;
+  /* лид-магнит «Заберите рабочие параметры спикеров» на «Мастер-классах»: превью брошюры */
+  --pims-mk-lead-doc:60%;                              /* ширина листа брошюры в красном превью */
+  --pims-mk-lead-doc-top:6%;
+  --pims-mk-lead-tilt:-3deg;
+  --pims-mk-lead-tilt-back:5deg;
+  --pims-mk-lead-tilt-far:10deg;
+  --pims-mk-lead-back:var(--pims-color-white-a60);
+  --pims-mk-lead-far:var(--pims-color-white-a40);
+  --pims-mk-lead-pad:var(--pims-space-xl);
+  --pims-mk-lead-gap:var(--pims-space-sm);
+  --pims-mk-lead-title:var(--pims-font-size-xl);
+  --pims-mk-lead-logo:90px;
+  --pims-mk-lead-logo-h:32px;
   /* «Поддержка и практика после мастер-класса» на «Мастер-классах» */
   --pims-mk-after-cols:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);   /* чат и две карточки в ряд; ноутбук и планшет — чат сверху, карточки рядом; телефон — столбиком */
   --pims-mk-after-chat-span:auto;
@@ -2052,6 +2065,12 @@
     --pims-mk-after-gap:var(--pims-space-xs);
     --pims-mk-after-pad:var(--pims-space-md);
     --pims-mk-after-sale:48px;
+    --pims-mk-lead-doc:72%;
+    --pims-mk-lead-doc-top:10%;
+    --pims-mk-lead-pad:var(--pims-space-md);
+    --pims-mk-lead-title:var(--pims-font-size-lg);
+    --pims-mk-lead-logo:70px;
+    --pims-mk-lead-logo-h:25px;
   }
 }
 
@@ -5294,15 +5313,6 @@ html.mkhm .mk-home{display:block!important}
 .mq-ld-b .btn{flex:0 0 auto}
 .mq-ld-b .ic{width:18px;height:18px}
 .mq-ld-v{position:relative;height:clamp(360px,30vw,460px)}
-.mq-pdf{position:absolute;left:50%;top:50%;width:min(300px,70%);aspect-ratio:210/297;border-radius:14px;background:#fff;box-shadow:0 30px 60px -30px rgba(80,0,20,.55)}
-.mq-pdf-3{transform:translate(-50%,-50%) rotate(9deg) translate(40px,6px);opacity:.55}
-.mq-pdf-2{transform:translate(-50%,-50%) rotate(4deg) translate(18px,2px);opacity:.8}
-.mq-pdf-1{transform:translate(-50%,-50%) rotate(-3deg);display:flex;flex-direction:column;gap:8px;padding:22px;color:var(--ink);overflow:hidden}
-.mq-pdf-lg{width:80px;height:28px;--lg-b:var(--red-brand);--lg-f:#fff}
-.mq-pdf-1 b{margin-top:10px;font:600 22px/1.1 var(--head);letter-spacing:-.03em}
-.mq-pdf-1 span{font-size:12px;color:var(--ink-2)}
-.mq-pdf-1 img{margin-top:auto;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
-.mq-pdf-1 i{position:absolute;right:16px;top:20px;font:600 11px/1 var(--text);font-style:normal;padding:6px 8px;border-radius:6px;background:var(--red);color:#fff}
 
 @media (max-width:1100px){
  .mq-fq,.mq-ld{grid-template-columns:minmax(0,1fr)}
@@ -5423,13 +5433,8 @@ html.m3bg .mk3-s{color:rgba(255,255,255,.92)}
 .mq-ld{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important}
 .mq-ld-c .h2{max-width:none!important}
 .mq-ld-c>p{max-width:none!important}
-.mq-ld-n{margin:4px 0 0!important;font:600 var(--fs-lead)/1.4 var(--text)!important;color:#fff!important}
+
 .mq-ld-v{height:clamp(420px,36vw,560px)!important}
-.mq-pdf{width:min(380px,82%)!important}
-.mq-pdf-1{padding:26px!important;gap:10px!important}
-.mq-pdf-1 b{font-size:28px!important}
-.mq-pdf-1 span{font-size:13px!important}
-.mq-pdf-lg{width:96px!important;height:34px!important}
 
 /* если блоки Главной скрыты — «Препараты» не прилипает */
 html:not(.mkhm) #preps-b.stick{position:static!important}
@@ -5453,7 +5458,7 @@ html.m3bg .mk3-bg::after{content:"";position:absolute;inset:0;z-index:2;backgrou
 .mq-ld-c li::before{top:3px}
 .mq-ld-c li::after{top:7px}
 .mq-ld-v{height:auto!important;min-height:0;align-self:stretch}
-.mq-pdf{width:auto!important;height:min(92%,500px);max-width:86%}
+
 /* ===== v0.32 — коралловый градиент как на Главной ===== */
 :root{--coral-grad:radial-gradient(46% 62% at 30% 46%,#FF0500 0%,rgba(255,5,0,.92) 40%,rgba(255,5,0,0) 82%),radial-gradient(40% 80% at 106% 30%,#FF9B99 0%,rgba(255,155,153,0) 76%),radial-gradient(70% 40% at 60% 112%,#FF3A2E 0%,rgba(255,5,0,0) 70%),#FF5A4C}
 html.m3bg .mk3-bg{background:var(--coral-grad)!important}
@@ -5498,7 +5503,6 @@ html.m3bg .mk3-bg .us-w{left:80%;--us-y:28%}
 .mq-ld{background:var(--dark)!important}
 .mq-ld-b .btn-ghost{border-color:rgba(255,255,255,.3)}
 .mq-ld-c>p{color:rgba(255,255,255,.72)!important}
-.mq-pdf-3,.mq-pdf-2{opacity:.35!important}
 
 .mq-f:first-child .mq-f-ph{aspect-ratio:2/1!important}
 
@@ -5524,7 +5528,7 @@ html.m3bg .mk3-bg .us-w{left:80%;--us-y:28%}
 
 /* лид-магнит: мягкий градиент под брошюрой */
 .mq-ld{background:radial-gradient(38% 70% at 78% 50%,rgba(255,5,0,.42) 0%,rgba(255,5,0,0) 70%),radial-gradient(30% 55% at 92% 95%,rgba(255,155,153,.28) 0%,rgba(255,155,153,0) 70%),radial-gradient(40% 60% at 60% 0%,rgba(255,58,46,.18) 0%,rgba(255,58,46,0) 70%),var(--dark)!important}
-.mq-pdf-3,.mq-pdf-2{opacity:.55!important;background:rgba(255,255,255,.92)}
+
 /* ===== v0.35 ===== */
 /* обложка: пульсация из правого нижнего угла */
 html.m3bg .mk3-bg .us-w{display:block!important;left:100%!important;--us-y:100%!important;top:100%!important}
@@ -5554,8 +5558,7 @@ html.m3bg .mk3-bg .us-w b{display:none}
 /* лид-магнит: чёрный слева, коралловая плитка справа */
 .mq-ld{--pp:clamp(40px,4vw,64px);background:var(--dark)!important;padding:var(--pp)!important}
 .mq-ld-v{margin:calc(8px - var(--pp)) calc(8px - var(--pp)) calc(8px - var(--pp)) 0;border-radius:calc(var(--r-xl) - 8px);background:var(--coral-grad);overflow:hidden}
-.mq-pdf-3,.mq-pdf-2{opacity:.5!important;background:#fff}
-.mq-pdf{box-shadow:0 30px 60px -28px rgba(110,0,10,.6)!important}
+
 @keyframes mk3Ring{0%{transform:translate(-50%,-50%) scale(.04);opacity:0}10%{opacity:.85}65%{opacity:.35}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
 html.m3bg .mk3-bg .us-w i{width:130vmax!important;animation:mk3Ring 9s cubic-bezier(.25,.6,.4,1) infinite!important;animation-delay:calc(var(--k) * -1.5s)!important;border:2px solid rgba(255,255,255,.75)!important}
 html.m3bg .mk3-bg .us-w i{filter:none!important;mix-blend-mode:normal!important;height:auto!important;aspect-ratio:1!important;border-width:1.5px!important}
@@ -5588,7 +5591,7 @@ html.m3bg .mk3-bg .us-w i{filter:none!important;mix-blend-mode:normal!important;
 .mq-ld-c .h2{color:var(--ink)!important}
 .mq-ld-c>p{color:var(--ink-2)!important}
 .mq-ld-c li{color:var(--ink)}
-.mq-ld-n{color:var(--ink)!important}
+
 .mq-ld-b .btn-ghost{border-color:var(--line-2)!important;color:var(--ink)!important}
 .mq-ld-b .btn-ghost:hover{background:var(--ink)!important;border-color:var(--ink)!important;color:#fff!important}
 /* ===== v0.39 ===== */
@@ -6631,12 +6634,7 @@ html body .mq-ld:hover .mq-ld-v.in .ar-gd-pg.p1{transform:rotate(11deg) translat
 html body .mq-ld:hover .mq-ld-v.in .ar-gd-pg.p2{transform:rotate(-13deg) translate(-16%,4%)!important}
 html body .mq-ld-v .ar-gd{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
 html body .mq-ld:hover .mq-ld-v .ar-gd{transform:translateY(-6px)!important}
-html body .mq-ld-v .mq-pdf{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
-html body .mq-ld-v:not(.in) .mq-pdf-2,html body .mq-ld-v:not(.in) .mq-pdf-3{transform:translate(-50%,-50%)!important}
-html body .mq-ld-v.in .mq-pdf-3{transform:translate(-50%,-50%) rotate(10deg) translate(48px,8px)!important}
-html body .mq-ld-v.in .mq-pdf-2{transform:translate(-50%,-50%) rotate(5deg) translate(22px,3px)!important}
-html body .mq-ld:hover .mq-ld-v.in .mq-pdf-3{transform:translate(-50%,-50%) rotate(14deg) translate(76px,10px)!important}
-html body .mq-ld:hover .mq-ld-v.in .mq-pdf-2{transform:translate(-50%,-50%) rotate(7deg) translate(38px,4px)!important}
+
 /* фото в окнах: миниатюры, счётчик и стрелки — на одной линии, одной высоты */
 html body #mkModal .mk-main .mk-nav,html body #devModal .mk-main .mk-nav{right:14px!important;bottom:14px!important;align-items:center}
 html body #mkModal .mk-main .mk-nav b,html body #devModal .mk-main .mk-nav b{height:40px!important;padding:0 14px}
@@ -6648,11 +6646,8 @@ html body .mq-ld-v.in .ar-gd-pg.p1{transform:rotate(4deg) translate(4%,1%)!impor
 html body .mq-ld-v.in .ar-gd-pg.p2{transform:rotate(-5deg) translate(-4%,2%)!important}
 html body .mq-ld:hover .mq-ld-v.in .ar-gd-pg.p1{transform:rotate(6deg) translate(6%,1%)!important}
 html body .mq-ld:hover .mq-ld-v.in .ar-gd-pg.p2{transform:rotate(-7deg) translate(-6%,2%)!important}
-html body .mq-ld-v.in .mq-pdf-3{transform:translate(-50%,-50%) rotate(8deg) translate(34px,6px)!important}
-html body .mq-ld-v.in .mq-pdf-2{transform:translate(-50%,-50%) rotate(4deg) translate(16px,2px)!important}
-html body .mq-ld:hover .mq-ld-v.in .mq-pdf-3{transform:translate(-50%,-50%) rotate(10deg) translate(46px,8px)!important}
-html body .mq-ld:hover .mq-ld-v.in .mq-pdf-2{transform:translate(-50%,-50%) rotate(5deg) translate(24px,3px)!important}
-html body .ar-gd-pdf,html body .mq-pdf-1 i{background:var(--ink)!important;color:#fff!important}
+
+html body .ar-gd-pdf{background:var(--ink)!important;color:#fff!important}
 /* окно «Заказать звонок»: фото Марины */
 
 /* окно аппарата: фото процедур — на весь кадр; «до/после» и аппараты — целиком на светлом фоне, без размытия */
@@ -7313,6 +7308,20 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 .pims-actions{display:flex;flex-direction:var(--pims-actions-direction);flex-wrap:wrap;align-items:stretch;gap:var(--pims-actions-gap)}
 
 /* ========== БЛОКИ: раскладка секций из компонентов ========== */
+
+/* ---------- Блок: лид-магнит «Заберите рабочие параметры спикеров» pims-mk-lead ----------
+   Где: «Мастер-классы» (#lead). Компонент pims-lead; своё — наполнение превью: два листа позади __sheet (_far, _back) и брошюра __doc
+   (логотип __logo, метка «PDF» __pdf, __doc-title, __doc-sub, фото __doc-photo). На телефоне превью под кнопками, низ брошюры обрезан. */
+.pims-mk-lead{padding-block-end:var(--pims-space-section-end)}
+.pims-mk-lead__sheet,.pims-mk-lead__doc{position:absolute;top:var(--pims-mk-lead-doc-top);left:50%;width:var(--pims-mk-lead-doc);height:100%;border-radius:var(--pims-radius-card)}
+.pims-mk-lead__sheet{background-color:var(--pims-mk-lead-back);transform:translateX(-50%) rotate(var(--pims-mk-lead-tilt-back))}
+.pims-mk-lead__sheet_far{background-color:var(--pims-mk-lead-far);transform:translateX(-50%) rotate(var(--pims-mk-lead-tilt-far))}
+.pims-mk-lead__doc{display:flex;flex-direction:column;gap:var(--pims-mk-lead-gap);padding:var(--pims-mk-lead-pad);background-color:var(--pims-color-surface);box-shadow:var(--pims-shadow-card);transform:translateX(-50%) rotate(var(--pims-mk-lead-tilt))}
+.pims-mk-lead__logo{display:block;flex:none;width:var(--pims-mk-lead-logo);height:var(--pims-mk-lead-logo-h)}
+.pims-mk-lead__pdf{position:absolute;top:var(--pims-mk-lead-pad);right:var(--pims-mk-lead-pad)}
+.pims-mk-lead__doc-title{font-family:var(--pims-text-family-head);font-weight:var(--pims-text-head-weight);font-size:var(--pims-mk-lead-title);line-height:var(--pims-text-h3-leading);letter-spacing:var(--pims-text-h3-tracking)}
+.pims-mk-lead__doc-sub{color:var(--pims-color-text-secondary)}
+.pims-mk-lead__doc-photo{display:block;flex:1;width:100%;min-height:0;object-fit:cover;border-radius:var(--pims-radius-small)}
 
 /* ---------- Блок: частые вопросы pims-page-faq ----------
    Где: «Мастер-классы» (#faq); дальше «Аренда». Компонент pims-faq; своё — подводка __lead и разметка ответа: абзац __p, список __list. */

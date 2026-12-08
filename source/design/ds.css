@@ -580,6 +580,19 @@
   --pims-page-hero-ring-fade:.35;
   --pims-page-hero-ring-ease:cubic-bezier(.37,0,.63,1);
   --pims-page-hero-glow:74vmax;
+  /* лид-магнит «Заберите рабочие параметры спикеров» на «Мастер-классах»: превью брошюры */
+  --pims-mk-lead-doc:60%;                              /* ширина листа брошюры в красном превью */
+  --pims-mk-lead-doc-top:6%;
+  --pims-mk-lead-tilt:-3deg;
+  --pims-mk-lead-tilt-back:5deg;
+  --pims-mk-lead-tilt-far:10deg;
+  --pims-mk-lead-back:var(--pims-color-white-a60);
+  --pims-mk-lead-far:var(--pims-color-white-a40);
+  --pims-mk-lead-pad:var(--pims-space-xl);
+  --pims-mk-lead-gap:var(--pims-space-sm);
+  --pims-mk-lead-title:var(--pims-font-size-xl);
+  --pims-mk-lead-logo:90px;
+  --pims-mk-lead-logo-h:32px;
   /* «Поддержка и практика после мастер-класса» на «Мастер-классах» */
   --pims-mk-after-cols:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);   /* чат и две карточки в ряд; ноутбук и планшет — чат сверху, карточки рядом; телефон — столбиком */
   --pims-mk-after-chat-span:auto;
@@ -2035,6 +2048,12 @@
     --pims-mk-after-gap:var(--pims-space-xs);
     --pims-mk-after-pad:var(--pims-space-md);
     --pims-mk-after-sale:48px;
+    --pims-mk-lead-doc:72%;
+    --pims-mk-lead-doc-top:10%;
+    --pims-mk-lead-pad:var(--pims-space-md);
+    --pims-mk-lead-title:var(--pims-font-size-lg);
+    --pims-mk-lead-logo:70px;
+    --pims-mk-lead-logo-h:25px;
   }
 }
 

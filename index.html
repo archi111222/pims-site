@@ -597,6 +597,19 @@
   --pims-page-hero-ring-fade:.35;
   --pims-page-hero-ring-ease:cubic-bezier(.37,0,.63,1);
   --pims-page-hero-glow:74vmax;
+  /* лид-магнит «Заберите рабочие параметры спикеров» на «Мастер-классах»: превью брошюры */
+  --pims-mk-lead-doc:60%;                              /* ширина листа брошюры в красном превью */
+  --pims-mk-lead-doc-top:6%;
+  --pims-mk-lead-tilt:-3deg;
+  --pims-mk-lead-tilt-back:5deg;
+  --pims-mk-lead-tilt-far:10deg;
+  --pims-mk-lead-back:var(--pims-color-white-a60);
+  --pims-mk-lead-far:var(--pims-color-white-a40);
+  --pims-mk-lead-pad:var(--pims-space-xl);
+  --pims-mk-lead-gap:var(--pims-space-sm);
+  --pims-mk-lead-title:var(--pims-font-size-xl);
+  --pims-mk-lead-logo:90px;
+  --pims-mk-lead-logo-h:32px;
   /* «Поддержка и практика после мастер-класса» на «Мастер-классах» */
   --pims-mk-after-cols:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);   /* чат и две карточки в ряд; ноутбук и планшет — чат сверху, карточки рядом; телефон — столбиком */
   --pims-mk-after-chat-span:auto;
@@ -2052,6 +2065,12 @@
     --pims-mk-after-gap:var(--pims-space-xs);
     --pims-mk-after-pad:var(--pims-space-md);
     --pims-mk-after-sale:48px;
+    --pims-mk-lead-doc:72%;
+    --pims-mk-lead-doc-top:10%;
+    --pims-mk-lead-pad:var(--pims-space-md);
+    --pims-mk-lead-title:var(--pims-font-size-lg);
+    --pims-mk-lead-logo:70px;
+    --pims-mk-lead-logo-h:25px;
   }
 }
 
@@ -5268,12 +5287,7 @@ html body .mq-ld:hover .mq-ld-v.in .ar-gd-pg.p1{transform:rotate(11deg) translat
 html body .mq-ld:hover .mq-ld-v.in .ar-gd-pg.p2{transform:rotate(-13deg) translate(-16%,4%)!important}
 html body .mq-ld-v .ar-gd{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
 html body .mq-ld:hover .mq-ld-v .ar-gd{transform:translateY(-6px)!important}
-html body .mq-ld-v .mq-pdf{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
-html body .mq-ld-v:not(.in) .mq-pdf-2,html body .mq-ld-v:not(.in) .mq-pdf-3{transform:translate(-50%,-50%)!important}
-html body .mq-ld-v.in .mq-pdf-3{transform:translate(-50%,-50%) rotate(10deg) translate(48px,8px)!important}
-html body .mq-ld-v.in .mq-pdf-2{transform:translate(-50%,-50%) rotate(5deg) translate(22px,3px)!important}
-html body .mq-ld:hover .mq-ld-v.in .mq-pdf-3{transform:translate(-50%,-50%) rotate(14deg) translate(76px,10px)!important}
-html body .mq-ld:hover .mq-ld-v.in .mq-pdf-2{transform:translate(-50%,-50%) rotate(7deg) translate(38px,4px)!important}
+
 /* фото в окнах: миниатюры, счётчик и стрелки — на одной линии, одной высоты */
 html body #mkModal .mk-main .mk-nav,html body #devModal .mk-main .mk-nav{right:14px!important;bottom:14px!important;align-items:center}
 html body #mkModal .mk-main .mk-nav b,html body #devModal .mk-main .mk-nav b{height:40px!important;padding:0 14px}
@@ -5285,11 +5299,8 @@ html body .mq-ld-v.in .ar-gd-pg.p1{transform:rotate(4deg) translate(4%,1%)!impor
 html body .mq-ld-v.in .ar-gd-pg.p2{transform:rotate(-5deg) translate(-4%,2%)!important}
 html body .mq-ld:hover .mq-ld-v.in .ar-gd-pg.p1{transform:rotate(6deg) translate(6%,1%)!important}
 html body .mq-ld:hover .mq-ld-v.in .ar-gd-pg.p2{transform:rotate(-7deg) translate(-6%,2%)!important}
-html body .mq-ld-v.in .mq-pdf-3{transform:translate(-50%,-50%) rotate(8deg) translate(34px,6px)!important}
-html body .mq-ld-v.in .mq-pdf-2{transform:translate(-50%,-50%) rotate(4deg) translate(16px,2px)!important}
-html body .mq-ld:hover .mq-ld-v.in .mq-pdf-3{transform:translate(-50%,-50%) rotate(10deg) translate(46px,8px)!important}
-html body .mq-ld:hover .mq-ld-v.in .mq-pdf-2{transform:translate(-50%,-50%) rotate(5deg) translate(24px,3px)!important}
-html body .ar-gd-pdf,html body .mq-pdf-1 i{background:var(--ink)!important;color:#fff!important}
+
+html body .ar-gd-pdf{background:var(--ink)!important;color:#fff!important}
 /* окно «Заказать звонок»: фото Марины */
 
 /* окно аппарата: фото процедур — на весь кадр; «до/после» и аппараты — целиком на светлом фоне, без размытия */
@@ -5950,6 +5961,20 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 .pims-actions{display:flex;flex-direction:var(--pims-actions-direction);flex-wrap:wrap;align-items:stretch;gap:var(--pims-actions-gap)}
 
 /* ========== БЛОКИ: раскладка секций из компонентов ========== */
+
+/* ---------- Блок: лид-магнит «Заберите рабочие параметры спикеров» pims-mk-lead ----------
+   Где: «Мастер-классы» (#lead). Компонент pims-lead; своё — наполнение превью: два листа позади __sheet (_far, _back) и брошюра __doc
+   (логотип __logo, метка «PDF» __pdf, __doc-title, __doc-sub, фото __doc-photo). На телефоне превью под кнопками, низ брошюры обрезан. */
+.pims-mk-lead{padding-block-end:var(--pims-space-section-end)}
+.pims-mk-lead__sheet,.pims-mk-lead__doc{position:absolute;top:var(--pims-mk-lead-doc-top);left:50%;width:var(--pims-mk-lead-doc);height:100%;border-radius:var(--pims-radius-card)}
+.pims-mk-lead__sheet{background-color:var(--pims-mk-lead-back);transform:translateX(-50%) rotate(var(--pims-mk-lead-tilt-back))}
+.pims-mk-lead__sheet_far{background-color:var(--pims-mk-lead-far);transform:translateX(-50%) rotate(var(--pims-mk-lead-tilt-far))}
+.pims-mk-lead__doc{display:flex;flex-direction:column;gap:var(--pims-mk-lead-gap);padding:var(--pims-mk-lead-pad);background-color:var(--pims-color-surface);box-shadow:var(--pims-shadow-card);transform:translateX(-50%) rotate(var(--pims-mk-lead-tilt))}
+.pims-mk-lead__logo{display:block;flex:none;width:var(--pims-mk-lead-logo);height:var(--pims-mk-lead-logo-h)}
+.pims-mk-lead__pdf{position:absolute;top:var(--pims-mk-lead-pad);right:var(--pims-mk-lead-pad)}
+.pims-mk-lead__doc-title{font-family:var(--pims-text-family-head);font-weight:var(--pims-text-head-weight);font-size:var(--pims-mk-lead-title);line-height:var(--pims-text-h3-leading);letter-spacing:var(--pims-text-h3-tracking)}
+.pims-mk-lead__doc-sub{color:var(--pims-color-text-secondary)}
+.pims-mk-lead__doc-photo{display:block;flex:1;width:100%;min-height:0;object-fit:cover;border-radius:var(--pims-radius-small)}
 
 /* ---------- Блок: частые вопросы pims-page-faq ----------
    Где: «Мастер-классы» (#faq); дальше «Аренда». Компонент pims-faq; своё — подводка __lead и разметка ответа: абзац __p, список __list. */
