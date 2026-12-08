@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta charset="utf-8">
 <title>ПИМС — Мастер-классы</title>
-<meta name="pims-version" content="Мастер-классы · дизайн v0.82">
+<meta name="pims-version" content="Мастер-классы · дизайн v0.83">
 <meta name="description" content="Прототип главной страницы ПИМС">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2328,10 +2328,6 @@ html.pm-on .pm{display:inline-flex}
 .mk{background:var(--paper);border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column}
 .mk .phd{aspect-ratio:16/10;cursor:pointer}
 
-.avs{display:flex;flex:none}
-.avs .ava+.ava{margin-left:-10px}
-.ava{width:34px;height:34px;border-radius:50%;flex:none;background:var(--ph);display:grid;place-items:center;font:600 var(--fs-2xs)/1 var(--text);color:var(--ink-2);border:2px solid var(--paper)}
-
 /* list mode */
 
 /* card v0.9 */
@@ -2524,7 +2520,7 @@ html.pm-on .pm{display:inline-flex}
 .mk-mt>div{border-bottom:1px solid var(--line)}
 .mk-mt i{font:500 var(--fs-xs)/1.2 var(--text);font-style:normal;color:var(--ink-3)}
 .mk-mt b{font:500 var(--fs-body)/1.3 var(--text)}
-.mk-mt .ava{border-color:var(--bg)}
+
 .mk-mt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .mk-mt>div{display:grid;gap:7px;align-content:start;padding:14px 0}
 .mk-mt>.c2{padding-left:22px;border-left:1px solid var(--line)}
@@ -6339,7 +6335,7 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 </div>
 
 <div class="proto min" id="proto">
-  <button class="proto-h" id="protoH">Мастер-классы · дизайн v0.82<i id="protoI">открыть</i></button>
+  <button class="proto-h" id="protoH">Мастер-классы · дизайн v0.83<i id="protoI">открыть</i></button>
   <div class="proto-b">
     <div class="proto-r"><span>Фото и видео<small class="proto-sm">временно, из Telegram ПИМС</small></span><div class="seg" data-k="vis"><button data-v="on" class="on">показать</button><button data-v="off">заглушки</button></div></div>
     <div class="proto-r"><span>Доп. блоки с Главной</span><div class="seg" data-k="mkhm"><button data-v="off" class="on">скрыть</button><button data-v="on">показать</button></div></div>
@@ -6421,7 +6417,7 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
           <div class="pims-mk-price__model-text"><div class="pims-mk-price__model-head"><span class="pims-chip pims-chip_color_lime">С&nbsp;вашей моделью</span><b class="pims-mk-price__zero">0&nbsp;₽</b><p class="pims-mk-price__model-note pims-text-body">за&nbsp;обучение&nbsp;— модель платит только за&nbsp;свою процедуру</p></div><a class="pims-btn pims-btn_color_red" href="#schedule">Выбрать мастер‑класс&#8288;<svg class="pims-chevron pims-chevron_size_sm" aria-hidden="true"><use href="#i-chev-r"/></svg></a></div>
           <button class="pims-mk-price__video" type="button" data-video="Мастер-класс ПИМС" data-src="media/mk-promo.mp4" data-vert aria-label="Смотреть видео с мастер-класса"><video class="pims-mk-price__media" src="media/mk-pm.mp4" poster="media/mk-pm.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="pims-btn pims-btn_shape_round pims-btn_color_dark pims-mk-price__play" aria-hidden="true"><svg class="pims-icon"><use href="#i-play"/></svg></span></button>
         </div>
-        <div class="pims-mk-price__how"><p class="pims-mk-price__how-title pims-text-eyebrow">Как это работает</p><ol class="pims-mk-price__steps"><li class="pims-mk-price__step"><span class="pims-mk-price__step-num">1</span><span class="pims-mk-price__step-title pims-text-body">Приводите модель</span><span class="pims-mk-price__step-text pims-text-card">Пациента или&nbsp;знакомого, которому нужна&nbsp;процедура.</span></li><li class="pims-mk-price__step"><span class="pims-mk-price__step-num">2</span><span class="pims-mk-price__step-title pims-text-body">Делаете процедуру</span><span class="pims-mk-price__step-text pims-text-card">У&nbsp;вас свой час на&nbsp;практике, спикер рядом и&nbsp;подскажет.</span></li><li class="pims-mk-price__step"><span class="pims-mk-price__step-num pims-mk-price__step-num_accent">3</span><span class="pims-mk-price__step-title pims-text-body">Учитесь бесплатно</span><span class="pims-mk-price__step-text pims-text-card">А&nbsp;модель получает&nbsp;процедуру по&nbsp;сниженной цене.<span class="pm">Lumecca — 7&nbsp;500&nbsp;₽, Morpheus8 на лицо — 23&nbsp;000&nbsp;₽</span></span></li></ol></div>
+        <div class="pims-mk-price__how"><p class="pims-mk-price__how-title pims-text-eyebrow">Как это работает</p><ol class="pims-mk-price__steps"><li class="pims-mk-price__step"><span class="pims-mk-price__step-num">1</span><span class="pims-mk-price__step-title pims-text-body">Приводите модель</span><span class="pims-mk-price__step-text pims-text-card">Пациента или&nbsp;знакомого, которому&nbsp;нужна&nbsp;процедура.</span></li><li class="pims-mk-price__step"><span class="pims-mk-price__step-num">2</span><span class="pims-mk-price__step-title pims-text-body">Делаете процедуру</span><span class="pims-mk-price__step-text pims-text-card">У&nbsp;вас свой час на&nbsp;практике, спикер рядом и&nbsp;подскажет.</span></li><li class="pims-mk-price__step"><span class="pims-mk-price__step-num pims-mk-price__step-num_accent">3</span><span class="pims-mk-price__step-title pims-text-body">Учитесь бесплатно</span><span class="pims-mk-price__step-text pims-text-card">А&nbsp;модель получает&nbsp;процедуру по&nbsp;сниженной цене.<span class="pm">Lumecca — 7&nbsp;500&nbsp;₽, Morpheus8 на лицо — 23&nbsp;000&nbsp;₽</span></span></li></ol></div>
       </article>
       <div class="pims-mk-price__side">
         <article class="pims-mk-price__card pims-mk-price__plain"><span class="pims-chip pims-chip_color_lime pims-mk-price__label">Без модели</span><div class="pims-mk-price__plain-row"><b class="pims-mk-price__plain-price">10&nbsp;000&nbsp;₽</b><ul class="pims-mk-price__day pims-text-card" aria-label="Расписание дня"><li class="pims-mk-price__day-item"><b class="pims-mk-price__day-time">10:00</b>теория</li><li class="pims-mk-price__day-item"><b class="pims-mk-price__day-time">13:00</b>обед</li><li class="pims-mk-price__day-item"><b class="pims-mk-price__day-time">13:30</b>практика</li></ul></div><div class="pims-mk-price__plain-note"><p class="pims-mk-price__plain-label pims-text-eyebrow">Участие слушателем</p><p class="pims-mk-price__plain-text pims-text-card">Теория со&nbsp;спикером, практику смотрите со&nbsp;стороны<span class="pm">можно ли руками?</span></p></div></article>
