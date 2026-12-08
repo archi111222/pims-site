@@ -468,6 +468,7 @@
   --pims-speaker-plate-pad:12px 14px;
   --pims-speaker-plate-radius:14px;
   --pims-speaker-role-size:12.5px;
+  --pims-speaker-role-min:2lh;                       /* должность — две строки у всех: плашки одной высоты (Артур, 8 дек.) */
   --pims-speaker-go:32px;                            /* кружок со стрелкой «О спикере» */
   --pims-speaker-gap:var(--pims-space-sm);           /* от текста до «О спикере» */
   --pims-speaker-plate-gap:3px;
@@ -642,7 +643,7 @@
   --pims-mk-after-body-pad:var(--pims-space-md) var(--pims-space-md) var(--pims-space-sm);
   --pims-mk-after-dot-index:0;
   /* «Мастер-классы ведут практикующие врачи» — спикеры на «Мастер-классах» */
-  --pims-mk-speakers-item:calc((100% - 4 * var(--pims-space-card-gap)) / 5);   /* в окне 5 (как было) / 3,6 / 2,3 / 1,2 карточки */
+  --pims-mk-speakers-item:calc((100% - 4 * var(--pims-space-card-gap)) / 5);   /* в окне 5 (как было) / 3,2 / 2,3 / 1,2 карточки */
   --pims-mk-speakers-initials:var(--pims-font-size-4xl);
   --pims-mk-speakers-value:var(--pims-font-size-sm);      /* образование и направления в окне спикера */
   /* «Обучение индивидуально или в вашей клинике» — форматы на «Мастер-классах» */
@@ -758,6 +759,8 @@
   --pims-home-mk-head-lead-span:2;
   /* «Учитесь / Арендуйте / Зарабатывайте» */
   --pims-way-title-size:var(--pims-text-h2-size);   /* заголовок: на телефоне не шире строки «в одном пространстве» */
+  --pims-way-head-cols:var(--pims-section-head-cols);   /* заголовок длинный, подводка короткая: на ноутбуке заголовку 2/3, как на десктопе */
+  --pims-way-head-span:var(--pims-section-head-title-span);
   --pims-way-title-mid:inline;                       /* «и аренда аппаратов»: на телефоне и планшете — своей строкой (3 строки, adaptiv.md) */
   --pims-way-pad:clamp(80px,7vw,120px) 0px clamp(48px,4vw,72px);  /* красная панель */
   --pims-way-lead-max:612px;
@@ -1314,6 +1317,10 @@
     --pims-text-h2-size:clamp(40px,3.3vw,46px);
     --pims-text-eyebrow-size:var(--pims-font-size-4xs);
     --pims-section-head-gap-y:18px;
+    --pims-section-head-cols:2;                        /* на ноутбуке заголовок и подводка пополам: подводка в 3 строки (Артур, 8 дек.) */
+    --pims-section-head-title-span:1;
+    --pims-way-head-cols:3;
+    --pims-way-head-span:2;
     --pims-person-avatar:62px;
     --pims-grid-cols-4:3;
     --pims-ribbon-item:max(300px,calc((100% - 2 * var(--pims-space-card-gap)) / 3));
@@ -1356,9 +1363,9 @@
     --pims-home-start-dev-h:100%;
     --pims-home-start-dev-x:0%;
     --pims-home-start-dev-back:none;
-    --pims-home-mk-head-cols:2;                       /* на ноутбуке заголовок и подводка пополам */
-    --pims-home-mk-head-span:1;
-    --pims-home-mk-head-lead-span:1;
+    --pims-home-mk-head-cols:5;                       /* на ноутбуке заголовок короткий — подводке 3/5, чтобы в 3 строки */
+    --pims-home-mk-head-span:2;
+    --pims-home-mk-head-lead-span:3;
     --pims-page-hero-flow:64px;
     --pims-page-hero-title:clamp(36px,3.5vw,50px);
     --pims-page-hero-tiles-flow:row;
@@ -1371,7 +1378,7 @@
     --pims-mk-price-plain:48px;
     --pims-mk-price-plain-row:column;
     --pims-mk-price-day:row;
-    --pims-mk-speakers-item:calc((100% - 2.6 * var(--pims-space-card-gap)) / 3.6);
+    --pims-mk-speakers-item:calc((100% - 2.2 * var(--pims-space-card-gap)) / 3.2);   /* 3,2: имя спикера в одну строку от 1001 */
     --pims-mk-after-cols:repeat(2,minmax(0,1fr));
     --pims-mk-after-chat-span:1 / -1;
     --pims-faq-ask-radius:var(--pims-radius-card);   /* на ноутбуке в колонке не помещается в строку — карточкой */
@@ -2054,7 +2061,7 @@
     --pims-page-hero-pad:10px var(--pims-layout-gutter) var(--pims-space-md);
     --pims-page-hero-flow:40px;
     --pims-page-hero-main-gap:var(--pims-space-md);
-    --pims-page-hero-title:var(--pims-text-h2-size);
+    --pims-page-hero-title:min(var(--pims-text-h2-size),8vw);   /* на узком телефоне чуть меньше: без одного слова в строке (Артур, 8 дек.) */
     --pims-page-hero-lead-max:none;
     --pims-page-hero-actions:column;
     --pims-mk-schedule-cols:minmax(0,1fr);
