@@ -6,7 +6,7 @@ s=open(D+'glavnaya.src.html',encoding='utf-8').read()
 def rr(a,b,n=1):
     global s
     c=s.count(a); assert c==n,(c,a[:120]); s=s.replace(a,b)
-VER='Мастер-классы · дизайн v0.78'
+VER='Мастер-классы · дизайн v0.79'
 s=re.sub(r'Главная · дизайн v0\.\d+',VER,s)
 s=re.sub(r'<title>[^<]*</title>','<title>ПИМС — Мастер-классы</title>',s,count=1)
 # шапка и меню (компоненты pims-header, pims-menu): шапка появляется после прокрутки, текущая страница — своя
@@ -23,7 +23,7 @@ for sid in ['hm','mk','model']:
     s=s.replace(m.group(0),'<section class="%s mk-off"%s'%(m.group(1),m.group(2)),1)
 HERO=open(SRC+'gen/mk/hero.html',encoding='utf-8').read()
 rr('<main id="top">\n','<main id="top">\n'+HERO)
-rr('</main>','</main>\n<a class="mq-stk" id="mqStk" href="#schedule"><i class="mk3-live" aria-hidden="true"></i>Смотреть ближайшие мастер-классы<svg class="ic"><use href="#i-chev-r"/></svg></a>')
+rr('</main>','</main>\n<a class="pims-btn pims-btn_color_dark pims-mk-stick" id="mqStk" href="#schedule"><i class="pims-mk-stick__live" aria-hidden="true"></i>Смотреть ближайшие мастер‑классы<svg class="pims-chevron pims-chevron_size_sm pims-chevron_dir_down pims-mk-stick__up" aria-hidden="true"><use href="#i-chev-r"/></svg></a>')
 ORDER=['atm','reviews','way','about','rent','buy','preps-b','contacts','start']
 blk={}
 for sid in ORDER:

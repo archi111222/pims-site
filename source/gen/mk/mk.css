@@ -493,15 +493,10 @@ html.m3bg .mk3-vc .mkh-vt2 span{color:var(--ink-2)}
 .mq-mar .btn .ic{width:18px;height:18px}
 
 /* закреплённая кнопка */
-.mq-stk{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:80;display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 22px 0 20px;border-radius:var(--r-pill);background:var(--ink);color:#fff;font:500 var(--fs-body)/1 var(--text);box-shadow:0 18px 40px -18px rgba(0,0,0,.55);transform:translate(-50%,140%);opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.22,.61,.36,1),opacity .3s}
-.mq-stk.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}
-.mq-stk .ic{width:16px;height:16px;transform:rotate(-90deg)}
-.mq-stk:hover{background:var(--red)}
-.mq-stk .mk3-live{background:var(--lime)}
-.mq-stk .mk3-live::after{border-color:var(--lime)}
+
 @media (max-width:1100px){.mq-abn{grid-template-columns:auto minmax(0,1fr)}}
 .mdl{z-index:300!important}
-html[style*="overflow: hidden"] .mq-stk{opacity:0!important;pointer-events:none!important}
+
 /* ===== v0.29 ===== */
 /* обложка: статичный тёмно-красный фон без анимации, кнопка чёрная */
 html.m3bg .mk3-bg{background:radial-gradient(90% 70% at 88% 12%,rgba(255,70,60,.55) 0%,rgba(255,70,60,0) 60%),radial-gradient(70% 60% at 0% 100%,rgba(150,0,20,.55) 0%,rgba(150,0,20,0) 70%),linear-gradient(155deg,#EE0A06 0%,#D60212 55%,#B5000F 100%)!important}

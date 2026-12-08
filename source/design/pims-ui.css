@@ -1056,6 +1056,14 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 
 /* ========== БЛОКИ: раскладка секций из компонентов ========== */
 
+/* ---------- Блок: плавающая кнопка «Смотреть ближайшие мастер-классы» pims-mk-stick ----------
+   Где: «Мастер-классы», внизу по центру экрана (+ pims-btn _color_dark). Видна, когда на экране нет обложки, расписания, лид-магнита и контактов (_on ставит скрипт).
+   Точка __live, шеврон вверх __up. На телефоне и планшете скрыта (закрывала текст и кружок Марины — решение 8 декабря). */
+.pims-mk-stick{position:fixed;left:50%;bottom:var(--pims-fab-bottom);z-index:var(--pims-z-stick);display:var(--pims-mk-stick);opacity:0;pointer-events:none;transform:translate(-50%,var(--pims-fab-hide-shift));transition:opacity var(--pims-duration-slow),transform var(--pims-duration-slow) var(--pims-easing)}
+.pims-mk-stick_on{opacity:var(--pims-opacity-visible);pointer-events:auto;transform:translate(-50%,0px)}
+.pims-mk-stick__live{width:var(--pims-hero-nav-live);height:var(--pims-hero-nav-live);border-radius:var(--pims-radius-pill);background-color:var(--pims-color-highlight)}
+.pims-mk-stick__up{--pims-chevron-down-angle:var(--pims-mk-stick-up)}
+
 /* ---------- Блок: лид-магнит «Заберите рабочие параметры спикеров» pims-mk-lead ----------
    Где: «Мастер-классы» (#lead). Компонент pims-lead; своё — наполнение превью: два листа позади __sheet (_far, _back) и брошюра __doc
    (логотип __logo, метка «PDF» __pdf, __doc-title, __doc-sub, фото __doc-photo). На телефоне превью под кнопками, низ брошюры обрезан. */

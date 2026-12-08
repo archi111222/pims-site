@@ -597,6 +597,10 @@
   --pims-page-hero-ring-fade:.35;
   --pims-page-hero-ring-ease:cubic-bezier(.37,0,.63,1);
   --pims-page-hero-glow:74vmax;
+  /* плавающая кнопка «Смотреть ближайшие мастер-классы» */
+  --pims-mk-stick:inline-flex;                          /* на телефоне и планшете скрыта */
+  --pims-mk-stick-up:-90deg;                            /* шеврон смотрит вверх */
+  --pims-z-stick:80;                                    /* ниже «Менеджера на связи» и окон */
   /* лид-магнит «Заберите рабочие параметры спикеров» на «Мастер-классах»: превью брошюры */
   --pims-mk-lead-doc:60%;                              /* ширина листа брошюры в красном превью */
   --pims-mk-lead-doc-top:6%;
@@ -1673,6 +1677,7 @@
     --pims-mk-after-cols:repeat(2,minmax(0,1fr));
     --pims-mk-after-chat-span:1 / -1;
     --pims-mk-after-pad:var(--pims-space-xl);
+    --pims-mk-stick:none;
   }
 }
 
@@ -2071,6 +2076,7 @@
     --pims-mk-lead-title:var(--pims-font-size-lg);
     --pims-mk-lead-logo:70px;
     --pims-mk-lead-logo-h:25px;
+    --pims-mk-stick:none;
   }
 }
 
@@ -5398,15 +5404,10 @@ html.m3bg .mk3-vc .mkh-vt2 span{color:var(--ink-2)}
 .mq-mar .btn .ic{width:18px;height:18px}
 
 /* закреплённая кнопка */
-.mq-stk{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:80;display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 22px 0 20px;border-radius:var(--r-pill);background:var(--ink);color:#fff;font:500 var(--fs-body)/1 var(--text);box-shadow:0 18px 40px -18px rgba(0,0,0,.55);transform:translate(-50%,140%);opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.22,.61,.36,1),opacity .3s}
-.mq-stk.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}
-.mq-stk .ic{width:16px;height:16px;transform:rotate(-90deg)}
-.mq-stk:hover{background:var(--red)}
-.mq-stk .mk3-live{background:var(--lime)}
-.mq-stk .mk3-live::after{border-color:var(--lime)}
+
 @media (max-width:1100px){.mq-abn{grid-template-columns:auto minmax(0,1fr)}}
 .mdl{z-index:300!important}
-html[style*="overflow: hidden"] .mq-stk{opacity:0!important;pointer-events:none!important}
+
 /* ===== v0.29 ===== */
 /* обложка: статичный тёмно-красный фон без анимации, кнопка чёрная */
 html.m3bg .mk3-bg{background:radial-gradient(90% 70% at 88% 12%,rgba(255,70,60,.55) 0%,rgba(255,70,60,0) 60%),radial-gradient(70% 60% at 0% 100%,rgba(150,0,20,.55) 0%,rgba(150,0,20,0) 70%),linear-gradient(155deg,#EE0A06 0%,#D60212 55%,#B5000F 100%)!important}
@@ -7308,6 +7309,14 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 .pims-actions{display:flex;flex-direction:var(--pims-actions-direction);flex-wrap:wrap;align-items:stretch;gap:var(--pims-actions-gap)}
 
 /* ========== БЛОКИ: раскладка секций из компонентов ========== */
+
+/* ---------- Блок: плавающая кнопка «Смотреть ближайшие мастер-классы» pims-mk-stick ----------
+   Где: «Мастер-классы», внизу по центру экрана (+ pims-btn _color_dark). Видна, когда на экране нет обложки, расписания, лид-магнита и контактов (_on ставит скрипт).
+   Точка __live, шеврон вверх __up. На телефоне и планшете скрыта (закрывала текст и кружок Марины — решение 8 декабря). */
+.pims-mk-stick{position:fixed;left:50%;bottom:var(--pims-fab-bottom);z-index:var(--pims-z-stick);display:var(--pims-mk-stick);opacity:0;pointer-events:none;transform:translate(-50%,var(--pims-fab-hide-shift));transition:opacity var(--pims-duration-slow),transform var(--pims-duration-slow) var(--pims-easing)}
+.pims-mk-stick_on{opacity:var(--pims-opacity-visible);pointer-events:auto;transform:translate(-50%,0px)}
+.pims-mk-stick__live{width:var(--pims-hero-nav-live);height:var(--pims-hero-nav-live);border-radius:var(--pims-radius-pill);background-color:var(--pims-color-highlight)}
+.pims-mk-stick__up{--pims-chevron-down-angle:var(--pims-mk-stick-up)}
 
 /* ---------- Блок: лид-магнит «Заберите рабочие параметры спикеров» pims-mk-lead ----------
    Где: «Мастер-классы» (#lead). Компонент pims-lead; своё — наполнение превью: два листа позади __sheet (_far, _back) и брошюра __doc

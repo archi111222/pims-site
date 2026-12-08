@@ -580,6 +580,10 @@
   --pims-page-hero-ring-fade:.35;
   --pims-page-hero-ring-ease:cubic-bezier(.37,0,.63,1);
   --pims-page-hero-glow:74vmax;
+  /* плавающая кнопка «Смотреть ближайшие мастер-классы» */
+  --pims-mk-stick:inline-flex;                          /* на телефоне и планшете скрыта */
+  --pims-mk-stick-up:-90deg;                            /* шеврон смотрит вверх */
+  --pims-z-stick:80;                                    /* ниже «Менеджера на связи» и окон */
   /* лид-магнит «Заберите рабочие параметры спикеров» на «Мастер-классах»: превью брошюры */
   --pims-mk-lead-doc:60%;                              /* ширина листа брошюры в красном превью */
   --pims-mk-lead-doc-top:6%;
@@ -1656,6 +1660,7 @@
     --pims-mk-after-cols:repeat(2,minmax(0,1fr));
     --pims-mk-after-chat-span:1 / -1;
     --pims-mk-after-pad:var(--pims-space-xl);
+    --pims-mk-stick:none;
   }
 }
 
@@ -2054,6 +2059,7 @@
     --pims-mk-lead-title:var(--pims-font-size-lg);
     --pims-mk-lead-logo:70px;
     --pims-mk-lead-logo-h:25px;
+    --pims-mk-stick:none;
   }
 }
 
