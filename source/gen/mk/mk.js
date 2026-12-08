@@ -129,8 +129,7 @@ if(fq){fq.innerHTML=FQ.map(function(q,i){return '<details class="mq-q'+(i===0?' 
  ids.forEach(function(k){var el=document.getElementById(k);if(el)io.observe(el)});})();
 
 /* абонемент: карточка-кнопка открывает поп-ап */
-(function(){var b=document.getElementById("mqAbn"),M=document.getElementById("abnModal");if(!b||!M)return;document.body.appendChild(M);
- b.addEventListener("click",function(){openModal(M)});})();
+(function(){var M=document.getElementById("abnModal");if(M)document.body.appendChild(M);})();   /* окно — из секции в body: секции с наложением задают свой слой */
 
 /* форматы: вкладки */
 (function(){var r=document.getElementById("mqFx");if(!r)return;

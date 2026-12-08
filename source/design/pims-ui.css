@@ -81,7 +81,7 @@
 /* Кнопки: 3 размера, 6 видов. Тени у кнопок нет. */
 .btn{height:var(--btn-l);padding:0 28px;border-radius:var(--r-pill);font:500 var(--fs-body)/1 var(--text);gap:10px;box-shadow:none!important}
 main .btn,body>.btn,.mdl .btn{height:var(--btn-l)!important;box-shadow:none!important}
-.btn.btn-m,main .cta-v .btn,main .mq-abn2-go,.mdl .btn-m{height:var(--btn-m)!important;font-size:15px!important}
+.btn.btn-m,main .cta-v .btn,.mdl .btn-m{height:var(--btn-m)!important;font-size:15px!important}
 .btn.btn-sm{height:var(--btn-s)!important;font-size:var(--fs-sm)!important;padding:0 18px!important}
 .btn-red{background-color:var(--red);color:#fff}
 .btn-ink{background:var(--ink);color:#fff}
@@ -135,8 +135,6 @@ html body .mdl-x:hover,html body .mdl .mdl-x.mdl-x:hover{background:var(--red)!i
 .ui-ic-tg,main .mq-ch-tg{background:var(--ink)!important;color:#fff!important;box-shadow:none!important}
 
 /* Квадраты абонемента — все салатовые */
-.mq-abn-sq i{box-shadow:none!important}
-.mq-abm .mq-abn-sq i{background:var(--lime)!important;animation:none!important}
 
 /* ---------- 3. Привязка старых блоков к системе (сильнее блочных правил) ---------- */
 
@@ -298,11 +296,7 @@ html body .dv-calc svg{width:7px!important;height:12px!important}
 html body #mkModal .mk-tabs button:not(.on),html body #devModal .mk-tabs button:not(.on){background:#fff!important;color:var(--ink)!important}
 html body #mkModal .mk-tabs button:not(.on):hover,html body #devModal .mk-tabs button:not(.on):hover{background:var(--pink-2)!important;color:var(--ink)!important}
 /* видео в блоке «Приведите свою модель»: ховер */
-.mq-pm-v{overflow:hidden}
-.mq-pm-v img,.mq-pm-v video{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.mq-pm-v:hover img,.mq-pm-v:hover video{transform:scale(1.04)}
-.mq-pm-v .mkh-pl{transition:transform .25s,background-color .25s}
-.mq-pm-v:hover .mkh-pl{transform:scale(1.1);background:var(--red)!important}
+
 /* «Обучение индивидуально или в вашей клинике»: без разделителя */
 html body #formats .sh::after{display:none!important}
 /* окно спикера: стаж — плашкой на фото */
@@ -1077,6 +1071,74 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 
 /* ========== БЛОКИ: раскладка секций из компонентов ========== */
 
+/* ---------- Блок: «Приведите свою модель» pims-mk-price ----------
+   Где: «Мастер-классы» (#price). Заголовок pims-section-head; сетка __grid: карточка «С вашей моделью» __model и колонка __side.
+   __model (__card): __top — текст __model-text (метка pims-chip, цена __zero, __model-note, кнопка) и видео __video (кнопка: открывает видео со звуком, __play);
+   ниже «Как это работает» __how (__how-title, шаги __steps → __step: __step-num (_accent у третьего), __step-title, __step-text).
+   __side: «Без модели» __plain (__card: метка, __plain-row: цена __plain-price и расписание дня __day → __day-item, __plain-note)
+   и абонемент __abn — тёмная карточка-кнопка, открывает окно #abnModal (__abn-title, __abn-text, __squares → __square, __abn-foot: __abn-price, __abn-old, кнопка).
+   Окно абонемента — pims-modal + pims-photo-modal _photo_end; внутри — __abn-tags, __abn-sub, __abn-terms, __abn-price-row. */
+.pims-mk-price{padding-block-end:var(--pims-space-section-end)}
+.pims-mk-price__in{display:flex;flex-direction:column;gap:var(--pims-space-section-head)}
+.pims-mk-price__grid{display:grid;grid-template-columns:var(--pims-mk-price-cols);gap:var(--pims-mk-price-gap);margin-inline:var(--pims-about-bleed)}
+.pims-mk-price__card{display:flex;flex-direction:column;gap:var(--pims-mk-price-inner);min-width:0;padding:var(--pims-mk-price-pad);border-radius:var(--pims-radius-panel);background-color:var(--pims-color-surface);box-shadow:var(--pims-shadow-card)}
+.pims-mk-price__top{display:grid;grid-template-columns:var(--pims-mk-price-top-cols);gap:var(--pims-mk-price-top-gap)}
+.pims-mk-price__model-text{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:var(--pims-mk-price-stack)}
+.pims-mk-price__model{justify-content:space-between}
+.pims-mk-price__label{align-self:flex-start}
+.pims-mk-price__model-head{display:flex;flex-direction:column;align-items:flex-start;gap:var(--pims-mk-price-stack)}
+.pims-mk-price__zero,.pims-mk-price__plain-price,.pims-mk-price__abn-price{font-family:var(--pims-text-family-head);font-weight:var(--pims-text-head-weight);line-height:var(--pims-mk-price-leading);letter-spacing:var(--pims-text-h1-tracking);white-space:nowrap}
+.pims-mk-price__zero{font-size:var(--pims-mk-price-zero)}
+.pims-mk-price__model-note{max-width:var(--pims-mk-price-note-max);margin:0;color:var(--pims-color-text-secondary)}
+.pims-mk-price__video{position:relative;display:block;width:100%;height:var(--pims-mk-price-video);min-height:var(--pims-mk-price-video-min);margin:0;padding:0;overflow:hidden;border:0;border-radius:var(--pims-radius-card);background-color:var(--pims-color-surface-dark-2);cursor:pointer}
+.pims-mk-price__video:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
+.pims-mk-price__media{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.pims-mk-price__play{position:absolute;right:var(--pims-mk-price-stack);bottom:var(--pims-mk-price-stack);pointer-events:none;--pims-icon-size:var(--pims-page-hero-play-icon);color:var(--pims-color-highlight)}
+.pims-mk-price__how{display:grid;gap:var(--pims-mk-price-stack);padding-block-start:var(--pims-mk-price-inner);border-top:1px solid var(--pims-color-line)}
+.pims-mk-price__how-title{margin:0;color:var(--pims-color-text-muted)}
+.pims-mk-price__steps{display:grid;grid-template-columns:var(--pims-mk-price-steps);gap:var(--pims-mk-price-stack);margin:0;padding:0;list-style:none}
+.pims-mk-price__step{display:grid;grid-template-columns:auto minmax(0,1fr);align-content:start;column-gap:var(--pims-mk-price-step-gap);row-gap:var(--pims-mk-price-hair);align-items:start}
+.pims-mk-price__step-num{display:grid;grid-row:var(--pims-mk-price-step-rows);place-items:center;width:var(--pims-mk-price-step-num);height:var(--pims-mk-price-step-num);border-radius:var(--pims-radius-pill);background-color:var(--pims-color-bg-page);font-size:var(--pims-chip-text-md);font-weight:var(--pims-text-weight-semibold)}
+.pims-mk-price__step-num_accent{background-color:var(--pims-color-accent-soft);color:var(--pims-color-accent)}
+.pims-mk-price__step-title{font-weight:var(--pims-text-weight-semibold)}
+.pims-mk-price__step-text{color:var(--pims-color-text-secondary)}
+.pims-mk-price__side{display:grid;grid-template-columns:var(--pims-mk-price-side-cols);grid-auto-rows:auto;gap:var(--pims-mk-price-gap);min-width:0}
+.pims-mk-price__plain-row{display:flex;flex-direction:var(--pims-mk-price-plain-row);justify-content:space-between;gap:var(--pims-mk-price-stack)}
+.pims-mk-price__plain-price{font-size:var(--pims-mk-price-plain)}
+.pims-mk-price__day{display:flex;flex-direction:var(--pims-mk-price-day);flex-wrap:wrap;column-gap:var(--pims-mk-price-stack);row-gap:var(--pims-mk-price-hair);margin:0;padding:0;list-style:none;color:var(--pims-color-text-secondary)}
+.pims-mk-price__day-item{display:flex;align-items:center;gap:var(--pims-mk-price-tight)}
+.pims-mk-price__day-item::before{content:"";flex:none;width:var(--pims-mk-price-dot);height:var(--pims-mk-price-dot);border:1px solid var(--pims-color-line-strong);border-radius:var(--pims-radius-pill)}
+.pims-mk-price__day-time{color:var(--pims-color-text);font-weight:var(--pims-text-weight-semibold)}
+.pims-mk-price__plain-note{display:grid;gap:var(--pims-mk-price-tight);padding-block-start:var(--pims-mk-price-stack);border-top:1px solid var(--pims-color-line)}
+.pims-mk-price__plain-label{margin:0;color:var(--pims-color-text-muted)}
+.pims-mk-price__plain-text{margin:0;color:var(--pims-color-text-secondary)}
+.pims-mk-price__abn{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:var(--pims-mk-price-stack);min-width:0;margin:0;padding:var(--pims-mk-price-pad);border:0;border-radius:var(--pims-radius-panel);background-color:var(--pims-color-surface-dark);color:var(--pims-color-text-inverse);font:inherit;text-align:start;cursor:pointer;transition:translate var(--pims-duration-fast)}
+.pims-mk-price__abn:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
+.pims-mk-price__abn:active{translate:0 var(--pims-btn-press)}
+.pims-mk-price__abn-head{display:grid;justify-items:start;gap:var(--pims-mk-price-step-gap)}
+.pims-mk-price__abn-title{margin:0}
+.pims-mk-price__abn-text{margin:0;color:var(--pims-color-text-inverse-soft)}
+.pims-mk-price__squares{display:flex;flex-wrap:wrap;gap:var(--pims-mk-price-tight)}
+.pims-mk-price__square{width:var(--pims-mk-price-square);height:var(--pims-mk-price-square);border-radius:var(--pims-mk-price-square-radius);background-color:var(--pims-color-highlight)}
+.pims-mk-price__squares_big{--pims-mk-price-square:var(--pims-mk-price-square-big)}
+.pims-mk-price__abn-foot{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--pims-mk-price-stack);align-self:stretch}
+.pims-mk-price__abn-sum{display:grid;gap:var(--pims-mk-price-tight)}
+.pims-mk-price__abn-price{font-size:var(--pims-mk-price-abn-price)}
+.pims-mk-price__abn-old{display:flex;flex-wrap:wrap;align-items:center;gap:var(--pims-mk-price-tight);color:var(--pims-color-text-inverse-faint)}
+.pims-mk-price__abn-old_light{color:var(--pims-color-text-muted)}
+.pims-mk-price__strike{text-decoration:line-through}
+.pims-mk-price__abn-tags{display:flex;flex-wrap:wrap;gap:var(--pims-mk-price-tight)}
+.pims-mk-price__abn-sub{margin:0}
+.pims-mk-price__abn-terms{display:grid;gap:var(--pims-mk-price-step-gap);padding-block-start:var(--pims-mk-price-stack);border-top:1px solid var(--pims-color-line)}
+.pims-mk-price__abn-price-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--pims-mk-price-stack)}
+.pims-mk-price__modal-price{font-size:var(--pims-mk-price-modal-price)}
+.pims-mk-price__modal-old{display:grid;gap:var(--pims-mk-price-hair);color:var(--pims-color-text-muted)}
+.pims-photo-modal_photo_end .pims-photo-modal__body{grid-template-columns:var(--pims-photo-modal-end-cols)}
+.pims-photo-modal_photo_end .pims-photo-modal__pics{order:var(--pims-photo-modal-end-order)}
+@media (hover:hover){
+  .pims-mk-price__abn:hover{translate:0 var(--pims-mk-card-lift)}
+}
+
 /* ---------- Блок: «Выберите мастер-класс» pims-mk-schedule ----------
    Где: «Мастер-классы» (#schedule). Розовая панель __panel, как у «Ближайших мастер-классов» на главной; заголовок pims-section-head;
    строка __bar: фильтр по теме (pims-tabs с __count, #schF) и «Ближайшие / Прошедшие» __when (pims-tabs _fill, #schS);
@@ -1140,7 +1202,7 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 /* ---------- Блок: окно с фото pims-photo-modal ----------
    Где: окна «Заказать звонок» (#cbModal) и «Покупка аппаратов» (#buyModal) на всех страницах. Каркас — pims-modal; внутри __body: фото __pics (__img, одно или два)
    и __content: заголовок __title (pims-text-h3-lg), текст __text, форма __form (pims-field) и «Спасибо» __done (__done-btn), список аппаратов __list (__item — кнопка с шевроном: __name, __note).
-   Фото слева; на планшете и телефоне — полосой сверху, два фото рядом. */
+   Фото слева; на планшете и телефоне — полосой сверху, два фото рядом. _photo_end — фото справа (окно абонемента на «Мастер-классах»). */
 .pims-photo-modal__body{display:grid;grid-template-columns:var(--pims-photo-modal-cols)}
 .pims-photo-modal__pics{display:grid;grid-auto-flow:var(--pims-photo-modal-pics-flow);grid-auto-rows:minmax(0,1fr);grid-auto-columns:minmax(0,1fr);gap:var(--pims-photo-modal-pics-gap);height:var(--pims-photo-modal-pics);min-height:var(--pims-photo-modal-pics-min)}
 .pims-photo-modal__img{display:block;width:100%;height:100%;min-height:0;object-fit:cover;border-radius:var(--pims-radius-card)}

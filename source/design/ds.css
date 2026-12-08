@@ -577,6 +577,35 @@
   --pims-page-hero-ring-fade:.35;
   --pims-page-hero-ring-ease:cubic-bezier(.37,0,.63,1);
   --pims-page-hero-glow:74vmax;
+  /* «Приведите свою модель» — цены и абонемент на «Мастер-классах» */
+  --pims-mk-price-cols:minmax(0,1.6fr) minmax(0,1fr);  /* «С вашей моделью» и колонка «Без модели» + абонемент; на планшете и телефоне — друг под другом */
+  --pims-mk-price-side-cols:minmax(0,1fr);             /* колонка справа: карточки друг под другом; на планшете — рядом */
+  --pims-mk-price-gap:var(--pims-space-sm);
+  --pims-mk-price-pad:clamp(24px,2.6vw,40px);          /* поле внутри карточек */
+  --pims-mk-price-top-cols:minmax(0,1fr) minmax(0,1fr);  /* текст и видео; на ноутбуке и телефоне — видео под текстом */
+  --pims-mk-price-top-gap:var(--pims-space-xl);
+  --pims-mk-price-video:auto;                          /* высота видео: по тексту; на ноутбуке и телефоне — своя */
+  --pims-mk-price-video-min:320px;
+  --pims-mk-price-steps:repeat(3,minmax(0,1fr));       /* «Как это работает»: в ряд; на ноутбуке и телефоне — столбиком */
+  --pims-mk-price-zero:clamp(72px,7vw,112px);          /* «0 ₽» */
+  --pims-mk-price-plain:clamp(44px,4vw,64px);          /* «10 000 ₽» */
+  --pims-mk-price-plain-row:row;                       /* цена и расписание дня рядом; уже десктопа — расписание строкой под ценой */
+  --pims-mk-price-day:column;                          /* 10:00 / 13:00 / 13:30: столбиком; на телефоне — в строку */
+  --pims-mk-price-step-num:28px;
+  --pims-mk-price-step-rows:span 2;                    /* номер шага — слева от названия и текста */
+  --pims-mk-price-dot:8px;
+  --pims-mk-price-square:22px;                         /* 6 мастер-классов абонемента */
+  --pims-mk-price-square-big:30px;
+  --pims-mk-price-square-radius:6px;
+  --pims-mk-price-abn-price:var(--pims-font-size-2xl);
+  --pims-mk-price-modal-price:clamp(44px,4vw,56px);
+  --pims-mk-price-leading:.92;
+  --pims-mk-price-inner:var(--pims-space-xl);         /* внутри карточек: от текста до шагов */
+  --pims-mk-price-stack:var(--pims-space-md);
+  --pims-mk-price-step-gap:var(--pims-space-sm);
+  --pims-mk-price-tight:var(--pims-space-xs);
+  --pims-mk-price-hair:var(--pims-space-2xs);
+  --pims-mk-price-note-max:22em;                         /* крупные цены — плотная строка */
   /* «Выберите мастер-класс» — расписание на «Мастер-классах» */
   --pims-mk-schedule-cols:repeat(4,minmax(0,1fr));     /* карточки: 4 / 3 / 2 / 1 */
   --pims-mk-schedule-gap:var(--pims-space-sm);
@@ -587,6 +616,8 @@
   --pims-mk-schedule-when-cols:minmax(0,1fr);         /* «Ближайшие / Прошедшие» — две равные половины (и на телефоне) */
   /* окно с фото: «Заказать звонок», «Покупка аппаратов» */
   --pims-photo-modal-cols:minmax(0,.9fr) minmax(0,1fr);   /* фото слева; на планшете и телефоне — сверху */
+  --pims-photo-modal-end-cols:minmax(0,1.1fr) minmax(0,1fr);   /* _photo_end: фото справа (абонемент); на планшете и телефоне — сверху */
+  --pims-photo-modal-end-order:1;
   --pims-photo-modal-pics:0px;                          /* фото не задают высоту окна, а тянутся по тексту; на планшете и телефоне — полоса 200 */
   --pims-photo-modal-pics-min:100%;
   --pims-photo-modal-pics-flow:row;                     /* два фото друг под другом; на планшете и телефоне — рядом */
@@ -1252,6 +1283,14 @@
     --pims-page-hero-title:clamp(36px,3.5vw,50px);
     --pims-page-hero-tiles-flow:row;
     --pims-mk-schedule-cols:repeat(3,minmax(0,1fr));
+    --pims-mk-price-top-cols:minmax(0,1fr);
+    --pims-mk-price-video:260px;
+    --pims-mk-price-video-min:0px;
+    --pims-mk-price-steps:minmax(0,1fr);
+    --pims-mk-price-zero:80px;
+    --pims-mk-price-plain:48px;
+    --pims-mk-price-plain-row:column;
+    --pims-mk-price-day:row;
   }
 }
 
@@ -1544,6 +1583,16 @@
     --pims-page-hero-title:44px;
     --pims-page-hero-lead-max:600px;
     --pims-mk-schedule-cols:repeat(2,minmax(0,1fr));
+    --pims-mk-price-cols:minmax(0,1fr);
+    --pims-photo-modal-end-cols:minmax(0,1fr);
+    --pims-photo-modal-end-order:0;
+    --pims-mk-price-pad:var(--pims-space-xl);
+    --pims-mk-price-zero:80px;
+    --pims-mk-price-plain:48px;
+    --pims-mk-price-side-cols:repeat(2,minmax(0,1fr));
+    --pims-mk-price-video-min:280px;
+    --pims-mk-price-plain-row:column;
+    --pims-mk-price-day:row;
   }
 }
 
@@ -1910,6 +1959,20 @@
     --pims-mk-schedule-gap:var(--pims-space-xs);
     --pims-mk-schedule-bar:column;
     --pims-mk-schedule-bar-align:stretch;
+    --pims-mk-price-cols:minmax(0,1fr);
+    --pims-photo-modal-end-cols:minmax(0,1fr);
+    --pims-photo-modal-end-order:0;
+    --pims-mk-price-pad:var(--pims-space-md);
+    --pims-mk-price-zero:64px;
+    --pims-mk-price-plain:44px;
+    --pims-mk-price-gap:var(--pims-space-xs);
+    --pims-mk-price-top-cols:minmax(0,1fr);
+    --pims-mk-price-top-gap:var(--pims-space-md);
+    --pims-mk-price-video:auto;
+    --pims-mk-price-video-min:200px;
+    --pims-mk-price-steps:minmax(0,1fr);
+    --pims-mk-price-plain-row:column;
+    --pims-mk-price-day:row;
   }
 }
 
