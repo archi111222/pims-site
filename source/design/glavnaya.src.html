@@ -2169,12 +2169,6 @@ html.hg-r{--hg1:rgba(255,190,210,.5);--hg2:rgba(232,136,209,.55);--hg3:rgba(255,
 /* ---------- «О ПИМС»: текст слева, квадратное видео справа ---------- */
 
 /* ---------- «Ближайшие мастер-классы»: подложка, новая карточка, плитка «Все» ---------- */
-.mkb-pan{position:relative;margin-inline:12px;border-radius:var(--r-xl);padding:clamp(56px,6vw,104px) 0;background:var(--rose-light);background-size:130% 130%;animation:hgBg 18s ease-in-out infinite alternate}
-html.mkbg-red .mkb-pan{background:var(--rose-plate);background-size:130% 130%}
-
-html.mkbg-none .mkb-pan{background:none;animation:none;padding:0;margin:0}
-
-@media (prefers-reduced-motion:reduce){.mkb-pan{animation:none}}
 
 .mkh-top{display:flex;align-items:center;gap:14px;width:100%;margin-bottom:6px}
 .mkh-dt{flex:none;width:62px;height:66px;border-radius:16px;background:var(--pink);color:var(--red);display:grid;align-content:center;justify-items:center;gap:5px}
@@ -2227,8 +2221,6 @@ html.vis-off .prb-im>.pr-l,html.vis-off .prb-im>.pr-r{display:none}
 @keyframes ecMq{to{transform:translateX(calc(-50% - 4px))}}
 
 /* v0.15 — поправки после проверки */
-
-.mkb-pan>.wrap{max-width:calc(1720px - 24px);padding-inline:calc(var(--gut) - 12px)}
 
 /* ===== v0.16 ===== */
 /* ---------- наложение блоков: панели на всю ширину, предыдущий блок остаётся под ними ---------- */

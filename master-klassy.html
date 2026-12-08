@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta charset="utf-8">
 <title>ПИМС — Мастер-классы</title>
-<meta name="pims-version" content="Мастер-классы · дизайн v0.73">
+<meta name="pims-version" content="Мастер-классы · дизайн v0.74">
 <meta name="description" content="Прототип главной страницы ПИМС">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -390,6 +390,9 @@
   --pims-section-head-gap-y:var(--pims-space-sm);    /* между заголовком и подводкой по вертикали */
   --pims-section-head-lead-max:560px;                /* ширина подводки на телефоне и планшете */
   /* строка «название — значение» */
+  --pims-kv-value-wrap:nowrap;                      /* значение в одну строку; блок может разрешить перенос */
+  --pims-kv-value-shrink:0;                         /* значение не сжимается; с переносом — 1 */
+  --pims-kv-label-min:0px;                          /* название может сжиматься; с переносом значения — min-content */
   --pims-kv-gap:var(--pims-space-sm);                /* между названием и значением */
   --pims-kv-pad:var(--pims-space-sm);                /* сверху и снизу строки */
   --pims-kv-value-size:20px;                         /* значение: цена, срок */
@@ -594,6 +597,18 @@
   --pims-page-hero-ring-fade:.35;
   --pims-page-hero-ring-ease:cubic-bezier(.37,0,.63,1);
   --pims-page-hero-glow:74vmax;
+  /* «Обучение индивидуально или в вашей клинике» — форматы на «Мастер-классах» */
+  --pims-mk-formats-cols:minmax(0,1fr) minmax(0,1.2fr);   /* фото и карточка рядом; на планшете и телефоне — фото сверху */
+  --pims-mk-formats-gap:var(--pims-space-sm);
+  --pims-mk-formats-photo:auto;                           /* высота фото: по карточке; на планшете и телефоне — своя */
+  --pims-mk-formats-pad:clamp(24px,2.4vw,36px);
+  --pims-mk-formats-flow:var(--pims-space-xl);
+  --pims-mk-formats-inner:var(--pims-space-md);
+  --pims-mk-formats-tight:var(--pims-space-xs);
+  --pims-mk-formats-well-pad:0px var(--pims-space-lg);
+  --pims-mk-formats-who-pad:var(--pims-space-sm) var(--pims-space-lg);
+  --pims-mk-formats-photo-time:.4s;
+  --pims-mk-formats-value:var(--pims-font-size-sm);       /* цены в таблице — мельче, чем в карточке аппарата */
   /* «Приведите свою модель» — цены и абонемент на «Мастер-классах» */
   --pims-mk-price-cols:minmax(0,1.6fr) minmax(0,1fr);  /* «С вашей моделью» и колонка «Без модели» + абонемент; на планшете и телефоне — друг под другом */
   --pims-mk-price-side-cols:minmax(0,1fr);             /* колонка справа: карточки друг под другом; на планшете — рядом */
@@ -1610,6 +1625,9 @@
     --pims-mk-price-video-min:280px;
     --pims-mk-price-plain-row:column;
     --pims-mk-price-day:row;
+    --pims-mk-formats-cols:minmax(0,1fr);
+    --pims-mk-formats-photo:360px;
+    --pims-mk-formats-pad:var(--pims-space-xl);
   }
 }
 
@@ -1990,6 +2008,13 @@
     --pims-mk-price-steps:minmax(0,1fr);
     --pims-mk-price-plain-row:column;
     --pims-mk-price-day:row;
+    --pims-mk-formats-cols:minmax(0,1fr);
+    --pims-mk-formats-photo:260px;
+    --pims-mk-formats-pad:var(--pims-space-md);
+    --pims-mk-formats-gap:var(--pims-space-xs);
+    --pims-mk-formats-well-pad:0px var(--pims-space-md);
+    --pims-mk-formats-who-pad:var(--pims-space-sm) var(--pims-space-md);
+    --pims-mk-formats-value:var(--pims-font-size-xs);
   }
 }
 
@@ -4295,12 +4320,6 @@ html.hg-r{--hg1:rgba(255,190,210,.5);--hg2:rgba(232,136,209,.55);--hg3:rgba(255,
 /* ---------- «О ПИМС»: текст слева, квадратное видео справа ---------- */
 
 /* ---------- «Ближайшие мастер-классы»: подложка, новая карточка, плитка «Все» ---------- */
-.mkb-pan{position:relative;margin-inline:12px;border-radius:var(--r-xl);padding:clamp(56px,6vw,104px) 0;background:var(--rose-light);background-size:130% 130%;animation:hgBg 18s ease-in-out infinite alternate}
-html.mkbg-red .mkb-pan{background:var(--rose-plate);background-size:130% 130%}
-
-html.mkbg-none .mkb-pan{background:none;animation:none;padding:0;margin:0}
-
-@media (prefers-reduced-motion:reduce){.mkb-pan{animation:none}}
 
 .mkh-top{display:flex;align-items:center;gap:14px;width:100%;margin-bottom:6px}
 .mkh-dt{flex:none;width:62px;height:66px;border-radius:16px;background:var(--pink);color:var(--red);display:grid;align-content:center;justify-items:center;gap:5px}
@@ -4353,8 +4372,6 @@ html.vis-off .prb-im>.pr-l,html.vis-off .prb-im>.pr-r{display:none}
 @keyframes ecMq{to{transform:translateX(calc(-50% - 4px))}}
 
 /* v0.15 — поправки после проверки */
-
-.mkb-pan>.wrap{max-width:calc(1720px - 24px);padding-inline:calc(var(--gut) - 12px)}
 
 /* ===== v0.16 ===== */
 /* ---------- наложение блоков: панели на всю ширину, предыдущий блок остаётся под ними ---------- */
@@ -5417,9 +5434,6 @@ html.m3bg .mk3-s{color:rgba(255,255,255,.92)}
 .mq-abn-m b{font:600 var(--fs-h5)/1.1 var(--head);color:var(--ink)}
 
 /* форматы на розовой панели, как расписание */
-#formats .sh{position:relative;padding-bottom:clamp(24px,2.4vw,36px);margin-bottom:clamp(24px,2.4vw,36px)!important}
-#formats .sh::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(255,5,0,.22)}
-.mq-fpan .mq-fm-b{margin-top:clamp(20px,2vw,32px)!important}
 
 /* чат: иконка Telegram */
 .mq-ch{position:relative}
@@ -5519,10 +5533,9 @@ html.m3bg .mk3-bg .us-w{left:80%;--us-y:28%}
 .mq-ld-b .btn-ghost{border-color:rgba(255,255,255,.3)}
 .mq-ld-c>p{color:rgba(255,255,255,.72)!important}
 .mq-pdf-3,.mq-pdf-2{opacity:.35!important}
-#formats .mkb-pan{padding-block:clamp(36px,3.4vw,56px)!important}
-#formats .sh{padding-bottom:24px!important;margin-bottom:24px!important}
+
 .mq-f:first-child .mq-f-ph{aspect-ratio:2/1!important}
-.mq-fpan .mq-fm-b{margin-top:20px!important;padding:0!important}
+
 .mq-ac-ph{aspect-ratio:16/9!important}
 .mq-ch-c{padding-right:56px}
 /* ===== v0.34 ===== */
@@ -5576,33 +5589,6 @@ html.m3bg .mk3-bg .us-w b{display:none}
 .mq-ac-big span{font:500 var(--fs-body)/1.35 var(--text);color:var(--ink-2)}
 
 /* форматы: фото + вкладки */
-.mq-fx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px}
-.mq-fx-ph{position:relative;border-radius:var(--r-xl);overflow:hidden;min-height:440px;background:var(--ph)}
-.mq-fx-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s ease}
-.mq-fx-ph img.on{opacity:1}
-.mq-fx-ph .ctg{position:absolute;left:12px;top:12px;z-index:2}
-.mq-fx-c{display:flex;flex-direction:column;gap:28px;padding:clamp(24px,2.4vw,36px);border-radius:var(--r-xl);background:var(--paper)}
-.mq-fx-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border:1px solid var(--line-2);border-radius:var(--r-pill)}
-.mq-fx-tabs button{display:grid;gap:3px;justify-items:center;padding:10px 12px;border-radius:var(--r-pill);font:500 var(--fs-h5)/1.1 var(--head);letter-spacing:-.015em;color:var(--ink);transition:background-color .25s,color .25s}
-.mq-fx-tabs button small{font:500 12px/1.2 var(--text);letter-spacing:0;color:var(--ink-3);transition:color .25s}
-.mq-fx-tabs button:hover{background:var(--bg)}
-.mq-fx-tabs button.on{background:var(--ink);color:#fff}
-.mq-fx-tabs button.on small{color:rgba(255,255,255,.6)}
-.mq-fx-ps{display:grid}
-.mq-fx-p{grid-area:1/1;display:flex;flex-direction:column;gap:12px;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .35s ease,transform .35s ease,visibility .35s}
-.mq-fx-p.on{opacity:1;visibility:visible;transform:none}
-.mq-fx-p h3{margin:0;font:600 var(--fs-h3)/1.1 var(--head);letter-spacing:-.03em}
-.mq-fx-p>p{margin:0;font-size:var(--fs-body);line-height:1.5;color:var(--ink-2);max-width:46ch}
-.mq-fx-l{margin:10px 0 0;padding:6px 18px;border-radius:var(--r-md);background:var(--bg)}
-.mq-fx-l div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;font-size:var(--fs-sm)}
-.mq-fx-l div+div{border-top:1px solid var(--line)}
-.mq-fx-l dt{color:var(--ink-2)}
-.mq-fx-l dd{margin:0;font-weight:600;text-align:right}
-.mq-fx-who{display:flex!important;align-items:baseline;gap:10px;font-size:var(--fs-sm)!important;color:var(--ink)!important}
-.mq-fx-who span{flex:none;padding:5px 10px;border-radius:var(--r-pill);background:var(--pink);color:var(--red);font:600 12px/1 var(--text)}
-.mq-fx-b{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
-.mq-fx-b .btn{flex:0 0 auto}.mq-fx-b .ic{width:18px;height:18px}
-@media (max-width:1100px){.mq-fx{grid-template-columns:minmax(0,1fr)}.mq-fx-ph{min-height:300px}}
 
 /* лид-магнит: чёрный слева, коралловая плитка справа */
 .mq-ld{--pp:clamp(40px,4vw,64px);background:var(--dark)!important;padding:var(--pp)!important}
@@ -5623,10 +5609,7 @@ html.m3bg .mk3-bg .us-w i{filter:none!important;mix-blend-mode:normal!important;
 @keyframes mqSq{0%,8%{background:var(--pink-2)}14%,86%{background:var(--lime)}92%,100%{background:var(--pink-2)}}
 
 /* форматы: описание в строку, «Кому подходит» отдельной плашкой */
-.mq-fx-p>p{max-width:none!important}
-.mq-fx-who{display:grid!important;gap:6px;margin-top:4px;padding:14px 18px;border-radius:var(--r-md);border:1px solid var(--line-2);background:transparent}
-.mq-fx-who span{justify-self:start;padding:0!important;background:none!important;color:var(--ink-3)!important;font:600 var(--fs-2xs)/1 var(--text)!important;letter-spacing:.06em;text-transform:uppercase}
-.mq-fx-who p{margin:0;font-size:var(--fs-body);line-height:1.4;color:var(--ink)}
+
 /* после обучения: плашка −15% с аппаратом */
 .mq-ac-big{position:relative;flex-direction:row!important;align-items:flex-end;justify-content:flex-start!important;padding:20px 22px!important;background:var(--bg);overflow:hidden}
 .mq-ac-bt{position:relative;z-index:1;display:grid;gap:8px}
@@ -5635,7 +5618,7 @@ html.m3bg .mk3-bg .us-w i{filter:none!important;mix-blend-mode:normal!important;
 .mq-ac-big img{position:absolute;right:4%;top:10%;height:200%;width:auto;max-width:none}
 /* лид-магнит: мягкий градиент на чёрной части */
 .mq-ld{background:radial-gradient(55% 80% at 0% 0%,rgba(255,5,0,.20) 0%,rgba(255,5,0,0) 70%),radial-gradient(45% 70% at 55% 110%,rgba(255,90,76,.16) 0%,rgba(255,90,76,0) 70%),var(--dark)!important}
-.mq-fx-p>p{font-size:clamp(14px,1.12vw,16px)!important;text-wrap:nowrap}
+
 .mq-ac-big img{right:-4%!important;top:8%!important;height:175%!important}.mq-ac-big b{font-size:clamp(56px,4.6vw,80px)!important}.mq-ac-bt{max-width:52%}
 .mq-ac-big img{right:3%!important;height:165%!important}
 .mq-ac-big b{font-size:clamp(52px,4.2vw,74px)!important}
@@ -5698,12 +5681,6 @@ html.m3bg .mk3-ct3{display:flex;align-items:center;gap:8px;margin-left:auto;flex
 @media (max-width:1300px){html.m3bg .mk3-tel3{display:none}}
 @media (max-width:1599px){html.m3bg .mk3-tel3{display:none!important}}
 /* единый переключатель: подложка-трек + тёмная активная пилюля */
-.mq-fx-tabs{padding:4px!important;border:0!important;border-radius:var(--r-pill)!important}
-
-.mq-fx-tabs{background:var(--bg)!important}
-.mq-fx-tabs button.on{background:var(--ink)!important;color:#fff!important;box-shadow:none!important}
-.mq-fx-tabs button:not(.on):hover{background:rgba(255,255,255,.9)!important}
-.mq-fx-tabs button:not(.on):hover{background:#fff!important}
 
 /* поп-ап абонемента */
 
@@ -5738,9 +5715,7 @@ html.m3bg .mk3-ct3{display:flex;align-items:center;gap:8px;margin-left:auto;flex
 #mkModal .mk-act .btn{flex:1}
 #mkModal .mk-act .ic{width:18px;height:18px}
 /* форматы: плашка цены розовая */
-.mq-fx-l{background:#FFECEC!important}
-.mq-fx-l div+div{border-top-color:rgba(255,5,0,.12)!important}
-.mq-fx-l dd{color:var(--red)}
+
 /* окно мастер-класса (из прототипа) — недостающие стили */
 #mkModal .mk-sec{display:grid;gap:12px;padding:22px 0;border-bottom:1px solid var(--line)}
 #mkModal .mk-sec:last-child{border-bottom:0}
@@ -5822,47 +5797,20 @@ html.m3bg .mk3-ct3{display:flex;align-items:center;gap:8px;margin-left:auto;flex
 #mkModal .mk-pr .top span.lg{font:600 var(--fs-body)/1.3 var(--text)!important}
 #mkModal .mk-pr .row:first-child .top span{color:var(--red)!important}
 /* форматы: цены чёрные */
-.mq-fx-l dd{color:var(--ink)!important}
+
 /* кнопки-переключатели: крупнее и явно кликабельные, один размер */
 
-.mq-fx-tabs{gap:6px!important;padding:6px!important}
-.mq-fx-tabs button{height:52px!important;padding:0 16px!important;display:flex!important;flex-direction:row!important;align-items:center;justify-content:center;gap:8px!important;background:#fff!important;border:1px solid rgba(28,25,25,.08)!important;font:500 var(--fs-body)/1 var(--text)!important;letter-spacing:0!important;box-shadow:0 6px 16px -12px rgba(28,25,25,.35);transition:background-color .2s,color .2s,transform .2s,border-color .2s}
-.mq-fx-tabs button small{font-size:13px!important}
-.mq-fx-tabs button:not(.on):hover{transform:translateY(-1px);border-color:rgba(28,25,25,.2)!important}
-.mq-fx-tabs button.on{background:var(--ink)!important;border-color:var(--ink)!important}
-.mq-fx-tabs button{flex-direction:column!important;gap:3px!important;padding:0 10px!important}.mq-fx-tabs button small{font-size:12px!important;white-space:nowrap}
 /* дата на карточке: зелёная только цифра, день недели — белая часть */
 
 /* дата: одна компактная зелёная плашка, день недели сокращённо */
 
 /* форматы: без подложки, неактивные вкладки — серые кнопки */
-.mq-fx-tabs{background:none!important;padding:0!important;gap:8px!important}
-.mq-fx-tabs button{background:var(--bg)!important;border:0!important;box-shadow:none!important}
-.mq-fx-tabs button:not(.on):hover{background:#ECE8E8!important;transform:none!important}
-.mq-fx-tabs button.on{background:var(--ink)!important}
+
 /* вкладки форматов: полные названия, по левому краю, по ширине текста */
-.mq-fx-tabs{display:flex!important;flex-wrap:wrap;justify-content:flex-start}
-.mq-fx-tabs button{flex:0 0 auto!important;height:48px!important;padding:0 20px!important;flex-direction:row!important;white-space:nowrap}
-.mq-fx-tabs{gap:6px!important}.mq-fx-tabs button{padding:0 16px!important;font-size:15px!important}
-@media (max-width:1365px){.mq-fx-tabs button{padding:0 12px!important;font-size:14px!important;height:44px!important}}
+
 /* вкладки форматов: иконка + текст, крупнее */
-.mq-fx-tabs button{height:56px!important;padding:0 20px 0 8px!important;gap:10px!important;font-size:var(--fs-body)!important}
-.mq-ti{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--ink);transition:background-color .2s,color .2s}
-.mq-ti svg{width:20px;height:20px}
-.mq-fx-tabs button.on .mq-ti{background:var(--lime);color:var(--ink)}
-.mq-fx-tabs button:not(.on):hover .mq-ti{background:var(--red);color:#fff}
-@media (max-width:1365px){.mq-fx-tabs button{height:52px!important;padding:0 14px 0 6px!important;font-size:14px!important;gap:8px!important}.mq-ti{width:36px;height:36px}}
-.mq-fx-tabs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
-.mq-fx-tabs button{white-space:normal!important;justify-content:flex-start!important;text-align:left;line-height:1.2!important;height:60px!important;padding:0 14px 0 10px!important}
-.mq-fx-tabs button span{text-wrap:balance}
-@media (max-width:1365px){.mq-fx-tabs button{height:56px!important}}
+
 /* вкладки форматов: иконка без кружка, короткие названия в строку */
-.mq-fx-tabs button{height:52px!important;padding:0 18px!important;gap:10px!important;justify-content:center!important;white-space:nowrap!important;font-size:var(--fs-body)!important}
-.mq-ti{width:auto!important;height:auto!important;background:none!important;border-radius:0!important;color:var(--ink-3)!important}
-.mq-ti svg{width:20px!important;height:20px!important}
-.mq-fx-tabs button.on .mq-ti{background:none!important;color:#fff!important}
-.mq-fx-tabs button:not(.on):hover .mq-ti{background:none!important;color:var(--red)!important}
-@media (max-width:1365px){.mq-fx-tabs button{height:48px!important;padding:0 12px!important;font-size:15px!important}}
 
 /* КНОПКИ — единый стиль. Красная кнопка везде = .btn-red из дизайн-системы (градиент + перелив при наведении).
    Не перекрашивать .btn-red в блоках: background-shorthand убивает градиент. */
@@ -5901,7 +5849,6 @@ html.m3bg .mk3-vc:hover .mk3-zero{background:var(--lime)!important;color:var(--i
 .mk3-nx-l{display:block!important;white-space:nowrap!important}
 .mk3-nx-l .mk3-live{display:inline-block!important;vertical-align:1px;margin:0 8px 0 2px}
 .mk3-nx-d{color:inherit!important}
-.mq-fx-l dd small{display:block;margin-top:3px;font:400 12.5px/1.4 var(--text);color:var(--ink-2)}
 
 /* v0.44 — правки 23 ноября */
 html.m3bg .mk3-bg{background:var(--coral-hero)!important}
@@ -6027,7 +5974,7 @@ main .btn,body>.btn,.mdl .btn{height:var(--btn-l)!important;box-shadow:none!impo
 
 /* Вкладки и фильтры: серые неактивные, чёрная активная, без подложки-трека и без теней */
 .ui-tabs{display:flex;flex-wrap:wrap;gap:8px}
-.ui-tabs button,main .mq-fx-tabs button,#mkModal .mk-tabs button{box-shadow:none!important;border:0!important;border-radius:var(--r-pill)!important;font:500 var(--fs-sm)/1 var(--text)!important}
+.ui-tabs button,#mkModal .mk-tabs button{box-shadow:none!important;border:0!important;border-radius:var(--r-pill)!important;font:500 var(--fs-sm)/1 var(--text)!important}
 .ui-tabs button{height:var(--tab-m);padding:0 18px;background:var(--bg);color:var(--ink)}
 .ui-tabs button.on,#mkModal .mk-tabs button.on{background:var(--ink)!important;color:#fff!important}
 
@@ -6230,7 +6177,7 @@ html body #mkModal .mk-tabs button:not(.on):hover,html body #devModal .mk-tabs b
 /* видео в блоке «Приведите свою модель»: ховер */
 
 /* «Обучение индивидуально или в вашей клинике»: без разделителя */
-html body #formats .sh::after{display:none!important}
+
 /* окно спикера: стаж — плашкой на фото */
 .mq-spm-l{position:relative}
 .mq-spm-exp{position:absolute;left:28px;top:28px;z-index:2}
@@ -6478,11 +6425,11 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 
 /* ---------- Молекула: строка «название — значение» pims-kv ----------
    Где: карточка аппарата, прайс и абонемент на «Мастер-классах», таблица заработка на «Аренде».
-   Значение справа в одну строку, название при нехватке места переносится. */
+   Значение справа в одну строку, название при нехватке места переносится. Длинным значениям блок может разрешить перенос: --pims-kv-value-wrap:normal, --pims-kv-value-shrink:1, --pims-kv-label-min:min-content. */
 .pims-kv{display:flex;align-items:baseline;justify-content:space-between;gap:var(--pims-kv-gap);padding-block:var(--pims-kv-pad);border-bottom:1px solid var(--pims-color-line)}
-.pims-kv__label{min-width:0;font-family:var(--pims-text-family-body);font-size:var(--pims-text-card-size);line-height:var(--pims-text-card-leading);color:var(--pims-color-text-secondary)}
+.pims-kv__label{min-width:var(--pims-kv-label-min);font-family:var(--pims-text-family-body);font-size:var(--pims-text-card-size);line-height:var(--pims-text-card-leading);color:var(--pims-color-text-secondary)}
 .pims-kv__note{font-size:inherit;color:var(--pims-color-text-muted)}
-.pims-kv__value{flex:none;font-family:var(--pims-text-family-head);font-weight:var(--pims-text-head-weight);font-size:var(--pims-kv-value-size);line-height:var(--pims-leading-tight);letter-spacing:var(--pims-kv-value-tracking);white-space:nowrap;color:var(--pims-color-text)}
+.pims-kv__value{flex:0 var(--pims-kv-value-shrink) auto;font-family:var(--pims-text-family-head);font-weight:var(--pims-text-head-weight);font-size:var(--pims-kv-value-size);line-height:var(--pims-leading-tight);letter-spacing:var(--pims-kv-value-tracking);white-space:var(--pims-kv-value-wrap);color:var(--pims-color-text)}
 
 /* ---------- Молекула: мессенджеры pims-msg ----------
    Где: шапка, меню, контакты, окошко «Менеджер на связи», обложки внутренних страниц, подвал.
@@ -7002,6 +6949,30 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 .pims-actions{display:flex;flex-direction:var(--pims-actions-direction);flex-wrap:wrap;align-items:stretch;gap:var(--pims-actions-gap)}
 
 /* ========== БЛОКИ: раскладка секций из компонентов ========== */
+
+/* ---------- Блок: «Обучение индивидуально или в вашей клинике» pims-mk-formats ----------
+   Где: «Мастер-классы» (#formats). Розовая панель __panel, заголовок pims-section-head; __grid: фото __photos (три __photo, видно выбранное _on)
+   и белая карточка __card: вкладки pims-tabs _fill со значками (#mqFx, скрипт переключает фото и __panel), в каждой __panel — __title (H3), __text,
+   цены __prices (pims-kv, длинное значение переносится, пояснение __note), «Кому подходит» __who (__who-label, __who-text); кнопки pims-actions.
+   Телефон: фото сверху, вкладки одной строкой с прокруткой. */
+.pims-mk-formats{padding-block-end:var(--pims-space-section-end)}
+.pims-mk-formats__panel{position:relative;padding-block:var(--pims-section-panel-pad);border-radius:var(--pims-section-panel-radius);background:var(--pims-color-panel-pink)}
+.pims-mk-formats__in{display:flex;flex-direction:column;gap:var(--pims-space-section-head)}
+.pims-mk-formats__grid{display:grid;grid-template-columns:var(--pims-mk-formats-cols);gap:var(--pims-mk-formats-gap);margin-inline:var(--pims-about-bleed)}
+.pims-mk-formats__photos{position:relative;height:var(--pims-mk-formats-photo);min-height:0;overflow:hidden;border-radius:var(--pims-radius-panel);background-color:var(--pims-color-surface-dark-2)}
+.pims-mk-formats__photo{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity var(--pims-mk-formats-photo-time) var(--pims-easing)}
+.pims-mk-formats__photo_on{opacity:var(--pims-opacity-visible)}
+.pims-mk-formats__card{display:flex;flex-direction:column;gap:var(--pims-mk-formats-flow);min-width:0;padding:var(--pims-mk-formats-pad);border-radius:var(--pims-radius-panel);background-color:var(--pims-color-surface)}
+.pims-mk-formats__pane{display:flex;flex-direction:column;gap:var(--pims-mk-formats-inner)}
+.pims-mk-formats__pane[hidden]{display:none}
+.pims-mk-formats__title{margin:0}
+.pims-mk-formats__text{margin:0;color:var(--pims-color-text-secondary)}
+.pims-mk-formats__prices{margin:0;padding:var(--pims-mk-formats-well-pad);border-radius:var(--pims-radius-card);background-color:var(--pims-color-accent-soft);--pims-kv-value-wrap:normal;--pims-kv-value-shrink:1;--pims-kv-label-min:min-content;--pims-kv-value-size:var(--pims-mk-formats-value)}
+.pims-mk-formats__value{text-align:end}
+.pims-mk-formats__note{display:block;font-family:var(--pims-text-family-body);font-weight:var(--pims-text-weight-regular);font-size:var(--pims-text-caption-size);line-height:var(--pims-text-caption-leading);color:var(--pims-color-text-muted)}
+.pims-mk-formats__who{display:grid;gap:var(--pims-mk-formats-tight);padding:var(--pims-mk-formats-who-pad);border:1px solid var(--pims-color-line-strong);border-radius:var(--pims-radius-card)}
+.pims-mk-formats__who-label{margin:0;color:var(--pims-color-text-muted)}
+.pims-mk-formats__who-text{margin:0}
 
 /* ---------- Блок: «Приведите свою модель» pims-mk-price ----------
    Где: «Мастер-классы» (#price). Заголовок pims-section-head; сетка __grid: карточка «С вашей моделью» __model и колонка __side.
@@ -8131,7 +8102,7 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 </div>
 
 <div class="proto min" id="proto">
-  <button class="proto-h" id="protoH">Мастер-классы · дизайн v0.73<i id="protoI">открыть</i></button>
+  <button class="proto-h" id="protoH">Мастер-классы · дизайн v0.74<i id="protoI">открыть</i></button>
   <div class="proto-b">
     <div class="proto-r"><span>Фото и видео<small class="proto-sm">временно, из Telegram ПИМС</small></span><div class="seg" data-k="vis"><button data-v="on" class="on">показать</button><button data-v="off">заглушки</button></div></div>
     <div class="proto-r"><span>Доп. блоки с Главной</span><div class="seg" data-k="mkhm"><button data-v="off" class="on">скрыть</button><button data-v="on">показать</button></div></div>
@@ -8240,67 +8211,21 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
   </div>
 </section>
 
-<section class="sec" id="formats">
-  <div class="mkb-pan mq-fpan">
-  <div class="wrap">
-    <div class="sh">
-      <h2 class="h2">Обучение индивидуально <span class="acc">или в&nbsp;вашей клинике</span></h2>
-      <p class="sh-r lead-t">Если группа по расписанию не подходит: спикер занимается только с вами, приезжает в клинику или работает рядом на ваших пациентах.</p>
+<section class="pims-mk-formats" id="formats">
+  <div class="pims-mk-formats__panel">
+  <div class="pims-wrap pims-mk-formats__in">
+    <div class="pims-section-head">
+      <h2 class="pims-section-head__title pims-text-h2">Обучение индивидуально <span class="pims-text-accent">или в&nbsp;вашей клинике</span></h2>
+      <p class="pims-section-head__lead pims-text-lead">Если группа по&nbsp;расписанию не&nbsp;подходит: спикер занимается только с&nbsp;вами, приезжает в&nbsp;клинику или работает рядом на&nbsp;ваших пациентах.</p>
     </div>
-    <div class="mq-fx" id="mqFx">
-      <div class="mq-fx-ph">
-        <img class="on" data-fx="0" src="media/st-learn.jpg" alt="Индивидуальное занятие со спикером" loading="lazy">
-        <img data-fx="1" src="media/st-earn.jpg" alt="Спикер помогает врачу на приёме" loading="lazy">
-        <img data-fx="2" src="media/gl-group2.jpg" alt="Команда клиники на выездном мастер-классе" loading="lazy">
-        <em class="ctg ctg-v"><b>Временно</b>· из Telegram</em>
-      </div>
-      <div class="mq-fx-c">
-        <div class="mq-fx-tabs" role="tablist" aria-label="Формат обучения">
-          <button class="on" role="tab" data-fx="0"><i class="mq-ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg></i><span>Индивидуально</span></button>
-          <button role="tab" data-fx="1"><i class="mq-ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></i><span>Рабочий день</span></button>
-          <button role="tab" data-fx="2"><i class="mq-ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></i><span>Выездной</span></button>
-        </div>
-        <div class="mq-fx-ps">
-          <div class="mq-fx-p on" data-fx="0">
-            <h3>Индивидуальная постановка руки</h3>
-            <p>Один на один со спикером и вашей моделью — в спокойном темпе, без группы.</p>
-            <dl class="mq-fx-l">
-              <div><dt>Volnewmer</dt><dd>10&nbsp;000&nbsp;₽ + 95&nbsp;₽/импульс<small>электрод — 800&nbsp;₽</small></dd></div>
-              <div><dt>Ultraformer III</dt><dd>5&nbsp;000&nbsp;₽ + 25&nbsp;₽/линия</dd></div>
-              <div><dt>BeeLift</dt><dd>5&nbsp;000&nbsp;₽ + 14&nbsp;₽/линия</dd></div>
-              <div><dt>InMode Lumecca</dt><dd>7&nbsp;500&nbsp;₽</dd></div>
-              <div><dt>InMode Morpheus8</dt><dd>лицо 23&nbsp;000&nbsp;₽, тело 26&nbsp;000&nbsp;₽</dd></div>
-              <div><dt>Нитевой лифтинг</dt><dd>закупка 2&nbsp;упаковок нитей<small>+ нити для модели и&nbsp;расходники 6&nbsp;000&nbsp;₽</small></dd></div>
-            </dl>
-            <div class="mq-fx-who"><span>Кому подходит</span><p>Врачам, которые хотят разобрать свои случаи без группы</p></div>
-          </div>
-          <div class="mq-fx-p" data-fx="1">
-            <h3>Рабочий день со спикером</h3>
-            <p>Вы принимаете пациентов, спикер рядом помогает с параметрами и техникой.</p>
-            <dl class="mq-fx-l">
-              <div><dt>Аренда аппарата</dt><dd>по&nbsp;прайсу аренды</dd></div>
-              <div><dt>Выезд спикера</dt><dd>10&nbsp;000&nbsp;₽</dd></div>
-              <div><dt>Пациенты</dt><dd>по&nbsp;цене для&nbsp;моделей на&nbsp;обучении</dd></div>
-            </dl>
-                        <div class="mq-fx-who"><span>Кому подходит</span><p>Врачам, которые уже работают на аппарате и хотят увереннее</p></div>
-          </div>
-          <div class="mq-fx-p" data-fx="2">
-            <h3>Выездной мастер-класс</h3>
-            <p>Спикер и аппарат приезжают в вашу клинику, и команда проходит обучение.</p>
-            <dl class="mq-fx-l">
-              <div><dt>InMode</dt><dd>45&nbsp;000&nbsp;₽ + 4–6 моделей<small>модель: фотоомоложение — 7&nbsp;500&nbsp;₽, Morpheus8 — лицо 23&nbsp;000&nbsp;₽, тело 26&nbsp;000&nbsp;₽</small></dd></div>
-              <div><dt>SMAS-лифтинг</dt><dd>10&nbsp;000&nbsp;₽ + от&nbsp;2&nbsp;000 линий на моделях</dd></div>
-              <div><dt>Volnewmer</dt><dd>10&nbsp;000&nbsp;₽ + от&nbsp;1&nbsp;000 импульсов на моделях</dd></div>
-              <div><dt>На аппаратах клиники</dt><dd>60&nbsp;000&nbsp;₽</dd></div>
-              <div><dt>Нитевой лифтинг GT</dt><dd>закупка нитей на&nbsp;200&nbsp;000&nbsp;₽</dd></div>
-            </dl>
-            <div class="mq-fx-who"><span>Кому подходит</span><p>Клиникам, где учится сразу несколько врачей</p></div>
-          </div>
-        </div>
-        <div class="mq-fx-b" id="mqFmB">
-          <a class="btn btn-red" href="https://t.me/marina_pims?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%B4%D0%BE%D0%B1%D1%80%D0%B0%D1%82%D1%8C%20%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%20%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F%3A%20%D0%B8%D0%BD%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%2C%20%D1%80%D0%B0%D0%B1%D0%BE%D1%87%D0%B8%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%20%D1%81%D0%BE%20%D1%81%D0%BF%D0%B8%D0%BA%D0%B5%D1%80%D0%BE%D0%BC%20%D0%B8%D0%BB%D0%B8%20%D0%B2%D1%8B%D0%B5%D0%B7%D0%B4%D0%BD%D0%BE%D0%B9%20%D0%BC%D0%B0%D1%81%D1%82%D0%B5%D1%80-%D0%BA%D0%BB%D0%B0%D1%81%D1%81." target="_blank" rel="noopener"><svg class="ic"><use href="#i-tg"/></svg>Подобрать формат обучения</a>
-          <button type="button" class="btn btn-out" data-call>Заказать звонок</button>
-        </div>
+    <div class="pims-mk-formats__grid" id="mqFx">
+      <div class="pims-mk-formats__photos"><img class="pims-mk-formats__photo pims-mk-formats__photo_on" data-fx-photo="0" src="media/st-learn.jpg" alt="Индивидуальное занятие со спикером" loading="lazy"><img class="pims-mk-formats__photo" data-fx-photo="1" src="media/st-earn.jpg" alt="Спикер помогает врачу на приёме" loading="lazy"><img class="pims-mk-formats__photo" data-fx-photo="2" src="media/gl-group2.jpg" alt="Команда клиники на выездном мастер-классе" loading="lazy"></div>
+      <div class="pims-mk-formats__card">
+        <div class="pims-tabs pims-tabs_fill" role="tablist" aria-label="Формат обучения" data-pims-tabs><button class="pims-tabs__tab pims-tabs__tab_selected" type="button" role="tab" aria-selected="true" data-fx="0"><svg class="pims-icon pims-tabs__icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg>Индивидуально</button><button class="pims-tabs__tab" type="button" role="tab" aria-selected="false" data-fx="1"><svg class="pims-icon pims-tabs__icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Рабочий день</button><button class="pims-tabs__tab" type="button" role="tab" aria-selected="false" data-fx="2"><svg class="pims-icon pims-tabs__icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>Выездной</button></div>
+<div class="pims-mk-formats__pane" data-fx-pane="0"><h3 class="pims-mk-formats__title pims-text-h3">Индивидуальная постановка руки</h3><p class="pims-mk-formats__text pims-text-body">Один на один со спикером и вашей моделью — в спокойном темпе, без группы.</p><div class="pims-mk-formats__prices"><div class="pims-kv"><span class="pims-kv__label">Volnewmer</span><b class="pims-kv__value pims-mk-formats__value">10&nbsp;000&nbsp;₽ + 95&nbsp;₽/импульс<span class="pims-mk-formats__note">электрод — 800&nbsp;₽</span></b></div><div class="pims-kv"><span class="pims-kv__label">Ultraformer III</span><b class="pims-kv__value pims-mk-formats__value">5&nbsp;000&nbsp;₽ + 25&nbsp;₽/линия</b></div><div class="pims-kv"><span class="pims-kv__label">BeeLift</span><b class="pims-kv__value pims-mk-formats__value">5&nbsp;000&nbsp;₽ + 14&nbsp;₽/линия</b></div><div class="pims-kv"><span class="pims-kv__label">InMode Lumecca</span><b class="pims-kv__value pims-mk-formats__value">7&nbsp;500&nbsp;₽</b></div><div class="pims-kv"><span class="pims-kv__label">InMode Morpheus8</span><b class="pims-kv__value pims-mk-formats__value">лицо 23&nbsp;000&nbsp;₽, тело 26&nbsp;000&nbsp;₽</b></div><div class="pims-kv"><span class="pims-kv__label">Нитевой лифтинг</span><b class="pims-kv__value pims-mk-formats__value">закупка 2&nbsp;упаковок нитей<span class="pims-mk-formats__note">+ нити для модели и&nbsp;расходники 6&nbsp;000&nbsp;₽</span></b></div></div><div class="pims-mk-formats__who"><p class="pims-mk-formats__who-label pims-text-eyebrow">Кому подходит</p><p class="pims-mk-formats__who-text pims-text-body">Врачам, которые хотят разобрать свои случаи без группы</p></div></div>
+<div class="pims-mk-formats__pane" data-fx-pane="1" hidden><h3 class="pims-mk-formats__title pims-text-h3">Рабочий день со спикером</h3><p class="pims-mk-formats__text pims-text-body">Вы принимаете пациентов, спикер рядом помогает с параметрами и техникой.</p><div class="pims-mk-formats__prices"><div class="pims-kv"><span class="pims-kv__label">Аренда аппарата</span><b class="pims-kv__value pims-mk-formats__value">по&nbsp;прайсу аренды</b></div><div class="pims-kv"><span class="pims-kv__label">Выезд спикера</span><b class="pims-kv__value pims-mk-formats__value">10&nbsp;000&nbsp;₽</b></div><div class="pims-kv"><span class="pims-kv__label">Пациенты</span><b class="pims-kv__value pims-mk-formats__value">по&nbsp;цене для&nbsp;моделей на&nbsp;обучении</b></div></div><div class="pims-mk-formats__who"><p class="pims-mk-formats__who-label pims-text-eyebrow">Кому подходит</p><p class="pims-mk-formats__who-text pims-text-body">Врачам, которые уже работают на аппарате и хотят увереннее</p></div></div>
+<div class="pims-mk-formats__pane" data-fx-pane="2" hidden><h3 class="pims-mk-formats__title pims-text-h3">Выездной мастер-класс</h3><p class="pims-mk-formats__text pims-text-body">Спикер и аппарат приезжают в вашу клинику, и команда проходит обучение.</p><div class="pims-mk-formats__prices"><div class="pims-kv"><span class="pims-kv__label">InMode</span><b class="pims-kv__value pims-mk-formats__value">45&nbsp;000&nbsp;₽ + 4–6 моделей<span class="pims-mk-formats__note">модель: фотоомоложение — 7&nbsp;500&nbsp;₽, Morpheus8 — лицо 23&nbsp;000&nbsp;₽, тело 26&nbsp;000&nbsp;₽</span></b></div><div class="pims-kv"><span class="pims-kv__label">SMAS-лифтинг</span><b class="pims-kv__value pims-mk-formats__value">10&nbsp;000&nbsp;₽ + от&nbsp;2&nbsp;000 линий на моделях</b></div><div class="pims-kv"><span class="pims-kv__label">Volnewmer</span><b class="pims-kv__value pims-mk-formats__value">10&nbsp;000&nbsp;₽ + от&nbsp;1&nbsp;000 импульсов на моделях</b></div><div class="pims-kv"><span class="pims-kv__label">На аппаратах клиники</span><b class="pims-kv__value pims-mk-formats__value">60&nbsp;000&nbsp;₽</b></div><div class="pims-kv"><span class="pims-kv__label">Нитевой лифтинг GT</span><b class="pims-kv__value pims-mk-formats__value">закупка нитей на&nbsp;200&nbsp;000&nbsp;₽</b></div></div><div class="pims-mk-formats__who"><p class="pims-mk-formats__who-label pims-text-eyebrow">Кому подходит</p><p class="pims-mk-formats__who-text pims-text-body">Клиникам, где учится сразу несколько врачей</p></div></div>
+        <div class="pims-actions" id="mqFmB"><a class="pims-btn pims-btn_color_red" href="https://t.me/marina_pims?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%B4%D0%BE%D0%B1%D1%80%D0%B0%D1%82%D1%8C%20%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%20%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F%3A%20%D0%B8%D0%BD%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%2C%20%D1%80%D0%B0%D0%B1%D0%BE%D1%87%D0%B8%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%20%D1%81%D0%BE%20%D1%81%D0%BF%D0%B8%D0%BA%D0%B5%D1%80%D0%BE%D0%BC%20%D0%B8%D0%BB%D0%B8%20%D0%B2%D1%8B%D0%B5%D0%B7%D0%B4%D0%BD%D0%BE%D0%B9%20%D0%BC%D0%B0%D1%81%D1%82%D0%B5%D1%80-%D0%BA%D0%BB%D0%B0%D1%81%D1%81." target="_blank" rel="noopener"><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-tg"/></svg>Подобрать формат обучения</a><button class="pims-btn pims-btn_color_outline" type="button" data-call>Заказать звонок</button></div>
       </div>
     </div>
   </div>
@@ -9261,11 +9186,11 @@ if(fq){fq.innerHTML=FQ.map(function(q,i){return '<details class="mq-q'+(i===0?' 
 /* абонемент: карточка-кнопка открывает поп-ап */
 (function(){var M=document.getElementById("abnModal");if(M)document.body.appendChild(M);})();   /* окно — из секции в body: секции с наложением задают свой слой */
 
-/* форматы: вкладки */
+/* форматы: вкладка переключает описание и фото (выбранную вкладку отмечает pims-ui.js) */
 (function(){var r=document.getElementById("mqFx");if(!r)return;
- r.addEventListener("click",function(e){var t=e.target.closest(".mq-fx-tabs [data-fx]");if(!t)return;var k=t.dataset.fx;
-  [].forEach.call(r.querySelectorAll("[data-fx]"),function(x){x.classList.toggle("on",x.dataset.fx===k)});
-  [].forEach.call(r.querySelectorAll(".mq-fx-tabs button"),function(x){x.setAttribute("aria-selected",x.dataset.fx===k)})});})();
+ r.addEventListener("click",function(e){var t=e.target.closest("[role=tab][data-fx]");if(!t)return;var k=t.dataset.fx;
+  [].forEach.call(r.querySelectorAll("[data-fx-pane]"),function(x){x.hidden=x.dataset.fxPane!==k});
+  [].forEach.call(r.querySelectorAll("[data-fx-photo]"),function(x){x.classList.toggle("pims-mk-formats__photo_on",x.dataset.fxPhoto===k)})});})();
 
 
 /* ===== окно мастер-класса — из согласованного прототипа ===== */

@@ -373,6 +373,9 @@
   --pims-section-head-gap-y:var(--pims-space-sm);    /* между заголовком и подводкой по вертикали */
   --pims-section-head-lead-max:560px;                /* ширина подводки на телефоне и планшете */
   /* строка «название — значение» */
+  --pims-kv-value-wrap:nowrap;                      /* значение в одну строку; блок может разрешить перенос */
+  --pims-kv-value-shrink:0;                         /* значение не сжимается; с переносом — 1 */
+  --pims-kv-label-min:0px;                          /* название может сжиматься; с переносом значения — min-content */
   --pims-kv-gap:var(--pims-space-sm);                /* между названием и значением */
   --pims-kv-pad:var(--pims-space-sm);                /* сверху и снизу строки */
   --pims-kv-value-size:20px;                         /* значение: цена, срок */
@@ -577,6 +580,18 @@
   --pims-page-hero-ring-fade:.35;
   --pims-page-hero-ring-ease:cubic-bezier(.37,0,.63,1);
   --pims-page-hero-glow:74vmax;
+  /* «Обучение индивидуально или в вашей клинике» — форматы на «Мастер-классах» */
+  --pims-mk-formats-cols:minmax(0,1fr) minmax(0,1.2fr);   /* фото и карточка рядом; на планшете и телефоне — фото сверху */
+  --pims-mk-formats-gap:var(--pims-space-sm);
+  --pims-mk-formats-photo:auto;                           /* высота фото: по карточке; на планшете и телефоне — своя */
+  --pims-mk-formats-pad:clamp(24px,2.4vw,36px);
+  --pims-mk-formats-flow:var(--pims-space-xl);
+  --pims-mk-formats-inner:var(--pims-space-md);
+  --pims-mk-formats-tight:var(--pims-space-xs);
+  --pims-mk-formats-well-pad:0px var(--pims-space-lg);
+  --pims-mk-formats-who-pad:var(--pims-space-sm) var(--pims-space-lg);
+  --pims-mk-formats-photo-time:.4s;
+  --pims-mk-formats-value:var(--pims-font-size-sm);       /* цены в таблице — мельче, чем в карточке аппарата */
   /* «Приведите свою модель» — цены и абонемент на «Мастер-классах» */
   --pims-mk-price-cols:minmax(0,1.6fr) minmax(0,1fr);  /* «С вашей моделью» и колонка «Без модели» + абонемент; на планшете и телефоне — друг под другом */
   --pims-mk-price-side-cols:minmax(0,1fr);             /* колонка справа: карточки друг под другом; на планшете — рядом */
@@ -1593,6 +1608,9 @@
     --pims-mk-price-video-min:280px;
     --pims-mk-price-plain-row:column;
     --pims-mk-price-day:row;
+    --pims-mk-formats-cols:minmax(0,1fr);
+    --pims-mk-formats-photo:360px;
+    --pims-mk-formats-pad:var(--pims-space-xl);
   }
 }
 
@@ -1973,6 +1991,13 @@
     --pims-mk-price-steps:minmax(0,1fr);
     --pims-mk-price-plain-row:column;
     --pims-mk-price-day:row;
+    --pims-mk-formats-cols:minmax(0,1fr);
+    --pims-mk-formats-photo:260px;
+    --pims-mk-formats-pad:var(--pims-space-md);
+    --pims-mk-formats-gap:var(--pims-space-xs);
+    --pims-mk-formats-well-pad:0px var(--pims-space-md);
+    --pims-mk-formats-who-pad:var(--pims-space-sm) var(--pims-space-md);
+    --pims-mk-formats-value:var(--pims-font-size-xs);
   }
 }
 

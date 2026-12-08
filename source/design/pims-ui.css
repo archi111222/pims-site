@@ -95,7 +95,7 @@ main .btn,body>.btn,.mdl .btn{height:var(--btn-l)!important;box-shadow:none!impo
 
 /* Вкладки и фильтры: серые неактивные, чёрная активная, без подложки-трека и без теней */
 .ui-tabs{display:flex;flex-wrap:wrap;gap:8px}
-.ui-tabs button,main .mq-fx-tabs button,#mkModal .mk-tabs button{box-shadow:none!important;border:0!important;border-radius:var(--r-pill)!important;font:500 var(--fs-sm)/1 var(--text)!important}
+.ui-tabs button,#mkModal .mk-tabs button{box-shadow:none!important;border:0!important;border-radius:var(--r-pill)!important;font:500 var(--fs-sm)/1 var(--text)!important}
 .ui-tabs button{height:var(--tab-m);padding:0 18px;background:var(--bg);color:var(--ink)}
 .ui-tabs button.on,#mkModal .mk-tabs button.on{background:var(--ink)!important;color:#fff!important}
 
@@ -298,7 +298,7 @@ html body #mkModal .mk-tabs button:not(.on):hover,html body #devModal .mk-tabs b
 /* видео в блоке «Приведите свою модель»: ховер */
 
 /* «Обучение индивидуально или в вашей клинике»: без разделителя */
-html body #formats .sh::after{display:none!important}
+
 /* окно спикера: стаж — плашкой на фото */
 .mq-spm-l{position:relative}
 .mq-spm-exp{position:absolute;left:28px;top:28px;z-index:2}
@@ -546,11 +546,11 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 
 /* ---------- Молекула: строка «название — значение» pims-kv ----------
    Где: карточка аппарата, прайс и абонемент на «Мастер-классах», таблица заработка на «Аренде».
-   Значение справа в одну строку, название при нехватке места переносится. */
+   Значение справа в одну строку, название при нехватке места переносится. Длинным значениям блок может разрешить перенос: --pims-kv-value-wrap:normal, --pims-kv-value-shrink:1, --pims-kv-label-min:min-content. */
 .pims-kv{display:flex;align-items:baseline;justify-content:space-between;gap:var(--pims-kv-gap);padding-block:var(--pims-kv-pad);border-bottom:1px solid var(--pims-color-line)}
-.pims-kv__label{min-width:0;font-family:var(--pims-text-family-body);font-size:var(--pims-text-card-size);line-height:var(--pims-text-card-leading);color:var(--pims-color-text-secondary)}
+.pims-kv__label{min-width:var(--pims-kv-label-min);font-family:var(--pims-text-family-body);font-size:var(--pims-text-card-size);line-height:var(--pims-text-card-leading);color:var(--pims-color-text-secondary)}
 .pims-kv__note{font-size:inherit;color:var(--pims-color-text-muted)}
-.pims-kv__value{flex:none;font-family:var(--pims-text-family-head);font-weight:var(--pims-text-head-weight);font-size:var(--pims-kv-value-size);line-height:var(--pims-leading-tight);letter-spacing:var(--pims-kv-value-tracking);white-space:nowrap;color:var(--pims-color-text)}
+.pims-kv__value{flex:0 var(--pims-kv-value-shrink) auto;font-family:var(--pims-text-family-head);font-weight:var(--pims-text-head-weight);font-size:var(--pims-kv-value-size);line-height:var(--pims-leading-tight);letter-spacing:var(--pims-kv-value-tracking);white-space:var(--pims-kv-value-wrap);color:var(--pims-color-text)}
 
 /* ---------- Молекула: мессенджеры pims-msg ----------
    Где: шапка, меню, контакты, окошко «Менеджер на связи», обложки внутренних страниц, подвал.
@@ -1070,6 +1070,30 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 .pims-actions{display:flex;flex-direction:var(--pims-actions-direction);flex-wrap:wrap;align-items:stretch;gap:var(--pims-actions-gap)}
 
 /* ========== БЛОКИ: раскладка секций из компонентов ========== */
+
+/* ---------- Блок: «Обучение индивидуально или в вашей клинике» pims-mk-formats ----------
+   Где: «Мастер-классы» (#formats). Розовая панель __panel, заголовок pims-section-head; __grid: фото __photos (три __photo, видно выбранное _on)
+   и белая карточка __card: вкладки pims-tabs _fill со значками (#mqFx, скрипт переключает фото и __panel), в каждой __panel — __title (H3), __text,
+   цены __prices (pims-kv, длинное значение переносится, пояснение __note), «Кому подходит» __who (__who-label, __who-text); кнопки pims-actions.
+   Телефон: фото сверху, вкладки одной строкой с прокруткой. */
+.pims-mk-formats{padding-block-end:var(--pims-space-section-end)}
+.pims-mk-formats__panel{position:relative;padding-block:var(--pims-section-panel-pad);border-radius:var(--pims-section-panel-radius);background:var(--pims-color-panel-pink)}
+.pims-mk-formats__in{display:flex;flex-direction:column;gap:var(--pims-space-section-head)}
+.pims-mk-formats__grid{display:grid;grid-template-columns:var(--pims-mk-formats-cols);gap:var(--pims-mk-formats-gap);margin-inline:var(--pims-about-bleed)}
+.pims-mk-formats__photos{position:relative;height:var(--pims-mk-formats-photo);min-height:0;overflow:hidden;border-radius:var(--pims-radius-panel);background-color:var(--pims-color-surface-dark-2)}
+.pims-mk-formats__photo{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity var(--pims-mk-formats-photo-time) var(--pims-easing)}
+.pims-mk-formats__photo_on{opacity:var(--pims-opacity-visible)}
+.pims-mk-formats__card{display:flex;flex-direction:column;gap:var(--pims-mk-formats-flow);min-width:0;padding:var(--pims-mk-formats-pad);border-radius:var(--pims-radius-panel);background-color:var(--pims-color-surface)}
+.pims-mk-formats__pane{display:flex;flex-direction:column;gap:var(--pims-mk-formats-inner)}
+.pims-mk-formats__pane[hidden]{display:none}
+.pims-mk-formats__title{margin:0}
+.pims-mk-formats__text{margin:0;color:var(--pims-color-text-secondary)}
+.pims-mk-formats__prices{margin:0;padding:var(--pims-mk-formats-well-pad);border-radius:var(--pims-radius-card);background-color:var(--pims-color-accent-soft);--pims-kv-value-wrap:normal;--pims-kv-value-shrink:1;--pims-kv-label-min:min-content;--pims-kv-value-size:var(--pims-mk-formats-value)}
+.pims-mk-formats__value{text-align:end}
+.pims-mk-formats__note{display:block;font-family:var(--pims-text-family-body);font-weight:var(--pims-text-weight-regular);font-size:var(--pims-text-caption-size);line-height:var(--pims-text-caption-leading);color:var(--pims-color-text-muted)}
+.pims-mk-formats__who{display:grid;gap:var(--pims-mk-formats-tight);padding:var(--pims-mk-formats-who-pad);border:1px solid var(--pims-color-line-strong);border-radius:var(--pims-radius-card)}
+.pims-mk-formats__who-label{margin:0;color:var(--pims-color-text-muted)}
+.pims-mk-formats__who-text{margin:0}
 
 /* ---------- Блок: «Приведите свою модель» pims-mk-price ----------
    Где: «Мастер-классы» (#price). Заголовок pims-section-head; сетка __grid: карточка «С вашей моделью» __model и колонка __side.

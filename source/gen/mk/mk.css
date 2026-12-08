@@ -585,9 +585,6 @@ html.m3bg .mk3-s{color:rgba(255,255,255,.92)}
 .mq-abn-m b{font:600 var(--fs-h5)/1.1 var(--head);color:var(--ink)}
 
 /* форматы на розовой панели, как расписание */
-#formats .sh{position:relative;padding-bottom:clamp(24px,2.4vw,36px);margin-bottom:clamp(24px,2.4vw,36px)!important}
-#formats .sh::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(255,5,0,.22)}
-.mq-fpan .mq-fm-b{margin-top:clamp(20px,2vw,32px)!important}
 
 /* чат: иконка Telegram */
 .mq-ch{position:relative}
@@ -687,10 +684,9 @@ html.m3bg .mk3-bg .us-w{left:80%;--us-y:28%}
 .mq-ld-b .btn-ghost{border-color:rgba(255,255,255,.3)}
 .mq-ld-c>p{color:rgba(255,255,255,.72)!important}
 .mq-pdf-3,.mq-pdf-2{opacity:.35!important}
-#formats .mkb-pan{padding-block:clamp(36px,3.4vw,56px)!important}
-#formats .sh{padding-bottom:24px!important;margin-bottom:24px!important}
+
 .mq-f:first-child .mq-f-ph{aspect-ratio:2/1!important}
-.mq-fpan .mq-fm-b{margin-top:20px!important;padding:0!important}
+
 .mq-ac-ph{aspect-ratio:16/9!important}
 .mq-ch-c{padding-right:56px}
 /* ===== v0.34 ===== */
@@ -744,33 +740,6 @@ html.m3bg .mk3-bg .us-w b{display:none}
 .mq-ac-big span{font:500 var(--fs-body)/1.35 var(--text);color:var(--ink-2)}
 
 /* форматы: фото + вкладки */
-.mq-fx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px}
-.mq-fx-ph{position:relative;border-radius:var(--r-xl);overflow:hidden;min-height:440px;background:var(--ph)}
-.mq-fx-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s ease}
-.mq-fx-ph img.on{opacity:1}
-.mq-fx-ph .ctg{position:absolute;left:12px;top:12px;z-index:2}
-.mq-fx-c{display:flex;flex-direction:column;gap:28px;padding:clamp(24px,2.4vw,36px);border-radius:var(--r-xl);background:var(--paper)}
-.mq-fx-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border:1px solid var(--line-2);border-radius:var(--r-pill)}
-.mq-fx-tabs button{display:grid;gap:3px;justify-items:center;padding:10px 12px;border-radius:var(--r-pill);font:500 var(--fs-h5)/1.1 var(--head);letter-spacing:-.015em;color:var(--ink);transition:background-color .25s,color .25s}
-.mq-fx-tabs button small{font:500 12px/1.2 var(--text);letter-spacing:0;color:var(--ink-3);transition:color .25s}
-.mq-fx-tabs button:hover{background:var(--bg)}
-.mq-fx-tabs button.on{background:var(--ink);color:#fff}
-.mq-fx-tabs button.on small{color:rgba(255,255,255,.6)}
-.mq-fx-ps{display:grid}
-.mq-fx-p{grid-area:1/1;display:flex;flex-direction:column;gap:12px;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .35s ease,transform .35s ease,visibility .35s}
-.mq-fx-p.on{opacity:1;visibility:visible;transform:none}
-.mq-fx-p h3{margin:0;font:600 var(--fs-h3)/1.1 var(--head);letter-spacing:-.03em}
-.mq-fx-p>p{margin:0;font-size:var(--fs-body);line-height:1.5;color:var(--ink-2);max-width:46ch}
-.mq-fx-l{margin:10px 0 0;padding:6px 18px;border-radius:var(--r-md);background:var(--bg)}
-.mq-fx-l div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;font-size:var(--fs-sm)}
-.mq-fx-l div+div{border-top:1px solid var(--line)}
-.mq-fx-l dt{color:var(--ink-2)}
-.mq-fx-l dd{margin:0;font-weight:600;text-align:right}
-.mq-fx-who{display:flex!important;align-items:baseline;gap:10px;font-size:var(--fs-sm)!important;color:var(--ink)!important}
-.mq-fx-who span{flex:none;padding:5px 10px;border-radius:var(--r-pill);background:var(--pink);color:var(--red);font:600 12px/1 var(--text)}
-.mq-fx-b{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
-.mq-fx-b .btn{flex:0 0 auto}.mq-fx-b .ic{width:18px;height:18px}
-@media (max-width:1100px){.mq-fx{grid-template-columns:minmax(0,1fr)}.mq-fx-ph{min-height:300px}}
 
 /* лид-магнит: чёрный слева, коралловая плитка справа */
 .mq-ld{--pp:clamp(40px,4vw,64px);background:var(--dark)!important;padding:var(--pp)!important}
@@ -791,10 +760,7 @@ html.m3bg .mk3-bg .us-w i{filter:none!important;mix-blend-mode:normal!important;
 @keyframes mqSq{0%,8%{background:var(--pink-2)}14%,86%{background:var(--lime)}92%,100%{background:var(--pink-2)}}
 
 /* форматы: описание в строку, «Кому подходит» отдельной плашкой */
-.mq-fx-p>p{max-width:none!important}
-.mq-fx-who{display:grid!important;gap:6px;margin-top:4px;padding:14px 18px;border-radius:var(--r-md);border:1px solid var(--line-2);background:transparent}
-.mq-fx-who span{justify-self:start;padding:0!important;background:none!important;color:var(--ink-3)!important;font:600 var(--fs-2xs)/1 var(--text)!important;letter-spacing:.06em;text-transform:uppercase}
-.mq-fx-who p{margin:0;font-size:var(--fs-body);line-height:1.4;color:var(--ink)}
+
 /* после обучения: плашка −15% с аппаратом */
 .mq-ac-big{position:relative;flex-direction:row!important;align-items:flex-end;justify-content:flex-start!important;padding:20px 22px!important;background:var(--bg);overflow:hidden}
 .mq-ac-bt{position:relative;z-index:1;display:grid;gap:8px}
@@ -803,7 +769,7 @@ html.m3bg .mk3-bg .us-w i{filter:none!important;mix-blend-mode:normal!important;
 .mq-ac-big img{position:absolute;right:4%;top:10%;height:200%;width:auto;max-width:none}
 /* лид-магнит: мягкий градиент на чёрной части */
 .mq-ld{background:radial-gradient(55% 80% at 0% 0%,rgba(255,5,0,.20) 0%,rgba(255,5,0,0) 70%),radial-gradient(45% 70% at 55% 110%,rgba(255,90,76,.16) 0%,rgba(255,90,76,0) 70%),var(--dark)!important}
-.mq-fx-p>p{font-size:clamp(14px,1.12vw,16px)!important;text-wrap:nowrap}
+
 .mq-ac-big img{right:-4%!important;top:8%!important;height:175%!important}.mq-ac-big b{font-size:clamp(56px,4.6vw,80px)!important}.mq-ac-bt{max-width:52%}
 .mq-ac-big img{right:3%!important;height:165%!important}
 .mq-ac-big b{font-size:clamp(52px,4.2vw,74px)!important}
@@ -866,12 +832,6 @@ html.m3bg .mk3-ct3{display:flex;align-items:center;gap:8px;margin-left:auto;flex
 @media (max-width:1300px){html.m3bg .mk3-tel3{display:none}}
 @media (max-width:1599px){html.m3bg .mk3-tel3{display:none!important}}
 /* единый переключатель: подложка-трек + тёмная активная пилюля */
-.mq-fx-tabs{padding:4px!important;border:0!important;border-radius:var(--r-pill)!important}
-
-.mq-fx-tabs{background:var(--bg)!important}
-.mq-fx-tabs button.on{background:var(--ink)!important;color:#fff!important;box-shadow:none!important}
-.mq-fx-tabs button:not(.on):hover{background:rgba(255,255,255,.9)!important}
-.mq-fx-tabs button:not(.on):hover{background:#fff!important}
 
 /* поп-ап абонемента */
 
@@ -906,9 +866,7 @@ html.m3bg .mk3-ct3{display:flex;align-items:center;gap:8px;margin-left:auto;flex
 #mkModal .mk-act .btn{flex:1}
 #mkModal .mk-act .ic{width:18px;height:18px}
 /* форматы: плашка цены розовая */
-.mq-fx-l{background:#FFECEC!important}
-.mq-fx-l div+div{border-top-color:rgba(255,5,0,.12)!important}
-.mq-fx-l dd{color:var(--red)}
+
 /* окно мастер-класса (из прототипа) — недостающие стили */
 #mkModal .mk-sec{display:grid;gap:12px;padding:22px 0;border-bottom:1px solid var(--line)}
 #mkModal .mk-sec:last-child{border-bottom:0}
@@ -990,47 +948,20 @@ html.m3bg .mk3-ct3{display:flex;align-items:center;gap:8px;margin-left:auto;flex
 #mkModal .mk-pr .top span.lg{font:600 var(--fs-body)/1.3 var(--text)!important}
 #mkModal .mk-pr .row:first-child .top span{color:var(--red)!important}
 /* форматы: цены чёрные */
-.mq-fx-l dd{color:var(--ink)!important}
+
 /* кнопки-переключатели: крупнее и явно кликабельные, один размер */
 
-.mq-fx-tabs{gap:6px!important;padding:6px!important}
-.mq-fx-tabs button{height:52px!important;padding:0 16px!important;display:flex!important;flex-direction:row!important;align-items:center;justify-content:center;gap:8px!important;background:#fff!important;border:1px solid rgba(28,25,25,.08)!important;font:500 var(--fs-body)/1 var(--text)!important;letter-spacing:0!important;box-shadow:0 6px 16px -12px rgba(28,25,25,.35);transition:background-color .2s,color .2s,transform .2s,border-color .2s}
-.mq-fx-tabs button small{font-size:13px!important}
-.mq-fx-tabs button:not(.on):hover{transform:translateY(-1px);border-color:rgba(28,25,25,.2)!important}
-.mq-fx-tabs button.on{background:var(--ink)!important;border-color:var(--ink)!important}
-.mq-fx-tabs button{flex-direction:column!important;gap:3px!important;padding:0 10px!important}.mq-fx-tabs button small{font-size:12px!important;white-space:nowrap}
 /* дата на карточке: зелёная только цифра, день недели — белая часть */
 
 /* дата: одна компактная зелёная плашка, день недели сокращённо */
 
 /* форматы: без подложки, неактивные вкладки — серые кнопки */
-.mq-fx-tabs{background:none!important;padding:0!important;gap:8px!important}
-.mq-fx-tabs button{background:var(--bg)!important;border:0!important;box-shadow:none!important}
-.mq-fx-tabs button:not(.on):hover{background:#ECE8E8!important;transform:none!important}
-.mq-fx-tabs button.on{background:var(--ink)!important}
+
 /* вкладки форматов: полные названия, по левому краю, по ширине текста */
-.mq-fx-tabs{display:flex!important;flex-wrap:wrap;justify-content:flex-start}
-.mq-fx-tabs button{flex:0 0 auto!important;height:48px!important;padding:0 20px!important;flex-direction:row!important;white-space:nowrap}
-.mq-fx-tabs{gap:6px!important}.mq-fx-tabs button{padding:0 16px!important;font-size:15px!important}
-@media (max-width:1365px){.mq-fx-tabs button{padding:0 12px!important;font-size:14px!important;height:44px!important}}
+
 /* вкладки форматов: иконка + текст, крупнее */
-.mq-fx-tabs button{height:56px!important;padding:0 20px 0 8px!important;gap:10px!important;font-size:var(--fs-body)!important}
-.mq-ti{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--ink);transition:background-color .2s,color .2s}
-.mq-ti svg{width:20px;height:20px}
-.mq-fx-tabs button.on .mq-ti{background:var(--lime);color:var(--ink)}
-.mq-fx-tabs button:not(.on):hover .mq-ti{background:var(--red);color:#fff}
-@media (max-width:1365px){.mq-fx-tabs button{height:52px!important;padding:0 14px 0 6px!important;font-size:14px!important;gap:8px!important}.mq-ti{width:36px;height:36px}}
-.mq-fx-tabs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
-.mq-fx-tabs button{white-space:normal!important;justify-content:flex-start!important;text-align:left;line-height:1.2!important;height:60px!important;padding:0 14px 0 10px!important}
-.mq-fx-tabs button span{text-wrap:balance}
-@media (max-width:1365px){.mq-fx-tabs button{height:56px!important}}
+
 /* вкладки форматов: иконка без кружка, короткие названия в строку */
-.mq-fx-tabs button{height:52px!important;padding:0 18px!important;gap:10px!important;justify-content:center!important;white-space:nowrap!important;font-size:var(--fs-body)!important}
-.mq-ti{width:auto!important;height:auto!important;background:none!important;border-radius:0!important;color:var(--ink-3)!important}
-.mq-ti svg{width:20px!important;height:20px!important}
-.mq-fx-tabs button.on .mq-ti{background:none!important;color:#fff!important}
-.mq-fx-tabs button:not(.on):hover .mq-ti{background:none!important;color:var(--red)!important}
-@media (max-width:1365px){.mq-fx-tabs button{height:48px!important;padding:0 12px!important;font-size:15px!important}}
 
 /* КНОПКИ — единый стиль. Красная кнопка везде = .btn-red из дизайн-системы (градиент + перелив при наведении).
    Не перекрашивать .btn-red в блоках: background-shorthand убивает градиент. */
@@ -1069,7 +1000,6 @@ html.m3bg .mk3-vc:hover .mk3-zero{background:var(--lime)!important;color:var(--i
 .mk3-nx-l{display:block!important;white-space:nowrap!important}
 .mk3-nx-l .mk3-live{display:inline-block!important;vertical-align:1px;margin:0 8px 0 2px}
 .mk3-nx-d{color:inherit!important}
-.mq-fx-l dd small{display:block;margin-top:3px;font:400 12.5px/1.4 var(--text);color:var(--ink-2)}
 
 /* v0.44 — правки 23 ноября */
 html.m3bg .mk3-bg{background:var(--coral-hero)!important}

@@ -131,11 +131,11 @@ if(fq){fq.innerHTML=FQ.map(function(q,i){return '<details class="mq-q'+(i===0?' 
 /* абонемент: карточка-кнопка открывает поп-ап */
 (function(){var M=document.getElementById("abnModal");if(M)document.body.appendChild(M);})();   /* окно — из секции в body: секции с наложением задают свой слой */
 
-/* форматы: вкладки */
+/* форматы: вкладка переключает описание и фото (выбранную вкладку отмечает pims-ui.js) */
 (function(){var r=document.getElementById("mqFx");if(!r)return;
- r.addEventListener("click",function(e){var t=e.target.closest(".mq-fx-tabs [data-fx]");if(!t)return;var k=t.dataset.fx;
-  [].forEach.call(r.querySelectorAll("[data-fx]"),function(x){x.classList.toggle("on",x.dataset.fx===k)});
-  [].forEach.call(r.querySelectorAll(".mq-fx-tabs button"),function(x){x.setAttribute("aria-selected",x.dataset.fx===k)})});})();
+ r.addEventListener("click",function(e){var t=e.target.closest("[role=tab][data-fx]");if(!t)return;var k=t.dataset.fx;
+  [].forEach.call(r.querySelectorAll("[data-fx-pane]"),function(x){x.hidden=x.dataset.fxPane!==k});
+  [].forEach.call(r.querySelectorAll("[data-fx-photo]"),function(x){x.classList.toggle("pims-mk-formats__photo_on",x.dataset.fxPhoto===k)})});})();
 
 
 /* ===== окно мастер-класса — из согласованного прототипа ===== */
