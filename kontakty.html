@@ -594,6 +594,14 @@
   --pims-page-hero-ring-fade:.35;
   --pims-page-hero-ring-ease:cubic-bezier(.37,0,.63,1);
   --pims-page-hero-glow:74vmax;
+  /* «Выберите мастер-класс» — расписание на «Мастер-классах» */
+  --pims-mk-schedule-cols:repeat(4,minmax(0,1fr));     /* карточки: 4 / 3 / 2 / 1 */
+  --pims-mk-schedule-gap:var(--pims-space-sm);
+  --pims-grid-full:1 / -1;                            /* во всю ширину сетки */
+  --pims-mk-schedule-bar:row;                          /* фильтр и «Ближайшие / Прошедшие» в строку; на телефоне друг под другом */
+  --pims-mk-schedule-bar-align:center;
+  --pims-mk-schedule-bar-gap:var(--pims-space-sm);
+  --pims-mk-schedule-when-cols:minmax(0,1fr);         /* «Ближайшие / Прошедшие» — две равные половины (и на телефоне) */
   /* окно с фото: «Заказать звонок», «Покупка аппаратов» */
   --pims-photo-modal-cols:minmax(0,.9fr) minmax(0,1fr);   /* фото слева; на планшете и телефоне — сверху */
   --pims-photo-modal-pics:0px;                          /* фото не задают высоту окна, а тянутся по тексту; на планшете и телефоне — полоса 200 */
@@ -1260,6 +1268,7 @@
     --pims-page-hero-flow:64px;
     --pims-page-hero-title:clamp(36px,3.5vw,50px);
     --pims-page-hero-tiles-flow:row;
+    --pims-mk-schedule-cols:repeat(3,minmax(0,1fr));
   }
 }
 
@@ -1551,6 +1560,7 @@
     --pims-page-hero-main-gap:20px;
     --pims-page-hero-title:44px;
     --pims-page-hero-lead-max:600px;
+    --pims-mk-schedule-cols:repeat(2,minmax(0,1fr));
   }
 }
 
@@ -1913,6 +1923,10 @@
     --pims-page-hero-title:var(--pims-text-h2-size);
     --pims-page-hero-lead-max:none;
     --pims-page-hero-actions:column;
+    --pims-mk-schedule-cols:minmax(0,1fr);
+    --pims-mk-schedule-gap:var(--pims-space-xs);
+    --pims-mk-schedule-bar:column;
+    --pims-mk-schedule-bar-align:stretch;
   }
 }
 
@@ -3645,11 +3659,7 @@ html.hc-glass .hd-tabs button.on{background:#fff;border-color:#fff;color:var(--i
 html.ct-off .ctg{display:none}
 
 /* дата на карточке мастер-класса: компактно, в левом верхнем углу (общий компонент с «Мастер-классами») */
-.mkc-pd{top:12px!important;bottom:auto!important;left:12px!important;height:36px!important;padding:0 12px!important;gap:7px!important;border-radius:10px!important;background:var(--lime)!important;box-shadow:none!important}
-.mkc-pd b{font:500 20px/1 var(--head)!important;letter-spacing:-.03em;background:none!important;padding:0!important}
-.mkc-pd span{height:auto!important;padding:0!important;border:0!important;background:none!important;font:600 11.5px/1 var(--text)!important;text-transform:uppercase;letter-spacing:.06em;color:rgba(28,25,25,.55)!important}
-.mkh.past .mkc-pd{background:#fff!important}
-.mkc-cov em{display:none!important}
+
 </style>
 <style>
 /* ===== главная ===== */
@@ -3669,12 +3679,6 @@ html.ct-off .ctg{display:none}
 .mk-pan .mkh .btn-pink:hover{background:var(--ink)}
 .mk-pan .mkh-d{border-color:var(--line-2)}
 
-.mkh-sp>span:last-child{display:grid;gap:2px}
-.mkh-sp b{font:500 var(--fs-sm)/1.3 var(--text)}
-.mkh-sp small{font-size:var(--fs-xs);line-height:1.3;color:var(--ink-3)}
-.mkh-ac{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.mkh-ac .btn{margin:0}
-
 .big2{margin-top:12px;display:flex;align-items:stretch;height:clamp(72px,7vw,96px);border-radius:var(--r-pill);background:var(--red);overflow:hidden}
 .big2 a{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:14px;color:#fff;font:var(--fw-h) var(--fs-h4)/1 var(--head);letter-spacing:-.01em;transition:background-color .2s}
 .big2 a:hover{background:var(--red-d)}
@@ -3685,8 +3689,7 @@ html.ct-off .ctg{display:none}
 .ab-gl{margin-top:clamp(44px,4.4vw,72px)}
 .ab-gl-h{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px 28px;margin-bottom:20px}
 .ab-gl-h p{font-size:var(--fs-body);color:var(--ink-3)}
-#mk .mkp-ft{flex-direction:column;justify-content:center;text-align:center;gap:18px;margin-top:22px}
-#mk .mkp-sp{max-width:none}
+
 .ab-nm div{align-content:start}
 .ab2-q p{text-wrap:pretty}
 .dr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -3715,13 +3718,12 @@ html.ct-off .ctg{display:none}
 .mkh-d .chip{margin-left:auto;align-self:center}
 .mkh h3{font:var(--fw-h) var(--fs-h4)/1.12 var(--head);letter-spacing:var(--ls-h4);margin-top:6px}
 .mkh p{font-size:var(--fs-body);line-height:1.45;color:var(--ink-2)}
-.mkh-sp{display:flex;align-items:center;gap:10px;font:500 var(--fs-sm)/1.3 var(--text);margin-top:auto;padding-top:10px}
-.mkh-sp .ava{width:34px;height:34px}
+
 .mkh .btn{margin-top:8px}
 .mkp-ft{display:flex;align-items:center;justify-content:space-between;gap:16px 28px;flex-wrap:wrap;margin-top:16px}
 .mkp-sp{font-size:var(--fs-body);line-height:1.45;color:var(--ink-2);max-width:52em}
 .mkp-sp b{font-weight:500;color:var(--ink)}
-#mk .abn-bn{margin-top:16px}
+
 .abn-bn-pr small{display:block;font:400 var(--fs-sm)/1.2 var(--text);letter-spacing:0;color:var(--ink-3);margin-top:4px}
 .hf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:12px}
 .hf li{display:grid;gap:4px;padding:18px 22px;border-radius:var(--r-lg);background:var(--paper)}
@@ -3892,15 +3894,8 @@ html.hg-3{--hg-base:linear-gradient(180deg,#FFF6F8 0%,#FFE6EC 100%);--hg1:rgba(2
 /* обложка: маленькие карточки — квадратное фото справа, текст в две строки */
 
 /* мастер-классы: без плашки, описание по сетке карточек */
-#mk .sh{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:12px}
-#mk .sh>.h2{grid-column:1 / 3}
-#mk .sh>.sh-r{grid-column:3}
-#mk .mkh{background:var(--paper)}
-#mk .mkh-d{border-color:var(--line)}
 
 /* аренда: подписи по сетке карточек, тест-драйв салатовый */
-
-
 
 /* карточка аппарата: фото-слайдер манипул, цены строками */
 .rc-ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--ph);flex:none}
@@ -4239,13 +4234,11 @@ html.hg-r{--hg1:rgba(255,190,210,.5);--hg2:rgba(232,136,209,.55);--hg3:rgba(255,
 /* ---------- «Ближайшие мастер-классы»: подложка, новая карточка, плитка «Все» ---------- */
 .mkb-pan{position:relative;margin-inline:12px;border-radius:var(--r-xl);padding:clamp(56px,6vw,104px) 0;background:var(--rose-light);background-size:130% 130%;animation:hgBg 18s ease-in-out infinite alternate}
 html.mkbg-red .mkb-pan{background:var(--rose-plate);background-size:130% 130%}
-html.mkbg-red #mk .sh .h2,html.mkbg-red #mk .sh .lead-t{color:#fff}
-html.mkbg-red #mk .sh .acc{background:none;-webkit-text-fill-color:#FFC6D5;color:#FFC6D5}
+
 html.mkbg-none .mkb-pan{background:none;animation:none;padding:0;margin:0}
-html.mkbg-none #mk .mkh{background:var(--haze)}
+
 @media (prefers-reduced-motion:reduce){.mkb-pan{animation:none}}
-#mk .mkp{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,.62fr)}
-#mk .mkh{overflow:hidden;padding:20px 22px 0;gap:10px;box-shadow:0 18px 40px -28px rgba(160,20,60,.35)}
+
 .mkh-top{display:flex;align-items:center;gap:14px;width:100%;margin-bottom:6px}
 .mkh-dt{flex:none;width:62px;height:66px;border-radius:16px;background:var(--pink);color:var(--red);display:grid;align-content:center;justify-items:center;gap:5px}
 .mkh-dt b{font:var(--fw-h) 30px/.9 var(--head);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
@@ -4255,11 +4248,6 @@ html.mkbg-none #mk .mkh{background:var(--haze)}
 .mkh-dm b::first-letter{text-transform:uppercase}
 .mkh-dm span{font-size:var(--fs-xs);line-height:1.2;color:var(--ink-3)}
 .mkh-top .chip{margin-left:auto;align-self:flex-start}
-#mk .mkh h3{margin-top:0}
-#mk .mkh-sp{padding-top:16px}
-#mk .mkh .cta-j{margin:18px -22px 0;width:calc(100% + 44px)}
-
-@media (max-width:1100px){#mk .mkp{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* ---------- аренда: сами аппараты на розовом ---------- */
 
@@ -4304,8 +4292,6 @@ html.vis-off .prb-im>.pr-l,html.vis-off .prb-im>.pr-r{display:none}
 /* v0.15 — поправки после проверки */
 
 .mkb-pan>.wrap{max-width:calc(1720px - 24px);padding-inline:calc(var(--gut) - 12px)}
-
-#mk .mkp{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,.74fr)}
 
 /* ===== v0.16 ===== */
 /* ---------- наложение блоков: панели на всю ширину, предыдущий блок остаётся под ними ---------- */
@@ -4353,10 +4339,8 @@ html.hg-r .hero-gr i:nth-child(4){animation-duration:9s;animation-name:hgL2}
 @media (prefers-reduced-motion:reduce){.ab-bn-a{animation:none}}
 
 /* ---------- «Ближайшие мастер-классы» ---------- */
-#mk .mkb-pan{margin-inline:0}
+
 .mkh::before{display:none!important}
-#mk .mkh:hover{outline:1.5px solid rgba(225,84,118,.65);outline-offset:-1.5px;box-shadow:0 18px 40px -28px rgba(160,20,60,.35)}
-#mk .mkh .mkh-top{min-height:66px}
 
 /* ---------- «Как проходят мастер-классы» — бенто ---------- */
 
@@ -4427,8 +4411,6 @@ html.cv-a .cta-v .cv-2{box-shadow:none;height:40px}
 html.cv-a .cta-v .cv-2:hover{background:none;color:var(--red)}
 html.cv-g .cta-v .cv-2{background:var(--pink);color:var(--red);box-shadow:none}
 html.cv-g .cta-v .cv-2:hover{background:var(--pink-2);color:var(--red)}
-#mk .mkh{padding:20px 22px 22px}
-#mk .mkh .cta-v{margin-top:20px}
 
 /* ---------- аренда ---------- */
 
@@ -4461,20 +4443,6 @@ html.cv-g .cta-v .cv-2:hover{background:var(--pink-2);color:var(--red)}
 /* «О ПИМС» */
 
 /* «Ближайшие мастер-классы»: компонент как на странице «Мастер-классы» */
-#mk .mkh.mkc{padding:0!important;gap:0;cursor:pointer;display:flex;flex-direction:column}
-.mkc-im{position:relative;aspect-ratio:16/10;flex:none;border-radius:0;align-self:stretch;width:100%}
-.mkc-b{align-self:stretch;width:100%}
-.mkc-im>.ctg{top:12px!important;right:12px;left:auto!important;bottom:auto!important}
-
-.mkc-pd{position:absolute;left:12px;bottom:12px;z-index:2;display:flex;align-items:center;gap:10px;height:42px;padding:0 15px;border-radius:12px;background:var(--paper);color:var(--ink)}
-.mkc-pd b{font:500 22px/1 var(--head);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.mkc-pd span{font:500 13.5px/1 var(--text);color:var(--ink-2);padding-left:10px;border-left:1px solid var(--line-2);height:16px;display:inline-flex;align-items:center}
-.mkc-b{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1;gap:6px}
-.mkc-b h3{font:var(--fw-h) var(--fs-h4)/1.12 var(--head);letter-spacing:var(--ls-h4)}
-.mkc-b p{font-size:var(--fs-sm);line-height:1.45;color:var(--ink-2)}
-.mkc-b .mkh-sp{margin-top:auto;padding-top:16px}
-#mk .mkc .cta-v{margin-top:16px;gap:6px}
-.mkc:hover .mkc-im>.vimg{transform:scale(1.04)}
 
 /* аренда: плитка «Все аппараты и цены» */
 
@@ -4523,16 +4491,11 @@ html.cv-g .cta-v .cv-2:hover{background:var(--pink-2);color:var(--red)}
 @media (prefers-reduced-motion:reduce){.rv-h{opacity:1!important;transform:none!important;filter:none}}
 
 /* карточки: лёгкая тень, при наведении приподнимаются */
-#mk .mkc{box-shadow:var(--sh-card)}
-#mk .mkc:hover{transform:translateY(-4px);box-shadow:var(--sh-card-h);outline:1px solid rgba(225,84,118,.35)!important;outline-offset:-1px}
-#mk .mkc{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s ease,outline-color .3s ease}
 
 /* мастер-классы: дата салатовая, «Новинка» чёрная */
-.mkc-pd{background:var(--lime)!important}
-.mkc-pd span{color:rgba(28,25,25,.7)!important;border-left-color:rgba(28,25,25,.18)!important}
 
 /* кнопки ближе друг к другу */
-.cta-v,#mk .mkc .cta-v{gap:4px!important}
+.cta-v{gap:4px!important}
 
 /* «500+»: широкое фото с подписью */
 
@@ -4583,7 +4546,6 @@ html.cv-g .cta-v .cv-2:hover{background:var(--pink-2);color:var(--red)}
 /* ===== v0.21 ===== */
 /* тени: только мягкое размытие, без обводки */
 :root{--sh-card:0 12px 40px -20px rgba(110,30,60,.14);--sh-card-h:0 22px 50px -22px rgba(110,30,60,.2)}
-#mk .mkc:hover,#mk .mkh:hover{outline:none!important}
 
 /* обложка: красный центр, розовое по краям */
 html.hg-r{--hg1:rgba(255,10,20,.42);--hg3:rgba(242,120,165,.5);--hg4:rgba(255,255,255,.08)}
@@ -4607,7 +4569,7 @@ html.hg-r .hero-gr{background:
 /* плитка «Всё расписание»: универсальный календарь без месяца и тем */
 
 /* мастер-классы: подзаголовок темнее */
-#mk .sh-r.lead-t{color:rgba(28,25,25,.8)!important}
+
 /* прайс в плитке аренды: метка читается */
 
 /* тест-драйв: при наведении кнопка белая */
@@ -4718,7 +4680,6 @@ html.hg-r .hero-gr{background:
 
 .ab-lg{display:inline-block;height:.74em;width:calc(.74em * 822 / 291);vertical-align:-.04em;margin-right:.1em;--lg-b:var(--red-brand);--lg-f:#fff}
 /* «Ближайшие мастер-классы»: подзаголовок ровными строками */
-#mk .sh>.sh-r{text-wrap:balance!important;max-width:27em;justify-self:end}
 
 /* палитры ПИМС: тёплый (по умолчанию), коралл, строгий красный */
 html.pal-w{--pal-a:#FF728C;--pal-a-rgb:255,114,140;--pal-base:#FF4560;--pal-low:#FF3550;--pal-l:#FFEAED;--map-w:#FFD9E0;--map-bg:#FFF3F5;
@@ -4746,18 +4707,6 @@ html.pal-r{--pal-a:#FF3B30;--pal-a-rgb:255,59,48;--pal-base:#F50400;--pal-low:#D
 
 /* ===== v0.31 ===== */
 /* «Ближайшие мастер-классы»: обложка типа обучения — один шаблон на тему, меняется только дата */
-.mkc-cov{display:none;position:absolute;inset:0;z-index:1;overflow:hidden;background:var(--rose-plate)}
-html.mkcov-t .mkc-cov{display:block}
-html.mkcov-t .mkc-im>.vimg,html.mkcov-t .mkc-im>.ctg{display:none!important}
-.mkc-cov::before{content:"";position:absolute;width:78%;aspect-ratio:1;right:-8%;top:8%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.55),rgba(255,255,255,0))}
-.mkc-cov::after{content:"";position:absolute;width:120%;aspect-ratio:1;right:-36%;top:-20%;border-radius:50%;border:26px solid rgba(255,255,255,.14);filter:blur(10px)}
-.mkc-cov img{position:absolute;z-index:1;width:auto;max-width:none;filter:drop-shadow(0 18px 22px rgba(90,0,20,.28));transition:transform .7s cubic-bezier(.2,.7,.2,1)}
-
-.mkc-cov img.p1{height:58%;bottom:13%;right:7%;padding:10px 12px;background:#fff;border-radius:16px;box-sizing:content-box;transform:rotate(-4deg);filter:drop-shadow(0 16px 22px rgba(90,0,20,.25))}
-.mkc:hover .mkc-cov img.p1{transform:rotate(-1deg) translateY(-6px)}
-.mkc-cov img.p2{height:96%;bottom:4%;right:6%}
-.mkc:hover .mkc-cov img{transform:translateY(-6px)}
-.mkc-cov em{position:absolute;z-index:2;left:14px;top:14px;font:600 12.5px/1 var(--text);font-style:normal;color:#fff;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.22);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 
 /* ===== v0.32 ===== */
 /* аренда: три аппарата + плитка «Все аппараты и цены», без слайдера */
@@ -4774,13 +4723,6 @@ html.mkcov-t .mkc-im>.vimg,html.mkcov-t .mkc-im>.ctg{display:none!important}
 
 /* ===== v0.34 ===== */
 /* обложки мастер-классов: розовый фон ПИМС, фото аппаратов на розовом */
-.mkc-cov{background:linear-gradient(160deg,#FFEAED 0%,#FFD9E0 100%)!important}
-.mkc-cov::before{background:radial-gradient(closest-side,rgba(255,255,255,.75),rgba(255,255,255,0))!important}
-.mkc-cov::after{border-color:rgba(255,255,255,.5)!important}
-.mkc-cov img.ph{inset:0;top:0;right:0;width:100%;height:100%;object-fit:cover;filter:none;z-index:1}
-.mkc:hover .mkc-cov img.ph{transform:scale(1.04)}
-.mkc-cov em{background:#fff!important;color:var(--ink)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-.mkc-cov img.p1{filter:drop-shadow(0 14px 20px rgba(150,40,70,.18))!important}
 
 /* аренда, InMode: аппарат на фото, манипула во врезке, переключатель на фото */
 
@@ -4801,9 +4743,6 @@ html.mkcov-t .mkc-im>.vimg,html.mkcov-t .mkc-im>.ctg{display:none!important}
 /* v0.35 — «Как можно купить»: одна обводка, внутри заголовок и три карточки; без лишней высоты */
 
 /* v0.36 — обложки МК: аппарат справа на розовом; InMode: аппарат слева, манипулы справа; покупка уже; контакты «Напишите Марине»; полоса команды */
-.mkc-cov img.ph{object-position:78% 50%}
-.mkc:hover .mkc-cov img.ph{transform:scale(1.03)}
-.mkc-cov::before,.mkc-cov::after{display:none!important}
 
 /* v0.37 — карточки «Учитесь/Арендуйте/Зарабатывайте» на белом, выделенные строки персиковые; слайдер аппаратов — розовые фото; контакты: блок кнопок к низу, телефон выше, аватар Марины в рамке */
 
@@ -4825,9 +4764,7 @@ html.mkcov-t .mkc-im>.vimg,html.mkcov-t .mkc-im>.ctg{display:none!important}
 /* телефон с расписанием на узких экранах: без обрезанной подписи */
 
 /* спикер без фото — инициалы */
-.mkh-sp .ava:not(.has-v){background:var(--pink)!important;display:grid;place-items:center}
-.mkh-sp .ava:not(.has-v)>span{font:600 11px/1 var(--text);color:var(--red);padding:0}
-.mkh-sp .ava:not(.has-v)>span::before{content:none}
+
 @media (max-width:1599px){.ct-chat{display:none!important}}
 
 /* ===== Мастер-классы v0.1 ===== */
@@ -4863,33 +4800,10 @@ html.mkcov-t .mkc-im>.vimg,html.mkcov-t .mkc-im>.ctg{display:none!important}
 .mkh-vt b{font:var(--fw-h) var(--fs-h5)/1.2 var(--head);letter-spacing:-.01em}
 .mkh-vt span{font-size:var(--fs-sm);line-height:1.4;color:rgba(255,255,255,.72)}
 /* расписание */
-#schedule .sch-pan{margin-inline:0}
-.sch-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin:clamp(28px,3vw,44px) 0 20px}
-.sch-f{display:flex;flex-wrap:wrap;gap:8px}
-.sch-f button,.sch-s button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:999px;font:500 var(--fs-sm)/1 var(--text);color:var(--ink);transition:background-color .2s,color .2s,box-shadow .2s}
-.sch-f button{background:rgba(255,255,255,.72)}
-.sch-f button:hover{background:#fff}
-.sch-f button small{font:500 12px/1 var(--text);color:var(--ink-3);font-variant-numeric:tabular-nums}
-.sch-f button.on{background:var(--ink);color:#fff}
-.sch-f button.on small{color:rgba(255,255,255,.6)}
-.sch-s{display:inline-flex;padding:4px;border-radius:999px;background:rgba(255,255,255,.72)}
-.sch-s button{height:36px;padding:0 16px}
-.sch-s button.on{background:#fff;box-shadow:0 4px 12px -6px rgba(28,25,25,.3)}
-.sch-f button:focus-visible,.sch-s button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
-#schedule .sch-g{grid-template-columns:repeat(3,minmax(0,1fr))!important}
-.sch-g .mkh{animation:schIn .45s cubic-bezier(.2,.7,.2,1) both}
+
 @keyframes schIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.mkc-tags{position:absolute;top:12px;right:12px;z-index:3;display:flex;gap:6px}
-.mkc-tags .chip{height:30px;padding:0 12px;font-size:var(--fs-xs)}
-.mkc-tags .chip-w{background:#fff;color:var(--ink)}
-.sch-g .mkh.past .mkc-im img{filter:grayscale(.7);opacity:.7}
-.sch-g .mkh.past .mkc-pd{background:#fff!important}
-.sch-more{display:flex;justify-content:center;margin-top:24px}
-.sch-mb{background:var(--ink);color:#fff;height:52px;padding:0 26px}
-.sch-mb:hover{background:#000}
-.sch-more[hidden]{display:none}
-.sch-empty{grid-column:1/-1;padding:40px;border-radius:var(--r-lg);background:var(--paper);text-align:center;color:var(--ink-2)}
-@media (max-width:1100px){#schedule .sch-g{grid-template-columns:repeat(2,minmax(0,1fr))!important}.mkh2 .hero-g{grid-template-columns:minmax(0,1fr)!important}.mkh2 .hero-g>aside{display:none}.mkh-pr{flex-wrap:wrap!important;row-gap:14px}}
+
+@media (max-width:1100px){.mkh2 .hero-g{grid-template-columns:minmax(0,1fr)!important}.mkh2 .hero-g>aside{display:none}.mkh-pr{flex-wrap:wrap!important;row-gap:14px}}
 @media (min-width:1101px){.mkh2 .mkh-pr{display:flex!important;flex-wrap:nowrap!important;gap:0!important}.mkh2 .mkh-pr li{padding:0 clamp(14px,1.5vw,26px)!important;border-left:1px solid rgba(255,255,255,.2)!important}.mkh2 .mkh-pr li:first-child{padding-left:0!important;border-left:0!important}}
 @media (min-width:1101px) and (max-width:1439px){.mkh2 .mkh-pr b{font-size:16px!important}}
 
@@ -5173,8 +5087,7 @@ html:not(.mkdv) .mk3-bot .mk3-vc{max-width:none!important}
 .proto:not(.min){display:flex;flex-direction:column;max-height:calc(100dvh - 32px)}
 .proto:not(.min) .proto-b{overflow-y:auto;min-height:0;overscroll-behavior:contain}
 /* ===== v0.26 — блоки прототипа «Мастер-классы» ===== */
-#schedule .sch-g{grid-template-columns:repeat(4,minmax(0,1fr))!important}
-@media (max-width:1100px){#schedule .sch-g{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
 .mk3-vc:hover .mk3-th img,.mk3-th:hover img,.mk3-vc .mk3-th img{transform:none!important;transition:none!important}
 .mk-home{display:none!important}
 html.mkhm .mk-home{display:block!important}
@@ -5320,7 +5233,7 @@ html.mkhm .mk-home{display:block!important}
 .mq-s-t i{background:var(--bg)}
 .mq-s-ph{background:var(--bg)}
 .mq-q[open]{background:var(--rose-light)}
-#schedule .mkc-tags{flex-direction:column;align-items:flex-end}
+
 /* v0.27 — две большие кнопки (#cta) */
 .mq-ct{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px}
 .mq-ct a{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;min-height:clamp(220px,17vw,300px);padding:clamp(24px,2.4vw,40px);padding-right:120px;border-radius:var(--r-xl);overflow:hidden;isolation:isolate}
@@ -5349,8 +5262,6 @@ html.m3bg .mk3-vc .mkh-vt2 span{color:var(--ink-2)}
 .mk3-nx-t{font-size:min(var(--fs-h4),1.6vw)}
 
 /* расписание: разделитель под заголовком */
-#schedule .sh{position:relative;padding-bottom:clamp(24px,2.4vw,36px);margin-bottom:clamp(24px,2.4vw,36px)!important}
-#schedule .sh::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(255,5,0,.22)}
 
 /* единые стили карточек: заголовок как в карточках расписания */
 .mq-f-c h3,.mq-ac-c h3,.mq-ch-c h3{font:600 var(--fs-h4)/1.12 var(--head)!important;letter-spacing:-.02em!important}
@@ -5837,7 +5748,7 @@ html.m3bg .mk3-bg .us-w i{filter:none!important;mix-blend-mode:normal!important;
 .mk3-t{margin-top:clamp(28px,3.4vh,44px)!important}
 /* шаг 3 — розовый, без зелёного акцента */
 .mq-pm .mq-st li:last-child::before{background:var(--pink)!important;color:var(--red)!important}
-#schedule .mkc-cov em{display:none!important}
+
 /* обложка: «Ближайший» — белая, «Обучение с моделью» — стеклянная, как на Главной */
 html.m3bg .mk3-nx{background:#fff!important}
 html.m3bg .mk3-vc{background:rgba(255,255,255,.14)!important;border:1px solid rgba(255,255,255,.26)!important;-webkit-backdrop-filter:blur(18px)!important;backdrop-filter:blur(18px)!important;box-shadow:none!important;color:#fff!important}
@@ -5866,13 +5777,13 @@ html.m3bg .mk3-ct3{display:flex;align-items:center;gap:8px;margin-left:auto;flex
 @media (max-width:1300px){html.m3bg .mk3-tel3{display:none}}
 @media (max-width:1599px){html.m3bg .mk3-tel3{display:none!important}}
 /* единый переключатель: подложка-трек + тёмная активная пилюля */
-.sch-s,.mq-fx-tabs{padding:4px!important;border:0!important;border-radius:var(--r-pill)!important}
-.sch-s{background:rgba(255,255,255,.72)!important}
+.mq-fx-tabs{padding:4px!important;border:0!important;border-radius:var(--r-pill)!important}
+
 .mq-fx-tabs{background:var(--bg)!important}
-.sch-s button.on,.mq-fx-tabs button.on{background:var(--ink)!important;color:#fff!important;box-shadow:none!important}
-.sch-s button:not(.on):hover,.mq-fx-tabs button:not(.on):hover{background:rgba(255,255,255,.9)!important}
+.mq-fx-tabs button.on{background:var(--ink)!important;color:#fff!important;box-shadow:none!important}
+.mq-fx-tabs button:not(.on):hover{background:rgba(255,255,255,.9)!important}
 .mq-fx-tabs button:not(.on):hover{background:#fff!important}
-.sch-s button{height:36px!important}
+
 .mq-pm .mq-st{gap:16px!important}
 .mq-pm .mq-st b{white-space:nowrap}
 .mq-pm .mq-st span{text-wrap:balance}
@@ -6005,12 +5916,7 @@ html.m3bg .mk3-ct3{display:flex;align-items:center;gap:8px;margin-left:auto;flex
 /* форматы: цены чёрные */
 .mq-fx-l dd{color:var(--ink)!important}
 /* кнопки-переключатели: крупнее и явно кликабельные, один размер */
-.sch-f{gap:10px!important}
-.sch-f button{height:52px!important;padding:0 22px!important;font:500 var(--fs-body)/1 var(--text)!important;background:#fff!important;box-shadow:0 1px 0 rgba(28,25,25,.04),0 6px 16px -10px rgba(120,0,16,.35);border:1px solid rgba(28,25,25,.08)!important;transition:background-color .2s,color .2s,transform .2s,box-shadow .2s}
-.sch-f button:hover{transform:translateY(-1px);box-shadow:0 10px 22px -12px rgba(120,0,16,.45);border-color:rgba(28,25,25,.2)!important}
-.sch-f button.on{background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important}
-.sch-f button small{font-size:13px!important}
-.sch-s button{height:44px!important;padding:0 20px!important;font-size:var(--fs-body)!important}
+
 .mq-fx-tabs{gap:6px!important;padding:6px!important}
 .mq-fx-tabs button{height:52px!important;padding:0 16px!important;display:flex!important;flex-direction:row!important;align-items:center;justify-content:center;gap:8px!important;background:#fff!important;border:1px solid rgba(28,25,25,.08)!important;font:500 var(--fs-body)/1 var(--text)!important;letter-spacing:0!important;box-shadow:0 6px 16px -12px rgba(28,25,25,.35);transition:background-color .2s,color .2s,transform .2s,border-color .2s}
 .mq-fx-tabs button small{font-size:13px!important}
@@ -6018,17 +5924,9 @@ html.m3bg .mk3-ct3{display:flex;align-items:center;gap:8px;margin-left:auto;flex
 .mq-fx-tabs button.on{background:var(--ink)!important;border-color:var(--ink)!important}
 .mq-fx-tabs button{flex-direction:column!important;gap:3px!important;padding:0 10px!important}.mq-fx-tabs button small{font-size:12px!important;white-space:nowrap}
 /* дата на карточке: зелёная только цифра, день недели — белая часть */
-#schedule .mkc-pd{padding:0!important;gap:0!important;background:none!important;height:42px;border-radius:12px;overflow:hidden;box-shadow:0 8px 18px -12px rgba(60,20,30,.45)}
-#schedule .mkc-pd b{display:flex;align-items:center;height:100%;padding:0 12px;background:var(--lime)}
-#schedule .mkc-pd span{height:100%!important;padding:0 12px!important;border:0!important;background:#fff;color:var(--ink-2)!important}
-#schedule .mkh.past .mkc-pd b{background:#fff}
+
 /* дата: одна компактная зелёная плашка, день недели сокращённо */
-#schedule .mkc-pd{background:var(--lime)!important;padding:0 12px!important;gap:8px!important;height:40px}
-#schedule .mkc-pd b{background:none!important;padding:0!important}
-#schedule .mkc-pd span{background:none!important;padding:0!important;font:600 12px/1 var(--text)!important;text-transform:uppercase;letter-spacing:.06em;color:rgba(28,25,25,.55)!important}
-#schedule .mkh.past .mkc-pd{background:#fff!important}
-#schedule .mkc-pd{top:12px!important;bottom:auto!important;height:36px!important;border-radius:10px!important;padding:0 12px!important;gap:7px!important}
-#schedule .mkc-pd b{font-size:20px!important}
+
 /* форматы: без подложки, неактивные вкладки — серые кнопки */
 .mq-fx-tabs{background:none!important;padding:0!important;gap:8px!important}
 .mq-fx-tabs button{background:var(--bg)!important;border:0!important;box-shadow:none!important}
@@ -6112,9 +6010,8 @@ html.m3bg .mk3-bg{background:var(--coral-hero)!important}
 #speakers .mq-sp-ft{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
 #spModal .mq-spm-f>div{border:0!important;border-top:1px solid var(--line)!important;background:none!important;padding:12px 0!important;margin:0!important;grid-column:1/-1}
 
-#schedule .stk-over,#schedule{}
 /* углы панели расписания — прозрачные, сквозь них видна обложка */
-#schedule{background:linear-gradient(180deg,transparent 50%,var(--bg) 50%)!important}
+
 /* v0.49: гайд — визуал с отступом 12px; карточка «С вашей моделью» без пустоты снизу */
 .mq-ld-v{margin:calc(12px - var(--pp)) calc(12px - var(--pp)) calc(12px - var(--pp)) 0!important;border-radius:calc(var(--r-xl) - 12px)!important}
 .mq-pm-top{flex:1 1 auto}
@@ -6665,13 +6562,9 @@ main .btn,body>.btn,.mdl .btn{height:var(--btn-l)!important;box-shadow:none!impo
 
 /* Вкладки и фильтры: серые неактивные, чёрная активная, без подложки-трека и без теней */
 .ui-tabs{display:flex;flex-wrap:wrap;gap:8px}
-.ui-tabs button,main .sch-f button,main .sch-s button,main .mq-fx-tabs button,#mkModal .mk-tabs button{box-shadow:none!important;border:0!important;border-radius:var(--r-pill)!important;font:500 var(--fs-sm)/1 var(--text)!important}
+.ui-tabs button,main .mq-fx-tabs button,#mkModal .mk-tabs button{box-shadow:none!important;border:0!important;border-radius:var(--r-pill)!important;font:500 var(--fs-sm)/1 var(--text)!important}
 .ui-tabs button{height:var(--tab-m);padding:0 18px;background:var(--bg);color:var(--ink)}
-.ui-tabs button.on,main .sch-f button.on,main .sch-s button.on,#mkModal .mk-tabs button.on{background:var(--ink)!important;color:#fff!important}
-main .sch-f button,main .sch-s button{height:var(--tab-m)!important;background:#fff!important;color:var(--ink)!important}
-main .sch-f button.on,main .sch-s button.on{background:var(--ink)!important;color:#fff!important}
-main .sch-f button:not(.on):hover,main .sch-s button:not(.on):hover{background:var(--pink-2)!important}
-main .sch-s{box-shadow:none!important}
+.ui-tabs button.on,#mkModal .mk-tabs button.on{background:var(--ink)!important;color:#fff!important}
 
 /* Карточки и плашки */
 .ui-plate{background:var(--paper);border-radius:var(--r-xl);padding:var(--pad-xl)}
@@ -6843,7 +6736,7 @@ html body .dv-calc svg{width:7px!important;height:12px!important}
 /* стрелки в карточках «Мастер-классы» и «Аренда аппаратов» — меньше и красные */
 
 /* «Ближайшие мастер-классы»: лид в 3 строки */
-html body #mk .sh>.sh-r.lead-t{justify-self:end;width:min(560px,100%)!important;max-width:560px!important}
+
 /* «Как можно купить»: красным только 12 мес. */
 
 /* окно «Покупка аппаратов»: две фотографии */
@@ -6953,7 +6846,7 @@ html body .mk-main .mk-nav button svg.ic{width:8px!important;height:14px!importa
 .dv-er li.m{border-bottom:0;padding-bottom:0}
 .dv-ers .note{margin:4px 0 0;font-size:var(--fs-xs);color:var(--ink-3)}
 /* иконка Telegram — только в окнах, не в кнопках карточек */
-.cta-v a.btn-red>svg,.mkh-ac a.btn-red>svg{display:none!important}
+.cta-v a.btn-red>svg{display:none!important}
 /* гайды: листы «раскрываются» при появлении и на наведении */
 html body .mq-ld-v .ar-gd-pg{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
 html body .mq-ld-v:not(.in) .ar-gd-pg.p1,html body .mq-ld-v:not(.in) .ar-gd-pg.p2{transform:none!important}
@@ -6997,8 +6890,7 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 @media (max-height:760px) and (min-width:1001px){html body .arh .mk3-t{font-size:44px!important}html body .mk3-mid .mk3-t{margin-top:18px!important}}
 
 /* карточки мастер-классов: спикер и кнопки — по низу, в ряду на одной линии */
-.mkc .mkc-b{flex:1 1 auto}
-.mkc .mkc-b .mkh-sp{margin-top:auto!important;padding-top:14px}
+
 @media (max-width:1440px) and (min-width:1001px){
   .mq-s-c p,.mq-s-pl span{white-space:normal!important;text-overflow:clip!important;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.3}
 }
@@ -7007,7 +6899,6 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 /* подвал: логотип скромнее */
 
 /* «Мастер-классы»: расписание — 3 колонки на ноутбуках */
-@media (max-width:1439px) and (min-width:1001px){#schG.sch-g{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 
 /* ==========================================================================
    КОМПОНЕНТЫ pims- (шаг 3, правила — ds/components-pravila.md)
@@ -7653,6 +7544,23 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 
 /* ========== БЛОКИ: раскладка секций из компонентов ========== */
 
+/* ---------- Блок: «Выберите мастер-класс» pims-mk-schedule ----------
+   Где: «Мастер-классы» (#schedule). Розовая панель __panel, как у «Ближайших мастер-классов» на главной; заголовок pims-section-head;
+   строка __bar: фильтр по теме (pims-tabs с __count, #schF) и «Ближайшие / Прошедшие» __when (pims-tabs _fill, #schS);
+   сетка карточек __grid (pims-mk-card, #schG — карточки рисует скрипт по данным расписания), пустой список __empty, «Показать ещё» __more.
+   Телефон: фильтр одной строкой с прокруткой, переключатель во всю ширину, карточки одной колонкой (решение 6). */
+.pims-mk-schedule{padding-block-end:var(--pims-space-section-end)}
+.pims-mk-schedule__panel{position:relative;padding-block:var(--pims-section-panel-pad);border-radius:var(--pims-section-panel-radius);background:var(--pims-color-panel-pink)}
+.pims-mk-schedule__in{display:flex;flex-direction:column;gap:var(--pims-space-section-head)}
+.pims-mk-schedule__body{display:flex;flex-direction:column;gap:var(--pims-mk-schedule-bar-gap)}
+.pims-mk-schedule__bar{display:flex;flex-direction:var(--pims-mk-schedule-bar);align-items:var(--pims-mk-schedule-bar-align);justify-content:space-between;gap:var(--pims-mk-schedule-bar-gap);min-width:0}
+.pims-mk-schedule__filter{min-width:0}
+.pims-mk-schedule__when{flex:none;--pims-tabs-fill-cols:var(--pims-mk-schedule-when-cols)}
+.pims-mk-schedule__grid{display:grid;grid-template-columns:var(--pims-mk-schedule-cols);gap:var(--pims-mk-schedule-gap)}
+.pims-mk-schedule__empty{grid-column:var(--pims-grid-full);margin:0;color:var(--pims-color-text-secondary)}
+.pims-mk-schedule__more{display:flex;justify-content:center}
+.pims-mk-schedule__more[hidden]{display:none}
+
 /* ---------- Блок: обложка внутренней страницы pims-page-hero ----------
    Где: «Мастер-классы» (#mkhero); дальше «Аренда» и «Контакты». Высота — по содержимому.
    __grid: красная плашка __panel (+ pims-inverse) и видео __media рядом; на планшете и телефоне видео под плашкой.
@@ -8253,8 +8161,7 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
   /* ленты: место под тень карточек */
   
   /* кнопки в карточках мастер-классов и аренды — в две строки */
-  html body .mkh-ac.cta-v{grid-template-columns:minmax(0,1fr)!important;gap:6px!important}
-  html body .mkh-ac.cta-v .btn{width:100%!important;justify-content:center!important}
+
   /* «Арендуйте» — 4 условия в 2 колонки: иконка поменьше, текст поменьше */
 
 }
@@ -8341,10 +8248,6 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
   /* ссылки «Расписание мастер-классов / Все аппараты и цены / Посчитать свой заработок» — размером с текст кнопок */
 
   /* карточки мастер-классов: поле поменьше, спикер в одну строку */
-  
-  html body .mkc-b{padding:16px 12px 12px!important}
-  html body .mkh-sp{gap:10px!important}
-  html body .mkh-sp small{font-size:12px!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
 
   /* «Арендуйте»: иконка слева, текст справа, плашки шире */
 
@@ -8361,11 +8264,6 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 }
 
 /* узкие телефоны (iPhone SE первого поколения и подобные, 320 px) */
-@media (max-width:340px){
-
-  html body .mkh-sp small{font-size:11px!important}
-
-}
 
 /* ===== 4 дек, круг 7 ===== */
 @media (max-width:1000px){
@@ -8620,7 +8518,7 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 
 @media (max-width:760px){
   /* карточки мастер-классов: должность спикера целиком, в 2 строки */
-  html body .mkh-sp small{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.3!important}
+  
   /* «Всё расписание» и «Все аппараты и цены»: поля как у остальных карточек, телефон крупнее и по центру */
 
 }
@@ -9210,7 +9108,7 @@ function typo(root){
   var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode&&n.parentNode.nodeName;return (p==="SCRIPT"||p==="STYLE")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}});
   var n;while((n=w.nextNode())){var v=n.nodeValue;if(v&&v.trim()){var t=typoText(v);if(t!==v)n.nodeValue=t}}
 }
-function tgIcons(root){$$('a.btn[href^="https://t.me"]',root||document).forEach(function(a){if(a.closest(".cta-v,.rc-ac,.mkh-ac"))return;if(!a.querySelector("svg"))a.insertAdjacentHTML("afterbegin",'<svg aria-hidden="true"><use href="#i-tg"/></svg>')})}
+function tgIcons(root){$$('a.btn[href^="https://t.me"]',root||document).forEach(function(a){if(a.closest(".cta-v,.rc-ac"))return;if(!a.querySelector("svg"))a.insertAdjacentHTML("afterbegin",'<svg aria-hidden="true"><use href="#i-tg"/></svg>')})}
 function W(t){return '<span class="wait">['+t+']</span>'}
 
 /* data: аппараты — прайс ПИМС от 21.09.2026 */
@@ -9411,7 +9309,7 @@ var SPN={ponomareva:["Екатерина Пономарёва","Косметол
 var MKH=[{d:"3 ноября",w:"вторник",t:"Morpheus8 + Lumecca",p:"Игольчатый RF-лифтинг и фотоомоложение",sp:"kolke"},
   {d:"6 ноября",w:"пятница",t:"Volnewmer",p:"Монополярный RF-лифтинг лица и тела",sp:"ponomareva",tag:"Новинка"},
   {d:"12 ноября",w:"четверг",t:"Полимолочная кислота и пилинг Exo-Clarity",p:"Коллагеностимуляция и пилинг с ПДРН и экзосомами",sp:"anganova"}];
-document.addEventListener("click",function(e){var c=e.target.closest(".mkc,.pims-mk-card[data-href]");if(!c||e.target.closest("a,button"))return;var a=c.querySelector(".cv-2,[data-mk-more]");if(a)a.click()});
+document.addEventListener("click",function(e){var c=e.target.closest(".pims-mk-card");if(!c||e.target.closest("a,button"))return;var a=c.querySelector("[data-mk-more],[data-mkd]");if(a)a.click()});
 function nwh(t){return t.replace(/(\S+-\S+)/g,'<span class="nw">$1</span>')}
 var MON={"января":"янв","февраля":"фев","марта":"мар","апреля":"апр","мая":"мая","июня":"июн","июля":"июл","августа":"авг","сентября":"сен","октября":"окт","ноября":"ноя","декабря":"дек"};
 var MNUM={"января":1,"февраля":2,"марта":3,"апреля":4,"мая":5,"июня":6,"июля":7,"августа":8,"сентября":9,"октября":10,"ноября":11,"декабря":12},MKIMG=["rc-m8","rc-vol","pr-sfero"],MKCOV=[{k:"RF-лифтинг и IPL",ph:"mkc-inmode3"},{k:"Монополярный RF",ph:"mkc-vol3"},{k:"Препараты",ph:"mkc-prep2"}];

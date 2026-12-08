@@ -577,6 +577,14 @@
   --pims-page-hero-ring-fade:.35;
   --pims-page-hero-ring-ease:cubic-bezier(.37,0,.63,1);
   --pims-page-hero-glow:74vmax;
+  /* «Выберите мастер-класс» — расписание на «Мастер-классах» */
+  --pims-mk-schedule-cols:repeat(4,minmax(0,1fr));     /* карточки: 4 / 3 / 2 / 1 */
+  --pims-mk-schedule-gap:var(--pims-space-sm);
+  --pims-grid-full:1 / -1;                            /* во всю ширину сетки */
+  --pims-mk-schedule-bar:row;                          /* фильтр и «Ближайшие / Прошедшие» в строку; на телефоне друг под другом */
+  --pims-mk-schedule-bar-align:center;
+  --pims-mk-schedule-bar-gap:var(--pims-space-sm);
+  --pims-mk-schedule-when-cols:minmax(0,1fr);         /* «Ближайшие / Прошедшие» — две равные половины (и на телефоне) */
   /* окно с фото: «Заказать звонок», «Покупка аппаратов» */
   --pims-photo-modal-cols:minmax(0,.9fr) minmax(0,1fr);   /* фото слева; на планшете и телефоне — сверху */
   --pims-photo-modal-pics:0px;                          /* фото не задают высоту окна, а тянутся по тексту; на планшете и телефоне — полоса 200 */
@@ -1243,6 +1251,7 @@
     --pims-page-hero-flow:64px;
     --pims-page-hero-title:clamp(36px,3.5vw,50px);
     --pims-page-hero-tiles-flow:row;
+    --pims-mk-schedule-cols:repeat(3,minmax(0,1fr));
   }
 }
 
@@ -1534,6 +1543,7 @@
     --pims-page-hero-main-gap:20px;
     --pims-page-hero-title:44px;
     --pims-page-hero-lead-max:600px;
+    --pims-mk-schedule-cols:repeat(2,minmax(0,1fr));
   }
 }
 
@@ -1896,6 +1906,10 @@
     --pims-page-hero-title:var(--pims-text-h2-size);
     --pims-page-hero-lead-max:none;
     --pims-page-hero-actions:column;
+    --pims-mk-schedule-cols:minmax(0,1fr);
+    --pims-mk-schedule-gap:var(--pims-space-xs);
+    --pims-mk-schedule-bar:column;
+    --pims-mk-schedule-bar-align:stretch;
   }
 }
 

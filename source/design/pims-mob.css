@@ -150,8 +150,7 @@
   /* ленты: место под тень карточек */
   
   /* кнопки в карточках мастер-классов и аренды — в две строки */
-  html body .mkh-ac.cta-v{grid-template-columns:minmax(0,1fr)!important;gap:6px!important}
-  html body .mkh-ac.cta-v .btn{width:100%!important;justify-content:center!important}
+
   /* «Арендуйте» — 4 условия в 2 колонки: иконка поменьше, текст поменьше */
 
 }
@@ -238,10 +237,6 @@
   /* ссылки «Расписание мастер-классов / Все аппараты и цены / Посчитать свой заработок» — размером с текст кнопок */
 
   /* карточки мастер-классов: поле поменьше, спикер в одну строку */
-  
-  html body .mkc-b{padding:16px 12px 12px!important}
-  html body .mkh-sp{gap:10px!important}
-  html body .mkh-sp small{font-size:12px!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
 
   /* «Арендуйте»: иконка слева, текст справа, плашки шире */
 
@@ -258,11 +253,6 @@
 }
 
 /* узкие телефоны (iPhone SE первого поколения и подобные, 320 px) */
-@media (max-width:340px){
-
-  html body .mkh-sp small{font-size:11px!important}
-
-}
 
 /* ===== 4 дек, круг 7 ===== */
 @media (max-width:1000px){
@@ -517,7 +507,7 @@
 
 @media (max-width:760px){
   /* карточки мастер-классов: должность спикера целиком, в 2 строки */
-  html body .mkh-sp small{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.3!important}
+  
   /* «Всё расписание» и «Все аппараты и цены»: поля как у остальных карточек, телефон крупнее и по центру */
 
 }

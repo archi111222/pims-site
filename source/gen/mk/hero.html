@@ -19,19 +19,21 @@
   </div>
 </section>
 
-<section class="sec stk-over" id="schedule">
-  <div class="mkb-pan sch-pan">
-  <div class="wrap">
-    <div class="sh">
-      <h2 class="h2">Выберите <span class="acc">мастер&#8209;класс</span><span class="pm">даты — пример из ноябрьской афиши; «сегодня» — 1 ноября</span></h2>
-      <p class="sh-r lead-t">Выберите тему и дату — менеджер запишет вас и&nbsp;подберёт время для модели. Популярные темы проходят несколько раз в&nbsp;месяц.</p>
+<section class="pims-mk-schedule" id="schedule" data-pims-stack>
+  <div class="pims-mk-schedule__panel">
+  <div class="pims-wrap pims-mk-schedule__in">
+    <div class="pims-section-head">
+      <h2 class="pims-section-head__title pims-text-h2">Выберите <span class="pims-text-accent">мастер&#8209;класс</span><span class="pm">даты — пример из ноябрьской афиши; «сегодня» — 1 ноября</span></h2>
+      <p class="pims-section-head__lead pims-text-lead">Выберите тему и&nbsp;дату&nbsp;— менеджер запишет вас и&nbsp;подберёт время для&nbsp;модели. Популярные темы проходят несколько раз в&nbsp;месяц.</p>
     </div>
-    <div class="sch-bar">
-      <div class="sch-f" id="schF" role="group" aria-label="Тема"></div>
-      <div class="sch-s" id="schS" role="group" aria-label="Даты"><button class="on" data-s="up">Ближайшие</button><button data-s="past">Прошедшие</button></div>
+    <div class="pims-mk-schedule__body">
+      <div class="pims-mk-schedule__bar">
+        <div class="pims-tabs pims-mk-schedule__filter" id="schF" role="group" aria-label="Тема"></div>
+        <div class="pims-tabs pims-tabs_fill pims-mk-schedule__when" id="schS" role="group" aria-label="Даты"><button class="pims-tabs__tab pims-tabs__tab_selected" type="button" aria-pressed="true" data-s="up">Ближайшие</button><button class="pims-tabs__tab" type="button" aria-pressed="false" data-s="past">Прошедшие</button></div>
+      </div>
+      <div class="pims-mk-schedule__grid" id="schG"></div>
+      <div class="pims-mk-schedule__more"><button class="pims-btn pims-btn_color_outline" type="button" id="schMore"></button></div>
     </div>
-    <div class="mkp sch-g" id="schG"></div>
-    <div class="sch-more"><button class="btn sch-mb" id="schMore"></button></div>
   </div>
   </div>
 </section>

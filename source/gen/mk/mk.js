@@ -30,19 +30,19 @@ var st2={c:"all",s:"up",all:false},LIM=(innerWidth<1440&&innerWidth>1000)?6:8;
 function list(){return L.filter(function(x){return (st2.s==="past")===x.past&&(st2.c==="all"||x.cat===st2.c)}).sort(function(a,b){return st2.s==="past"?b.dt-a.dt:a.dt-b.dt})}
 function ini(n){return n.split(" ").map(function(w){return w[0]}).join("").slice(0,2)}
 function card(x){var cv=COV[x.cv],s=SPX[x.sp],av=AV[x.sp],dm=x.d+" "+MG[x.m];
-  var tags=x.tag?'<span class="chip chip-lime">'+x.tag+'</span>':(/^Под закупку/.test(x.f)?'<span class="chip chip-w" title="Участие без оплаты — при закупке у ПИМС, условия в карточке">'+x.f+'</span>':'');
-  var ac=x.past?'<a class="btn btn-ink" href="'+tg("Здравствуйте! Хочу на следующий мастер-класс «"+x.t+"». Напишите, когда будет дата.")+'" target="_blank" rel="noopener">Напомнить о дате</a>'
-    :'<a class="btn btn-red" href="'+tg("Здравствуйте! Хочу записаться на мастер-класс «"+x.t+"» "+dm+".")+'" target="_blank" rel="noopener">Записаться</a><button type="button" class="btn cv-2" data-mkd="'+x.d+'" data-mkmo="'+x.m+'">Подробнее<svg class="ic chv"><use href="#i-chev-r"/></svg></button>';
-  return '<article class="mkh mkc'+(x.past?' past':'')+'">'+
-   '<div class="phd mkc-im has-v"><img class="vimg" src="media/'+cv[1]+'.jpg" alt="" loading="lazy"><span>Фото с мастер-класса</span><div class="mkc-cov" aria-hidden="true"><em>'+cv[0]+'</em><img class="ph" src="media/'+cv[1]+'.jpg" alt=""></div>'+(tags?'<div class="mkc-tags">'+tags+'</div>':'')+'<div class="mkc-pd"><b>'+x.d+'.'+x.m+'</b><span>'+x.w+'</span></div></div>'+
-   '<div class="mkc-b"><h3>'+nwh(x.t)+'</h3><p>'+nwh(x.p)+'</p><div class="mkh-sp"><span class="phd round ava'+(av?' has-v':'')+'">'+(av?'<img class="vimg" src="media/'+av+'.jpg" alt="'+s[0]+'" loading="lazy">':'')+'<span>'+(av?'':ini(s[0]))+'</span></span><span><b>'+s[0]+'</b><small>'+s[1]+'</small></span></div>'+
-   '<div class="mkh-ac cta-v">'+ac+'</div></div></article>'}
+  var tags=x.tag?'<span class="pims-chip pims-chip_color_lime">'+x.tag+'</span>':(/^Под закупку/.test(x.f)?'<span class="pims-chip" title="Участие без оплаты — при закупке у ПИМС, условия в карточке">'+x.f+'</span>':'');
+  var ac=x.past?'<a class="pims-btn pims-btn_size_md pims-btn_color_dark" href="'+tg("Здравствуйте! Хочу на следующий мастер-класс «"+x.t+"». Напишите, когда будет дата.")+'" target="_blank" rel="noopener">Напомнить о&nbsp;дате</a>'
+    :'<a class="pims-btn pims-btn_size_md pims-btn_color_red" href="'+tg("Здравствуйте! Хочу записаться на мастер-класс «"+x.t+"» "+dm+".")+'" target="_blank" rel="noopener">Записаться</a><button class="pims-btn pims-btn_size_md pims-btn_color_outline" type="button" data-mkd="'+x.d+'" data-mkmo="'+x.m+'">Подробнее</button>';
+  return '<article class="pims-mk-card">'+
+   '<div class="pims-mk-card__media"><img class="pims-mk-card__photo" src="media/'+cv[1]+'.jpg" alt="'+x.t+'" loading="lazy">'+(tags?'<span class="pims-mk-card__tags">'+tags+'</span>':'')+'<span class="pims-mk-card__date"><b class="pims-mk-card__day">'+x.d+'.'+x.m+'</b><span class="pims-mk-card__weekday">'+x.w+'</span></span></div>'+
+   '<div class="pims-mk-card__body"><h3 class="pims-mk-card__title pims-text-h3">'+nwh(x.t)+'</h3><p class="pims-mk-card__text pims-text-card">'+nwh(x.p)+'</p>'+
+   '<div class="pims-mk-card__speaker pims-person pims-person_size_sm"><span class="pims-person__avatar">'+(av?'<img class="pims-person__photo" src="media/'+av+'.jpg" alt="'+s[0]+'" loading="lazy">':'<span class="pims-person__initials">'+ini(s[0])+'</span>')+'</span><span class="pims-person__text"><b class="pims-person__name">'+s[0]+'</b><span class="pims-person__role">'+s[1]+'</span></span></div>'+
+   '<div class="pims-mk-card__actions">'+ac+'</div></div></article>'}
 function draw(){var a=list(),g=$("#schG"),n=st2.all?a.length:Math.min(LIM,a.length);
-  g.innerHTML=a.length?a.slice(0,n).map(card).join(""):'<p class="sch-empty">В этом месяце мастер-классов по теме нет — напишите менеджеру, подскажем ближайшую дату.</p>';
-  if(typeof tgIcons==="function")tgIcons(g);
+  g.innerHTML=a.length?a.slice(0,n).map(card).join(""):'<p class="pims-mk-schedule__empty pims-text-body">В этом месяце мастер‑классов по&nbsp;теме нет&nbsp;— напишите менеджеру, подскажем ближайшую дату.</p>';
   var mb=$("#schMore");mb.parentNode.hidden=a.length<=n;mb.textContent="Показать ещё "+(a.length-n);
-  $("#schF").innerHTML=CAT.map(function(c){var k=L.filter(function(x){return (st2.s==="past")===x.past&&(c[0]==="all"||x.cat===c[0])}).length;return '<button data-c="'+c[0]+'"'+(c[0]===st2.c?' class="on"':'')+'>'+c[1]+'<small>'+k+'</small></button>'}).join("");
-  $$("#schS button").forEach(function(b){b.classList.toggle("on",b.dataset.s===st2.s)})}
+  $("#schF").innerHTML=CAT.map(function(c){var k=L.filter(function(x){return (st2.s==="past")===x.past&&(c[0]==="all"||x.cat===c[0])}).length,on=c[0]===st2.c;return '<button class="pims-tabs__tab'+(on?' pims-tabs__tab_selected':'')+'" type="button" aria-pressed="'+on+'" data-c="'+c[0]+'">'+c[1]+'<span class="pims-tabs__count">'+k+'</span></button>'}).join("");
+  $$("#schS button").forEach(function(b){var on=b.dataset.s===st2.s;b.classList.toggle("pims-tabs__tab_selected",on);b.setAttribute("aria-pressed",on)})}
 $("#schF").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;st2.c=b.dataset.c;st2.all=false;draw()});
 $("#schS").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;st2.s=b.dataset.s;st2.all=false;draw()});
 $("#schMore").addEventListener("click",function(){st2.all=true;draw()});

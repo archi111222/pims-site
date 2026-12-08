@@ -6,7 +6,7 @@ s=open(D+'glavnaya.src.html',encoding='utf-8').read()
 def rr(a,b,n=1):
     global s
     c=s.count(a); assert c==n,(c,a[:120]); s=s.replace(a,b)
-VER='Мастер-классы · дизайн v0.71'
+VER='Мастер-классы · дизайн v0.72'
 s=re.sub(r'Главная · дизайн v0\.\d+',VER,s)
 s=re.sub(r'<title>[^<]*</title>','<title>ПИМС — Мастер-классы</title>',s,count=1)
 # шапка и меню (компоненты pims-header, pims-menu): шапка появляется после прокрутки, текущая страница — своя
@@ -36,14 +36,10 @@ SEQ=['price','formats','atm','reviews','speakers','after','faq','lead','way','pr
 HOME=['about','rent','buy','start']
 for x in HOME: blk[x]=re.sub(r'<section class="',r'<section class="mk-home ',blk[x],count=1)
 s=s[:k]+'\n'.join(blk[x] for x in SEQ)+s[k:]
-# css: duplicate #mk card rules for #schedule
-css_add=[]
-for line in s.split('\n'):
-    if '#mk ' in line and '{' in line and line.rstrip().endswith('}') and '<' not in line:
-        css_add.append(line.replace('#mk ','#schedule '))
+css_add=[]  # расписание — блок pims-mk-schedule; копии правил #mk для #schedule больше не нужны
 CSS=open(SRC+'gen/mk/mk.css',encoding='utf-8').read()
 i=s.index('</style>',s.index('</style>')+1)
-s=s[:i]+'\n/* MK: правила карточек #mk для #schedule */\n'+'\n'.join(css_add)+'\n'+CSS+'\n'+s[i:]
+s=s[:i]+'\n'+CSS+'\n'+s[i:]
 JS=open(SRC+'gen/mk/mk.js',encoding='utf-8').read()
 j=s.rindex('})();',0,s.index('</script>',s.index('var $=function')))
 s=s[:j]+'\n'+JS+'\n'+s[j:]

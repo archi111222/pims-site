@@ -95,13 +95,9 @@ main .btn,body>.btn,.mdl .btn{height:var(--btn-l)!important;box-shadow:none!impo
 
 /* Вкладки и фильтры: серые неактивные, чёрная активная, без подложки-трека и без теней */
 .ui-tabs{display:flex;flex-wrap:wrap;gap:8px}
-.ui-tabs button,main .sch-f button,main .sch-s button,main .mq-fx-tabs button,#mkModal .mk-tabs button{box-shadow:none!important;border:0!important;border-radius:var(--r-pill)!important;font:500 var(--fs-sm)/1 var(--text)!important}
+.ui-tabs button,main .mq-fx-tabs button,#mkModal .mk-tabs button{box-shadow:none!important;border:0!important;border-radius:var(--r-pill)!important;font:500 var(--fs-sm)/1 var(--text)!important}
 .ui-tabs button{height:var(--tab-m);padding:0 18px;background:var(--bg);color:var(--ink)}
-.ui-tabs button.on,main .sch-f button.on,main .sch-s button.on,#mkModal .mk-tabs button.on{background:var(--ink)!important;color:#fff!important}
-main .sch-f button,main .sch-s button{height:var(--tab-m)!important;background:#fff!important;color:var(--ink)!important}
-main .sch-f button.on,main .sch-s button.on{background:var(--ink)!important;color:#fff!important}
-main .sch-f button:not(.on):hover,main .sch-s button:not(.on):hover{background:var(--pink-2)!important}
-main .sch-s{box-shadow:none!important}
+.ui-tabs button.on,#mkModal .mk-tabs button.on{background:var(--ink)!important;color:#fff!important}
 
 /* Карточки и плашки */
 .ui-plate{background:var(--paper);border-radius:var(--r-xl);padding:var(--pad-xl)}
@@ -273,7 +269,7 @@ html body .dv-calc svg{width:7px!important;height:12px!important}
 /* стрелки в карточках «Мастер-классы» и «Аренда аппаратов» — меньше и красные */
 
 /* «Ближайшие мастер-классы»: лид в 3 строки */
-html body #mk .sh>.sh-r.lead-t{justify-self:end;width:min(560px,100%)!important;max-width:560px!important}
+
 /* «Как можно купить»: красным только 12 мес. */
 
 /* окно «Покупка аппаратов»: две фотографии */
@@ -383,7 +379,7 @@ html body .mk-main .mk-nav button svg.ic{width:8px!important;height:14px!importa
 .dv-er li.m{border-bottom:0;padding-bottom:0}
 .dv-ers .note{margin:4px 0 0;font-size:var(--fs-xs);color:var(--ink-3)}
 /* иконка Telegram — только в окнах, не в кнопках карточек */
-.cta-v a.btn-red>svg,.mkh-ac a.btn-red>svg{display:none!important}
+.cta-v a.btn-red>svg{display:none!important}
 /* гайды: листы «раскрываются» при появлении и на наведении */
 html body .mq-ld-v .ar-gd-pg{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
 html body .mq-ld-v:not(.in) .ar-gd-pg.p1,html body .mq-ld-v:not(.in) .ar-gd-pg.p2{transform:none!important}
@@ -427,8 +423,7 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 @media (max-height:760px) and (min-width:1001px){html body .arh .mk3-t{font-size:44px!important}html body .mk3-mid .mk3-t{margin-top:18px!important}}
 
 /* карточки мастер-классов: спикер и кнопки — по низу, в ряду на одной линии */
-.mkc .mkc-b{flex:1 1 auto}
-.mkc .mkc-b .mkh-sp{margin-top:auto!important;padding-top:14px}
+
 @media (max-width:1440px) and (min-width:1001px){
   .mq-s-c p,.mq-s-pl span{white-space:normal!important;text-overflow:clip!important;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.3}
 }
@@ -437,7 +432,6 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 /* подвал: логотип скромнее */
 
 /* «Мастер-классы»: расписание — 3 колонки на ноутбуках */
-@media (max-width:1439px) and (min-width:1001px){#schG.sch-g{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 
 /* ==========================================================================
    КОМПОНЕНТЫ pims- (шаг 3, правила — ds/components-pravila.md)
@@ -1082,6 +1076,23 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 .pims-actions{display:flex;flex-direction:var(--pims-actions-direction);flex-wrap:wrap;align-items:stretch;gap:var(--pims-actions-gap)}
 
 /* ========== БЛОКИ: раскладка секций из компонентов ========== */
+
+/* ---------- Блок: «Выберите мастер-класс» pims-mk-schedule ----------
+   Где: «Мастер-классы» (#schedule). Розовая панель __panel, как у «Ближайших мастер-классов» на главной; заголовок pims-section-head;
+   строка __bar: фильтр по теме (pims-tabs с __count, #schF) и «Ближайшие / Прошедшие» __when (pims-tabs _fill, #schS);
+   сетка карточек __grid (pims-mk-card, #schG — карточки рисует скрипт по данным расписания), пустой список __empty, «Показать ещё» __more.
+   Телефон: фильтр одной строкой с прокруткой, переключатель во всю ширину, карточки одной колонкой (решение 6). */
+.pims-mk-schedule{padding-block-end:var(--pims-space-section-end)}
+.pims-mk-schedule__panel{position:relative;padding-block:var(--pims-section-panel-pad);border-radius:var(--pims-section-panel-radius);background:var(--pims-color-panel-pink)}
+.pims-mk-schedule__in{display:flex;flex-direction:column;gap:var(--pims-space-section-head)}
+.pims-mk-schedule__body{display:flex;flex-direction:column;gap:var(--pims-mk-schedule-bar-gap)}
+.pims-mk-schedule__bar{display:flex;flex-direction:var(--pims-mk-schedule-bar);align-items:var(--pims-mk-schedule-bar-align);justify-content:space-between;gap:var(--pims-mk-schedule-bar-gap);min-width:0}
+.pims-mk-schedule__filter{min-width:0}
+.pims-mk-schedule__when{flex:none;--pims-tabs-fill-cols:var(--pims-mk-schedule-when-cols)}
+.pims-mk-schedule__grid{display:grid;grid-template-columns:var(--pims-mk-schedule-cols);gap:var(--pims-mk-schedule-gap)}
+.pims-mk-schedule__empty{grid-column:var(--pims-grid-full);margin:0;color:var(--pims-color-text-secondary)}
+.pims-mk-schedule__more{display:flex;justify-content:center}
+.pims-mk-schedule__more[hidden]{display:none}
 
 /* ---------- Блок: обложка внутренней страницы pims-page-hero ----------
    Где: «Мастер-классы» (#mkhero); дальше «Аренда» и «Контакты». Высота — по содержимому.

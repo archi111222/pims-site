@@ -31,33 +31,10 @@
 .mkh-vt b{font:var(--fw-h) var(--fs-h5)/1.2 var(--head);letter-spacing:-.01em}
 .mkh-vt span{font-size:var(--fs-sm);line-height:1.4;color:rgba(255,255,255,.72)}
 /* расписание */
-#schedule .sch-pan{margin-inline:0}
-.sch-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin:clamp(28px,3vw,44px) 0 20px}
-.sch-f{display:flex;flex-wrap:wrap;gap:8px}
-.sch-f button,.sch-s button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:999px;font:500 var(--fs-sm)/1 var(--text);color:var(--ink);transition:background-color .2s,color .2s,box-shadow .2s}
-.sch-f button{background:rgba(255,255,255,.72)}
-.sch-f button:hover{background:#fff}
-.sch-f button small{font:500 12px/1 var(--text);color:var(--ink-3);font-variant-numeric:tabular-nums}
-.sch-f button.on{background:var(--ink);color:#fff}
-.sch-f button.on small{color:rgba(255,255,255,.6)}
-.sch-s{display:inline-flex;padding:4px;border-radius:999px;background:rgba(255,255,255,.72)}
-.sch-s button{height:36px;padding:0 16px}
-.sch-s button.on{background:#fff;box-shadow:0 4px 12px -6px rgba(28,25,25,.3)}
-.sch-f button:focus-visible,.sch-s button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
-#schedule .sch-g{grid-template-columns:repeat(3,minmax(0,1fr))!important}
-.sch-g .mkh{animation:schIn .45s cubic-bezier(.2,.7,.2,1) both}
+
 @keyframes schIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.mkc-tags{position:absolute;top:12px;right:12px;z-index:3;display:flex;gap:6px}
-.mkc-tags .chip{height:30px;padding:0 12px;font-size:var(--fs-xs)}
-.mkc-tags .chip-w{background:#fff;color:var(--ink)}
-.sch-g .mkh.past .mkc-im img{filter:grayscale(.7);opacity:.7}
-.sch-g .mkh.past .mkc-pd{background:#fff!important}
-.sch-more{display:flex;justify-content:center;margin-top:24px}
-.sch-mb{background:var(--ink);color:#fff;height:52px;padding:0 26px}
-.sch-mb:hover{background:#000}
-.sch-more[hidden]{display:none}
-.sch-empty{grid-column:1/-1;padding:40px;border-radius:var(--r-lg);background:var(--paper);text-align:center;color:var(--ink-2)}
-@media (max-width:1100px){#schedule .sch-g{grid-template-columns:repeat(2,minmax(0,1fr))!important}.mkh2 .hero-g{grid-template-columns:minmax(0,1fr)!important}.mkh2 .hero-g>aside{display:none}.mkh-pr{flex-wrap:wrap!important;row-gap:14px}}
+
+@media (max-width:1100px){.mkh2 .hero-g{grid-template-columns:minmax(0,1fr)!important}.mkh2 .hero-g>aside{display:none}.mkh-pr{flex-wrap:wrap!important;row-gap:14px}}
 @media (min-width:1101px){.mkh2 .mkh-pr{display:flex!important;flex-wrap:nowrap!important;gap:0!important}.mkh2 .mkh-pr li{padding:0 clamp(14px,1.5vw,26px)!important;border-left:1px solid rgba(255,255,255,.2)!important}.mkh2 .mkh-pr li:first-child{padding-left:0!important;border-left:0!important}}
 @media (min-width:1101px) and (max-width:1439px){.mkh2 .mkh-pr b{font-size:16px!important}}
 
@@ -341,8 +318,7 @@ html:not(.mkdv) .mk3-bot .mk3-vc{max-width:none!important}
 .proto:not(.min){display:flex;flex-direction:column;max-height:calc(100dvh - 32px)}
 .proto:not(.min) .proto-b{overflow-y:auto;min-height:0;overscroll-behavior:contain}
 /* ===== v0.26 — блоки прототипа «Мастер-классы» ===== */
-#schedule .sch-g{grid-template-columns:repeat(4,minmax(0,1fr))!important}
-@media (max-width:1100px){#schedule .sch-g{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
 .mk3-vc:hover .mk3-th img,.mk3-th:hover img,.mk3-vc .mk3-th img{transform:none!important;transition:none!important}
 .mk-home{display:none!important}
 html.mkhm .mk-home{display:block!important}
@@ -488,7 +464,7 @@ html.mkhm .mk-home{display:block!important}
 .mq-s-t i{background:var(--bg)}
 .mq-s-ph{background:var(--bg)}
 .mq-q[open]{background:var(--rose-light)}
-#schedule .mkc-tags{flex-direction:column;align-items:flex-end}
+
 /* v0.27 — две большие кнопки (#cta) */
 .mq-ct{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px}
 .mq-ct a{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;min-height:clamp(220px,17vw,300px);padding:clamp(24px,2.4vw,40px);padding-right:120px;border-radius:var(--r-xl);overflow:hidden;isolation:isolate}
@@ -517,8 +493,6 @@ html.m3bg .mk3-vc .mkh-vt2 span{color:var(--ink-2)}
 .mk3-nx-t{font-size:min(var(--fs-h4),1.6vw)}
 
 /* расписание: разделитель под заголовком */
-#schedule .sh{position:relative;padding-bottom:clamp(24px,2.4vw,36px);margin-bottom:clamp(24px,2.4vw,36px)!important}
-#schedule .sh::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(255,5,0,.22)}
 
 /* единые стили карточек: заголовок как в карточках расписания */
 .mq-f-c h3,.mq-ac-c h3,.mq-ch-c h3{font:600 var(--fs-h4)/1.12 var(--head)!important;letter-spacing:-.02em!important}
@@ -1005,7 +979,7 @@ html.m3bg .mk3-bg .us-w i{filter:none!important;mix-blend-mode:normal!important;
 .mk3-t{margin-top:clamp(28px,3.4vh,44px)!important}
 /* шаг 3 — розовый, без зелёного акцента */
 .mq-pm .mq-st li:last-child::before{background:var(--pink)!important;color:var(--red)!important}
-#schedule .mkc-cov em{display:none!important}
+
 /* обложка: «Ближайший» — белая, «Обучение с моделью» — стеклянная, как на Главной */
 html.m3bg .mk3-nx{background:#fff!important}
 html.m3bg .mk3-vc{background:rgba(255,255,255,.14)!important;border:1px solid rgba(255,255,255,.26)!important;-webkit-backdrop-filter:blur(18px)!important;backdrop-filter:blur(18px)!important;box-shadow:none!important;color:#fff!important}
@@ -1034,13 +1008,13 @@ html.m3bg .mk3-ct3{display:flex;align-items:center;gap:8px;margin-left:auto;flex
 @media (max-width:1300px){html.m3bg .mk3-tel3{display:none}}
 @media (max-width:1599px){html.m3bg .mk3-tel3{display:none!important}}
 /* единый переключатель: подложка-трек + тёмная активная пилюля */
-.sch-s,.mq-fx-tabs{padding:4px!important;border:0!important;border-radius:var(--r-pill)!important}
-.sch-s{background:rgba(255,255,255,.72)!important}
+.mq-fx-tabs{padding:4px!important;border:0!important;border-radius:var(--r-pill)!important}
+
 .mq-fx-tabs{background:var(--bg)!important}
-.sch-s button.on,.mq-fx-tabs button.on{background:var(--ink)!important;color:#fff!important;box-shadow:none!important}
-.sch-s button:not(.on):hover,.mq-fx-tabs button:not(.on):hover{background:rgba(255,255,255,.9)!important}
+.mq-fx-tabs button.on{background:var(--ink)!important;color:#fff!important;box-shadow:none!important}
+.mq-fx-tabs button:not(.on):hover{background:rgba(255,255,255,.9)!important}
 .mq-fx-tabs button:not(.on):hover{background:#fff!important}
-.sch-s button{height:36px!important}
+
 .mq-pm .mq-st{gap:16px!important}
 .mq-pm .mq-st b{white-space:nowrap}
 .mq-pm .mq-st span{text-wrap:balance}
@@ -1173,12 +1147,7 @@ html.m3bg .mk3-ct3{display:flex;align-items:center;gap:8px;margin-left:auto;flex
 /* форматы: цены чёрные */
 .mq-fx-l dd{color:var(--ink)!important}
 /* кнопки-переключатели: крупнее и явно кликабельные, один размер */
-.sch-f{gap:10px!important}
-.sch-f button{height:52px!important;padding:0 22px!important;font:500 var(--fs-body)/1 var(--text)!important;background:#fff!important;box-shadow:0 1px 0 rgba(28,25,25,.04),0 6px 16px -10px rgba(120,0,16,.35);border:1px solid rgba(28,25,25,.08)!important;transition:background-color .2s,color .2s,transform .2s,box-shadow .2s}
-.sch-f button:hover{transform:translateY(-1px);box-shadow:0 10px 22px -12px rgba(120,0,16,.45);border-color:rgba(28,25,25,.2)!important}
-.sch-f button.on{background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important}
-.sch-f button small{font-size:13px!important}
-.sch-s button{height:44px!important;padding:0 20px!important;font-size:var(--fs-body)!important}
+
 .mq-fx-tabs{gap:6px!important;padding:6px!important}
 .mq-fx-tabs button{height:52px!important;padding:0 16px!important;display:flex!important;flex-direction:row!important;align-items:center;justify-content:center;gap:8px!important;background:#fff!important;border:1px solid rgba(28,25,25,.08)!important;font:500 var(--fs-body)/1 var(--text)!important;letter-spacing:0!important;box-shadow:0 6px 16px -12px rgba(28,25,25,.35);transition:background-color .2s,color .2s,transform .2s,border-color .2s}
 .mq-fx-tabs button small{font-size:13px!important}
@@ -1186,17 +1155,9 @@ html.m3bg .mk3-ct3{display:flex;align-items:center;gap:8px;margin-left:auto;flex
 .mq-fx-tabs button.on{background:var(--ink)!important;border-color:var(--ink)!important}
 .mq-fx-tabs button{flex-direction:column!important;gap:3px!important;padding:0 10px!important}.mq-fx-tabs button small{font-size:12px!important;white-space:nowrap}
 /* дата на карточке: зелёная только цифра, день недели — белая часть */
-#schedule .mkc-pd{padding:0!important;gap:0!important;background:none!important;height:42px;border-radius:12px;overflow:hidden;box-shadow:0 8px 18px -12px rgba(60,20,30,.45)}
-#schedule .mkc-pd b{display:flex;align-items:center;height:100%;padding:0 12px;background:var(--lime)}
-#schedule .mkc-pd span{height:100%!important;padding:0 12px!important;border:0!important;background:#fff;color:var(--ink-2)!important}
-#schedule .mkh.past .mkc-pd b{background:#fff}
+
 /* дата: одна компактная зелёная плашка, день недели сокращённо */
-#schedule .mkc-pd{background:var(--lime)!important;padding:0 12px!important;gap:8px!important;height:40px}
-#schedule .mkc-pd b{background:none!important;padding:0!important}
-#schedule .mkc-pd span{background:none!important;padding:0!important;font:600 12px/1 var(--text)!important;text-transform:uppercase;letter-spacing:.06em;color:rgba(28,25,25,.55)!important}
-#schedule .mkh.past .mkc-pd{background:#fff!important}
-#schedule .mkc-pd{top:12px!important;bottom:auto!important;height:36px!important;border-radius:10px!important;padding:0 12px!important;gap:7px!important}
-#schedule .mkc-pd b{font-size:20px!important}
+
 /* форматы: без подложки, неактивные вкладки — серые кнопки */
 .mq-fx-tabs{background:none!important;padding:0!important;gap:8px!important}
 .mq-fx-tabs button{background:var(--bg)!important;border:0!important;box-shadow:none!important}
@@ -1280,9 +1241,8 @@ html.m3bg .mk3-bg{background:var(--coral-hero)!important}
 #speakers .mq-sp-ft{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
 #spModal .mq-spm-f>div{border:0!important;border-top:1px solid var(--line)!important;background:none!important;padding:12px 0!important;margin:0!important;grid-column:1/-1}
 
-#schedule .stk-over,#schedule{}
 /* углы панели расписания — прозрачные, сквозь них видна обложка */
-#schedule{background:linear-gradient(180deg,transparent 50%,var(--bg) 50%)!important}
+
 /* v0.49: гайд — визуал с отступом 12px; карточка «С вашей моделью» без пустоты снизу */
 .mq-ld-v{margin:calc(12px - var(--pp)) calc(12px - var(--pp)) calc(12px - var(--pp)) 0!important;border-radius:calc(var(--r-xl) - 12px)!important}
 .mq-pm-top{flex:1 1 auto}
