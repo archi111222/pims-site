@@ -70,7 +70,7 @@ var L=MKD.L,TODAY=MKD.TODAY,WD=MKD.WD;
 /* спикеры: карточки в разметке; окно спикера берёт фото, имя, должность и скрытое __bio из карточки */
 (function(){var sp=document.getElementById("mqSp"),M=document.getElementById("spModal");if(!sp||!M)return;document.body.appendChild(M);
  function openSp(c){var ph=c.querySelector(".pims-speaker-card__photo,.pims-mk-speakers__initials"),bio=c.querySelector(".pims-mk-speakers__bio");
-  document.getElementById("spPic").innerHTML=!ph?"":ph.tagName==="IMG"?Object.assign(document.createElement("img"),{className:"pims-photo-modal__img",src:ph.src,alt:ph.alt}).outerHTML:ph.outerHTML;document.getElementById("spTitle").textContent=c.querySelector(".pims-speaker-card__name").textContent;
+  document.getElementById("spPic").innerHTML=!ph?"":ph.tagName==="IMG"?Object.assign(document.createElement("img"),{className:"pims-photo-modal__img pims-photo-modal__img_face",src:ph.src,alt:ph.alt}).outerHTML:ph.outerHTML;document.getElementById("spTitle").textContent=c.querySelector(".pims-speaker-card__name").textContent;
   document.getElementById("spRole").textContent=c.querySelector(".pims-speaker-card__role").textContent;var b=document.getElementById("spBio");b.innerHTML=bio?bio.outerHTML:"";if(b.firstChild)b.firstChild.hidden=false;
   window.pimsModal.open(M)}
  sp.addEventListener("click",function(e){var c=e.target.closest("[data-sp]");if(c&&!e.target.closest("[data-pims-ribbon-prev],[data-pims-ribbon-next]"))openSp(c)})})();
@@ -116,7 +116,6 @@ var SP={
 };
 var INV=[["Алексей Святогор","Juvelook и Lenisna"],["Алексей Кодяков и Заза Абаев","нити Gruzdev Trend"],["Оюна Анганова","полимолочная кислота, пилинги"]];
 function ini(n){return n.split(" ").map(function(x){return x[0]}).join("").slice(0,2)}
-function avs(list){return '<span class="avs">'+list.map(function(k){return '<span class="ava">'+ini(SP[k].n)+'</span>'}).join("")+'</span>'}
 function spNames(list){return list.length>1?list.map(function(k){return SP[k].n.split(" ")[1]||SP[k].n}).join(", "):SP[list[0]].n}
 function spSub(list){return list.length>1?"Ведут вместе":SP[list[0]].s}
 
@@ -176,7 +175,6 @@ function remText(x){return TG+"?text="+encodeURIComponent("Здравствуй�
 function tags(x){var h='<span class="pims-chip pims-chip_color_dark">'+x.f+'</span>';if(x.tag)h+='<span class="pims-chip pims-chip_color_lime">'+x.tag+'</span>';return h}
 
 var SPIMG={ponomareva:"sp-pono",kolke:"sp-kolke",kuzovleva:"sp-kuz2",bendlin:"sp-bend",filatova:"sp-filat"};
-avs=function(list){return '<span class="avs">'+list.map(function(k){return SPIMG[k]?'<img class="ava" src="media/'+SPIMG[k]+'.jpg" alt="">':'<span class="ava">'+ini(SP[k].n)+'</span>'}).join("")+'</span>'};
 var GAL={inmode:[["","Практика на Morpheus8","mkc-inmode3.jpg"],["","Теория со спикером","bt-theory.jpg"],["","Практика на модели","bt-practice2.jpg"],["","Группа врачей","gl-group2.jpg"]],
  vol:[["","Volnewmer","mkc-vol3.jpg"],["","Теория со спикером","bt-theory.jpg"],["","Практика на модели","st-learn.jpg"]],
  smas:[["","SMAS-лифтинг","mkc-smas.jpg"],["","Теория со спикером","bt-theory.jpg"]],

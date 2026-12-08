@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta charset="utf-8">
 <title>ПИМС — Мастер-классы</title>
-<meta name="pims-version" content="Мастер-классы · дизайн v0.81">
+<meta name="pims-version" content="Мастер-классы · дизайн v0.82">
 <meta name="description" content="Прототип главной страницы ПИМС">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -566,6 +566,7 @@
   --pims-page-hero-panel-col:1;
   --pims-page-hero-media-col:2;
   --pims-page-hero-gap:var(--pims-space-sm);
+  --pims-page-hero-col-gap:var(--pims-page-hero-gap);   /* на планшете и телефоне — 0: края по общей сетке */
   --pims-page-hero-radius:var(--pims-radius-2xl);
   --pims-page-hero-media-radius:var(--pims-radius-2xl);
   --pims-page-hero-media-height:auto;                   /* видео по высоте плашки; на планшете и телефоне — полоса */
@@ -617,6 +618,7 @@
   --pims-mk-window-bar-prepay:inline-flex;             /* «Внести предоплату» в панели; на телефоне — только во вкладке «Стоимость» */
   --pims-mk-window-result:220px;                       /* итоги «Что получите»: в ряд, пока помещаются */
   --pims-mk-window-main-btn:240px;
+  --pims-mk-window-actions-justify:flex-end;           /* кнопки справа от Марины; на планшете и телефоне — от левого края */
   /* плавающая кнопка «Смотреть ближайшие мастер-классы» */
   --pims-mk-stick:inline-flex;                          /* на телефоне и планшете скрыта */
   --pims-mk-stick-up:-90deg;                            /* шеврон смотрит вверх */
@@ -624,6 +626,7 @@
   /* лид-магнит «Заберите рабочие параметры спикеров» на «Мастер-классах»: превью брошюры */
   --pims-mk-lead-doc:60%;                              /* ширина листа брошюры в красном превью */
   --pims-mk-lead-doc-top:6%;
+  --pims-mk-lead-doc-bottom:6%;                         /* брошюра целиком; на телефоне уходит за низ превью */
   --pims-mk-lead-tilt:-3deg;
   --pims-mk-lead-tilt-back:5deg;
   --pims-mk-lead-tilt-far:10deg;
@@ -656,7 +659,7 @@
   --pims-mk-after-body-pad:var(--pims-space-md) var(--pims-space-md) var(--pims-space-sm);
   --pims-mk-after-dot-index:0;
   /* «Мастер-классы ведут практикующие врачи» — спикеры на «Мастер-классах» */
-  --pims-mk-speakers-item:calc((100% - 4.2 * var(--pims-space-card-gap)) / 5.2);   /* в окне 5,2 / 3,6 / 2,3 / 1,2 карточки */
+  --pims-mk-speakers-item:calc((100% - 4 * var(--pims-space-card-gap)) / 5);   /* в окне 5 (как было) / 3,6 / 2,3 / 1,2 карточки */
   --pims-mk-speakers-initials:var(--pims-font-size-4xl);
   --pims-mk-speakers-value:var(--pims-font-size-sm);      /* образование и направления в окне спикера */
   /* «Обучение индивидуально или в вашей клинике» — форматы на «Мастер-классах» */
@@ -1388,6 +1391,11 @@
     --pims-mk-speakers-item:calc((100% - 2.6 * var(--pims-space-card-gap)) / 3.6);
     --pims-mk-after-cols:repeat(2,minmax(0,1fr));
     --pims-mk-after-chat-span:1 / -1;
+    --pims-faq-ask-radius:var(--pims-radius-card);   /* на ноутбуке в колонке не помещается в строку — карточкой */
+    --pims-mk-formats-cols:minmax(0,1fr);
+    --pims-mk-formats-photo:300px;
+    --pims-mk-schedule-bar:column;
+    --pims-mk-schedule-bar-align:flex-start;
   }
 }
 
@@ -1702,6 +1710,8 @@
     --pims-mk-window-gallery-pos:static;
     --pims-mk-window-photo:16 / 10;
     --pims-mk-window-pad:var(--pims-space-md) var(--pims-space-xs) var(--pims-space-xl);
+    --pims-page-hero-col-gap:0px;
+    --pims-mk-window-actions-justify:flex-start;
   }
 }
 
@@ -2113,6 +2123,10 @@
     --pims-mk-window-call-pad:0px;
     --pims-mk-window-bar-prepay:none;
     --pims-mk-window-bar-pad:var(--pims-space-xs);
+    --pims-mk-lead-doc-bottom:-18%;
+    --pims-page-hero-col-gap:0px;
+    --pims-mk-window-actions-justify:flex-start;
+    --pims-mk-window-main-btn:none;
   }
 }
 
@@ -3919,69 +3933,18 @@ html.m3bg .mk3-ct3{display:flex;align-items:center;gap:8px;margin-left:auto;flex
 .mk3-nx{padding-right:52px!important}
 /* окно мастер-класса */
 
-#mkModal .mk-act .btn{flex:1}
-#mkModal .mk-act .ic{width:18px;height:18px}
 /* форматы: плашка цены розовая */
 
 /* окно мастер-класса (из прототипа) — недостающие стили */
-#mkModal .mk-sec{display:grid;gap:12px;padding:22px 0;border-bottom:1px solid var(--line)}
-#mkModal .mk-sec:last-child{border-bottom:0}
-#mkModal .mk-sec h4{margin:0;font:600 var(--fs-2xs)/1 var(--text);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
-#mkModal .lst{margin:0;padding:0;list-style:none;display:grid;gap:4px}
-#mkModal .lst li{position:relative;padding:5px 0 5px 18px;font-size:var(--fs-body);line-height:1.45}
-#mkModal .lst li::before{content:"";position:absolute;left:0;top:1.05em;width:8px;height:1.5px;background:var(--red)}
 
-#mkModal .mk-pr .row:first-child{background:#FFECEC}
-#mkModal .mk-pr .row:first-child .top span{color:var(--red)}
-#mkModal .mk-pr .note{font-size:var(--fs-sm);color:var(--ink-3);margin:4px 0 0}
-#mkModal .mk-main{position:relative}
-#mkModal .mk-main .vimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#mkModal .mk-main>span:not(.pm){position:absolute;left:14px;top:14px;z-index:2;display:inline-flex;height:28px;padding:0 12px;align-items:center;border-radius:var(--r-pill);background:rgba(255,255,255,.92);font:500 12px/1 var(--text);color:var(--ink)}
-#mkModal .mk-main>span::before{display:none}
-#mkModal .mk-th button{position:relative;overflow:hidden;padding:0}
-#mkModal .mk-th button img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#mkModal .mk-act .btn{flex:1}
-#mkModal .avs img.ava{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 20%;display:block}
-#mkModal .mk-act .btn{padding:0 16px;font-size:15px;min-width:0}
-#mkModal .mk-act .btn-red{flex:1.25}
-#mkModal .mk-act .btn svg{width:18px;height:18px;flex:none}
 /* окно мастер-класса v0.42 */
-#mkModal .mk-mt{grid-template-columns:auto auto minmax(0,1fr)!important;margin-right:0!important}
-#mkModal .mk-mt>div{padding:14px 22px!important;border-left:1px solid var(--line)}
-#mkModal .mk-mt>.c1{padding-left:0!important;border-left:0}
-#mkModal .mk-mt>.c3{grid-column:auto!important}
-
-#mkModal .avs img.ava{width:36px!important;height:36px!important}
-#mkModal .mk-tabs{display:inline-flex!important;align-self:start;gap:2px!important;padding:4px!important;margin:4px 0 0!important;border:0!important;border-radius:var(--r-pill);background:#fff!important;position:sticky;top:8px}
-#mkModal .mk-tabs button{border:0!important;height:38px}
-#mkModal .mk-tabs button:not(.on):hover{background:var(--bg)!important}
-#mkModal .mk-tabs button.on{background:var(--ink)!important;color:#fff!important}
-#mkModal .mk-bd{padding-top:18px!important;gap:16px!important}
-#mkModal .mk-pane{display:grid;gap:8px}
-#mkModal .mk-pane[hidden]{display:none}
-#mkModal .mk-sec{padding:20px 22px!important;border:0!important;border-radius:var(--r-md);background:#fff;gap:10px!important}
-#mkModal .mk-sec h4{margin:0!important}
-#mkModal .lst{gap:0!important}
-#mkModal .lst li{padding:4px 0 4px 18px!important}
-#mkModal .lst li::before{background:var(--red)!important;top:1em!important}
-#mkModal .mk-pr{gap:8px}
-#mkModal .mk-pr .row:first-child{background:#fff!important}
-#mkModal .mk-pr .row:first-child .top span{color:var(--red)!important}
-#mkModal .mk-pr .note{padding:0 4px}
 
 /* окно мастер-класса v0.43 */
-#mkModal .mk-mt{grid-template-columns:auto minmax(0,1fr)!important;margin-right:-52px!important}
+
 #mkSc{padding-right:24px!important;scrollbar-width:thin;scrollbar-color:rgba(28,25,25,.2) transparent}
-#mkModal .mk-act{padding-right:24px!important}
-
-#mkModal .lst li::before{height:2px!important;top:14px!important;opacity:1!important}#mkModal .lst li{line-height:22px!important}
-
-#mkModal .mk-pr .top{align-items:flex-start}
 
 /* цены в окне — компактнее */
-#mkModal .mk-pr .top span{font:600 var(--fs-h5)/1.2 var(--head)!important;letter-spacing:-.01em!important}
 
-#mkModal .mk-pr .row:first-child .top span{color:var(--red)!important}
 /* форматы: цены чёрные */
 
 /* кнопки-переключатели: крупнее и явно кликабельные, один размер */
@@ -4036,11 +3999,7 @@ html.m3bg .mk3-nx:hover .mk3-live::after{border-color:var(--red)!important}
 
 /* v0.44 — правки 23 ноября */
 html.m3bg .mk3-bg{background:var(--coral-hero)!important}
-#mkModal .mk-tabs{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px!important;width:100%;padding:0!important;background:transparent!important}
-#mkModal .mk-tabs button{height:var(--tab-m)!important;background:#fff!important;color:var(--ink)!important;padding:0 10px!important}
-#mkModal .mk-tabs button.on{background:var(--ink)!important;color:#fff!important}
-#mkModal .mk-pr .row .top{display:flex!important;justify-content:space-between!important;align-items:baseline!important;gap:16px!important}
-#mkModal .mk-pr .row .top span{text-align:right!important;white-space:nowrap}
+
 .mq-ld-c .chip{align-self:flex-start}
 /* спикеры — слайдер на всю ширину экрана, 5 карточек в контейнере, стрелки снизу */
 
@@ -4149,9 +4108,9 @@ main .btn,body>.btn,.mdl .btn{height:var(--btn-l)!important;box-shadow:none!impo
 
 /* Вкладки и фильтры: серые неактивные, чёрная активная, без подложки-трека и без теней */
 .ui-tabs{display:flex;flex-wrap:wrap;gap:8px}
-.ui-tabs button,#mkModal .mk-tabs button{box-shadow:none!important;border:0!important;border-radius:var(--r-pill)!important;font:500 var(--fs-sm)/1 var(--text)!important}
+.ui-tabs button{box-shadow:none!important;border:0!important;border-radius:var(--r-pill)!important;font:500 var(--fs-sm)/1 var(--text)!important}
 .ui-tabs button{height:var(--tab-m);padding:0 18px;background:var(--bg);color:var(--ink)}
-.ui-tabs button.on,#mkModal .mk-tabs button.on{background:var(--ink)!important;color:#fff!important}
+.ui-tabs button.on{background:var(--ink)!important;color:#fff!important}
 
 /* Карточки и плашки */
 
@@ -4334,8 +4293,8 @@ html body #devModal .mk-tabs button.on{background:var(--ink)!important;color:#ff
 /* подвал: заголовки колонок — ссылки на страницы */
 
 /* табы в окнах мастер-класса и аппарата: у неактивных подложка не пропадает, ховер одинаковый */
-html body #mkModal .mk-tabs button:not(.on),html body #devModal .mk-tabs button:not(.on){background:#fff!important;color:var(--ink)!important}
-html body #mkModal .mk-tabs button:not(.on):hover,html body #devModal .mk-tabs button:not(.on):hover{background:var(--pink-2)!important;color:var(--ink)!important}
+html body #devModal .mk-tabs button:not(.on){background:#fff!important;color:var(--ink)!important}
+html body #devModal .mk-tabs button:not(.on):hover{background:var(--pink-2)!important;color:var(--ink)!important}
 /* видео в блоке «Приведите свою модель»: ховер */
 
 /* «Обучение индивидуально или в вашей клинике»: без разделителя */
@@ -4346,40 +4305,28 @@ html body #mkModal .mk-tabs button:not(.on):hover,html body #devModal .mk-tabs b
 html.m3bg .mk3-bg{background:radial-gradient(38% 46% at 55% 52%,rgba(255,5,0,.9) 0%,rgba(255,5,0,.55) 45%,rgba(255,5,0,0) 100%),var(--coral-hero)!important}
 html.m3bg .mk3-bg .us-w i{animation-duration:16s!important;animation-timing-function:cubic-bezier(.37,0,.63,1)!important;animation-delay:calc(var(--k) * -2.66s)!important;border-color:rgba(255,255,255,.5)!important}
 /* окно мастер-класса: нижняя закреплённая полоса, как у Dawei; миниатюры меньше; дата без подписи */
-html body #mkModal .mk-p{grid-template-rows:minmax(0,1fr) auto}
-html body #mkModal .mk-bar{grid-column:1 / -1;border-top:0!important;padding:14px 16px 14px 20px!important;justify-content:space-between}
-html body #mkModal .mk-bar .dw-cta-b .btn{flex:0 0 auto!important;padding:0 26px!important}
-html body #mkModal .mk-bar .dw-cta-b{flex:none}
+
 .dw-tel{text-decoration:none}
 a.dw-tel:hover{color:var(--lime)}
 .dw-iv img{box-shadow:0 0 0 2px var(--ink),0 0 0 4px var(--red);border:0!important}
-html body #mkModal .mk-th{display:flex!important;gap:8px}
-html body #mkModal .mk-th button{flex:0 0 76px;width:76px;height:56px;aspect-ratio:auto}
-html body #mkModal .mk-l{padding-bottom:12px}
 
 #dwModal .dw-p{width:min(1260px,100%)}
-@media (max-width:900px){html body #mkModal .mk-bar{flex-direction:column;align-items:stretch}html body #mkModal .mk-bar .dw-cta-b{flex-direction:column}html body #mkModal .mk-bar .dw-cta-b .btn{width:100%}}
+
 /* окно мастер-класса: миниатюры поверх фото, полоса — «Марина, менеджер ПИМС» и три кнопки */
-html body #mkModal .mk-l{position:relative;padding-bottom:12px}
-html body #mkModal .mk-th{position:absolute;left:28px;bottom:28px;z-index:3;display:flex!important;gap:6px}
-html body #mkModal .mk-th button{flex:0 0 64px;width:64px;height:48px;border-radius:10px;border:2px solid rgba(255,255,255,.55)!important;box-shadow:0 4px 14px rgba(0,0,0,.18)}
-html body #mkModal .mk-th button.on{border-color:#fff!important}
-html body #mkModal .mk-th button:hover{border-color:#fff!important}
+
 .mk-mgr>div{display:grid;gap:2px}
 .mk-mgr b{font:600 var(--fs-body)/1.2 var(--text);color:#fff}
 .mk-mgr span{font:400 var(--fs-sm)/1.3 var(--text);color:rgba(255,255,255,.7)}
-html body #mkModal .mk-bar .dw-cta-b .btn{padding:0 22px!important}
-html body #mkModal .mk-bar .btn svg.ic{width:18px;height:18px}
-html body #mkModal .mk-bar .dw-cta-b .btn-red{min-width:220px;padding:0 36px!important}
+
 /* фото в окнах: мягкий тёмный градиент снизу — под миниатюрами, счётчиком и стрелками */
-html body #mkModal .mk-main,html body #devModal .mk-main,#dwModal .dw-gm{position:relative}
+html body #devModal .mk-main,#dwModal .dw-gm{position:relative}
 .mk-shade{position:absolute;left:0;right:0;bottom:0;height:34%;z-index:1;pointer-events:none;border-radius:0 0 inherit inherit;background:linear-gradient(180deg,rgba(14,14,14,0) 0%,rgba(14,14,14,.18) 45%,rgba(14,14,14,.46) 100%)}
-html body #mkModal .mk-main .mk-nav,html body #devModal .mk-main .mk-nav,#dwModal .dw-gm .mk-nav,#dwModal .dw-gc,.dm-cap{z-index:2}
+html body #devModal .mk-main .mk-nav,#dwModal .dw-gm .mk-nav,#dwModal .dw-gc,.dm-cap{z-index:2}
 #dwModal .dw-gm .mk-nav{position:absolute;right:14px;bottom:14px}
 html body .mk-shade{z-index:1!important}
-html body #mkModal .mk-main .mk-nav,html body #devModal .mk-main .mk-nav,html body #dwModal .dw-gm .mk-nav,html body #mkModal .mk-th{z-index:4!important}
-html body #mkModal .mk-main .mk-nav b,html body #mkModal .mk-main .mk-nav button,html body #devModal .mk-main .mk-nav b,html body #devModal .mk-main .mk-nav button,html body #dwModal .dw-gm .mk-nav b,html body #dwModal .dw-gm .mk-nav button{background:#fff!important;color:var(--ink)!important;opacity:1!important;box-shadow:0 4px 14px rgba(0,0,0,.18)}
-html body #mkModal .mk-main .mk-nav button:hover,html body #devModal .mk-main .mk-nav button:hover,html body #dwModal .dw-gm .mk-nav button:hover{background:var(--ink)!important;color:#fff!important}
+html body #devModal .mk-main .mk-nav,html body #dwModal .dw-gm .mk-nav{z-index:4!important}
+html body #devModal .mk-main .mk-nav b,html body #devModal .mk-main .mk-nav button,html body #dwModal .dw-gm .mk-nav b,html body #dwModal .dw-gm .mk-nav button{background:#fff!important;color:var(--ink)!important;opacity:1!important;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+html body #devModal .mk-main .mk-nav button:hover,html body #dwModal .dw-gm .mk-nav button:hover{background:var(--ink)!important;color:#fff!important}
 html body .dm-cap,html body #dwModal .dw-gc{z-index:4!important}
 
 /* окно аппарата — как окно мастер-класса: полоса на всю ширину, миниатюры на фото */
@@ -4423,11 +4370,11 @@ html body .mq-ld-v .ar-gd{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
 html body .mq-ld:hover .mq-ld-v .ar-gd{transform:translateY(-6px)!important}
 
 /* фото в окнах: миниатюры, счётчик и стрелки — на одной линии, одной высоты */
-html body #mkModal .mk-main .mk-nav,html body #devModal .mk-main .mk-nav{right:14px!important;bottom:14px!important;align-items:center}
-html body #mkModal .mk-main .mk-nav b,html body #devModal .mk-main .mk-nav b{height:40px!important;padding:0 14px}
-html body #mkModal .mk-main .mk-nav button,html body #devModal .mk-main .mk-nav button{width:40px!important;height:40px!important}
-html body #mkModal .mk-th,html body #devModal .mk-th{left:26px!important;bottom:26px!important;align-items:center;padding:0!important}
-html body #mkModal .mk-th button,html body #devModal .mk-th button{flex:0 0 54px!important;width:54px!important;height:40px!important;box-sizing:border-box}
+html body #devModal .mk-main .mk-nav{right:14px!important;bottom:14px!important;align-items:center}
+html body #devModal .mk-main .mk-nav b{height:40px!important;padding:0 14px}
+html body #devModal .mk-main .mk-nav button{width:40px!important;height:40px!important}
+html body #devModal .mk-th{left:26px!important;bottom:26px!important;align-items:center;padding:0!important}
+html body #devModal .mk-th button{flex:0 0 54px!important;width:54px!important;height:40px!important;box-sizing:border-box}
 /* гайды: разводим чуть-чуть; бейдж PDF — чёрный */
 html body .mq-ld-v.in .ar-gd-pg.p1{transform:rotate(4deg) translate(4%,1%)!important}
 html body .mq-ld-v.in .ar-gd-pg.p2{transform:rotate(-5deg) translate(-4%,2%)!important}
@@ -4713,7 +4660,7 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 .pims-speaker-card__exp{position:absolute;top:var(--pims-media-inset);left:var(--pims-media-inset)}
 .pims-speaker-card__plate{position:absolute;right:var(--pims-speaker-inset);bottom:var(--pims-speaker-inset);left:var(--pims-speaker-inset);display:grid;gap:var(--pims-speaker-plate-gap);padding:var(--pims-speaker-plate-pad);border-radius:var(--pims-speaker-plate-radius);background-color:var(--pims-color-glass-strong)}
 .pims-speaker-card__name{font-family:var(--pims-text-family-body);font-weight:var(--pims-text-weight-semibold);font-size:var(--pims-text-body-size);line-height:var(--pims-speaker-name-leading)}
-.pims-speaker-card__role{overflow:hidden;font-family:var(--pims-text-family-body);font-size:var(--pims-speaker-role-size);line-height:var(--pims-text-caption-leading);white-space:nowrap;text-overflow:ellipsis;color:var(--pims-color-text-secondary)}
+.pims-speaker-card__role{font-family:var(--pims-text-family-body);font-size:var(--pims-speaker-role-size);line-height:var(--pims-text-caption-leading);color:var(--pims-color-text-secondary)}
 .pims-speaker-card__body{display:flex;flex:1;flex-direction:column;gap:var(--pims-speaker-gap);padding:var(--pims-speaker-body-pad)}
 .pims-speaker-card__text{flex:1;margin:0}
 .pims-speaker-card__more{display:flex;align-items:center;justify-content:space-between;margin:0;padding:var(--pims-speaker-gap) 0 0;border:0;border-top:1px solid var(--pims-color-line);border-radius:0;background:none;color:var(--pims-color-text-secondary);font-family:var(--pims-text-family-body);font-weight:var(--pims-text-weight-medium);font-size:var(--pims-text-card-size);line-height:var(--pims-text-card-leading);text-align:start;text-decoration:none;cursor:pointer;transition:color var(--pims-duration-fast)}
@@ -4807,7 +4754,7 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 .pims-hero-nav__value{display:grid;place-items:center;width:var(--pims-hero-nav-thumb);height:var(--pims-hero-nav-thumb-h);border-radius:var(--pims-radius-inner);background-color:var(--pims-color-glass-wine-strong);color:var(--pims-color-highlight);font-family:var(--pims-text-family-head);font-weight:var(--pims-text-head-weight);font-size:var(--pims-hero-nav-value-size);line-height:var(--pims-leading-tight);letter-spacing:var(--pims-text-h1-tracking)}
 .pims-hero-nav__text{display:grid;gap:var(--pims-hero-nav-text-gap);min-width:0}
 .pims-hero-nav__title{font-family:var(--pims-text-family-head);font-weight:var(--pims-text-weight-medium);font-size:var(--pims-hero-nav-title-size);line-height:var(--pims-hero-nav-title-leading);letter-spacing:var(--pims-hero-nav-title-tracking);text-wrap:balance}
-.pims-hero-nav__caption{display:flex;flex-wrap:wrap;align-items:center;gap:var(--pims-hero-nav-text-gap);font-family:var(--pims-text-family-body);font-size:var(--pims-text-card-size);line-height:var(--pims-text-card-leading);color:var(--pims-color-text-inverse-soft);text-wrap:pretty}
+.pims-hero-nav__caption{display:flex;flex-wrap:nowrap;align-items:center;gap:var(--pims-hero-nav-text-gap);font-family:var(--pims-text-family-body);font-size:var(--pims-text-card-size);line-height:var(--pims-text-card-leading);color:var(--pims-color-text-inverse-soft);text-wrap:pretty}
 .pims-hero-nav__live{flex:none;width:var(--pims-hero-nav-live);height:var(--pims-hero-nav-live);border-radius:var(--pims-radius-pill);background-color:var(--pims-color-highlight)}
 .pims-hero-nav__go{transform:translateX(var(--pims-chevron-shift));transition:transform var(--pims-duration-fast);--pims-icon-size:var(--pims-hero-nav-go)}
 @media (hover:hover){
@@ -5148,7 +5095,7 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 .pims-mk-window__time{font-weight:var(--pims-text-weight-semibold)}
 .pims-mk-window__bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--pims-mk-window-tight);padding:var(--pims-mk-window-bar-pad);border-radius:var(--pims-radius-card);background-color:var(--pims-color-surface-dark);color:var(--pims-color-text-inverse)}
 .pims-mk-window__manager{display:var(--pims-mk-window-manager);--pims-color-text:var(--pims-color-text-inverse);--pims-color-text-secondary:var(--pims-color-text-inverse-soft)}
-.pims-mk-window__actions{display:flex;flex:1 1 auto;justify-content:flex-end;gap:var(--pims-mk-window-tight)}
+.pims-mk-window__actions{display:flex;flex:1 1 auto;justify-content:var(--pims-mk-window-actions-justify);gap:var(--pims-mk-window-tight)}
 .pims-mk-window__main-btn{flex:1 1 auto;max-width:var(--pims-mk-window-main-btn)}
 .pims-mk-window__call{width:var(--pims-mk-window-call-width);--pims-btn-pad-lg:var(--pims-mk-window-call-pad)}
 .pims-mk-window__call-label{display:var(--pims-mk-window-call-label)}
@@ -5160,8 +5107,8 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 /* ---------- Блок: плавающая кнопка «Смотреть ближайшие мастер-классы» pims-mk-stick ----------
    Где: «Мастер-классы», внизу по центру экрана (+ pims-btn _color_dark). Видна, когда на экране нет обложки, расписания, лид-магнита и контактов (_on ставит скрипт).
    Точка __live, шеврон вверх __up. На телефоне и планшете скрыта (закрывала текст и кружок Марины — решение 8 декабря). */
-.pims-mk-stick{position:fixed;left:50%;bottom:var(--pims-fab-bottom);z-index:var(--pims-z-stick);display:var(--pims-mk-stick);opacity:0;pointer-events:none;transform:translate(-50%,var(--pims-fab-hide-shift));transition:opacity var(--pims-duration-slow),transform var(--pims-duration-slow) var(--pims-easing)}
-.pims-mk-stick_on{opacity:var(--pims-opacity-visible);pointer-events:auto;transform:translate(-50%,0px)}
+.pims-mk-stick{position:fixed;left:50%;bottom:var(--pims-fab-bottom);z-index:var(--pims-z-stick);display:var(--pims-mk-stick);visibility:hidden;opacity:0;pointer-events:none;transform:translate(-50%,var(--pims-fab-hide-shift));transition:opacity var(--pims-duration-slow),transform var(--pims-duration-slow) var(--pims-easing),visibility var(--pims-duration-slow)}
+.pims-mk-stick_on{visibility:visible;opacity:var(--pims-opacity-visible);pointer-events:auto;transform:translate(-50%,0px)}
 .pims-mk-stick__live{width:var(--pims-hero-nav-live);height:var(--pims-hero-nav-live);border-radius:var(--pims-radius-pill);background-color:var(--pims-color-highlight)}
 .pims-mk-stick__up{--pims-chevron-down-angle:var(--pims-mk-stick-up)}
 
@@ -5169,7 +5116,7 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
    Где: «Мастер-классы» (#lead). Компонент pims-lead; своё — наполнение превью: два листа позади __sheet (_far, _back) и брошюра __doc
    (логотип __logo, метка «PDF» __pdf, __doc-title, __doc-sub, фото __doc-photo). На телефоне превью под кнопками, низ брошюры обрезан. */
 .pims-mk-lead{padding-block-end:var(--pims-space-section-end)}
-.pims-mk-lead__sheet,.pims-mk-lead__doc{position:absolute;top:var(--pims-mk-lead-doc-top);left:50%;width:var(--pims-mk-lead-doc);height:100%;border-radius:var(--pims-radius-card)}
+.pims-mk-lead__sheet,.pims-mk-lead__doc{position:absolute;top:var(--pims-mk-lead-doc-top);bottom:var(--pims-mk-lead-doc-bottom);left:50%;width:var(--pims-mk-lead-doc);border-radius:var(--pims-radius-card)}
 .pims-mk-lead__sheet{background-color:var(--pims-mk-lead-back);transform:translateX(-50%) rotate(var(--pims-mk-lead-tilt-back))}
 .pims-mk-lead__sheet_far{background-color:var(--pims-mk-lead-far);transform:translateX(-50%) rotate(var(--pims-mk-lead-tilt-far))}
 .pims-mk-lead__doc{display:flex;flex-direction:column;gap:var(--pims-mk-lead-gap);padding:var(--pims-mk-lead-pad);background-color:var(--pims-color-surface);box-shadow:var(--pims-shadow-card);transform:translateX(-50%) rotate(var(--pims-mk-lead-tilt))}
@@ -5208,13 +5155,13 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 .pims-mk-after__msg_typing .pims-mk-after__bubble{display:flex;align-items:center;gap:var(--pims-mk-after-msg-gap);background-color:var(--pims-color-glass-strong);color:var(--pims-color-text-secondary)}
 .pims-mk-after__dots{display:inline-flex;gap:var(--pims-chip-gap)}
 .pims-mk-after__dot{width:var(--pims-mk-after-dot);height:var(--pims-mk-after-dot);border-radius:var(--pims-radius-pill);background-color:var(--pims-color-accent);animation:pims-mk-after-dot var(--pims-mk-after-dot-time) ease-in-out infinite;animation-delay:calc(var(--pims-mk-after-dot-index) * var(--pims-mk-after-dot-step))}
-.pims-mk-after__card{--pims-link-card-pad:var(--pims-mk-after-card-pad);--pims-link-card-ratio:var(--pims-mk-after-ratio);--pims-link-card-body-pad:var(--pims-mk-after-body-pad);--pims-link-card-body-gap:var(--pims-mk-after-stack);--pims-link-card-title-size:var(--pims-text-h3-size);--pims-link-card-media-bg:var(--pims-color-haze)}
+.pims-mk-after__card{--pims-link-card-pad:var(--pims-mk-after-card-pad);--pims-link-card-ratio:var(--pims-mk-after-ratio);--pims-link-card-body-pad:var(--pims-mk-after-body-pad);--pims-link-card-body-gap:var(--pims-mk-after-stack);--pims-link-card-title-size:var(--pims-text-h3-size);--pims-link-card-media-bg:var(--pims-color-bg-page)}
 .pims-mk-after__body{flex:1;grid-template-rows:auto 1fr auto}
 .pims-mk-after__media_sale{display:flex;align-items:center;justify-content:space-between}
 .pims-mk-after__sale{position:relative;z-index:var(--pims-z-raised);display:grid;gap:var(--pims-chip-gap);padding-inline-start:var(--pims-mk-after-pad)}
 .pims-mk-after__sale-value{font-family:var(--pims-text-family-head);font-weight:var(--pims-text-head-weight);font-size:var(--pims-mk-after-sale);line-height:var(--pims-mk-after-leading);letter-spacing:var(--pims-text-h1-tracking);color:var(--pims-color-accent)}
 .pims-mk-after__sale-text{color:var(--pims-color-text-secondary)}
-.pims-mk-after__device{position:absolute;right:var(--pims-mk-after-device-end);bottom:0;height:115%;width:auto;max-width:none}
+.pims-mk-after__device{position:absolute;right:var(--pims-mk-after-device-end);bottom:0;height:94%;width:auto;max-width:none}
 .pims-mk-after__more{align-self:end}
 @media (prefers-reduced-motion:reduce){
   .pims-mk-after__dot{animation:none}
@@ -5276,9 +5223,8 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 .pims-mk-price__in{display:flex;flex-direction:column;gap:var(--pims-space-section-head)}
 .pims-mk-price__grid{display:grid;grid-template-columns:var(--pims-mk-price-cols);gap:var(--pims-mk-price-gap);margin-inline:var(--pims-about-bleed)}
 .pims-mk-price__card{display:flex;flex-direction:column;gap:var(--pims-mk-price-inner);min-width:0;padding:var(--pims-mk-price-pad);border-radius:var(--pims-radius-panel);background-color:var(--pims-color-surface);box-shadow:var(--pims-shadow-card)}
-.pims-mk-price__top{display:grid;grid-template-columns:var(--pims-mk-price-top-cols);gap:var(--pims-mk-price-top-gap)}
+.pims-mk-price__top{flex:1;display:grid;grid-template-columns:var(--pims-mk-price-top-cols);gap:var(--pims-mk-price-top-gap)}
 .pims-mk-price__model-text{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:var(--pims-mk-price-stack)}
-.pims-mk-price__model{justify-content:space-between}
 .pims-mk-price__label{align-self:flex-start}
 .pims-mk-price__model-head{display:flex;flex-direction:column;align-items:flex-start;gap:var(--pims-mk-price-stack)}
 .pims-mk-price__zero,.pims-mk-price__plain-price,.pims-mk-price__abn-price{font-family:var(--pims-text-family-head);font-weight:var(--pims-text-head-weight);line-height:var(--pims-mk-price-leading);letter-spacing:var(--pims-text-h1-tracking);white-space:nowrap}
@@ -5295,7 +5241,7 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 .pims-mk-price__step-num{display:grid;grid-row:var(--pims-mk-price-step-rows);place-items:center;width:var(--pims-mk-price-step-num);height:var(--pims-mk-price-step-num);border-radius:var(--pims-radius-pill);background-color:var(--pims-color-bg-page);font-size:var(--pims-chip-text-md);font-weight:var(--pims-text-weight-semibold)}
 .pims-mk-price__step-num_accent{background-color:var(--pims-color-accent-soft);color:var(--pims-color-accent)}
 .pims-mk-price__step-title{font-weight:var(--pims-text-weight-semibold)}
-.pims-mk-price__step-text{color:var(--pims-color-text-secondary)}
+.pims-mk-price__step-text{color:var(--pims-color-text-secondary);text-wrap:pretty}
 .pims-mk-price__side{display:grid;grid-template-columns:var(--pims-mk-price-side-cols);grid-auto-rows:auto;gap:var(--pims-mk-price-gap);min-width:0}
 .pims-mk-price__plain-row{display:flex;flex-direction:var(--pims-mk-price-plain-row);justify-content:space-between;gap:var(--pims-mk-price-stack)}
 .pims-mk-price__plain-price{font-size:var(--pims-mk-price-plain)}
@@ -5358,7 +5304,7 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
    текст __main: надзаголовок-H1 __eyebrow, заголовок __title, подводка __lead, кнопки __actions; внизу плитки __tiles (pims-hero-nav; на ноутбуке друг под другом).
    __media: видео __video, кнопка «Смотреть со звуком» __play. Ссылок в __nav столько, сколько помещается в строку (лишние уходят на скрытую вторую строку). */
 .pims-page-hero{padding:var(--pims-header-inset) var(--pims-header-inset) 0}
-.pims-page-hero__grid{display:grid;grid-template-columns:var(--pims-page-hero-cols);gap:var(--pims-page-hero-gap)}
+.pims-page-hero__grid{display:grid;grid-template-columns:var(--pims-page-hero-cols);row-gap:var(--pims-page-hero-gap);column-gap:var(--pims-page-hero-col-gap)}
 .pims-page-hero__panel{position:relative;isolation:isolate;grid-column:var(--pims-page-hero-panel-col);display:flex;flex-direction:column;gap:var(--pims-page-hero-flow);min-width:0;overflow:hidden;padding:var(--pims-page-hero-pad);border-radius:var(--pims-page-hero-radius);background:var(--pims-color-plate-page-hero);color:var(--pims-color-text-inverse)}
 .pims-page-hero__bg{position:absolute;inset:0;z-index:var(--pims-z-behind);overflow:hidden;pointer-events:none}
 .pims-page-hero__bg::after{content:"";position:absolute;inset:0;background:var(--pims-color-page-hero-shade)}
@@ -5373,7 +5319,7 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 .pims-page-hero__link:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
 .pims-page-hero__link:active{background-color:var(--pims-color-glass)}
 .pims-page-hero__link_current{background-color:var(--pims-color-glass)}
-.pims-page-hero__btns{display:flex;flex:none;gap:var(--pims-page-hero-btns-gap)}
+.pims-page-hero__btns{display:flex;flex:none;gap:var(--pims-page-hero-btns-gap);--pims-btn-round-size:var(--pims-header-btn-size)}
 .pims-page-hero__btn_wide{display:var(--pims-page-hero-wide)}
 .pims-page-hero__burger{display:var(--pims-page-hero-burger)}
 .pims-page-hero__tiles{--pims-hero-nav-flow:var(--pims-page-hero-tiles-flow)}
@@ -6393,7 +6339,7 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
 </div>
 
 <div class="proto min" id="proto">
-  <button class="proto-h" id="protoH">Мастер-классы · дизайн v0.81<i id="protoI">открыть</i></button>
+  <button class="proto-h" id="protoH">Мастер-классы · дизайн v0.82<i id="protoI">открыть</i></button>
   <div class="proto-b">
     <div class="proto-r"><span>Фото и видео<small class="proto-sm">временно, из Telegram ПИМС</small></span><div class="seg" data-k="vis"><button data-v="on" class="on">показать</button><button data-v="off">заглушки</button></div></div>
     <div class="proto-r"><span>Доп. блоки с Главной</span><div class="seg" data-k="mkhm"><button data-v="off" class="on">скрыть</button><button data-v="on">показать</button></div></div>
@@ -6439,13 +6385,13 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
         <p class="pims-page-hero__lead pims-text-lead">Обучаем на&nbsp;современных аппаратах. Мастер‑классы ведут действующие врачи&nbsp;— с&nbsp;практикой на&nbsp;моделях.</p>
         <div class="pims-page-hero__actions"><a class="pims-btn pims-btn_color_dark" href="#schedule">Смотреть мастер‑классы</a><a class="pims-btn pims-btn_color_ghost" href="https://t.me/marina_pims" target="_blank" rel="noopener"><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-tg"/></svg>Написать менеджеру</a></div>
       </div>
-      <nav class="pims-hero-nav pims-page-hero__tiles" aria-label="Ближайшее"><a class="pims-hero-nav__item" href="#schedule" id="mkNext"><span class="pims-hero-nav__thumb"><img class="pims-hero-nav__img" src="media/dv-inmode3.webp" alt=""></span><span class="pims-hero-nav__text"><b class="pims-hero-nav__title">Morpheus8 + Lumecca</b><span class="pims-hero-nav__caption"><i class="pims-hero-nav__live" aria-hidden="true"></i><span>Ближайший&nbsp;·&nbsp;<span data-mk-next-date>3&nbsp;ноября</span></span></span></span><svg class="pims-icon pims-hero-nav__go" aria-hidden="true"><use href="#i-chev-r"/></svg></a><a class="pims-hero-nav__item" href="#price"><span class="pims-hero-nav__value">0&nbsp;₽</span><span class="pims-hero-nav__text"><b class="pims-hero-nav__title">Обучение с&nbsp;моделью</b><span class="pims-hero-nav__caption">Модель оплачивает только&nbsp;процедуру</span></span><svg class="pims-icon pims-hero-nav__go" aria-hidden="true"><use href="#i-chev-r"/></svg></a></nav>
+      <nav class="pims-hero-nav pims-page-hero__tiles" aria-label="Ближайшее"><a class="pims-hero-nav__item" href="#schedule" id="mkNext"><span class="pims-hero-nav__thumb"><img class="pims-hero-nav__img" src="media/dv-inmode3.webp" alt=""></span><span class="pims-hero-nav__text"><b class="pims-hero-nav__title">Morpheus8 + Lumecca</b><span class="pims-hero-nav__caption"><i class="pims-hero-nav__live" aria-hidden="true"></i><span>Ближайший&nbsp;· <span data-mk-next-date>3&nbsp;ноября</span></span></span></span><svg class="pims-icon pims-hero-nav__go" aria-hidden="true"><use href="#i-chev-r"/></svg></a><a class="pims-hero-nav__item" href="#price"><span class="pims-hero-nav__value">0&nbsp;₽</span><span class="pims-hero-nav__text"><b class="pims-hero-nav__title">Обучение с&nbsp;моделью</b><span class="pims-hero-nav__caption">Модель оплачивает только&nbsp;процедуру</span></span><svg class="pims-icon pims-hero-nav__go" aria-hidden="true"><use href="#i-chev-r"/></svg></a></nav>
     </div>
     <div class="pims-page-hero__media"><video class="pims-page-hero__video" src="media/mk-hv.mp4" poster="media/mk-hv.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video><button class="pims-btn pims-btn_shape_round pims-btn_color_dark pims-page-hero__play" type="button" data-video="Видео с мастер-класса" data-src="media/mk-promo.mp4" data-vert aria-label="Смотреть видео о мастер-классах со звуком"><svg class="pims-icon" aria-hidden="true"><use href="#i-play"/></svg></button></div>
   </div>
 </section>
 
-<section class="pims-mk-schedule" id="schedule" data-pims-stack>
+<section class="pims-mk-schedule" id="schedule">
   <div class="pims-mk-schedule__panel">
   <div class="pims-wrap pims-mk-schedule__in">
     <div class="pims-section-head">
@@ -6458,7 +6404,7 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
         <div class="pims-tabs pims-tabs_fill pims-mk-schedule__when" id="schS" role="group" aria-label="Даты"><button class="pims-tabs__tab pims-tabs__tab_selected" type="button" aria-pressed="true" data-s="up">Ближайшие</button><button class="pims-tabs__tab" type="button" aria-pressed="false" data-s="past">Прошедшие</button></div>
       </div>
       <div class="pims-mk-schedule__grid" id="schG"></div>
-      <div class="pims-mk-schedule__more"><button class="pims-btn pims-btn_color_outline" type="button" id="schMore"></button></div>
+      <div class="pims-mk-schedule__more"><button class="pims-btn pims-btn_color_dark" type="button" id="schMore"></button></div>
     </div>
   </div>
   </div>
@@ -6475,7 +6421,7 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
           <div class="pims-mk-price__model-text"><div class="pims-mk-price__model-head"><span class="pims-chip pims-chip_color_lime">С&nbsp;вашей моделью</span><b class="pims-mk-price__zero">0&nbsp;₽</b><p class="pims-mk-price__model-note pims-text-body">за&nbsp;обучение&nbsp;— модель платит только за&nbsp;свою процедуру</p></div><a class="pims-btn pims-btn_color_red" href="#schedule">Выбрать мастер‑класс&#8288;<svg class="pims-chevron pims-chevron_size_sm" aria-hidden="true"><use href="#i-chev-r"/></svg></a></div>
           <button class="pims-mk-price__video" type="button" data-video="Мастер-класс ПИМС" data-src="media/mk-promo.mp4" data-vert aria-label="Смотреть видео с мастер-класса"><video class="pims-mk-price__media" src="media/mk-pm.mp4" poster="media/mk-pm.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="pims-btn pims-btn_shape_round pims-btn_color_dark pims-mk-price__play" aria-hidden="true"><svg class="pims-icon"><use href="#i-play"/></svg></span></button>
         </div>
-        <div class="pims-mk-price__how"><p class="pims-mk-price__how-title pims-text-eyebrow">Как это работает</p><ol class="pims-mk-price__steps"><li class="pims-mk-price__step"><span class="pims-mk-price__step-num">1</span><span class="pims-mk-price__step-title pims-text-body">Приводите модель</span><span class="pims-mk-price__step-text pims-text-card">Пациента или&nbsp;знакомого, которому нужна процедура.</span></li><li class="pims-mk-price__step"><span class="pims-mk-price__step-num">2</span><span class="pims-mk-price__step-title pims-text-body">Делаете процедуру</span><span class="pims-mk-price__step-text pims-text-card">У&nbsp;вас свой час на&nbsp;практике, спикер рядом и&nbsp;подскажет.</span></li><li class="pims-mk-price__step"><span class="pims-mk-price__step-num pims-mk-price__step-num_accent">3</span><span class="pims-mk-price__step-title pims-text-body">Учитесь бесплатно</span><span class="pims-mk-price__step-text pims-text-card">А&nbsp;модель получает процедуру по&nbsp;сниженной цене.<span class="pm">Lumecca — 7&nbsp;500&nbsp;₽, Morpheus8 на лицо — 23&nbsp;000&nbsp;₽</span></span></li></ol></div>
+        <div class="pims-mk-price__how"><p class="pims-mk-price__how-title pims-text-eyebrow">Как это работает</p><ol class="pims-mk-price__steps"><li class="pims-mk-price__step"><span class="pims-mk-price__step-num">1</span><span class="pims-mk-price__step-title pims-text-body">Приводите модель</span><span class="pims-mk-price__step-text pims-text-card">Пациента или&nbsp;знакомого, которому нужна&nbsp;процедура.</span></li><li class="pims-mk-price__step"><span class="pims-mk-price__step-num">2</span><span class="pims-mk-price__step-title pims-text-body">Делаете процедуру</span><span class="pims-mk-price__step-text pims-text-card">У&nbsp;вас свой час на&nbsp;практике, спикер рядом и&nbsp;подскажет.</span></li><li class="pims-mk-price__step"><span class="pims-mk-price__step-num pims-mk-price__step-num_accent">3</span><span class="pims-mk-price__step-title pims-text-body">Учитесь бесплатно</span><span class="pims-mk-price__step-text pims-text-card">А&nbsp;модель получает&nbsp;процедуру по&nbsp;сниженной цене.<span class="pm">Lumecca — 7&nbsp;500&nbsp;₽, Morpheus8 на лицо — 23&nbsp;000&nbsp;₽</span></span></li></ol></div>
       </article>
       <div class="pims-mk-price__side">
         <article class="pims-mk-price__card pims-mk-price__plain"><span class="pims-chip pims-chip_color_lime pims-mk-price__label">Без модели</span><div class="pims-mk-price__plain-row"><b class="pims-mk-price__plain-price">10&nbsp;000&nbsp;₽</b><ul class="pims-mk-price__day pims-text-card" aria-label="Расписание дня"><li class="pims-mk-price__day-item"><b class="pims-mk-price__day-time">10:00</b>теория</li><li class="pims-mk-price__day-item"><b class="pims-mk-price__day-time">13:00</b>обед</li><li class="pims-mk-price__day-item"><b class="pims-mk-price__day-time">13:30</b>практика</li></ul></div><div class="pims-mk-price__plain-note"><p class="pims-mk-price__plain-label pims-text-eyebrow">Участие слушателем</p><p class="pims-mk-price__plain-text pims-text-card">Теория со&nbsp;спикером, практику смотрите со&nbsp;стороны<span class="pm">можно ли руками?</span></p></div></article>
@@ -6513,9 +6459,9 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
       <div class="pims-mk-formats__photos"><img class="pims-mk-formats__photo pims-mk-formats__photo_on" data-fx-photo="0" src="media/st-learn.jpg" alt="Индивидуальное занятие со спикером" loading="lazy"><img class="pims-mk-formats__photo" data-fx-photo="1" src="media/st-earn.jpg" alt="Спикер помогает врачу на приёме" loading="lazy"><img class="pims-mk-formats__photo" data-fx-photo="2" src="media/gl-group2.jpg" alt="Команда клиники на выездном мастер-классе" loading="lazy"></div>
       <div class="pims-mk-formats__card">
         <div class="pims-tabs pims-tabs_fill" role="tablist" aria-label="Формат обучения" data-pims-tabs><button class="pims-tabs__tab pims-tabs__tab_selected" type="button" role="tab" aria-selected="true" data-fx="0"><svg class="pims-icon pims-tabs__icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg>Индивидуально</button><button class="pims-tabs__tab" type="button" role="tab" aria-selected="false" data-fx="1"><svg class="pims-icon pims-tabs__icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Рабочий день</button><button class="pims-tabs__tab" type="button" role="tab" aria-selected="false" data-fx="2"><svg class="pims-icon pims-tabs__icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>Выездной</button></div>
-<div class="pims-mk-formats__pane" data-fx-pane="0"><h3 class="pims-mk-formats__title pims-text-h3">Индивидуальная постановка руки</h3><p class="pims-mk-formats__text pims-text-body">Один на один со спикером и вашей моделью — в спокойном темпе, без группы.</p><div class="pims-mk-formats__prices"><div class="pims-kv"><span class="pims-kv__label">Volnewmer</span><b class="pims-kv__value pims-mk-formats__value">10&nbsp;000&nbsp;₽ + 95&nbsp;₽/импульс<span class="pims-mk-formats__note">электрод — 800&nbsp;₽</span></b></div><div class="pims-kv"><span class="pims-kv__label">Ultraformer III</span><b class="pims-kv__value pims-mk-formats__value">5&nbsp;000&nbsp;₽ + 25&nbsp;₽/линия</b></div><div class="pims-kv"><span class="pims-kv__label">BeeLift</span><b class="pims-kv__value pims-mk-formats__value">5&nbsp;000&nbsp;₽ + 14&nbsp;₽/линия</b></div><div class="pims-kv"><span class="pims-kv__label">InMode Lumecca</span><b class="pims-kv__value pims-mk-formats__value">7&nbsp;500&nbsp;₽</b></div><div class="pims-kv"><span class="pims-kv__label">InMode Morpheus8</span><b class="pims-kv__value pims-mk-formats__value">лицо 23&nbsp;000&nbsp;₽, тело 26&nbsp;000&nbsp;₽</b></div><div class="pims-kv"><span class="pims-kv__label">Нитевой лифтинг</span><b class="pims-kv__value pims-mk-formats__value">закупка 2&nbsp;упаковок нитей<span class="pims-mk-formats__note">+ нити для модели и&nbsp;расходники 6&nbsp;000&nbsp;₽</span></b></div></div><div class="pims-mk-formats__who"><p class="pims-mk-formats__who-label pims-text-eyebrow">Кому подходит</p><p class="pims-mk-formats__who-text pims-text-body">Врачам, которые хотят разобрать свои случаи без группы</p></div></div>
-<div class="pims-mk-formats__pane" data-fx-pane="1" hidden><h3 class="pims-mk-formats__title pims-text-h3">Рабочий день со спикером</h3><p class="pims-mk-formats__text pims-text-body">Вы принимаете пациентов, спикер рядом помогает с параметрами и техникой.</p><div class="pims-mk-formats__prices"><div class="pims-kv"><span class="pims-kv__label">Аренда аппарата</span><b class="pims-kv__value pims-mk-formats__value">по&nbsp;прайсу аренды</b></div><div class="pims-kv"><span class="pims-kv__label">Выезд спикера</span><b class="pims-kv__value pims-mk-formats__value">10&nbsp;000&nbsp;₽</b></div><div class="pims-kv"><span class="pims-kv__label">Пациенты</span><b class="pims-kv__value pims-mk-formats__value">по&nbsp;цене для&nbsp;моделей на&nbsp;обучении</b></div></div><div class="pims-mk-formats__who"><p class="pims-mk-formats__who-label pims-text-eyebrow">Кому подходит</p><p class="pims-mk-formats__who-text pims-text-body">Врачам, которые уже работают на аппарате и хотят увереннее</p></div></div>
-<div class="pims-mk-formats__pane" data-fx-pane="2" hidden><h3 class="pims-mk-formats__title pims-text-h3">Выездной мастер-класс</h3><p class="pims-mk-formats__text pims-text-body">Спикер и аппарат приезжают в вашу клинику, и команда проходит обучение.</p><div class="pims-mk-formats__prices"><div class="pims-kv"><span class="pims-kv__label">InMode</span><b class="pims-kv__value pims-mk-formats__value">45&nbsp;000&nbsp;₽ + 4–6 моделей<span class="pims-mk-formats__note">модель: фотоомоложение — 7&nbsp;500&nbsp;₽, Morpheus8 — лицо 23&nbsp;000&nbsp;₽, тело 26&nbsp;000&nbsp;₽</span></b></div><div class="pims-kv"><span class="pims-kv__label">SMAS-лифтинг</span><b class="pims-kv__value pims-mk-formats__value">10&nbsp;000&nbsp;₽ + от&nbsp;2&nbsp;000 линий на моделях</b></div><div class="pims-kv"><span class="pims-kv__label">Volnewmer</span><b class="pims-kv__value pims-mk-formats__value">10&nbsp;000&nbsp;₽ + от&nbsp;1&nbsp;000 импульсов на моделях</b></div><div class="pims-kv"><span class="pims-kv__label">На аппаратах клиники</span><b class="pims-kv__value pims-mk-formats__value">60&nbsp;000&nbsp;₽</b></div><div class="pims-kv"><span class="pims-kv__label">Нитевой лифтинг GT</span><b class="pims-kv__value pims-mk-formats__value">закупка нитей на&nbsp;200&nbsp;000&nbsp;₽</b></div></div><div class="pims-mk-formats__who"><p class="pims-mk-formats__who-label pims-text-eyebrow">Кому подходит</p><p class="pims-mk-formats__who-text pims-text-body">Клиникам, где учится сразу несколько врачей</p></div></div>
+<div class="pims-mk-formats__pane" data-fx-pane="0"><h3 class="pims-mk-formats__title pims-text-h3-lg">Индивидуальная постановка руки</h3><p class="pims-mk-formats__text pims-text-body">Один на один со спикером и вашей моделью — в спокойном темпе, без группы.</p><div class="pims-mk-formats__prices"><div class="pims-kv"><span class="pims-kv__label">Volnewmer</span><b class="pims-kv__value pims-mk-formats__value">10&nbsp;000&nbsp;₽ + 95&nbsp;₽/импульс<span class="pims-mk-formats__note">электрод — 800&nbsp;₽</span></b></div><div class="pims-kv"><span class="pims-kv__label">Ultraformer III</span><b class="pims-kv__value pims-mk-formats__value">5&nbsp;000&nbsp;₽ + 25&nbsp;₽/линия</b></div><div class="pims-kv"><span class="pims-kv__label">BeeLift</span><b class="pims-kv__value pims-mk-formats__value">5&nbsp;000&nbsp;₽ + 14&nbsp;₽/линия</b></div><div class="pims-kv"><span class="pims-kv__label">InMode Lumecca</span><b class="pims-kv__value pims-mk-formats__value">7&nbsp;500&nbsp;₽</b></div><div class="pims-kv"><span class="pims-kv__label">InMode Morpheus8</span><b class="pims-kv__value pims-mk-formats__value">лицо 23&nbsp;000&nbsp;₽, тело 26&nbsp;000&nbsp;₽</b></div><div class="pims-kv"><span class="pims-kv__label">Нитевой лифтинг</span><b class="pims-kv__value pims-mk-formats__value">закупка 2&nbsp;упаковок нитей<span class="pims-mk-formats__note">+ нити для модели и&nbsp;расходники 6&nbsp;000&nbsp;₽</span></b></div></div><div class="pims-mk-formats__who"><p class="pims-mk-formats__who-label pims-text-eyebrow">Кому подходит</p><p class="pims-mk-formats__who-text pims-text-body">Врачам, которые хотят разобрать свои случаи без группы</p></div></div>
+<div class="pims-mk-formats__pane" data-fx-pane="1" hidden><h3 class="pims-mk-formats__title pims-text-h3-lg">Рабочий день со спикером</h3><p class="pims-mk-formats__text pims-text-body">Вы принимаете пациентов, спикер рядом помогает с параметрами и техникой.</p><div class="pims-mk-formats__prices"><div class="pims-kv"><span class="pims-kv__label">Аренда аппарата</span><b class="pims-kv__value pims-mk-formats__value">по&nbsp;прайсу аренды</b></div><div class="pims-kv"><span class="pims-kv__label">Выезд спикера</span><b class="pims-kv__value pims-mk-formats__value">10&nbsp;000&nbsp;₽</b></div><div class="pims-kv"><span class="pims-kv__label">Пациенты</span><b class="pims-kv__value pims-mk-formats__value">по&nbsp;цене для&nbsp;моделей на&nbsp;обучении</b></div></div><div class="pims-mk-formats__who"><p class="pims-mk-formats__who-label pims-text-eyebrow">Кому подходит</p><p class="pims-mk-formats__who-text pims-text-body">Врачам, которые уже работают на аппарате и хотят увереннее</p></div></div>
+<div class="pims-mk-formats__pane" data-fx-pane="2" hidden><h3 class="pims-mk-formats__title pims-text-h3-lg">Выездной мастер-класс</h3><p class="pims-mk-formats__text pims-text-body">Спикер и аппарат приезжают в вашу клинику, и команда проходит обучение.</p><div class="pims-mk-formats__prices"><div class="pims-kv"><span class="pims-kv__label">InMode</span><b class="pims-kv__value pims-mk-formats__value">45&nbsp;000&nbsp;₽ + 4–6 моделей<span class="pims-mk-formats__note">модель: фотоомоложение — 7&nbsp;500&nbsp;₽, Morpheus8 — лицо 23&nbsp;000&nbsp;₽, тело 26&nbsp;000&nbsp;₽</span></b></div><div class="pims-kv"><span class="pims-kv__label">SMAS-лифтинг</span><b class="pims-kv__value pims-mk-formats__value">10&nbsp;000&nbsp;₽ + от&nbsp;2&nbsp;000 линий на моделях</b></div><div class="pims-kv"><span class="pims-kv__label">Volnewmer</span><b class="pims-kv__value pims-mk-formats__value">10&nbsp;000&nbsp;₽ + от&nbsp;1&nbsp;000 импульсов на моделях</b></div><div class="pims-kv"><span class="pims-kv__label">На аппаратах клиники</span><b class="pims-kv__value pims-mk-formats__value">60&nbsp;000&nbsp;₽</b></div><div class="pims-kv"><span class="pims-kv__label">Нитевой лифтинг GT</span><b class="pims-kv__value pims-mk-formats__value">закупка нитей на&nbsp;200&nbsp;000&nbsp;₽</b></div></div><div class="pims-mk-formats__who"><p class="pims-mk-formats__who-label pims-text-eyebrow">Кому подходит</p><p class="pims-mk-formats__who-text pims-text-body">Клиникам, где учится сразу несколько врачей</p></div></div>
         <div class="pims-actions" id="mqFmB"><a class="pims-btn pims-btn_color_red" href="https://t.me/marina_pims?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%B4%D0%BE%D0%B1%D1%80%D0%B0%D1%82%D1%8C%20%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%20%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F%3A%20%D0%B8%D0%BD%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%2C%20%D1%80%D0%B0%D0%B1%D0%BE%D1%87%D0%B8%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%20%D1%81%D0%BE%20%D1%81%D0%BF%D0%B8%D0%BA%D0%B5%D1%80%D0%BE%D0%BC%20%D0%B8%D0%BB%D0%B8%20%D0%B2%D1%8B%D0%B5%D0%B7%D0%B4%D0%BD%D0%BE%D0%B9%20%D0%BC%D0%B0%D1%81%D1%82%D0%B5%D1%80-%D0%BA%D0%BB%D0%B0%D1%81%D1%81." target="_blank" rel="noopener"><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-tg"/></svg>Подобрать формат обучения</a><button class="pims-btn pims-btn_color_outline" type="button" data-call>Заказать звонок</button></div>
       </div>
     </div>
@@ -6548,11 +6494,11 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
     </div>
     <div class="pims-ribbon" data-pims-ribbon>
       <div class="pims-ribbon__viewport" data-pims-ribbon-viewport><div class="pims-ribbon__track">
-        <div class="pims-ribbon__item"><figure class="pims-review-card"><span class="pims-review-card__stars" aria-label="5 из 5"><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><blockquote class="pims-review-card__quote pims-text-card">Очень интересная подача материала, глубокие академические знания и внимательное отношение к каждому&nbsp;обучающемуся.</blockquote><figcaption class="pims-review-card__author"><span class="pims-review-card__avatar"><svg class="pims-icon" aria-hidden="true"><use href="#i-chat"/></svg></span><span class="pims-review-card__who"><b class="pims-review-card__name">Имя врача</b><span class="pims-review-card__role">врач-косметолог, клиника</span></span></figcaption></figure></div>
-        <div class="pims-ribbon__item"><figure class="pims-review-card"><span class="pims-review-card__stars" aria-label="5 из 5"><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><blockquote class="pims-review-card__quote pims-text-card">Самое качественное, основательное обучение по Ultraformer, которое стимулирует практиковать уверенно.</blockquote><figcaption class="pims-review-card__author"><span class="pims-review-card__avatar"><svg class="pims-icon" aria-hidden="true"><use href="#i-chat"/></svg></span><span class="pims-review-card__who"><b class="pims-review-card__name">Имя врача</b><span class="pims-review-card__role">врач-косметолог, клиника</span></span></figcaption></figure></div>
-        <div class="pims-ribbon__item"><figure class="pims-review-card"><span class="pims-review-card__stars" aria-label="5 из 5"><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><blockquote class="pims-review-card__quote pims-text-card">Потрясающий тренер… всегда очень хорошая лёгкая атмосфера, при этом профессионализм и энтузиазм&nbsp;вдохновляет.</blockquote><figcaption class="pims-review-card__author"><span class="pims-review-card__avatar"><svg class="pims-icon" aria-hidden="true"><use href="#i-chat"/></svg></span><span class="pims-review-card__who"><b class="pims-review-card__name">Имя врача</b><span class="pims-review-card__role">врач-косметолог, клиника</span></span></figcaption></figure></div>
-        <div class="pims-ribbon__item"><figure class="pims-review-card"><span class="pims-review-card__stars" aria-label="5 из 5"><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><blockquote class="pims-review-card__quote pims-text-card">Очень доступно и щедро делитесь знаниями, наработками, опытом… Вы отличный преподаватель.</blockquote><figcaption class="pims-review-card__author"><span class="pims-review-card__avatar"><svg class="pims-icon" aria-hidden="true"><use href="#i-chat"/></svg></span><span class="pims-review-card__who"><b class="pims-review-card__name">Имя врача</b><span class="pims-review-card__role">врач-косметолог, клиника</span></span></figcaption></figure></div>
-        <div class="pims-ribbon__item"><figure class="pims-review-card"><span class="pims-review-card__stars" aria-label="5 из 5"><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><blockquote class="pims-review-card__quote pims-text-card">Огромная благодарность организаторам за высокий уровень организации. Отдельная благодарность за невероятно вкусный кофе и лёгкий обед.</blockquote><figcaption class="pims-review-card__author"><span class="pims-review-card__avatar"><svg class="pims-icon" aria-hidden="true"><use href="#i-chat"/></svg></span><span class="pims-review-card__who"><b class="pims-review-card__name">Имя врача</b><span class="pims-review-card__role">врач-косметолог, клиника</span></span></figcaption></figure></div>
+        <div class="pims-ribbon__item"><figure class="pims-review-card"><span class="pims-review-card__stars" aria-label="5 из 5"><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><blockquote class="pims-review-card__quote pims-text-card">Очень интересная подача материала, глубокие академические знания и внимательное отношение к каждому&nbsp;обучающемуся.</blockquote><figcaption class="pims-review-card__author"><span class="pims-review-card__avatar"><svg class="pims-icon" aria-hidden="true"><use href="#i-chat"/></svg></span><span class="pims-review-card__who"><b class="pims-review-card__name">Имя врача</b><span class="pims-review-card__role">врач-косметолог,&nbsp;клиника</span></span></figcaption></figure></div>
+        <div class="pims-ribbon__item"><figure class="pims-review-card"><span class="pims-review-card__stars" aria-label="5 из 5"><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><blockquote class="pims-review-card__quote pims-text-card">Самое качественное, основательное обучение по Ultraformer, которое стимулирует практиковать уверенно.</blockquote><figcaption class="pims-review-card__author"><span class="pims-review-card__avatar"><svg class="pims-icon" aria-hidden="true"><use href="#i-chat"/></svg></span><span class="pims-review-card__who"><b class="pims-review-card__name">Имя врача</b><span class="pims-review-card__role">врач-косметолог,&nbsp;клиника</span></span></figcaption></figure></div>
+        <div class="pims-ribbon__item"><figure class="pims-review-card"><span class="pims-review-card__stars" aria-label="5 из 5"><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><blockquote class="pims-review-card__quote pims-text-card">Потрясающий тренер… всегда очень хорошая лёгкая атмосфера, при этом профессионализм и энтузиазм&nbsp;вдохновляет.</blockquote><figcaption class="pims-review-card__author"><span class="pims-review-card__avatar"><svg class="pims-icon" aria-hidden="true"><use href="#i-chat"/></svg></span><span class="pims-review-card__who"><b class="pims-review-card__name">Имя врача</b><span class="pims-review-card__role">врач-косметолог,&nbsp;клиника</span></span></figcaption></figure></div>
+        <div class="pims-ribbon__item"><figure class="pims-review-card"><span class="pims-review-card__stars" aria-label="5 из 5"><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><blockquote class="pims-review-card__quote pims-text-card">Очень доступно и щедро делитесь знаниями, наработками, опытом… Вы отличный преподаватель.</blockquote><figcaption class="pims-review-card__author"><span class="pims-review-card__avatar"><svg class="pims-icon" aria-hidden="true"><use href="#i-chat"/></svg></span><span class="pims-review-card__who"><b class="pims-review-card__name">Имя врача</b><span class="pims-review-card__role">врач-косметолог,&nbsp;клиника</span></span></figcaption></figure></div>
+        <div class="pims-ribbon__item"><figure class="pims-review-card"><span class="pims-review-card__stars" aria-label="5 из 5"><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><blockquote class="pims-review-card__quote pims-text-card">Огромная благодарность организаторам за высокий уровень организации. Отдельная благодарность за невероятно вкусный кофе и лёгкий обед.</blockquote><figcaption class="pims-review-card__author"><span class="pims-review-card__avatar"><svg class="pims-icon" aria-hidden="true"><use href="#i-chat"/></svg></span><span class="pims-review-card__who"><b class="pims-review-card__name">Имя врача</b><span class="pims-review-card__role">врач-косметолог,&nbsp;клиника</span></span></figcaption></figure></div>
       </div></div>
       <div class="pims-ribbon__nav">
         <div class="pims-ribbon__dots" data-pims-ribbon-dots></div>
@@ -6650,7 +6596,7 @@ html body #devModal .dm-p .dm-im{object-fit:cover!important}
         <h2 class="pims-lead__title pims-text-h2">Заберите рабочие параметры&nbsp;спикеров</h2>
         <p class="pims-lead__text pims-text-lead">Брошюра, по&nbsp;которой спикеры работают на&nbsp;мастер‑классах.<span class="pm">тот ли документ — уточнить</span></p>
         <ul class="pims-lead__list pims-text-body"><li class="pims-lead__item">Параметры Morpheus8 для&nbsp;лица, шеи и&nbsp;тела</li><li class="pims-lead__item">Параметры Lumecca по&nbsp;типам задач</li><li class="pims-lead__item">Параметры Ultraformer III по&nbsp;зонам</li><li class="pims-lead__item">Уход за&nbsp;пациентом после процедур</li></ul>
-        <p class="pims-lead__note pims-text-lead">Пришлём в&nbsp;мессенджер&nbsp;— бесплатно.</p>
+        <p class="pims-lead__note pims-text-lead">Пришлём в&nbsp;мессенджер&nbsp;—&nbsp;бесплатно.</p>
         <div class="pims-actions"><a class="pims-btn pims-btn_color_red" href="https://t.me/marina_pims" target="_blank" rel="noopener"><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-tg"/></svg>Забрать в&nbsp;Telegram</a><a class="pims-btn pims-btn_color_outline" href="#" data-wa><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-wa"/></svg>Забрать в&nbsp;WhatsApp</a></div>
       </div>
       <div class="pims-lead__preview" aria-hidden="true"><span class="pims-mk-lead__sheet pims-mk-lead__sheet_far"></span><span class="pims-mk-lead__sheet"></span><span class="pims-mk-lead__doc"><svg class="pims-mk-lead__logo"><use href="#i-logo"/></svg><span class="pims-chip pims-chip_size_sm pims-chip_color_dark pims-mk-lead__pdf">PDF</span><b class="pims-mk-lead__doc-title">Рабочие параметры спикеров</b><span class="pims-mk-lead__doc-sub pims-text-caption">Morpheus8 · Lumecca · Ultraformer III</span><img class="pims-mk-lead__doc-photo" src="media/bt-inmode2.jpg" alt=""></span></div>
@@ -7406,7 +7352,7 @@ var L=MKD.L,TODAY=MKD.TODAY,WD=MKD.WD;
 /* спикеры: карточки в разметке; окно спикера берёт фото, имя, должность и скрытое __bio из карточки */
 (function(){var sp=document.getElementById("mqSp"),M=document.getElementById("spModal");if(!sp||!M)return;document.body.appendChild(M);
  function openSp(c){var ph=c.querySelector(".pims-speaker-card__photo,.pims-mk-speakers__initials"),bio=c.querySelector(".pims-mk-speakers__bio");
-  document.getElementById("spPic").innerHTML=!ph?"":ph.tagName==="IMG"?Object.assign(document.createElement("img"),{className:"pims-photo-modal__img",src:ph.src,alt:ph.alt}).outerHTML:ph.outerHTML;document.getElementById("spTitle").textContent=c.querySelector(".pims-speaker-card__name").textContent;
+  document.getElementById("spPic").innerHTML=!ph?"":ph.tagName==="IMG"?Object.assign(document.createElement("img"),{className:"pims-photo-modal__img pims-photo-modal__img_face",src:ph.src,alt:ph.alt}).outerHTML:ph.outerHTML;document.getElementById("spTitle").textContent=c.querySelector(".pims-speaker-card__name").textContent;
   document.getElementById("spRole").textContent=c.querySelector(".pims-speaker-card__role").textContent;var b=document.getElementById("spBio");b.innerHTML=bio?bio.outerHTML:"";if(b.firstChild)b.firstChild.hidden=false;
   window.pimsModal.open(M)}
  sp.addEventListener("click",function(e){var c=e.target.closest("[data-sp]");if(c&&!e.target.closest("[data-pims-ribbon-prev],[data-pims-ribbon-next]"))openSp(c)})})();
@@ -7452,7 +7398,6 @@ var SP={
 };
 var INV=[["Алексей Святогор","Juvelook и Lenisna"],["Алексей Кодяков и Заза Абаев","нити Gruzdev Trend"],["Оюна Анганова","полимолочная кислота, пилинги"]];
 function ini(n){return n.split(" ").map(function(x){return x[0]}).join("").slice(0,2)}
-function avs(list){return '<span class="avs">'+list.map(function(k){return '<span class="ava">'+ini(SP[k].n)+'</span>'}).join("")+'</span>'}
 function spNames(list){return list.length>1?list.map(function(k){return SP[k].n.split(" ")[1]||SP[k].n}).join(", "):SP[list[0]].n}
 function spSub(list){return list.length>1?"Ведут вместе":SP[list[0]].s}
 
@@ -7512,7 +7457,6 @@ function remText(x){return TG+"?text="+encodeURIComponent("Здравствуй�
 function tags(x){var h='<span class="pims-chip pims-chip_color_dark">'+x.f+'</span>';if(x.tag)h+='<span class="pims-chip pims-chip_color_lime">'+x.tag+'</span>';return h}
 
 var SPIMG={ponomareva:"sp-pono",kolke:"sp-kolke",kuzovleva:"sp-kuz2",bendlin:"sp-bend",filatova:"sp-filat"};
-avs=function(list){return '<span class="avs">'+list.map(function(k){return SPIMG[k]?'<img class="ava" src="media/'+SPIMG[k]+'.jpg" alt="">':'<span class="ava">'+ini(SP[k].n)+'</span>'}).join("")+'</span>'};
 var GAL={inmode:[["","Практика на Morpheus8","mkc-inmode3.jpg"],["","Теория со спикером","bt-theory.jpg"],["","Практика на модели","bt-practice2.jpg"],["","Группа врачей","gl-group2.jpg"]],
  vol:[["","Volnewmer","mkc-vol3.jpg"],["","Теория со спикером","bt-theory.jpg"],["","Практика на модели","st-learn.jpg"]],
  smas:[["","SMAS-лифтинг","mkc-smas.jpg"],["","Теория со спикером","bt-theory.jpg"]],
@@ -7631,7 +7575,7 @@ mark();var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(mar
 
 <script>
 /* градиент под элементами управления на фото в окнах */
-(function(){function add(){document.querySelectorAll("#mkModal .mk-main,#devModal .mk-main,#dwModal .dw-gm").forEach(function(m){if(!m.querySelector(".mk-shade")){var i=document.createElement("i");i.className="mk-shade";i.setAttribute("aria-hidden","true");m.appendChild(i)}})}
+(function(){function add(){document.querySelectorAll("#devModal .mk-main,#dwModal .dw-gm").forEach(function(m){if(!m.querySelector(".mk-shade")){var i=document.createElement("i");i.className="mk-shade";i.setAttribute("aria-hidden","true");m.appendChild(i)}})}
  add();new MutationObserver(add).observe(document.body,{childList:true,subtree:true})})();
 </script>
 <script>

@@ -549,6 +549,7 @@
   --pims-page-hero-panel-col:1;
   --pims-page-hero-media-col:2;
   --pims-page-hero-gap:var(--pims-space-sm);
+  --pims-page-hero-col-gap:var(--pims-page-hero-gap);   /* на планшете и телефоне — 0: края по общей сетке */
   --pims-page-hero-radius:var(--pims-radius-2xl);
   --pims-page-hero-media-radius:var(--pims-radius-2xl);
   --pims-page-hero-media-height:auto;                   /* видео по высоте плашки; на планшете и телефоне — полоса */
@@ -600,6 +601,7 @@
   --pims-mk-window-bar-prepay:inline-flex;             /* «Внести предоплату» в панели; на телефоне — только во вкладке «Стоимость» */
   --pims-mk-window-result:220px;                       /* итоги «Что получите»: в ряд, пока помещаются */
   --pims-mk-window-main-btn:240px;
+  --pims-mk-window-actions-justify:flex-end;           /* кнопки справа от Марины; на планшете и телефоне — от левого края */
   /* плавающая кнопка «Смотреть ближайшие мастер-классы» */
   --pims-mk-stick:inline-flex;                          /* на телефоне и планшете скрыта */
   --pims-mk-stick-up:-90deg;                            /* шеврон смотрит вверх */
@@ -607,6 +609,7 @@
   /* лид-магнит «Заберите рабочие параметры спикеров» на «Мастер-классах»: превью брошюры */
   --pims-mk-lead-doc:60%;                              /* ширина листа брошюры в красном превью */
   --pims-mk-lead-doc-top:6%;
+  --pims-mk-lead-doc-bottom:6%;                         /* брошюра целиком; на телефоне уходит за низ превью */
   --pims-mk-lead-tilt:-3deg;
   --pims-mk-lead-tilt-back:5deg;
   --pims-mk-lead-tilt-far:10deg;
@@ -639,7 +642,7 @@
   --pims-mk-after-body-pad:var(--pims-space-md) var(--pims-space-md) var(--pims-space-sm);
   --pims-mk-after-dot-index:0;
   /* «Мастер-классы ведут практикующие врачи» — спикеры на «Мастер-классах» */
-  --pims-mk-speakers-item:calc((100% - 4.2 * var(--pims-space-card-gap)) / 5.2);   /* в окне 5,2 / 3,6 / 2,3 / 1,2 карточки */
+  --pims-mk-speakers-item:calc((100% - 4 * var(--pims-space-card-gap)) / 5);   /* в окне 5 (как было) / 3,6 / 2,3 / 1,2 карточки */
   --pims-mk-speakers-initials:var(--pims-font-size-4xl);
   --pims-mk-speakers-value:var(--pims-font-size-sm);      /* образование и направления в окне спикера */
   /* «Обучение индивидуально или в вашей клинике» — форматы на «Мастер-классах» */
@@ -1371,6 +1374,11 @@
     --pims-mk-speakers-item:calc((100% - 2.6 * var(--pims-space-card-gap)) / 3.6);
     --pims-mk-after-cols:repeat(2,minmax(0,1fr));
     --pims-mk-after-chat-span:1 / -1;
+    --pims-faq-ask-radius:var(--pims-radius-card);   /* на ноутбуке в колонке не помещается в строку — карточкой */
+    --pims-mk-formats-cols:minmax(0,1fr);
+    --pims-mk-formats-photo:300px;
+    --pims-mk-schedule-bar:column;
+    --pims-mk-schedule-bar-align:flex-start;
   }
 }
 
@@ -1685,6 +1693,8 @@
     --pims-mk-window-gallery-pos:static;
     --pims-mk-window-photo:16 / 10;
     --pims-mk-window-pad:var(--pims-space-md) var(--pims-space-xs) var(--pims-space-xl);
+    --pims-page-hero-col-gap:0px;
+    --pims-mk-window-actions-justify:flex-start;
   }
 }
 
@@ -2096,6 +2106,10 @@
     --pims-mk-window-call-pad:0px;
     --pims-mk-window-bar-prepay:none;
     --pims-mk-window-bar-pad:var(--pims-space-xs);
+    --pims-mk-lead-doc-bottom:-18%;
+    --pims-page-hero-col-gap:0px;
+    --pims-mk-window-actions-justify:flex-start;
+    --pims-mk-window-main-btn:none;
   }
 }
 

@@ -451,69 +451,18 @@ html.m3bg .mk3-ct3{display:flex;align-items:center;gap:8px;margin-left:auto;flex
 .mk3-nx{padding-right:52px!important}
 /* окно мастер-класса */
 
-#mkModal .mk-act .btn{flex:1}
-#mkModal .mk-act .ic{width:18px;height:18px}
 /* форматы: плашка цены розовая */
 
 /* окно мастер-класса (из прототипа) — недостающие стили */
-#mkModal .mk-sec{display:grid;gap:12px;padding:22px 0;border-bottom:1px solid var(--line)}
-#mkModal .mk-sec:last-child{border-bottom:0}
-#mkModal .mk-sec h4{margin:0;font:600 var(--fs-2xs)/1 var(--text);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
-#mkModal .lst{margin:0;padding:0;list-style:none;display:grid;gap:4px}
-#mkModal .lst li{position:relative;padding:5px 0 5px 18px;font-size:var(--fs-body);line-height:1.45}
-#mkModal .lst li::before{content:"";position:absolute;left:0;top:1.05em;width:8px;height:1.5px;background:var(--red)}
 
-#mkModal .mk-pr .row:first-child{background:#FFECEC}
-#mkModal .mk-pr .row:first-child .top span{color:var(--red)}
-#mkModal .mk-pr .note{font-size:var(--fs-sm);color:var(--ink-3);margin:4px 0 0}
-#mkModal .mk-main{position:relative}
-#mkModal .mk-main .vimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#mkModal .mk-main>span:not(.pm){position:absolute;left:14px;top:14px;z-index:2;display:inline-flex;height:28px;padding:0 12px;align-items:center;border-radius:var(--r-pill);background:rgba(255,255,255,.92);font:500 12px/1 var(--text);color:var(--ink)}
-#mkModal .mk-main>span::before{display:none}
-#mkModal .mk-th button{position:relative;overflow:hidden;padding:0}
-#mkModal .mk-th button img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#mkModal .mk-act .btn{flex:1}
-#mkModal .avs img.ava{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 20%;display:block}
-#mkModal .mk-act .btn{padding:0 16px;font-size:15px;min-width:0}
-#mkModal .mk-act .btn-red{flex:1.25}
-#mkModal .mk-act .btn svg{width:18px;height:18px;flex:none}
 /* окно мастер-класса v0.42 */
-#mkModal .mk-mt{grid-template-columns:auto auto minmax(0,1fr)!important;margin-right:0!important}
-#mkModal .mk-mt>div{padding:14px 22px!important;border-left:1px solid var(--line)}
-#mkModal .mk-mt>.c1{padding-left:0!important;border-left:0}
-#mkModal .mk-mt>.c3{grid-column:auto!important}
-
-#mkModal .avs img.ava{width:36px!important;height:36px!important}
-#mkModal .mk-tabs{display:inline-flex!important;align-self:start;gap:2px!important;padding:4px!important;margin:4px 0 0!important;border:0!important;border-radius:var(--r-pill);background:#fff!important;position:sticky;top:8px}
-#mkModal .mk-tabs button{border:0!important;height:38px}
-#mkModal .mk-tabs button:not(.on):hover{background:var(--bg)!important}
-#mkModal .mk-tabs button.on{background:var(--ink)!important;color:#fff!important}
-#mkModal .mk-bd{padding-top:18px!important;gap:16px!important}
-#mkModal .mk-pane{display:grid;gap:8px}
-#mkModal .mk-pane[hidden]{display:none}
-#mkModal .mk-sec{padding:20px 22px!important;border:0!important;border-radius:var(--r-md);background:#fff;gap:10px!important}
-#mkModal .mk-sec h4{margin:0!important}
-#mkModal .lst{gap:0!important}
-#mkModal .lst li{padding:4px 0 4px 18px!important}
-#mkModal .lst li::before{background:var(--red)!important;top:1em!important}
-#mkModal .mk-pr{gap:8px}
-#mkModal .mk-pr .row:first-child{background:#fff!important}
-#mkModal .mk-pr .row:first-child .top span{color:var(--red)!important}
-#mkModal .mk-pr .note{padding:0 4px}
 
 /* окно мастер-класса v0.43 */
-#mkModal .mk-mt{grid-template-columns:auto minmax(0,1fr)!important;margin-right:-52px!important}
+
 #mkSc{padding-right:24px!important;scrollbar-width:thin;scrollbar-color:rgba(28,25,25,.2) transparent}
-#mkModal .mk-act{padding-right:24px!important}
-
-#mkModal .lst li::before{height:2px!important;top:14px!important;opacity:1!important}#mkModal .lst li{line-height:22px!important}
-
-#mkModal .mk-pr .top{align-items:flex-start}
 
 /* цены в окне — компактнее */
-#mkModal .mk-pr .top span{font:600 var(--fs-h5)/1.2 var(--head)!important;letter-spacing:-.01em!important}
 
-#mkModal .mk-pr .row:first-child .top span{color:var(--red)!important}
 /* форматы: цены чёрные */
 
 /* кнопки-переключатели: крупнее и явно кликабельные, один размер */
@@ -568,11 +517,7 @@ html.m3bg .mk3-nx:hover .mk3-live::after{border-color:var(--red)!important}
 
 /* v0.44 — правки 23 ноября */
 html.m3bg .mk3-bg{background:var(--coral-hero)!important}
-#mkModal .mk-tabs{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px!important;width:100%;padding:0!important;background:transparent!important}
-#mkModal .mk-tabs button{height:var(--tab-m)!important;background:#fff!important;color:var(--ink)!important;padding:0 10px!important}
-#mkModal .mk-tabs button.on{background:var(--ink)!important;color:#fff!important}
-#mkModal .mk-pr .row .top{display:flex!important;justify-content:space-between!important;align-items:baseline!important;gap:16px!important}
-#mkModal .mk-pr .row .top span{text-align:right!important;white-space:nowrap}
+
 .mq-ld-c .chip{align-self:flex-start}
 /* спикеры — слайдер на всю ширину экрана, 5 карточек в контейнере, стрелки снизу */
 
