@@ -64,9 +64,30 @@
         d.setAttribute('aria-current', i === c ? 'true' : 'false');
       });
       if (nav) nav.classList.toggle('pims-ribbon__nav_hidden', max <= 0);
+      root.classList.toggle('pims-ribbon_grab', max > 0 && fine.matches);
       if (prev) prev.disabled = vp.scrollLeft <= 2;
       if (next) next.disabled = atEnd;
     }
+    /* мышью — тянуть ленту (курсор «рука»); на сенсорном экране лента листается свайпом сама */
+    var fine = window.matchMedia('(hover: hover) and (pointer: fine)'), drag = null, moved = false;
+    vp.addEventListener('mousedown', function (e) { if (fine.matches && root.classList.contains('pims-ribbon_grab') && e.button === 0) e.preventDefault(); });
+    vp.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0 || !root.classList.contains('pims-ribbon_grab')) return;
+      drag = { x: e.clientX, l: vp.scrollLeft }; moved = false;
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      var dx = e.clientX - drag.x;
+      if (!moved && Math.abs(dx) > 4) { moved = true; root.classList.add('pims-ribbon_drag'); }
+      if (moved) vp.scrollLeft = drag.l - dx;
+    });
+    window.addEventListener('pointerup', function () {
+      if (!drag) return;
+      drag = null;
+      if (moved) { root.classList.remove('pims-ribbon_drag'); go(current()); setTimeout(function () { moved = false; }, 0); }
+    });
+    vp.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    vp.addEventListener('dragstart', function (e) { e.preventDefault(); });
     if (prev) prev.addEventListener('click', function () { vp.scrollBy({ left: -step(), behavior: 'smooth' }); });
     if (next) next.addEventListener('click', function () { vp.scrollBy({ left: step(), behavior: 'smooth' }); });
     var t;
@@ -199,7 +220,7 @@
     });
   }
 
-  /* ---------- «Менеджер на связи»: окошко; кнопка появляется после обложки и прячется с блока контактов (data-pims-fab="auto", data-pims-fab-stop) ---------- */
+  /* ---------- «Менеджер на связи»: окошко; кнопка появляется после обложки и прячется с блока контактов (data-pims-fab="auto", data-pims-fab-stop) и пока на экране блок со своим менеджером (data-pims-fab-hide: квиз «Аренды») ---------- */
   function initFab(f) {
     var toggle = f.querySelector('[data-pims-fab-toggle]');
     var pop = f.querySelector('[data-pims-fab-pop]');
@@ -217,8 +238,15 @@
     var hours = function () { var h = (new Date().getUTCHours() + 3) % 24; f.classList.toggle('pims-fab_off-hours', h < 10 || h >= 20); };
     hours(); setInterval(hours, 60000);
     if (f.getAttribute('data-pims-fab') === 'auto') {
-      var stop = document.querySelector('[data-pims-fab-stop]');
-      var upd = function () { f.classList.toggle('pims-fab_hidden', window.scrollY < 600 || (!!stop && stop.getBoundingClientRect().top < window.innerHeight)); };
+      var stop = document.querySelector('[data-pims-fab-stop]'), away = new Map();
+      var upd = function () {
+        var hide = false; away.forEach(function (v) { if (v) hide = true; });
+        f.classList.toggle('pims-fab_hidden', hide || window.scrollY < 600 || (!!stop && stop.getBoundingClientRect().top < window.innerHeight));
+      };
+      if ('IntersectionObserver' in window) {
+        var aio = new IntersectionObserver(function (es) { es.forEach(function (e) { away.set(e.target, e.isIntersecting); }); upd(); });
+        document.querySelectorAll('[data-pims-fab-hide]').forEach(function (el) { aio.observe(el); });
+      }
       window.addEventListener('scroll', upd, { passive: true });
       upd();
     }

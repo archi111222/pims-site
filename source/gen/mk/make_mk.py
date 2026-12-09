@@ -6,11 +6,11 @@ s=open(D+'glavnaya.src.html',encoding='utf-8').read()
 def rr(a,b,n=1):
     global s
     c=s.count(a); assert c==n,(c,a[:120]); s=s.replace(a,b)
-VER='Мастер-классы · дизайн v0.89'
+VER='Мастер-классы · дизайн v0.90'
 s=re.sub(r'Главная · дизайн v0\.\d+',VER,s)
 s=re.sub(r'<title>[^<]*</title>','<title>ПИМС — Мастер-классы</title>',s,count=1)
 # шапка и меню (компоненты pims-header, pims-menu): шапка появляется после прокрутки, текущая страница — своя
-rr('<header class="pims-header pims-header_fixed" id="hdr" data-pims-header>','<header class="pims-header pims-header_fixed pims-header_after-hero" id="hdr" data-pims-header>')
+rr('<header class="pims-header pims-header_fixed" id="hdr" data-pims-header="hide">','<header class="pims-header pims-header_fixed pims-header_after-hero" id="hdr" data-pims-header="hide">')
 rr('<a class="pims-header__link pims-header__link_current" href="#top" aria-current="page">Главная</a>','<a class="pims-header__link" href="https://claude.ai/artifact/BTTAFfknzxJcR5ME3dqsDj">Главная</a>')
 rr('<a class="pims-menu__item pims-menu__item_current" href="#top" aria-current="page" data-pims-modal-close data-pims-menu-photo="0">Главная</a>','<a class="pims-menu__item" href="https://claude.ai/artifact/BTTAFfknzxJcR5ME3dqsDj" data-pims-modal-close data-pims-menu-photo="0">Главная</a>')
 rr('<a class="pims-header__link" href="https://claude.ai/artifact/MgEtoEobnKeekMLqn8AYn1">Мастер-классы</a>','<a class="pims-header__link pims-header__link_current" href="#top" aria-current="page">Мастер-классы</a>')

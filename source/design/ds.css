@@ -67,6 +67,7 @@
   --pims-gradient-page-hero-shade:linear-gradient(100deg,rgba(226,0,12,.92) 0%,rgba(226,0,12,.78) 38%,rgba(226,0,12,.25) 68%,rgba(226,0,12,0) 85%);
   --pims-gradient-page-hero-glow:radial-gradient(closest-side,rgba(255,6,0,.8),rgba(255,6,0,.42) 52%,rgba(255,6,0,0));
   --pims-gradient-haze-coral:radial-gradient(60% 80% at 0% 0%,#FFDCD8 0%,rgba(255,220,216,0) 70%),radial-gradient(55% 65% at 100% 100%,#FFE4DE 0%,rgba(255,228,222,0) 70%),#FFF4F1;
+  --pims-gradient-shine:linear-gradient(110deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.38) 50%,rgba(255,255,255,0) 70%);
   --pims-gradient-coral:radial-gradient(62% 78% at 90% 4%,#FF0500 0%,rgba(255,5,0,.78) 34%,rgba(255,5,0,0) 78%),radial-gradient(58% 70% at 4% 104%,#FF8A80 0%,rgba(255,138,128,0) 74%),#FF5A4C;
   /* шрифты */
   --pims-font-head:"Vela Sans","Onest",system-ui,sans-serif;
@@ -200,6 +201,8 @@
   --pims-duration-hover:var(--pims-motion-hover);           /* карточки и кнопки при наведении (Артур, 9 дек.: плавно, как «Подробнее») */
   --pims-easing-hover:var(--pims-motion-ease-soft);         /* мягкая кривая наведения */
   --pims-live-dot:var(--pims-space-xs);                     /* точка «ближайший»: плитки обложки, плашка «Ближайший», плавающая кнопка */
+  --pims-arrow-size:36px;                                   /* круглая кнопка-стрелка: ленты, «О спикере», строки заработка, плашки — одна на сайт (Артур, 9 дек.) */
+  --pims-arrow-icon:16px;                                   /* шеврон в ней — один размер и толщина */
   --pims-opacity-visible:1;                                  /* полностью видно (выбранное, при наведении) */
   --pims-leading-tight:1;                                   /* строка в одну линию: кнопки, метки, значения */
   --pims-leading-snug:1.2;                                  /* подпись в две строки: метки, кнопка видео */
@@ -337,8 +340,8 @@
   --pims-chevron-shift:0px;                          /* текущий сдвиг; родитель при наведении ставит shift-hover */
   --pims-chevron-down-angle:90deg;                   /* шеврон «вниз» */
   /* лента со стрелками: мастер-классы, аренда, каталог, отзывы, спикеры, покупка */
-  --pims-ribbon-arrow-size:36px;                     /* стрелка ленты: один маленький круг на всех лентах и ширинах (Артур, 9 дек.) */
-  --pims-ribbon-arrow-icon:16px;                     /* шеврон в стрелке */
+  --pims-ribbon-arrow-size:var(--pims-arrow-size);   /* стрелка ленты: один маленький круг на всех лентах и ширинах (Артур, 9 дек.) */
+  --pims-ribbon-arrow-icon:var(--pims-arrow-icon);   /* шеврон в стрелке */
   --pims-ribbon-gap:var(--pims-space-sm);            /* между карточками любой ленты — один на сайт (Артур, 9 дек.); на телефоне 8 */
   --pims-ribbon-nav-gap:var(--pims-space-xl);        /* от видимого края карточек до стрелок */
   --pims-ribbon-arrow-gap:var(--pims-space-xs);      /* между двумя стрелками */
@@ -358,6 +361,12 @@
   --pims-btn-flow-size:220%;                         /* ширина градиента красной кнопки */
   --pims-btn-flow-duration:var(--pims-motion-flow);  /* один проход переливания */
   --pims-btn-red-fill:var(--pims-gradient-accent);   /* заливка красной кнопки */
+  --pims-btn-shine:var(--pims-gradient-shine);       /* блик на красной кнопке при наведении (Артур, 9 дек.) */
+  --pims-btn-shine-x:-110%;
+  --pims-btn-shine-to:110%;
+  --pims-btn-shine-time:.8s;
+  --pims-btn-shine-move:none;
+  --pims-btn-ghost-hover-fg:var(--pims-color-surface-dark);   /* текст прозрачной кнопки при наведении — тёмный и на тёмной подложке (квиз) */
   --pims-btn-red-hover:brightness(1.08);             /* красная кнопка при наведении — чуть светлее (Артур, 9 дек.: плавно) */
   --pims-btn-press:1px;                              /* сдвиг вниз при нажатии */
   --pims-disabled-opacity:.45;                       /* неактивная кнопка, стрелка, поле */
@@ -434,6 +443,7 @@
   --pims-ribbon-bleed:calc((100cqw - var(--pims-page-width)) / 2);   /* лента выходит к краям экрана, и шире контейнера 1720 (cqw — ширина ленты, она контейнер) */
   --pims-ribbon-inset:calc((var(--pims-page-width) - 100cqw) / 2);   /* первая карточка — на линии контента; тот же отступ у прокрутки */
   --pims-ribbon-top-room:4px;                        /* запас сверху под тень */
+  --pims-ribbon-wide-cols:minmax(0,1fr);            /* _grid_wide: колонки от 761 (блок задаёт свои) */
   --pims-ribbon-tablet-cols:2;                       /* _grid_tablet: колонок на планшете */
   --pims-ribbon-desktop-cols:minmax(0,1fr);         /* _grid_desktop: колонки (узор повторяется); блок может задать свои */
   /* фото с плашками: метки и дата в углу */
@@ -499,7 +509,7 @@
   --pims-speaker-plate-pad:12px 14px;
   --pims-speaker-plate-radius:14px;
   --pims-speaker-role-size:12.5px;
-  --pims-speaker-go:32px;                            /* кружок со стрелкой «О спикере» */
+  --pims-speaker-go:var(--pims-arrow-size);          /* кружок со стрелкой «О спикере» */
   --pims-speaker-gap:var(--pims-space-sm);           /* от текста до «О спикере» */
   --pims-speaker-plate-gap:3px;
   --pims-speaker-name-leading:1.25;
@@ -593,7 +603,6 @@
   --pims-page-hero-nav-gap:var(--pims-space-2xs);
   --pims-page-hero-btns-gap:var(--pims-space-xs);
   --pims-page-hero-actions-gap:var(--pims-space-sm);
-  --pims-page-hero-title:clamp(48px,3.5vw,68px);
   --pims-page-hero-lead-max:540px;
   --pims-page-hero-nav:flex;                            /* ссылки на страницы в строке обложки; уже 1440 — бургер */
   --pims-page-hero-wide:inline-flex;                    /* WhatsApp и MAX */
@@ -624,14 +633,17 @@
   --pims-page-hero-pin:40px;                         /* «Контакты»: значок адреса в плитке */
   --pims-page-hero-after:var(--pims-space-section-end);   /* _gap: отступ под обложкой — как между секциями («Контакты», «Мастер-классы») */
   --pims-page-hero-shade:var(--pims-color-page-hero-shade);   /* затемнение слева под текстом; у _video — мягкая подсветка, как под текстом главной */
-  --pims-page-hero-lead:block;                          /* подводка; у _video на телефоне скрыта */
-  /* _video — обложка «Мастер-классов» (Артур, 9 дек.): фон как на главной, одна кнопка, крупное видео с плашкой «Ближайший» */
-  --pims-page-hero-video-shade:var(--pims-color-hero-shade);
-  --pims-page-hero-video-title:clamp(48px,3.5vw,68px);   /* 3 строки по смыслу: «Научим аппаратным методикам, / на которых вы сможете / зарабатывать больше» */
-  --pims-page-hero-video-height:auto;                    /* видео по высоте плашки; на планшете и телефоне — крупно */
-  --pims-page-hero-video-lead:block;
+  --pims-page-hero-lead-full:inline;                    /* подводка: длинная; на телефоне — короткая («Аренда») */
+  --pims-page-hero-lead-short:none;
+  --pims-page-hero-facts-wide:grid;                     /* _wide: факты только на компьютере («Аренда») */
+  /* _soft — фон как на обложке главной («Мастер-классы», «Аренда»); _video — плашка «Ближайший» на видео на телефоне («Мастер-классы») */
+  --pims-page-hero-soft-shade:var(--pims-color-hero-shade);
+  --pims-page-hero-video-height:var(--pims-page-hero-media-height);   /* _video: как у всех; на телефоне — крупнее */
+  --pims-page-hero-video-tiles:block;                    /* плитки «Ближайший» и «0 ₽»; на телефоне — плашка на видео */
+  --pims-page-hero-next:none;
   --pims-page-hero-next-inset:var(--pims-space-md);      /* белая плашка «Ближайший» от края видео */
-  --pims-page-hero-next-pad:var(--pims-space-md) var(--pims-space-lg);
+  --pims-page-hero-next-pad:var(--pims-space-md) calc(var(--pims-arrow-size) + 2 * var(--pims-space-md)) var(--pims-space-md) var(--pims-space-lg);   /* справа — место под круглую стрелку */
+  --pims-page-hero-next-go-end:var(--pims-space-md);
   --pims-page-hero-next-gap:6px;
   --pims-page-hero-next-title:20px;
   --pims-page-hero-next-lines:2;                         /* название — не длиннее 2 строк */
@@ -646,7 +658,18 @@
   --pims-ct-req-tight:var(--pims-space-2xs);               /* название реквизита → значение */
   --pims-page-hero-fact-wrap:nowrap;                     /* значение факта в строку; на телефоне переносится */
   /* каталог «Аренды»: строка фильтра и «Весь прайс» над лентой */
-  --pims-ar-rent-bar-gap:var(--pims-space-sm);
+  --pims-ar-rent-gap:var(--pims-space-md);              /* каталог: линия → вкладки → карточки → «Весь прайс» */
+  --pims-ar-rent-cols:repeat(3,minmax(0,1fr));         /* 3 × 2; вертикальный планшет — 2 × 3; телефон — список (Артур, 9 дек.) */
+  --pims-ar-rent-grid-gap:var(--pims-space-sm);
+  --pims-ar-rent-actions:minmax(0,1fr) minmax(0,1fr);  /* «Арендовать» и «Подробнее» в ряд, как на «Мастер-классах» */
+  --pims-ar-rent-badge:grid;                           /* значки и цены во вкладках; на телефоне нет */
+  --pims-ar-rent-note:block;
+  --pims-ar-rent-long:inline;                          /* «Все аппараты»; на телефоне «Все 6» */
+  --pims-ar-rent-count:none;
+  --pims-ar-rent-tab-pad:var(--pims-tab-rich-pad);
+  --pims-ar-rent-filter-bleed:0px;                     /* на телефоне строка вкладок листается до края экрана */
+  --pims-ar-rent-filter-inset:0px;
+  --pims-ar-rent-tab-height:var(--pims-tab-rich-height);
   /* квиз «Забронируйте аппарат на свою дату» на «Аренде»: тёмная плашка, слева текст, справа шаги */
   --pims-ar-quiz-glow:radial-gradient(60% 90% at 100% 0%,rgba(255,5,0,.32) 0%,rgba(255,5,0,0) 70%);   /* красное свечение в углу */
   --pims-ar-quiz-cols:minmax(0,1fr) minmax(0,1.1fr);   /* на планшете и телефоне — друг под другом */
@@ -666,7 +689,7 @@
   --pims-ar-quiz-q:var(--pims-font-size-xl);           /* вопрос шага */
   --pims-ar-quiz-opt-cols:minmax(0,1fr);
   /* таблица заработка «До 140 000 ₽ в день» на «Аренде»: строка-карточка на аппарат; на планшете и телефоне — карточки */
-  --pims-ar-earn-cols:minmax(0,1.5fr) repeat(3,minmax(0,1fr)) auto;   /* аппарат, три значения, стрелка */
+  --pims-ar-earn-cols:minmax(0,1.5fr) repeat(3,minmax(0,1fr)) var(--pims-arrow-size);   /* пример, три значения, стрелка — у подписей колонок те же колонки */
   --pims-ar-earn-list-cols:minmax(0,1fr);              /* на планшете — две колонки карточек */
   --pims-ar-earn-head:grid;                            /* подписи колонок сверху; в карточках — у каждого значения */
   --pims-ar-earn-label:none;
@@ -687,9 +710,16 @@
   --pims-ar-earn-thumb-img:165%;                       /* верх аппарата крупно, без колёс */
   --pims-ar-earn-value:20px;
   --pims-ar-earn-net-pad:6px 12px;
-  --pims-ar-earn-go:44px;
-  --pims-ar-earn-go-bg:var(--pims-color-bg-page);      /* стрелка; при наведении на строку — красная */
-  --pims-ar-earn-go-fg:var(--pims-color-text);
+  --pims-ar-earn-go-display:block;                      /* круглая стрелка; на телефоне — красный шеврон у названия */
+  --pims-ar-earn-title-go:none;
+  --pims-ar-earn-hint:block;                            /* пояснения под цифрами; на телефоне — только у итога */
+  --pims-ar-earn-value-align:start;
+  --pims-ar-earn-net-areas:var(--pims-ar-earn-cell-areas);   /* итог: в таблице — лаймовое значение, в карточке — лаймовая плашка «Остаётся вам / за день» */
+  --pims-ar-earn-net-align:baseline;
+  --pims-ar-earn-net-cell-pad:var(--pims-ar-earn-cell-pad);
+  --pims-ar-earn-net-bg:transparent;
+  --pims-ar-earn-net-chip:var(--pims-color-highlight);
+  --pims-ar-earn-net-hint:var(--pims-color-text-muted);
   --pims-ar-earn-tight:3px;
   /* «Как проходит аренда» на «Аренде»: фото и карточка со вкладками и шагами */
   --pims-ar-how-cols:minmax(0,1fr) minmax(0,1fr);     /* рядом; на планшете и телефоне фото сверху */
@@ -700,6 +730,11 @@
   --pims-ar-how-num:32px;
   --pims-ar-how-gap:var(--pims-space-sm);
   --pims-ar-how-tight:4px;
+  --pims-ar-how-lead:block;                            /* подводка; на телефоне нет (Артур, 9 дек.) */
+  --pims-ar-how-badge:grid;                            /* значки во вкладках; на обоих планшетах нет — текст помещается */
+  --pims-ar-how-tab-pad:var(--pims-tab-rich-pad);
+  --pims-ar-how-media-order:0;                         /* фото слева; на вертикальном планшете — под шагами */
+  --pims-ar-how-cta:flex-start;                        /* «Забронировать время / дату»; на телефоне во всю ширину */
   /* окно «Весь прайс» на «Аренде» */
   --pims-ar-price-cols:2;                               /* группы цен в две колонки (столбцами, без дыр); на телефоне в одну */
   --pims-ar-price-actions:row;                          /* кнопки; на телефоне столбиком */
@@ -716,10 +751,21 @@
   --pims-ar-quiz-selected-note:var(--pims-color-ink-500);
   --pims-ar-quiz-tight:var(--pims-space-2xs);            /* мелкие зазоры: полоса шагов, «Назад», текст варианта */
   --pims-ar-quiz-inner:var(--pims-space-sm);             /* зазоры внутри варианта и строки шага */
-  --pims-ar-quiz-back-flip:scaleX(-1);                    /* шеврон «Назад» */
   --pims-ar-quiz-swap:var(--pims-duration-fast);          /* смена шага: уход и появление */
   --pims-ar-quiz-pick:340ms;                              /* выбранный вариант виден, прежде чем шаг сменится */
-  --pims-ar-quiz-send-verb:inline;                        /* «Отправить в Telegram»; на телефоне — просто «Telegram» */
+  --pims-ar-quiz-bleed:0px;                               /* на телефоне — во всю ширину экрана (Артур, 9 дек.) */
+  --pims-ar-quiz-note-size:var(--pims-text-caption-size); /* подпись варианта; на телефоне мельче — вариантам свободнее */
+  --pims-ar-quiz-foot:none;                              /* Марина отдельной строкой — на планшете и телефоне (на компьютере она в шапке превью) */
+  --pims-ar-quiz-preview:block;                           /* мини-превью чата — компьютер и ноутбук; на планшете и телефоне нет */
+  --pims-ar-quiz-preview-bleed:calc(-1 * var(--pims-space-3xl));   /* превью выходит на нижнее поле плашки (= её отступ) */
+  --pims-ar-quiz-phone-w:190px;                           /* телефон постоянного размера; если места по высоте мало — низ уходит за край, как у брошюры гайда */
+  --pims-ar-quiz-phone-h:280px;
+  --pims-ar-quiz-phone-pad:var(--pims-space-sm);
+  --pims-ar-quiz-phone-radius:var(--pims-radius-xl);
+  --pims-ar-quiz-phone-text:var(--pims-font-size-4xs);
+  --pims-ar-quiz-phone-ava:20px;
+  --pims-ar-quiz-phone-msg:92%;
+  --pims-ar-quiz-phone-msg-pad:var(--pims-space-xs) var(--pims-space-sm);
   --pims-ar-quiz-shift:-6px;                              /* шаг уходит чуть вверх */
   --pims-ar-quiz-opt-cols-2:repeat(2,minmax(0,1fr));    /* «Когда» и «Какой аппарат» — в две колонки; на телефоне в одну */
   /* окно-карточка pims-item-window (мастер-класс, аппарат) */
@@ -863,6 +909,12 @@
   --pims-mk-formats-leading:1.4;                          /* описание и «Кому подходит» — плотнее основного 1,55 (Артур, 9 дек.) */
   --pims-mk-formats-tabs-gap:var(--pims-tabs-fill-gap);
   --pims-mk-formats-tab-pad:var(--pims-tab-fill-pad);
+  --pims-mk-formats-tabs-pad:0px;                         /* вкладки; на телефоне — переключатель: три равные части в одной плашке (Артур, 9 дек.) */
+  --pims-mk-formats-tabs-bg:transparent;
+  --pims-mk-formats-tabs-cols:var(--pims-tabs-fill-cols);
+  --pims-mk-formats-tab-bg:var(--pims-color-bg-page);
+  --pims-mk-formats-tab-text:var(--pims-tab-text);
+  --pims-mk-formats-tab-height:var(--pims-tab-fill-height);
   --pims-mk-formats-tab-icon:contents;                    /* значки вкладок; на телефоне нет — вкладки в строку */
   --pims-mk-formats-row-dir:row;                          /* цена справа от названия; на телефоне — под ним */
   --pims-mk-formats-row-align:baseline;
@@ -940,6 +992,7 @@
   --pims-mk-schedule-swap-time:var(--pims-duration-slow);   /* при смене темы карточки появляются плавно */
   --pims-mk-schedule-swap-shift:var(--pims-space-sm);
   /* окно с фото: «Заказать звонок», «Покупка аппаратов» */
+  --pims-photo-modal-choice-pad:var(--pims-space-sm) var(--pims-space-md);   /* выбор из квиза в окне «Заказать звонок» */
   --pims-photo-modal-cols:minmax(0,.9fr) minmax(0,1fr);   /* фото слева; на планшете и телефоне — сверху */
   --pims-photo-modal-end-cols:minmax(0,1.1fr) minmax(0,1fr);   /* _photo_end: фото справа (абонемент); на планшете и телефоне — сверху */
   --pims-photo-modal-end-order:1;
@@ -1163,7 +1216,6 @@
   --pims-showcase-kicker:var(--pims-font-size-xs);  /* «Аренда» над заголовком; уже ноутбука скрыто */
   --pims-showcase-kicker-display:block;
   /* «Аренда» на главной и каталог «Аренды» */
-  --pims-home-rent-catalog-item:calc((100% - 3 * var(--pims-ribbon-gap)) / 4); /* каталог «Аренды»: 4 в окне; уже — как лента */
   --pims-home-rent-head-cols:4;                     /* заголовок на половину, преимущества — на вторую */
   --pims-home-rent-aside-span:2;
   --pims-home-rent-features:grid;                   /* 2 × 2; на телефоне — лентой */
@@ -1397,6 +1449,8 @@
   --pims-tab-badge:48px;
   --pims-tab-rich-label:15px;
   --pims-tab-rich-text-gap:2px;
+  --pims-tab-badge-display:grid;                     /* _rich: значок в круге; блок может спрятать (каталог «Аренды» на телефоне) */
+  --pims-tab-note-display:block;                     /* _rich: вторая строка; блок может спрятать */
   --pims-tabs-fill-note:block;                       /* _fill + _rich: на телефоне вторая строка не помещается — только название */
   --pims-tabs-fill-gap:6px;
   --pims-tabs-fill-cols:minmax(0,1fr);               /* _fill: равные колонки; на телефоне — по ширине текста с прокруткой */
@@ -1413,10 +1467,18 @@
   --pims-hero-nav-pad:8px 20px 8px 8px;
   --pims-hero-nav-item-gap:16px;                     /* от миниатюры до текста */
   --pims-hero-nav-thumb-h:96px;
+  --pims-hero-nav-thumb-radius:var(--pims-radius-inner);
+  --pims-hero-nav-thumb-align:auto;
+  --pims-hero-nav-thumb-min:0px;
+  --pims-hero-nav-flush-min:var(--pims-hero-nav-thumb-h);   /* _flush: картинка не ниже обычной миниатюры */
+  --pims-hero-nav-img-fit:contain;
+  --pims-hero-nav-img-pos:50% 50%;
+  --pims-hero-nav-flush-pad:0 20px 0 0;              /* _flush: картинка от края до края плитки */
   --pims-hero-nav-text-gap:8px;
   --pims-hero-nav-title-leading:1.2;
   --pims-hero-nav-title-tracking:-.01em;
-  --pims-hero-nav-go:24px;                           /* стрелка справа */
+  --pims-hero-nav-go:var(--pims-arrow-icon);         /* шеврон справа — как у круглых стрелок (Артур, 9 дек.) */
+  --pims-hero-nav-title-lines:2;                     /* название — не длиннее 2 строк */
   /* лид-магнит */
   --pims-lead-cols:minmax(0,1.35fr) minmax(0,1fr);   /* текст + превью; на телефоне друг под другом */
   --pims-lead-inset:var(--pims-space-sm);            /* от края плашки до красного превью */
@@ -1614,7 +1676,6 @@
     --pims-home-mk-rec:none;
     --pims-home-mk-screen-title:15px;
 
-    --pims-home-rent-catalog-item:var(--pims-ribbon-item);
     --pims-home-buy-cols:repeat(3,minmax(0,1fr));    /* опись, 1280 и 1024: текст сверху, кнопка сразу под ним; ниже три карточки */
     --pims-home-buy-areas:"text text text" "bee dawei ivan";
     --pims-home-buy-text-justify:flex-start;
@@ -1639,8 +1700,7 @@
     --pims-home-mk-head-span:2;
     --pims-home-mk-head-lead-span:3;
     --pims-page-hero-flow:64px;
-    --pims-page-hero-title:clamp(36px,3.5vw,50px);
-    --pims-page-hero-video-title:clamp(34px,3.5vw,50px);   /* как у других обложек; «Научим аппаратным методикам,» в строку и на 1001 */
+    --pims-page-hero-cols:minmax(0,3fr) minmax(0,1fr);   /* заголовок крупный (H1 главной) — колонке текста шире, иначе по слову в строке */
     --pims-page-hero-tiles-flow:row;
     --pims-page-hero-nav:none;                         /* ссылки не уходят по одной — прячутся целиком, вместо них бургер (Артур, 9 дек.) */
     --pims-page-hero-burger:inline-flex;
@@ -1668,11 +1728,17 @@
     --pims-page-hero-bottom-cols:minmax(0,1fr);
     --pims-quiz-title-size:var(--pims-font-size-4xl);
     --pims-ar-quiz-pad:var(--pims-space-2xl);
+    --pims-ar-quiz-preview-bleed:calc(-1 * var(--pims-space-2xl));
     --pims-ar-quiz-box-pad:var(--pims-space-lg);
     --pims-ar-earn-thumb:60px;
     --pims-ar-earn-cell-pad:0 var(--pims-space-xs) 0 var(--pims-space-md);
+    --pims-ar-earn-cols:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) minmax(0,.8fr) var(--pims-arrow-size);   /* итог ближе к стрелке (Артур, 9 дек.) */
+    --pims-ar-earn-row-pad:var(--pims-space-lg) var(--pims-space-lg) var(--pims-space-lg) var(--pims-space-md);   /* больше воздуха в строке */
+    --pims-ar-earn-head-pad:0 var(--pims-space-lg) 0 var(--pims-space-md);
     --pims-ar-earn-value:18px;
     --pims-ar-how-pad:var(--pims-space-xl);
+    --pims-ar-how-badge:none;
+    --pims-ar-how-tab-pad:0 var(--pims-space-lg);
     --pims-ct-req-cols:repeat(3,minmax(0,1fr));
     --pims-dawei-models:repeat(3,minmax(0,1fr));
     --pims-video-window-vert:400px;
@@ -1856,7 +1922,6 @@
     --pims-home-rent-feature-text-leading:1.35;
     --pims-home-rent-features-gap:var(--pims-space-sm);
     --pims-home-rent-feature-pad:14px 16px;
-    --pims-home-rent-catalog-item:var(--pims-ribbon-item);
     --pims-home-buy-text-justify:flex-start;
     --pims-home-buy-ivan:none;
     --pims-home-buy-media-ratio:8 / 7;
@@ -1962,14 +2027,13 @@
     --pims-page-hero-burger:inline-flex;
     --pims-page-hero-play-inset:var(--pims-space-md);
     --pims-page-hero-media-height:420px;
-    --pims-page-hero-video-height:560px;              /* видео крупно */
-    --pims-page-hero-video-title:44px;
     --pims-page-hero-pad:14px var(--pims-layout-gutter) var(--pims-space-2xl);
     --pims-page-hero-flow:56px;
     --pims-page-hero-main-gap:20px;
-    --pims-page-hero-title:44px;
     --pims-page-hero-lead-max:600px;
+    --pims-page-hero-facts-wide:none;                  /* «Аренда»: факты только на компьютере (Артур, 9 дек.) */
     --pims-mk-schedule-cols:repeat(2,minmax(0,1fr));
+    --pims-ar-rent-cols:repeat(2,minmax(0,1fr));
     --pims-mk-schedule-filter-wrap:nowrap;
     --pims-mk-schedule-filter-bleed:calc(-1 * var(--pims-layout-gutter));
     --pims-mk-schedule-filter-inset:var(--pims-layout-gutter);
@@ -1983,7 +2047,7 @@
     --pims-mk-price-squares:none;
     --pims-mk-price-abn-more:none;
     --pims-mk-price-abn-go:block;
-    --pims-mk-price-abn-head-end:var(--pims-btn-round-size);
+    --pims-mk-price-abn-head-end:var(--pims-arrow-size);
     --pims-mk-formats-cols:minmax(0,1fr);
     --pims-mk-formats-head-cols:minmax(0,1fr);
     --pims-mk-formats-br:inline;
@@ -2010,6 +2074,8 @@
     --pims-page-hero-bottom-cols:minmax(0,1fr);
     --pims-quiz-title-size:var(--pims-text-h2-size);
     --pims-ar-quiz-cols:minmax(0,1fr);
+    --pims-ar-quiz-preview:none;
+    --pims-ar-quiz-foot:flex;
     --pims-ar-quiz-pad:var(--pims-space-2xl);
     --pims-ar-quiz-box-pad:var(--pims-space-lg);
     --pims-ar-earn-cols:minmax(0,1fr) auto;
@@ -2025,10 +2091,21 @@
     --pims-ar-earn-row-gap:var(--pims-space-sm);
     --pims-ar-earn-row-align:start;
     --pims-ar-earn-list-cols:repeat(2,minmax(0,1fr));
-    --pims-ar-earn-row-pad:var(--pims-space-sm) var(--pims-space-md) var(--pims-space-md) var(--pims-space-sm);
+    --pims-ar-earn-row-pad:var(--pims-space-md);
+    --pims-ar-earn-net-areas:"label value" "hint value";   /* лаймовая плашка: «Остаётся вам / за день» слева, итог справа */
+    --pims-ar-earn-net-align:center;
+    --pims-ar-earn-net-cell-pad:var(--pims-space-sm) var(--pims-space-md);
+    --pims-ar-earn-net-bg:var(--pims-color-highlight);
+    --pims-ar-earn-net-chip:transparent;
+    --pims-ar-earn-net-pad:0px;
+    --pims-ar-earn-net-hint:var(--pims-ar-quiz-selected-note);
+    --pims-ar-earn-value-align:end;
     --pims-ar-how-cols:minmax(0,1fr);
     --pims-ar-how-photo:360px;
     --pims-ar-how-pad:var(--pims-space-xl);
+    --pims-ar-how-badge:none;
+    --pims-ar-how-tab-pad:0 var(--pims-space-lg);
+    --pims-ar-how-media-order:1;
     --pims-ct-req-cols:repeat(2,minmax(0,1fr));
     --pims-ct-form-cols:minmax(0,1fr);
     --pims-dawei-cols:minmax(0,1fr);
@@ -2084,7 +2161,7 @@
     --pims-space-card-pad:var(--pims-space-md);
     --pims-space-panel-pad:var(--pims-space-md);
     --pims-text-h1-size:clamp(29px,calc(13.82vw - 14.82px),37px);                       /* 37; 360 → 35; 320 → 29 */
-    --pims-text-h2-size:clamp(26px,max(calc(7.27vw + 2.73px),calc(26.67vw - 70px)),34px); /* 34; 375 → 30; 320 → 26 */
+    --pims-text-h2-size:clamp(24px,calc(10.91vw - 10.9px),30px);                       /* 30; 320 → 24 — на шаг меньше, чтобы заголовок обложки был крупнее (Артур, 9 дек.) */
     --pims-text-h2-leading:1.08;
     --pims-text-h2-tracking:-.02em;
     --pims-text-h3-size:clamp(21px,max(calc(1.82vw + 15.18px),calc(13.33vw - 28px)),24px); /* 24; 375 → 22; 320 → 21 */
@@ -2233,7 +2310,6 @@
     --pims-play-size:48px;
     --pims-play-icon:28px;
     --pims-play-title:17px;
-    --pims-play-note:var(--pims-font-size-2xs);
     --pims-about-stat-pad:var(--pims-space-md);
     --pims-about-stat-gap:6px;
     --pims-about-num-leading:1;
@@ -2300,7 +2376,6 @@
     --pims-home-rent-feature-width-wide:224px;
     --pims-home-rent-pc-tag:none;
     --pims-home-rent-pc-pad:12px 12px 14px;
-    --pims-home-rent-catalog-item:var(--pims-ribbon-item);
     --pims-home-buy-text-justify:flex-start;
     --pims-home-buy-ivan:none;
     --pims-home-buy-media-ratio:4 / 3;
@@ -2420,18 +2495,30 @@
     --pims-page-hero-gap:var(--pims-space-xs);
     --pims-page-hero-media-height:360px;
     --pims-page-hero-video-height:120vw;               /* видео крупно */
-    --pims-page-hero-video-title:calc((100vw - 2 * var(--pims-layout-gutter)) / 15);   /* «Научим аппаратным методикам,» — целиком в строку (Артур, 9 дек.) */
-    --pims-page-hero-video-lead:none;                  /* на телефоне: надзаголовок, заголовок, кнопка, видео */
+    --pims-page-hero-next:block;                       /* «Мастер-классы»: плашка «Ближайший» на видео — только на телефоне */
+    --pims-page-hero-video-tiles:none;
+    --pims-page-hero-lead-full:none;                   /* «Аренда»: на телефоне короткая подводка */
+    --pims-page-hero-lead-short:inline;
+    --pims-page-hero-facts-wide:none;
     --pims-page-hero-next-inset:var(--pims-space-sm);
-    --pims-page-hero-next-pad:var(--pims-space-sm) var(--pims-space-md);
+    --pims-page-hero-next-pad:var(--pims-space-sm) calc(var(--pims-arrow-size) + 2 * var(--pims-space-sm)) var(--pims-space-sm) var(--pims-space-md);
+    --pims-page-hero-next-go-end:var(--pims-space-sm);
     --pims-page-hero-next-title:18px;
     --pims-page-hero-pad:10px var(--pims-layout-gutter) var(--pims-space-md);
     --pims-page-hero-flow:40px;
     --pims-page-hero-main-gap:var(--pims-space-md);
-    --pims-page-hero-title:min(var(--pims-text-h2-size),8vw);   /* на узком телефоне чуть меньше: без одного слова в строке (Артур, 8 дек.) */
     --pims-page-hero-lead-max:none;
     --pims-page-hero-actions:column;
     --pims-mk-schedule-cols:minmax(0,1fr);
+    --pims-ar-rent-cols:minmax(0,1fr);
+    --pims-ar-rent-badge:none;
+    --pims-ar-rent-note:none;
+    --pims-ar-rent-long:none;
+    --pims-ar-rent-count:inline;
+    --pims-ar-rent-filter-bleed:calc(-1 * var(--pims-layout-gutter));
+    --pims-ar-rent-filter-inset:var(--pims-layout-gutter);
+    --pims-ar-rent-tab-pad:0 var(--pims-tab-pad);
+    --pims-ar-rent-tab-height:var(--pims-tab-height);
     --pims-mk-schedule-gap:var(--pims-space-xs);
     --pims-mk-schedule-lead:none;
     --pims-mk-schedule-filter-wrap:nowrap;
@@ -2459,8 +2546,14 @@
     --pims-mk-formats-pane-hidden:none;
     --pims-mk-formats-title:var(--pims-text-h3-size);
     --pims-mk-formats-tab-icon:none;
-    --pims-mk-formats-tabs-gap:var(--pims-space-2xs);
-    --pims-mk-formats-tab-pad:10px;
+    --pims-mk-formats-tabs-gap:0px;
+    --pims-mk-formats-tab-pad:var(--pims-space-2xs);
+    --pims-mk-formats-tabs-pad:var(--pims-space-2xs);
+    --pims-mk-formats-tabs-bg:var(--pims-color-bg-page);
+    --pims-mk-formats-tabs-cols:minmax(max-content,1fr);   /* три равные части; на 320 — не уже текста */
+    --pims-mk-formats-tab-bg:transparent;
+    --pims-mk-formats-tab-text:clamp(12px,calc(1.82vw + 6.2px),13px);   /* 13; 320 → 12 — три части помещаются */
+    --pims-mk-formats-tab-height:40px;
     --pims-mk-formats-row-dir:column;
     --pims-mk-formats-row-align:flex-start;
     --pims-mk-formats-row-gap:var(--pims-space-2xs);
@@ -2524,34 +2617,51 @@
     --pims-tab-rich-label:14px;
     --pims-quiz-title-size:var(--pims-text-h2-size);
     --pims-ar-quiz-cols:minmax(0,1fr);
+    --pims-ar-quiz-preview:none;
+    --pims-ar-quiz-foot:flex;
+    --pims-ar-quiz-bleed:calc(-1 * var(--pims-layout-gutter));
+    --pims-ar-quiz-note-size:var(--pims-font-size-3xs);
     --pims-ar-quiz-pad:var(--pims-space-lg) var(--pims-space-md);
     --pims-ar-quiz-box-pad:var(--pims-space-md);
     --pims-ar-quiz-opt-height:64px;
-    --pims-ar-quiz-opt-pad:8px 14px 8px 8px;
+    --pims-ar-quiz-opt-pad:10px 14px 10px 10px;
+    --pims-ar-quiz-opt-gap:var(--pims-space-sm);
     --pims-ar-quiz-ic:44px;
     --pims-ar-quiz-q:var(--pims-font-size-lg);
     --pims-ar-quiz-opt-cols-2:minmax(0,1fr);
-    --pims-ar-earn-cols:minmax(0,1fr) auto;
+    --pims-ar-earn-cols:minmax(0,1fr);
     --pims-ar-earn-head:none;
     --pims-ar-earn-label:block;
     --pims-ar-earn-cell-col:1 / -1;
     --pims-ar-earn-go-order:0;
     --pims-ar-earn-cell-cols:minmax(0,1fr) auto;
-    --pims-ar-earn-cell-areas:"label value" "hint hint";
     --pims-ar-earn-cell-start:0;
     --pims-ar-earn-cell-top:1px solid var(--pims-color-line);
-    --pims-ar-earn-cell-pad:var(--pims-space-sm) 0 0;
-    --pims-ar-earn-row-gap:var(--pims-space-sm);
     --pims-ar-earn-row-align:start;
-    --pims-ar-earn-row-pad:var(--pims-space-sm) var(--pims-space-md) var(--pims-space-md) var(--pims-space-sm);
-    --pims-ar-earn-thumb:64px;
-    --pims-ar-earn-value:18px;
-    --pims-ar-earn-go:40px;
+    --pims-ar-earn-row-pad:var(--pims-space-sm);
+    --pims-ar-earn-thumb:52px;
+    --pims-ar-earn-value:var(--pims-font-size-md);   /* строки «Аренда и расходники», «Выручка» — мелко, суммы справа */
+    --pims-ar-earn-cell-areas:"label value";
+    --pims-ar-earn-cell-pad:var(--pims-space-xs) 0 0;
+    --pims-ar-earn-row-gap:var(--pims-space-xs);
+    --pims-ar-earn-hint:none;
+    --pims-ar-earn-go-display:none;
+    --pims-ar-earn-title-go:inline;
+    --pims-ar-earn-net-areas:"label value" "hint value";
+    --pims-ar-earn-net-align:center;
+    --pims-ar-earn-net-cell-pad:var(--pims-space-sm) var(--pims-space-md);
+    --pims-ar-earn-net-bg:var(--pims-color-highlight);
+    --pims-ar-earn-net-chip:transparent;
+    --pims-ar-earn-net-pad:0px;
+    --pims-ar-earn-net-hint:var(--pims-ar-quiz-selected-note);
+    --pims-ar-earn-value-align:end;
     --pims-ar-how-cols:minmax(0,1fr);
     --pims-ar-how-photo:240px;
     --pims-ar-how-pad:var(--pims-space-md);
     --pims-ar-how-step-pad:12px 12px;
     --pims-ar-how-num:28px;
+    --pims-ar-how-lead:none;
+    --pims-ar-how-cta:stretch;
     --pims-tabs-fill-note:none;
     --pims-ar-price-cols:1;
     --pims-ar-price-actions:column;
@@ -2560,7 +2670,6 @@
     --pims-ar-price-thumb:56px;
     --pims-page-hero-fact-wrap:normal;
     --pims-faq-q-size:min(20px,4.8vw);                   /* вопрос FAQ на узком телефоне чуть меньше: без одного слова в строке */
-    --pims-ar-quiz-send-verb:none;
     --pims-ct-req-cols:minmax(0,1fr);
     --pims-ct-form-cols:minmax(0,1fr);
     --pims-ct-req-copy-more:none;

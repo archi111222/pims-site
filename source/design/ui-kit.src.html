@@ -390,7 +390,7 @@ a{color:inherit}
         <span>Лента: карточки шириной <span class="kit-v" data-tok="--pims-ribbon-item" data-kind="raw"></span>, промежуток <span class="kit-v" data-tok="--pims-ribbon-gap"></span> — один у всех лент сайта, выходит к краям экрана; точки слева, стрелки — маленький круг <span class="kit-v" data-tok="--pims-ribbon-arrow-size"></span> (один на всех лентах и ширинах, 9 дек.) справа, от карточек до стрелок <span class="kit-v" data-tok="--pims-ribbon-nav-gap"></span>. <code>_grid_desktop</code> — с 1440 все в один ряд без стрелок; <code>_grid_tablet</code> — на планшете сетка в 2 колонки.</span>
         <span>Карточка: фото 16:10 с датой и меткой, заголовок, описание, спикер (<code>pims-person_size_sm</code>), две кнопки — в строку от ноутбука, столбиком на телефоне и планшете. Последняя карточка ленты — <code>pims-link-card_accent</code>.</span>
         <span>Где: главная — «Ближайшие мастер-классы»; «Мастер-классы» — расписание (там сетка <code>pims-grid</code>). Стрелки отзывов и спикеров — такие же (решение 4).</span>
-       Когда листать нечего, навигация прячется (<code class="kit-code">pims-ribbon__nav_hidden</code>).</div>
+       Когда листать нечего, навигация прячется (<code class="kit-code">pims-ribbon__nav_hidden</code>). Мышью ленту можно тянуть: <code class="kit-code">pims-ribbon_grab</code> — есть что листать (курсор «рука»), <code class="kit-code">pims-ribbon_drag</code> — тянут сейчас. <code class="kit-code">pims-ribbon_grid_wide</code> — лента только на телефоне, от 761 — список или сетка (таблица заработка «Аренды»).</div>
     </article>
   </div>
   <div class="pims-ribbon pims-ribbon_grid_tablet pims-ribbon_grid_desktop kit-wide" data-pims-ribbon id="mk-card">
@@ -444,6 +444,17 @@ a{color:inherit}
   </div>
 
   <div class="kit-grid kit-gap">
+    <article class="kit-card" id="ribbon-wide">
+      <h3 class="pims-text-h3">Лента только на телефоне <code class="kit-code">pims-ribbon_grid_wide</code></h3>
+      <div class="kit-meta"><span>На телефоне — лента со стрелками и точками, от 761 — список или сетка (колонки — <code>--pims-ribbon-wide-cols</code>). Где: таблица заработка «Аренды».</span></div>
+      <div class="kit-demo kit-demo_white">
+        <div class="pims-ribbon pims-ribbon_grid_wide" data-pims-ribbon>
+          <div class="pims-ribbon__viewport" data-pims-ribbon-viewport><div class="pims-ribbon__track"><div class="pims-ribbon__item"><div class="pims-kv"><span class="pims-kv__label">Morpheus8</span><b class="pims-kv__value">135&nbsp;000&nbsp;₽</b></div></div><div class="pims-ribbon__item"><div class="pims-kv"><span class="pims-kv__label">Lumecca</span><b class="pims-kv__value">114&nbsp;000&nbsp;₽</b></div></div><div class="pims-ribbon__item"><div class="pims-kv"><span class="pims-kv__label">Ultraformer III</span><b class="pims-kv__value">140&nbsp;000&nbsp;₽</b></div></div></div></div>
+          <div class="pims-ribbon__nav"><div class="pims-ribbon__dots" data-pims-ribbon-dots></div><div class="pims-ribbon__arrows"><button class="pims-btn pims-btn_shape_round pims-btn_color_dark pims-ribbon__arrow" type="button" data-pims-ribbon-prev aria-label="Назад"><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-chev-l"/></svg></button><button class="pims-btn pims-btn_shape_round pims-btn_color_dark pims-ribbon__arrow" type="button" data-pims-ribbon-next aria-label="Вперёд"><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-chev-r"/></svg></button></div></div>
+        </div>
+      </div>
+    </article>
+
     <article class="kit-card" id="device-card">
       <h3 class="pims-text-h3">Карточка аппарата <code class="kit-code">pims-device-card</code></h3>
       <div class="kit-meta"><span>Фото 4:3 с переключателем манипул (<code>__hp</code>, выбранная — <code>_selected</code>), заголовок, описание, цены строками <code>pims-kv</code>, две кнопки. Манипулы переключаются — попробуйте.</span><span>Где: главная — аренда; «Аренда» — каталог. Здесь — лента с <code>_grid_tablet</code>: на планшете сетка в 2 колонки.</span></div>
@@ -618,6 +629,7 @@ a{color:inherit}
       <div class="kit-demo kit-demo_red pims-inverse">
         <nav class="pims-hero-nav" aria-label="Ближайшее">
           <a class="pims-hero-nav__item" href="#hero-nav"><span class="pims-hero-nav__thumb"><img class="pims-hero-nav__img" src="media/dv-inmode3.webp" alt=""></span><span class="pims-hero-nav__text"><b class="pims-hero-nav__title">Morpheus8 + Lumecca</b><span class="pims-hero-nav__caption"><i class="pims-hero-nav__live" aria-hidden="true"></i>Ближайший · 3&nbsp;ноября</span></span><svg class="pims-icon pims-hero-nav__go"><use href="#i-chev-r"/></svg></a>
+          <a class="pims-hero-nav__item pims-hero-nav__item_flush" href="#hero-nav"><span class="pims-hero-nav__thumb"><img class="pims-hero-nav__img" src="media/dv-inmode3.webp" alt=""></span><span class="pims-hero-nav__text"><b class="pims-hero-nav__title">До&nbsp;140&nbsp;000&nbsp;₽ в&nbsp;день</b><span class="pims-hero-nav__caption">на&nbsp;одном аппарате · <code>_flush</code> — картинка от&nbsp;края до&nbsp;края</span></span><svg class="pims-icon pims-hero-nav__go" aria-hidden="true"><use href="#i-chev-r"/></svg></a>
           <a class="pims-hero-nav__item" href="#hero-nav"><span class="pims-hero-nav__value">0&nbsp;₽</span><span class="pims-hero-nav__text"><b class="pims-hero-nav__title">Обучение с&nbsp;моделью</b><span class="pims-hero-nav__caption">Модель оплачивает только процедуру</span></span><svg class="pims-icon pims-hero-nav__go"><use href="#i-chev-r"/></svg></a>
         </nav>
       </div>

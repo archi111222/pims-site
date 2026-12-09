@@ -26,7 +26,8 @@ var L=[
 ];
 var TODAY=new Date(2026,10,1);
 L.forEach(function(x){x.dt=new Date(2026,x.m-1,x.d);x.past=x.dt<TODAY});
-var st2={c:"all",s:"up",all:false},LIM=(innerWidth<1440&&innerWidth>1000)?6:8;
+var st2={c:"all",s:"up",all:false},MQP=matchMedia("(max-width:760px)"),MQL=matchMedia("(min-width:1001px) and (max-width:1439px)");
+function lim(){return MQP.matches?4:MQL.matches?6:8}   /* на телефоне 4 и «Показать ещё» (Артур, 9 дек.); пересчёт при смене ширины */
 function list(){return L.filter(function(x){return (st2.s==="past")===x.past&&(st2.c==="all"||x.cat===st2.c)}).sort(function(a,b){return st2.s==="past"?b.dt-a.dt:a.dt-b.dt})}
 function ini(n){return n.split(" ").map(function(w){return w[0]}).join("").slice(0,2)}
 function card(x){var cv=COV[x.cv],s=SPX[x.sp],av=AV[x.sp],dm=x.d+" "+MG[x.m];
@@ -41,7 +42,7 @@ function card(x){var cv=COV[x.cv],s=SPX[x.sp],av=AV[x.sp],dm=x.d+" "+MG[x.m];
 function plural(n,f){var a=n%10,b=n%100;return f[a===1&&b!==11?0:a>=2&&a<=4&&(b<10||b>=20)?1:2]}
 function count(n){return n+"\u00a0"+(st2.s==="past"?plural(n,["прошедший","прошедших","прошедших"]):plural(n,["мастер\u2011класс","мастер\u2011класса","мастер\u2011классов"]))}
 /* anim — карточки появляются плавно (смена темы или «Ближайшие / Прошедшие») */
-function draw(anim){var a=list(),g=$("#schG"),n=st2.all?a.length:Math.min(LIM,a.length);
+function draw(anim){var a=list(),g=$("#schG"),n=st2.all?a.length:Math.min(lim(),a.length);
   g.innerHTML=a.length?a.slice(0,n).map(card).join(""):'<p class="pims-mk-schedule__empty pims-text-body">В этом месяце мастер‑классов по&nbsp;теме нет&nbsp;— напишите менеджеру, подскажем ближайшую дату.</p>';
   var mb=$("#schMore");mb.parentNode.hidden=a.length<=n;mb.textContent="Показать ещё "+(a.length-n);
   $("#schF").innerHTML=CAT.map(function(c){var k=L.filter(function(x){return (st2.s==="past")===x.past&&(c[0]==="all"||x.cat===c[0])}).length,on=c[0]===st2.c;return '<button class="pims-tabs__tab'+(on?' pims-tabs__tab_selected':'')+'" type="button" aria-pressed="'+on+'" data-c="'+c[0]+'">'+c[1]+'<span class="pims-tabs__count">'+k+'</span></button>'}).join("");
@@ -61,14 +62,16 @@ $("#schF").addEventListener("click",function(e){var b=e.target.closest("button")
  document.addEventListener("click",function(e){if(!wm.hidden&&!ww.contains(e.target))wset(false)});
  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!wm.hidden){wset(false);wb.focus()}})})();
 $("#schMore").addEventListener("click",function(){st2.all=true;draw()});
+[MQP,MQL].forEach(function(m){if(m.addEventListener)m.addEventListener("change",function(){draw()})});
 draw();
-/* обложка: плашка «Ближайший» на видео — первый предстоящий мастер-класс из расписания (прототип: тест длинного названия — html.mknxl) */
-(function(){var c=document.getElementById("mkNext");if(!c)return;
-function ini(n){return n.split(" ").map(function(w){return w[0]}).join("").slice(0,2)}
+/* обложка: плитка «Ближайший» (компьютер, планшеты) и плашка на видео (телефон) — первый предстоящий мастер-класс из расписания: название, дата, картинка (прототип: тест длинного названия — html.mknxl) */
+(function(){var cs=[].slice.call(document.querySelectorAll("[data-mk-next]"));if(!cs.length)return;
+var CUT={inmode:"dv-inmode3.webp",vol:"dv-vol2.webp",smas:"dv-uf3.webp"};
 function r(){var up=L.filter(function(x){return new Date(2026,x.m-1,x.d)>=TODAY}),n=up[0];
  if(document.documentElement.classList.contains("mknxl"))n=up.filter(function(x){return x.t.length>30})[0]||n;if(!n)return;
- c.querySelector("[data-mk-next-date]").textContent=n.d+"\u00a0"+MG[n.m];c.querySelector("[data-mk-next-title]").textContent=n.t;c.dataset.d=n.d;c.dataset.m=n.m;}
-r();c.addEventListener("click",function(e){if(window.openProtoMK){e.preventDefault();openProtoMK(+c.dataset.d,+c.dataset.m)}});(function(){var up=L.filter(function(x){return new Date(2026,x.m-1,x.d)>=TODAY}),n=up[0],e=document.getElementById("mqCtaNext");if(n&&e)e.textContent="Ближайший — "+n.d+" "+MG[n.m]+", "+WD[n.w]+": "+n.t})();new MutationObserver(r).observe(document.documentElement,{attributes:true,attributeFilter:["class"]})})();
+ cs.forEach(function(c){c.querySelector("[data-mk-next-date]").textContent=n.d+"\u00a0"+MG[n.m];c.querySelector("[data-mk-next-title]").textContent=n.t;
+  var im=c.querySelector("[data-mk-next-img]");if(im)im.src="media/"+(CUT[n.cv]||COV[n.cv][1]+".jpg");c.dataset.d=n.d;c.dataset.m=n.m})}
+r();cs.forEach(function(c){c.addEventListener("click",function(e){if(window.openProtoMK){e.preventDefault();openProtoMK(+c.dataset.d,+c.dataset.m)}})});(function(){var up=L.filter(function(x){return new Date(2026,x.m-1,x.d)>=TODAY}),n=up[0],e=document.getElementById("mqCtaNext");if(n&&e)e.textContent="Ближайший — "+n.d+" "+MG[n.m]+", "+WD[n.w]+": "+n.t})();new MutationObserver(r).observe(document.documentElement,{attributes:true,attributeFilter:["class"]})})();
 window.MKD={L:L,TODAY:TODAY,WD:WD,MG:MG,COV:COV,SPX:SPX,AV:AV,tg:tg};
 })();
 

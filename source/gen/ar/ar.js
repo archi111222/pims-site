@@ -7,15 +7,20 @@ if(!DEVS.some(function(d){return d.n==="Ultraformer MPT"})){DEVS.push({n:"Ultraf
 var MPT=DEVS.length-1;
 var ORDER=[0,2,MPT,3,4,5];
 function nm(k){return k===0?"InMode":DEVS[k].n}
-var rcF="all";
+var rcF="all",rcAll=false,rcPhone=window.matchMedia("(max-width:760px)");
 function ks(f){return ORDER.filter(function(k){return f==="all"||DEVS[k].m[f]})}
-function rcRender(){var r=$("#hmRent");if(!r||!window.RCF)return;
-  r.innerHTML=ks(rcF).map(window.RCF).join("");
-  var rb=r.closest("[data-pims-ribbon]");if(rb)rb.dispatchEvent(new Event("pims-ribbon-change"));
+function plA(n){var a=n%10,b=n%100;return a===1&&b!==11?"аппарат":a>=2&&a<=4&&(b<10||b>=20)?"аппарата":"аппаратов"}
+/* каталог — сеткой; на телефоне 4 карточки и «Показать ещё»; счётчик «Все» — из каталога */
+function rcRender(){var r=$("#hmRent");if(!r||!window.RCF)return;var a=ks(rcF),n=rcAll||!rcPhone.matches?a.length:Math.min(4,a.length);
+  r.innerHTML=a.slice(0,n).map(function(k){return window.RCF(k).replace(/^<div class="pims-ribbon__item">([\s\S]*)<\/div>$/,"$1")}).join("");
+  var mb=$("#rcMore");if(mb){mb.hidden=n>=a.length;mb.textContent="Показать ещё "+(a.length-n)}
+  var N=ks("all").length;$$("[data-rc-n]").forEach(function(e){e.textContent=N});$$("[data-rc-note]").forEach(function(e){e.textContent=N+"\u00a0"+plA(N)});
   $$("[data-rc-lead]").forEach(function(p){p.hidden=p.dataset.rcLead!==rcF});
   $$("#rcF [data-f]").forEach(function(b){var on=b.dataset.f===rcF;b.classList.toggle("pims-tabs__tab_selected",on);b.setAttribute("aria-selected",on)});
   }
-document.addEventListener("click",function(e){var b=e.target.closest("#rcF [data-f]");if(b){rcF=b.dataset.f;rcRender()}});
+document.addEventListener("click",function(e){var b=e.target.closest("#rcF [data-f]");if(b){rcF=b.dataset.f;rcAll=false;rcRender()}});
+(function(){var mb=$("#rcMore");if(mb)mb.addEventListener("click",function(){rcAll=true;rcRender()})})();
+if(rcPhone.addEventListener)rcPhone.addEventListener("change",rcRender);
 rcRender();
 
 /* окно «Весь прайс»: вкладки по аппаратам, карточка аппарата из данных */
@@ -39,22 +44,23 @@ document.addEventListener("click",function(e){if(e.target.closest("[data-pr]")){
 /* таблица заработка: строка открывает окно аппарата на вкладке «Заработок» */
 var ERR=[{k:"m8",d:0,s:"InMode · посуточно в клинике"},{k:"lum",d:1,s:"InMode · посуточно в клинике"},{k:"uf",d:2,s:"посуточно в клинике · по линиям"},
   {n:"Morpheus8",d:0,s:"InMode · почасово в ПИМС",cost:7500+11000,cs:"час 7 500 ₽ + насадка 11 000 ₽",p:45000,q:"сколько пациентов успевают за час?"},
-  {n:"Volnewmer",d:3,s:"почасово в ПИМС · за импульсы",cost:"от 85 ₽",cs:"за импульс",rev:"75 000 ₽",rs:"с 1 пациента, в среднем",net:"от 50 900 ₽",ns:"при 2 пациентах"},
-  {n:"BeeLift",d:4,s:"почасово в ПИМС · за линии",cost:"14 ₽",cs:"за линию",rev:"—",rs:"зависит от вашей цены",net:"от 30 000 ₽",ns:"с одного пациента, в среднем"},
-  {n:"Heleo 4",d:5,s:"в клинике на месяц",cost:"60 000 ₽",cs:"за месяц",rev:"4 000 ₽",rs:"за процедуру · 1 пациент в день",net:"60 000 ₽",ns:"за месяц"}];
+  {n:"Volnewmer",d:3,s:"почасово в ПИМС · за импульсы",cost:"от 85 ₽",cs:"за импульс",rev:"75 000 ₽",rs:"с 1 пациента, в среднем · при 2 пациентах",net:"от 50 900 ₽",ns:"с пациента",nq:"пересчитать на 1 пациента — сейчас при 2"},
+  {n:"BeeLift",d:4,s:"почасово в ПИМС · за линии",cost:"14 ₽",cs:"за линию",rev:"—",rs:"зависит от вашей цены · в среднем",net:"от 30 000 ₽",ns:"с пациента"},
+  {n:"Heleo 4",d:5,s:"в клинике на месяц",cost:"60 000 ₽",cs:"за месяц",rev:"4 000 ₽",rs:"за процедуру · 1 пациент в день",net:"60 000 ₽",ns:"",nq:"пересчитать на день — сейчас за месяц"}];
 var EIMG={m8:"hp-m8",lum:"hp-lum"};
+function nb(t){return t.split(" + ").map(function(x){return x.replace(/ /g,"\u00a0")}).join(" + ")}   /* «час 7 500 ₽ + насадка 11 000 ₽» переносится только целыми кусками */
 function eCell(lb,b,sm,cls){if(sm)sm=sm.replace(/(\S)-(\S)/g,"$1‑$2");return '<span class="pims-ar-earn__cell'+(cls==="net"?' pims-ar-earn__cell_net':'')+'" role="cell"><span class="pims-ar-earn__label pims-text-caption">'+lb+'</span><b class="pims-ar-earn__value">'+b+'</b>'+(sm?'<span class="pims-ar-earn__hint pims-text-caption">'+sm+'</span>':'')+'</span>'}
-function eRow(n,sub,d,img,c1,c2,c3,wait){return '<div class="pims-ar-earn__row'+(wait?' pims-ar-earn__row_wait':'')+'" role="row" tabindex="0" data-er="'+d+'"><span class="pims-ar-earn__device" role="cell"><span class="pims-ar-earn__thumb"><img class="pims-ar-earn__img" src="media/'+img+'.webp" alt="" loading="lazy"></span><span class="pims-ar-earn__name"><b class="pims-ar-earn__title">'+n+'</b><span class="pims-ar-earn__sub pims-text-caption">'+sub+'</span></span></span><span class="pims-ar-earn__go" aria-hidden="true"><svg class="pims-chevron pims-chevron_size_sm"><use href="#i-chev-r"/></svg></span>'+c1+c2+c3+'</div>'}
+function eRow(n,sub,d,img,c1,c2,c3,wait){return '<div class="pims-ribbon__item" role="none"><div class="pims-ar-earn__row'+(wait?' pims-ar-earn__row_wait':'')+'" role="row" tabindex="0" data-er="'+d+'"><span class="pims-ar-earn__device" role="cell"><span class="pims-ar-earn__thumb"><img class="pims-ar-earn__img" src="media/'+img+'.webp" alt="" loading="lazy"></span><span class="pims-ar-earn__name"><b class="pims-ar-earn__title">'+n+'<span class="pims-ar-earn__title-go">&#8288;<svg class="pims-chevron pims-chevron_size_sm" aria-hidden="true"><use href="#i-chev-r"/></svg></span></b><span class="pims-ar-earn__sub pims-text-caption">'+sub+'</span></span></span><span class="pims-ar-earn__go" aria-hidden="true"><span class="pims-btn pims-btn_shape_round pims-btn_color_soft"><svg class="pims-icon pims-btn__icon pims-ar-earn__go-icon"><use href="#i-chev-r"/></svg></span></span>'+c1+c2+c3+'</div></div>'}
 var EL=$$("[data-er-label]").map(function(h){return h.dataset.erLabel||h.innerHTML});   /* подписи ячеек в карточках — из шапки таблицы */
 function erRows(){var t=$("#erT");if(!t)return;
   t.innerHTML=ERR.map(function(r){var img=r.k&&EIMG[r.k]?EIMG[r.k]:RCIMG[r.d];
     if(r.k){var c=CALC[r.k],e=ex(r.k),cd=c.fix.map(function(f){return (/^Аренда/.test(f[0])?"аренда":f[0])+" "+fmt(f[1])+" ₽"});
-      if(c.per)cd.push(r.k==="uf"?"по 1 000 линий на пациента":"насадки "+fmt(c.per[1]*c.pt)+" ₽");
-      return eRow(c.n,r.s,r.d,img,eCell(EL[0],fmt(e.cost)+" ₽",cd.join(" + ")),eCell(EL[1],fmt(e.rev)+" ₽",c.pt+" "+plP(c.pt)+" × "+fmt(c.p)+" ₽"),eCell(EL[2],fmt(e.net)+" ₽","","net"))}
-    if(r.p)return eRow(r.n,r.s,r.d,img,eCell(EL[0],fmt(r.cost)+" ₽",r.cs),eCell(EL[1],fmt(r.p)+" ₽","1 пациент × "+fmt(r.p)+" ₽"),eCell(EL[2],fmt(r.p-r.cost)+" ₽",'с одного пациента<span class="pm">'+r.q+'</span>',"net"));
-    if(r.net)return eRow(r.n,r.s,r.d,img,eCell(EL[0],r.cost,r.cs),eCell(EL[1],r.rev,r.rs),eCell(EL[2],r.net,r.ns,"net"));
+      if(c.per)cd.push((r.k==="uf"?"линии ":"насадки ")+fmt(c.per[1]*c.pt)+" ₽");   /* условия расчёта («по 1 000 линий») — в «Выручке» (Артур, 9 дек.) */
+      return eRow(c.n,r.s,r.d,img,eCell(EL[0],fmt(e.cost)+" ₽",nb(cd.join(" + "))),eCell(EL[1],fmt(e.rev)+" ₽",c.pt+" "+plP(c.pt)+" × "+fmt(c.p)+" ₽"+(r.k==="uf"?", по 1 000 линий":"")),eCell(EL[2],fmt(e.net)+" ₽","за день","net"))}
+    if(r.p)return eRow(r.n,r.s,r.d,img,eCell(EL[0],fmt(r.cost)+" ₽",nb(r.cs)),eCell(EL[1],fmt(r.p)+" ₽","1 пациент × "+fmt(r.p)+" ₽"),eCell(EL[2],fmt(r.p-r.cost)+" ₽",'с пациента<span class="pm">'+r.q+'</span>',"net"));
+    if(r.net)return eRow(r.n,r.s,r.d,img,eCell(EL[0],r.cost,r.cs),eCell(EL[1],r.rev,r.rs),eCell(EL[2],r.net,r.ns+(r.nq?'<span class="pm">'+r.nq+'</span>':''),"net"));
     return eRow(r.n,r.s,r.d,img,eCell(EL[0],r.cost,r.cs),eCell(EL[1],"ждём"),eCell(EL[2],"ждём",'<span class="pm">цена процедуры — у ПИМС</span>',"net"),1)}).join("")}
-erRows();
+erRows();(function(){var rb=$("#erT").closest("[data-pims-ribbon]");if(rb)rb.dispatchEvent(new Event("pims-ribbon-change"))})();
 function erOpen(r){openDev(+r.dataset.er);
   setTimeout(function(){var tb=document.querySelector('#dvBd [data-t="earn"]');if(tb)tb.click()},30)}
 $("#erT").addEventListener("click",function(e){var r=e.target.closest("[data-er]");if(r)erOpen(r)});
@@ -63,7 +69,7 @@ $("#erT").addEventListener("keydown",function(e){var r=e.target.closest("[data-e
 $$("[data-guide]").forEach(function(e){e.textContent=fmt(ex(e.dataset.guide).net)+"\u00a0₽"});
 
 /* подбор аппарата: три вопроса → готовое сообщение менеджеру. Шаги — шаблоны в разметке (#hours template); скрипт подставляет аппараты и выбор */
-var mgS={f:"day",fc:true,w:-1,d:"",step:0};
+var mgS={f:"day",fc:false,w:-1,d:"",step:0};   /* ничего не выбрано, пока человек не нажмёт (Артур, 9 дек.) */
 function mgDevK(f){return ks(f==="any"?"all":f)}
 function qzT(sel){var t=$("#hours template"+sel);return t?t.innerHTML:""}
 function qzTitle(sel){var e=document.createElement("div");e.innerHTML=qzT(sel);return e}
@@ -82,9 +88,13 @@ function qzRender(el){var s=mgS.step;
   $$("[data-qa]",el).forEach(function(x){x.classList.toggle("pims-ar-quiz__option_selected",x.dataset.qv===cur)});
   if(s===3){var lb=qzTitle('[data-qz="0"]').querySelector('[data-qv="'+mgS.f+'"]');
     $('[data-qz-val="f"]',el).innerHTML=lb?lb.dataset.qzLabel:"";$('[data-qz-val="w"]',el).textContent=qzWhen();$('[data-qz-val="d"]',el).textContent=qzDevName();
-    $("[data-qz-send]",el).href=tg(mgText())}}
+    $("[data-qz-send]",el).href=tg(mgText());var cl=$("[data-qz-call]",el);if(cl)cl.setAttribute("data-call-note","Ваш выбор: "+(lb?lb.dataset.qzLabel.replace(/&nbsp;/g,"\u00a0"):"")+" · "+qzWhen()+" · "+qzDevName())}}
+/* мини-превью чата (компьютер и ноутбук): что уже подставлено в сообщение */
+function qzPreview(){var p=$("[data-qz-preview]");if(!p)return;if(mgS.step===3){p.textContent=mgText();return}
+  var lb=mgS.fc?qzTitle('[data-qz="0"]').querySelector('[data-qv="'+mgS.f+'"]'):null,t="Здравствуйте! Хочу арендовать аппарат.";
+  if(lb)t+="\nФормат: "+lb.dataset.qzLabel.replace(/&nbsp;/g,"\u00a0");if(mgS.w>=0)t+="\nКогда: "+qzWhen();p.textContent=t}
 function qzMs(el,name){var v=getComputedStyle(el).getPropertyValue(name).trim(),n=parseFloat(v)||0;return /ms$/.test(v)?n:n*1000}   /* время из токена: «.2s» или «340ms» */
-function mg2(anim){var r=$("#hours [data-qz-step]");if(!r)return;if(!anim){qzRender(r);return}
+function mg2(anim){var r=$("#hours [data-qz-step]");if(!r)return;qzPreview();if(!anim){qzRender(r);return}
   r.classList.add("pims-ar-quiz__step_out");
   setTimeout(function(){qzRender(r);void r.offsetWidth;r.classList.remove("pims-ar-quiz__step_out")},qzMs(r,"--pims-ar-quiz-swap"))}
 mg2(false);
