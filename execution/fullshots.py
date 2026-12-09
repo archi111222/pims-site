@@ -15,7 +15,7 @@ with sync_playwright() as pw:
             p=b.new_page(viewport={'width':w,'height':900},is_mobile=mob,has_touch=mob); p.goto(B+n+'.html'); p.wait_for_timeout(500)
             H=p.evaluate('document.body.scrollHeight')
             for y in range(0,H,500): p.evaluate(f'scrollTo(0,{y})'); p.wait_for_timeout(40)
-            p.add_style_tag(content='#fab,.fab-pop{display:none!important}.rv-h{opacity:1!important;transform:none!important;filter:none!important}')
+            p.add_style_tag(content='#fab,.fab-pop{display:none!important}.pims-reveal_hidden{opacity:1!important;translate:none!important;filter:none!important}')
             p.evaluate('scrollTo(0,0)'); p.wait_for_timeout(600)
             f=f'{SH}/{n}-{w}.png'; p.screenshot(path=f,full_page=True); p.close()
             im=Image.open(f); k=float(sys.argv[3]) if len(sys.argv)>3 else 0.5

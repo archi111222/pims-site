@@ -10,7 +10,6 @@
   .sh{grid-template-columns:minmax(0,1fr)!important;gap:12px!important;margin-bottom:24px!important;align-items:start!important}
   .sh .h2,.h2{font-size:32px!important;line-height:1.08!important;letter-spacing:-.02em}
   .sh-r{font-size:16px!important;line-height:1.5!important;max-width:none!important}
-  .rv-h{opacity:1!important;transform:none!important;filter:none!important}
 
   /* ---------- шапка ---------- */
 

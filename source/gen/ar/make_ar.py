@@ -8,7 +8,7 @@ s=open(D+'glavnaya.src.html',encoding='utf-8').read()
 def rr(a,b,n=1):
     global s
     c=s.count(a); assert c==n,(c,a[:120]); s=s.replace(a,b)
-VER='Аренда · дизайн v0.30'
+VER='Аренда · дизайн v0.31'
 s=re.sub(r'Главная · дизайн v0\.\d+',VER,s)
 s=re.sub(r'<title>[^<]*</title>','<title>ПИМС — Аренда</title>',s,count=1)
 # шапка и меню (компоненты pims-header, pims-menu): шапка появляется после прокрутки, текущая страница — своя
@@ -33,7 +33,7 @@ for sid in ['rent','way','buy','preps-b','contacts']:
     blk[sid]=mm.group(0); s=s.replace(mm.group(0),'',1)
 r=blk['rent']
 r=re.sub(r'<h2 class="pims-section-head__title pims-text-h2">Арендуйте аппарат<br><span class="pims-text-accent">без вложений</span></h2>','<h2 class="pims-section-head__title pims-text-h2">Косметологические<br>аппараты <span class="pims-text-accent">в&nbsp;аренду</span></h2>',r); assert 'в&nbsp;аренду' in r
-r=re.sub(r'<ul class="pims-home-rent__features">.*?</ul>','<p class="pims-section-head__lead pims-text-lead" data-rc-lead="all">Посуточно&nbsp;— привезём аппарат в&nbsp;вашу клинику. Почасово&nbsp;— приходите со&nbsp;своим пациентом в&nbsp;пространство ПИМС на&nbsp;Кременчугской.</p><p class="pims-section-head__lead pims-text-lead" data-rc-lead="day" hidden>Привезём аппарат в&nbsp;вашу клинику утром, установим и&nbsp;проверим при&nbsp;вас. Он у&nbsp;вас 24&nbsp;часа, оплата&nbsp;— после рабочего дня.</p><p class="pims-section-head__lead pims-text-lead" data-rc-lead="hour" hidden>Приходите со&nbsp;своим пациентом в&nbsp;пространство ПИМС на&nbsp;Кременчугской&nbsp;— расходники и&nbsp;документы на&nbsp;месте. Удобно, чтобы попробовать аппарат или проверить спрос.</p>',r,flags=re.S); assert 'data-rc-lead="all"' in r
+r=re.sub(r'<ul class="pims-home-rent__features"[^>]*>.*?</ul>','<p class="pims-section-head__lead pims-text-lead" data-rc-lead="all">Посуточно&nbsp;— привезём аппарат в&nbsp;вашу клинику. Почасово&nbsp;— приходите со&nbsp;своим пациентом в&nbsp;пространство ПИМС на&nbsp;Кременчугской.</p><p class="pims-section-head__lead pims-text-lead" data-rc-lead="day" hidden>Привезём аппарат в&nbsp;вашу клинику утром, установим и&nbsp;проверим при&nbsp;вас. Он у&nbsp;вас 24&nbsp;часа, оплата&nbsp;— после рабочего дня.</p><p class="pims-section-head__lead pims-text-lead" data-rc-lead="hour" hidden>Приходите со&nbsp;своим пациентом в&nbsp;пространство ПИМС на&nbsp;Кременчугской&nbsp;— расходники и&nbsp;документы на&nbsp;месте. Удобно, чтобы попробовать аппарат или проверить спрос.</p>',r,flags=re.S); assert 'data-rc-lead="all"' in r
 r=r.replace('<div class="pims-section-head pims-home-rent__head">','<div class="pims-section-head">',1)
 assert 'pims-ribbon__nav' in r   # стрелки и точки ленты — как на главной (проверяльщик, 8 дек.)
 r=r.replace('<div class="pims-ribbon pims-ribbon_grid_tablet pims-ribbon_grid_desktop pims-home-rent__ribbon" data-pims-ribbon>','<div class="pims-ribbon pims-ribbon_grid_tablet pims-home-rent__ribbon pims-home-rent__ribbon_catalog" data-pims-ribbon>',1)
@@ -56,6 +56,7 @@ s=s[:i]+'\n'+CSS+'\n'+s[i:]
 JS=open(A+'ar.js',encoding='utf-8').read()
 j=s.rindex('})();',0,s.index('</script>',s.index('var $=function')))
 s=s[:j]+'\n'+JS+'\n'+s[j:]
+rr('Подскажу по&nbsp;мастер‑классам, аренде и&nbsp;покупке аппаратов&nbsp;— напишите, с&nbsp;чего хотите начать.','Подберу аппарат и&nbsp;свободную дату, расскажу про&nbsp;почасовую и&nbsp;посуточную аренду.')   # текст окошка «Менеджер на связи» (Артур, 9 дек.)
 s=s.replace('pims-home-v21','pims-ar-v1')
 open(D+'arenda.src.html','w',encoding='utf-8').write(s)
 print('ok',len(s))

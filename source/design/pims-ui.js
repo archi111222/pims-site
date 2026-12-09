@@ -6,6 +6,10 @@
 (function () {
   'use strict';
 
+  /* ---------- ширина полосы прокрутки страницы: ленты уходят к видимому краю, а не под полосу ---------- */
+  function scrollbar() { document.documentElement.style.setProperty('--pims-scrollbar-w', (window.innerWidth - document.documentElement.clientWidth) + 'px'); }
+  scrollbar(); window.addEventListener('resize', scrollbar); window.addEventListener('load', scrollbar);
+
   /* ---------- лента ---------- */
   function initRibbon(root) {
     var vp = root.querySelector('[data-pims-ribbon-viewport]');
@@ -188,6 +192,9 @@
     pop.addEventListener('click', function (e) { if (e.target.closest('a, button:not([data-pims-fab-close])')) setTimeout(function () { set(false); }, 0); });
     document.addEventListener('click', function (e) { if (!pop.hidden && !f.contains(e.target)) set(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pop.hidden) { set(false); toggle.focus(); } });
+    /* подпись «Менеджер на связи» — только в часы работы: ежедневно 10:00–20:00 по Петербургу (UTC+3) */
+    var hours = function () { var h = (new Date().getUTCHours() + 3) % 24; f.classList.toggle('pims-fab_off-hours', h < 10 || h >= 20); };
+    hours(); setInterval(hours, 60000);
     if (f.getAttribute('data-pims-fab') === 'auto') {
       var stop = document.querySelector('[data-pims-fab-stop]');
       var upd = function () { f.classList.toggle('pims-fab_hidden', window.scrollY < 600 || (!!stop && stop.getBoundingClientRect().top < window.innerHeight)); };

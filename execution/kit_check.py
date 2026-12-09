@@ -32,7 +32,7 @@ def main():
     used |= set(re.findall(r'pims-[a-z0-9_-]+', ' '.join(re.findall(r'<code[^>]*>(.*?)</code>', kit))))
     with sync_playwright() as pw:
         br = pw.chromium.launch(); pg = br.new_page(viewport={'width': 1280, 'height': 900})
-        pg.goto(B + 'proverka/kit.html', wait_until='load'); pg.wait_for_timeout(500)
+        pg.goto(B + 'proverka/kit.html', wait_until='networkidle'); pg.wait_for_timeout(500)
         used |= set(pg.evaluate("()=>[...document.querySelectorAll('[class*=pims-]')].flatMap(e=>[...e.classList]).filter(c=>c.startsWith('pims-'))"))
         br.close()
     # блоки (раздел «БЛОКИ» в pims-ui.css) — раскладка секций, в кит не входят
@@ -55,7 +55,7 @@ def main():
             con = []
             p.on('console', lambda m, con=con: m.type == 'error' and con.append(m.text[:160]))
             p.on('pageerror', lambda e, con=con: con.append('JS: ' + str(e)[:160]))
-            p.goto(B + 'proverka/kit.html', wait_until='load'); p.wait_for_timeout(700)
+            p.goto(B + 'proverka/kit.html', wait_until='networkidle'); p.wait_for_timeout(700)
             ov = p.evaluate("()=>document.documentElement.scrollWidth-innerWidth")
             wide = p.evaluate("""()=>[...document.querySelectorAll('main *')].filter(e=>{const r=e.getBoundingClientRect();return r.right>innerWidth+1&&r.width>0&&!e.closest('.kit-tokens')}).slice(0,5).map(e=>(e.className.baseVal??e.className)||e.tagName)""")
             p.screenshot(path=os.path.join(OUT, f'kit-{w}.png'), full_page=True)
@@ -67,13 +67,13 @@ def main():
         for w in [390, 1440]:
             mob = w < 500
             kp = br.new_page(viewport={'width': w, 'height': 900}, is_mobile=mob, has_touch=mob)
-            kp.goto(B + 'proverka/kit.html', wait_until='load'); kp.wait_for_timeout(500)
+            kp.goto(B + 'proverka/kit.html', wait_until='networkidle'); kp.wait_for_timeout(500)
             kp.evaluate("()=>{const m=document.querySelector('main');m.id='kitSamples'}")
             html = kp.evaluate("()=>document.querySelector('main').innerHTML")
             kitcss = kp.evaluate("""()=>{const s=document.querySelector('style').textContent;const i=s.indexOf('оформление самого кита');return s.slice(s.indexOf('*/',i)+2).split('\\n').filter(l=>!/^(\\*|html|body)\\{/.test(l)).join('\\n')}""")
             a = kp.evaluate(COLLECT, PROPS); kp.close()
             sp = br.new_page(viewport={'width': w, 'height': 900}, is_mobile=mob, has_touch=mob)
-            sp.goto(B + 'index.html', wait_until='load'); sp.wait_for_timeout(500)
+            sp.goto(B + 'index.html', wait_until='networkidle'); sp.wait_for_timeout(500)
             sp.evaluate("""([h,css])=>{const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
               const d=document.createElement('div');d.id='kitSamples';d.innerHTML=h;document.querySelector('main').appendChild(d)}""", [html, kitcss])
             sp.wait_for_timeout(300)

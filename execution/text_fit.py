@@ -94,7 +94,7 @@ def main():
                 p = b.new_page(viewport={'width': w, 'height': 900}, is_mobile=mob, has_touch=mob)
                 p.goto(BASE + pg + '.html'); p.wait_for_timeout(1500)
                 # появление при прокрутке — сразу в конечное состояние, иначе текст ещё сдвинут и сжат
-                p.evaluate("()=>{document.querySelectorAll('.rv-h').forEach(e=>e.classList.remove('rv-h'));}"); p.wait_for_timeout(900)
+                p.evaluate("()=>{document.querySelectorAll('.pims-reveal_hidden').forEach(e=>e.classList.remove('pims-reveal_hidden'));}"); p.wait_for_timeout(900)
                 outs = []
                 btn, _, tabs = clk.partition(';tab=')
                 if btn:
