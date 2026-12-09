@@ -101,7 +101,7 @@ document.addEventListener("click",function(e){var b=e.target.closest("#hwT [data
 
 /* закреплённая кнопка «Выбрать аппарат» */
 (function(){var b=document.getElementById("mqStk");if(!b||!("IntersectionObserver" in window))return;
- var vis={},ids=["arhero","rent","quiz","contacts"];
+ var vis={},ids=["arhero","rent","quiz","guide","contacts"];
  function upd(){b.classList.toggle("pims-page-stick_on",!ids.some(function(k){var el=document.getElementById(k);return vis[k]&&el&&el.style.visibility!=="hidden"}))}
  window.addEventListener("scroll",function(){requestAnimationFrame(upd)},{passive:true});
  var io=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.id]=e.isIntersecting});upd()},{threshold:0,rootMargin:"0px 0px -10% 0px"});

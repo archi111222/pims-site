@@ -1,7 +1,7 @@
 /* ПИМС — поведение компонентов pims- (ds/components-pravila.md: скрипты цепляются за data-атрибуты, классы меняют только состояние).
    Лента: data-pims-ribbon (+ -viewport, -prev, -next, -dots); карточки поменялись — событие pims-ribbon-change на ленте. FAQ: data-pims-faq. Вкладки и манипулы: data-pims-tabs.
    Окно и меню: data-pims-modal-open="id", data-pims-modal-close; фото меню — data-pims-menu-photo / data-pims-menu-img.
-   Шапка: data-pims-header (светлая после прокрутки, прячется вниз). «Менеджер на связи»: data-pims-fab (="auto" — появляется после обложки).
+   Шапка: data-pims-header (светлая после прокрутки, прячется вниз). «Менеджер на связи»: data-pims-fab (="auto" — появляется после обложки). Подсказка «i»: data-pims-hint.
    Подключает build.py на все страницы и в кит. */
 (function () {
   'use strict';
@@ -75,12 +75,33 @@
     update();
   }
 
-  /* ---------- FAQ: модификатор «открыт» вслед за <details> ---------- */
+  /* ---------- FAQ: модификатор «открыт» вслед за <details>; ответ раскрывается и закрывается плавно (--pims-faq-time) ---------- */
   function initFaq(root) {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var time = function () { var v = getComputedStyle(root).getPropertyValue('--pims-faq-time').trim(); return /ms$/.test(v) ? parseFloat(v) : parseFloat(v) * 1000; };
     root.querySelectorAll('details').forEach(function (d) {
       var sync = function () { d.classList.toggle('pims-faq__item_open', d.open); };
       d.addEventListener('toggle', sync);
       sync();
+      var q = d.querySelector('summary'), a = d.querySelector('.pims-faq__a'), run = null;
+      if (!q || !a || !a.animate) return;
+      q.addEventListener('click', function (e) {
+        if (reduce.matches) return;
+        e.preventDefault();
+        if (run) return;
+        var ease = getComputedStyle(root).getPropertyValue('--pims-easing').trim() || 'ease', t = time();
+        if (!d.open) {
+          d.open = true;
+          var pb = getComputedStyle(a).paddingBottom;
+          run = a.animate([{ height: '0px', paddingBottom: '0px', opacity: 0 }, { height: a.scrollHeight + 'px', paddingBottom: pb, opacity: 1 }], { duration: t, easing: ease });
+          run.onfinish = run.oncancel = function () { run = null; };
+        } else {
+          d.classList.remove('pims-faq__item_open');
+          run = a.animate([{ height: a.offsetHeight + 'px', paddingBottom: getComputedStyle(a).paddingBottom, opacity: 1 }, { height: '0px', paddingBottom: '0px', opacity: 0 }], { duration: t, easing: ease });
+          run.onfinish = function () { d.open = false; run = null; };
+          run.oncancel = function () { run = null; };
+        }
+      });
     });
   }
 
@@ -203,6 +224,26 @@
     }
   }
 
+  /* ---------- подсказка «i»: на сенсорном экране открывается тапом, Esc и тап мимо закрывают ---------- */
+  function initHint(h) {
+    var b = h.querySelector('.pims-hint__btn'), pop = h.querySelector('.pims-hint__pop');
+    if (!b || !pop) return;
+    /* сверху мешает закреплённая шапка — пояснение открывается вниз */
+    var place = function () {
+      var hd = document.querySelector('[data-pims-header]'), top = 0;
+      if (hd && getComputedStyle(hd).visibility !== 'hidden') top = Math.max(0, hd.getBoundingClientRect().bottom);
+      h.classList.toggle('pims-hint_down', b.getBoundingClientRect().top - pop.offsetHeight - b.offsetHeight < top);
+    };
+    var set = function (o) { if (o) { place(); h.classList.remove('pims-hint_off'); } h.classList.toggle('pims-hint_open', o); b.setAttribute('aria-expanded', o ? 'true' : 'false'); };
+    b.addEventListener('click', function (e) { e.preventDefault(); set(!h.classList.contains('pims-hint_open')); });
+    b.addEventListener('focus', function () { if (b.matches(':focus-visible')) set(true); });
+    b.addEventListener('blur', function () { set(false); });
+    h.addEventListener('mouseenter', place);
+    h.addEventListener('mouseleave', function () { h.classList.remove('pims-hint_off'); });
+    document.addEventListener('click', function (e) { if (!h.contains(e.target)) set(false); });
+    document.addEventListener('keydown', function (e) { if (e.key !== 'Escape') return; set(false); if (h.matches(':hover')) h.classList.add('pims-hint_off'); });
+  }
+
   function init() {
     document.querySelectorAll('[data-pims-ribbon]').forEach(initRibbon);
     document.querySelectorAll('[data-pims-faq]').forEach(initFaq);
@@ -210,6 +251,7 @@
     document.querySelectorAll('[data-pims-header]').forEach(initHeader);
     document.querySelectorAll('[data-pims-menu]').forEach(initMenu);
     document.querySelectorAll('[data-pims-fab]').forEach(initFab);
+    document.querySelectorAll('[data-pims-hint]').forEach(initHint);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();

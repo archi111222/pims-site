@@ -30,7 +30,7 @@ var st2={c:"all",s:"up",all:false},LIM=(innerWidth<1440&&innerWidth>1000)?6:8;
 function list(){return L.filter(function(x){return (st2.s==="past")===x.past&&(st2.c==="all"||x.cat===st2.c)}).sort(function(a,b){return st2.s==="past"?b.dt-a.dt:a.dt-b.dt})}
 function ini(n){return n.split(" ").map(function(w){return w[0]}).join("").slice(0,2)}
 function card(x){var cv=COV[x.cv],s=SPX[x.sp],av=AV[x.sp],dm=x.d+" "+MG[x.m];
-  var tags=x.tag?'<span class="pims-chip pims-chip_color_lime">'+x.tag+'</span>':(/^Под закупку/.test(x.f)?'<span class="pims-chip" title="Участие без оплаты — при закупке у ПИМС, условия в карточке">'+x.f+'</span>':'');
+  var tags=x.tag?'<span class="pims-chip">'+x.tag+'</span>':(/^Под закупку/.test(x.f)?'<span class="pims-chip" title="Участие без оплаты — при закупке у ПИМС, условия в карточке">'+x.f+'</span>':'');
   var ac=x.past?'<a class="pims-btn pims-btn_size_md pims-btn_color_dark" href="'+tg("Здравствуйте! Хочу на следующий мастер-класс «"+x.t+"». Напишите, когда будет дата.")+'" target="_blank" rel="noopener">Напомнить о&nbsp;дате</a>'
     :'<a class="pims-btn pims-btn_size_md pims-btn_color_red" href="'+tg("Здравствуйте! Хочу записаться на мастер-класс «"+x.t+"» "+dm+".")+'" target="_blank" rel="noopener">Записаться</a><button class="pims-btn pims-btn_size_md pims-btn_color_outline" type="button" data-mkd="'+x.d+'" data-mkmo="'+x.m+'">Подробнее</button>';
   return '<article class="pims-mk-card">'+
@@ -38,22 +38,36 @@ function card(x){var cv=COV[x.cv],s=SPX[x.sp],av=AV[x.sp],dm=x.d+" "+MG[x.m];
    '<div class="pims-mk-card__body"><h3 class="pims-mk-card__title pims-text-h3">'+nwh(x.t)+'</h3><p class="pims-mk-card__text pims-text-card">'+nwh(x.p)+'</p>'+
    '<div class="pims-mk-card__speaker pims-person pims-person_size_sm"><span class="pims-person__avatar">'+(av?'<img class="pims-person__photo" src="media/'+av+'.jpg" alt="'+s[0]+'" loading="lazy">':'<span class="pims-person__initials">'+ini(s[0])+'</span>')+'</span><span class="pims-person__text"><b class="pims-person__name">'+s[0]+'</b><span class="pims-person__role">'+s[1]+'</span></span></div>'+
    '<div class="pims-mk-card__actions">'+ac+'</div></div></article>'}
-function draw(){var a=list(),g=$("#schG"),n=st2.all?a.length:Math.min(LIM,a.length);
+function plural(n,f){var a=n%10,b=n%100;return f[a===1&&b!==11?0:a>=2&&a<=4&&(b<10||b>=20)?1:2]}
+function count(n){return n+"\u00a0"+(st2.s==="past"?plural(n,["прошедший","прошедших","прошедших"]):plural(n,["мастер\u2011класс","мастер\u2011класса","мастер\u2011классов"]))}
+/* anim — карточки появляются плавно (смена темы или «Ближайшие / Прошедшие») */
+function draw(anim){var a=list(),g=$("#schG"),n=st2.all?a.length:Math.min(LIM,a.length);
   g.innerHTML=a.length?a.slice(0,n).map(card).join(""):'<p class="pims-mk-schedule__empty pims-text-body">В этом месяце мастер‑классов по&nbsp;теме нет&nbsp;— напишите менеджеру, подскажем ближайшую дату.</p>';
   var mb=$("#schMore");mb.parentNode.hidden=a.length<=n;mb.textContent="Показать ещё "+(a.length-n);
   $("#schF").innerHTML=CAT.map(function(c){var k=L.filter(function(x){return (st2.s==="past")===x.past&&(c[0]==="all"||x.cat===c[0])}).length,on=c[0]===st2.c;return '<button class="pims-tabs__tab'+(on?' pims-tabs__tab_selected':'')+'" type="button" aria-pressed="'+on+'" data-c="'+c[0]+'">'+c[1]+'<span class="pims-tabs__count">'+k+'</span></button>'}).join("");
-  $$("#schS button").forEach(function(b){var on=b.dataset.s===st2.s;b.classList.toggle("pims-tabs__tab_selected",on);b.setAttribute("aria-pressed",on)})}
-$("#schF").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;st2.c=b.dataset.c;st2.all=false;draw()});
-$("#schS").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;st2.s=b.dataset.s;st2.all=false;draw()});
+  $("#schN").textContent=count(a.length);$("#schSl").textContent=st2.s==="past"?"Прошедшие":"Ближайшие";
+  $$("#schSm [data-s]").forEach(function(b){var on=b.dataset.s===st2.s;b.classList.toggle("pims-mk-schedule__option_selected",on);b.setAttribute("aria-checked",on)});
+  if(anim){g.classList.remove("pims-mk-schedule__grid_swap");void g.offsetWidth;g.classList.add("pims-mk-schedule__grid_swap")}}
+$("#schF").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;st2.c=b.dataset.c;st2.all=false;draw(true)});
+/* «Ближайшие ▾»: маленькое меню из двух пунктов; Esc и щелчок мимо закрывают */
+(function(){var wb=$("#schS"),wm=$("#schSm"),ww=wb.parentNode;
+ var opts=[].slice.call(wm.querySelectorAll("[data-s]"));
+ function wset(o){wm.hidden=!o;wb.setAttribute("aria-expanded",o);ww.classList.toggle("pims-mk-schedule__when_open",o);if(o)(wm.querySelector("[aria-checked=true]")||opts[0]).focus()}
+ wb.addEventListener("click",function(e){e.stopPropagation();wset(wm.hidden)});
+ wb.addEventListener("keydown",function(e){if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();wset(true)}});
+ wm.addEventListener("keydown",function(e){var i=opts.indexOf(document.activeElement);if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();opts[(i+(e.key==="ArrowDown"?1:opts.length-1))%opts.length].focus()}else if(e.key==="Home"){e.preventDefault();opts[0].focus()}else if(e.key==="End"){e.preventDefault();opts[opts.length-1].focus()}});
+ ww.addEventListener("focusout",function(e){if(!wm.hidden&&!(e.relatedTarget&&ww.contains(e.relatedTarget)))wset(false)});
+ wm.addEventListener("click",function(e){var b=e.target.closest("[data-s]");if(!b)return;wset(false);wb.focus();if(b.dataset.s===st2.s)return;st2.s=b.dataset.s;st2.all=false;draw(true)});
+ document.addEventListener("click",function(e){if(!wm.hidden&&!ww.contains(e.target))wset(false)});
+ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!wm.hidden){wset(false);wb.focus()}})})();
 $("#schMore").addEventListener("click",function(){st2.all=true;draw()});
 draw();
-/* обложка: карточка «Ближайший мастер-класс» (прототип: тест длинного названия — html.mknxl) */
+/* обложка: плашка «Ближайший» на видео — первый предстоящий мастер-класс из расписания (прототип: тест длинного названия — html.mknxl) */
 (function(){var c=document.getElementById("mkNext");if(!c)return;
 function ini(n){return n.split(" ").map(function(w){return w[0]}).join("").slice(0,2)}
 function r(){var up=L.filter(function(x){return new Date(2026,x.m-1,x.d)>=TODAY}),n=up[0];
  if(document.documentElement.classList.contains("mknxl"))n=up.filter(function(x){return x.t.length>30})[0]||n;if(!n)return;
- c.querySelector("[data-mk-next-date]").textContent=n.d+"\u00a0"+MG[n.m];c.querySelector(".pims-hero-nav__title").textContent=n.t;
- var CUT={inmode:"dv-inmode3.webp",vol:"dv-vol2.webp",smas:"dv-uf3.webp"};c.querySelector(".pims-hero-nav__img").src="media/"+(CUT[n.cv]||COV[n.cv][1]+".jpg");c.dataset.d=n.d;c.dataset.m=n.m;}
+ c.querySelector("[data-mk-next-date]").textContent=n.d+"\u00a0"+MG[n.m];c.querySelector("[data-mk-next-title]").textContent=n.t;c.dataset.d=n.d;c.dataset.m=n.m;}
 r();c.addEventListener("click",function(e){if(window.openProtoMK){e.preventDefault();openProtoMK(+c.dataset.d,+c.dataset.m)}});(function(){var up=L.filter(function(x){return new Date(2026,x.m-1,x.d)>=TODAY}),n=up[0],e=document.getElementById("mqCtaNext");if(n&&e)e.textContent="Ближайший — "+n.d+" "+MG[n.m]+", "+WD[n.w]+": "+n.t})();new MutationObserver(r).observe(document.documentElement,{attributes:true,attributeFilter:["class"]})})();
 window.MKD={L:L,TODAY:TODAY,WD:WD,MG:MG,COV:COV,SPX:SPX,AV:AV,tg:tg};
 })();
@@ -79,20 +93,32 @@ var L=MKD.L,TODAY=MKD.TODAY,WD=MKD.WD;
 
 /* закреплённая кнопка «Смотреть ближайшие мастер-классы» */
 (function(){var b=document.getElementById("mqStk");if(!b||!("IntersectionObserver" in window))return;
- var vis={},ids=["mkhero","schedule","lead","contacts","mqFmB","mqAbn"];
+ var vis=new Map(),els=["mkhero","schedule","lead","contacts","mqAbn"].map(function(k){return document.getElementById(k)}).concat([].slice.call(document.querySelectorAll("[data-mk-stick-stop]"))).filter(Boolean);
  /* прилипшая и уже закрытая следующими секциями обложка (visibility:hidden) не считается видимой */
- function upd(){b.classList.toggle("pims-page-stick_on",!ids.some(function(k){var el=document.getElementById(k);return vis[k]&&el&&el.style.visibility!=="hidden"}))}
+ function upd(){var on=true;vis.forEach(function(v,el){if(v&&el.style.visibility!=="hidden")on=false});b.classList.toggle("pims-page-stick_on",on)}
  window.addEventListener("scroll",function(){requestAnimationFrame(upd)},{passive:true});
- var io=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.id]=e.isIntersecting});upd()},{threshold:0,rootMargin:"0px 0px -10% 0px"});
- ids.forEach(function(k){var el=document.getElementById(k);if(el)io.observe(el)});})();
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){vis.set(e.target,e.isIntersecting)});upd()},{threshold:0,rootMargin:"0px 0px -10% 0px"});
+ els.forEach(function(el){io.observe(el)});})();
+
+/* после обучения: пузырь сообщения по ширине самой длинной строки — без пустоты справа у перенесённого текста */
+(function(){var bs=[].slice.call(document.querySelectorAll(".pims-mk-after__bubble"));if(!bs.length)return;
+ function fit(){bs.forEach(function(b){b.style.removeProperty("--pims-mk-after-bubble-w")});
+  bs.forEach(function(b){var r=document.createRange();r.selectNodeContents(b);var mn=Infinity,mx=0;[].forEach.call(r.getClientRects(),function(x){if(x.width>0){mn=Math.min(mn,x.left);mx=Math.max(mx,x.right)}});
+   if(mx>mn){var c=getComputedStyle(b);b.style.setProperty("--pims-mk-after-bubble-w",Math.ceil(mx-mn+parseFloat(c.paddingLeft)+parseFloat(c.paddingRight))+1+"px")}})}
+ var t;fit();addEventListener("resize",function(){clearTimeout(t);t=setTimeout(fit,100)});if(document.fonts)document.fonts.ready.then(fit)})();
+
+/* абонемент: квадратики заполняются по очереди один раз, когда карточка на экране (на планшетах их нет) */
+(function(){var q=document.querySelector("[data-mk-squares]");if(!q)return;var on=function(){q.classList.add("pims-mk-price__squares_filled")};
+ if(!("IntersectionObserver" in window))return on();
+ var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){on();io.disconnect()}},{threshold:.6});io.observe(q)})();
 
 /* абонемент: карточка-кнопка открывает поп-ап */
 (function(){var M=document.getElementById("abnModal");if(M)document.body.appendChild(M);})();   /* окно — из секции в body: секции с наложением задают свой слой */
 
-/* форматы: вкладка переключает описание и фото (выбранную вкладку отмечает pims-ui.js) */
+/* форматы: вкладка переключает описание и фото (выбранную вкладку отмечает pims-ui.js); описания стоят в одной ячейке — высота карточки по самому длинному */
 (function(){var r=document.getElementById("mqFx");if(!r)return;
  r.addEventListener("click",function(e){var t=e.target.closest("[role=tab][data-fx]");if(!t)return;var k=t.dataset.fx;
-  [].forEach.call(r.querySelectorAll("[data-fx-pane]"),function(x){x.hidden=x.dataset.fxPane!==k});
+  [].forEach.call(r.querySelectorAll("[data-fx-pane]"),function(x){x.classList.toggle("pims-mk-formats__pane_off",x.dataset.fxPane!==k)});
   [].forEach.call(r.querySelectorAll("[data-fx-photo]"),function(x){x.classList.toggle("pims-mk-formats__photo_on",x.dataset.fxPhoto===k)})});})();
 
 

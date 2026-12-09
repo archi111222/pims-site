@@ -199,6 +199,7 @@
   --pims-reveal-delay:0ms;                                  /* лесенка: скрипт ставит 0–240 мс по номеру в ряду */
   --pims-duration-hover:var(--pims-motion-hover);           /* карточки и кнопки при наведении (Артур, 9 дек.: плавно, как «Подробнее») */
   --pims-easing-hover:var(--pims-motion-ease-soft);         /* мягкая кривая наведения */
+  --pims-live-dot:var(--pims-space-xs);                     /* точка «ближайший»: плитки обложки, плашка «Ближайший», плавающая кнопка */
   --pims-opacity-visible:1;                                  /* полностью видно (выбранное, при наведении) */
   --pims-leading-tight:1;                                   /* строка в одну линию: кнопки, метки, значения */
   --pims-leading-snug:1.2;                                  /* подпись в две строки: метки, кнопка видео */
@@ -336,7 +337,9 @@
   --pims-chevron-shift:0px;                          /* текущий сдвиг; родитель при наведении ставит shift-hover */
   --pims-chevron-down-angle:90deg;                   /* шеврон «вниз» */
   /* лента со стрелками: мастер-классы, аренда, каталог, отзывы, спикеры, покупка */
-  --pims-ribbon-arrow-size:var(--pims-btn-round-size); /* стрелка ленты */
+  --pims-ribbon-arrow-size:36px;                     /* стрелка ленты: один маленький круг на всех лентах и ширинах (Артур, 9 дек.) */
+  --pims-ribbon-arrow-icon:16px;                     /* шеврон в стрелке */
+  --pims-ribbon-gap:var(--pims-space-sm);            /* между карточками любой ленты — один на сайт (Артур, 9 дек.); на телефоне 8 */
   --pims-ribbon-nav-gap:var(--pims-space-xl);        /* от видимого края карточек до стрелок */
   --pims-ribbon-arrow-gap:var(--pims-space-xs);      /* между двумя стрелками */
   --pims-ribbon-dot-size:6px;                        /* точка */
@@ -384,9 +387,27 @@
   --pims-kv-value-shrink:0;                         /* значение не сжимается; с переносом — 1 */
   --pims-kv-label-min:0px;                          /* название может сжиматься; с переносом значения — min-content */
   --pims-kv-gap:var(--pims-space-sm);                /* между названием и значением */
+  --pims-kv-dir:row;                                 /* значение справа; блок может поставить его под названием (column) */
+  --pims-kv-align:baseline;
   --pims-kv-pad:var(--pims-space-sm);                /* сверху и снизу строки */
   --pims-kv-value-size:20px;                         /* значение: цена, срок */
   --pims-kv-value-tracking:-.015em;
+  /* подсказка «i» pims-hint */
+  --pims-hint-size:18px;                             /* кружок «i» */
+  --pims-hint-text:11px;
+  --pims-hint-gap:var(--pims-space-xs);              /* от цены до «i» */
+  --pims-hint-offset:var(--pims-space-xs);           /* от «i» до пояснения */
+  --pims-hint-pad:var(--pims-space-xs) var(--pims-space-sm);
+  --pims-hint-max:260px;
+  --pims-hint-width:max-content;
+  --pims-hint-anchor:relative;                       /* пояснение — у значка; блок может привязать к строке (static) */
+  --pims-hint-left:auto;
+  --pims-hint-top:auto;                              /* над значком; _down — под ним */
+  --pims-hint-bottom:calc(100% + var(--pims-hint-offset));
+  --pims-hint-right:0px;
+  --pims-hint-visibility:hidden;                     /* закрыто; при наведении, фокусе и тапе — видно */
+  --pims-hint-opacity:0;
+  --pims-hint-y:var(--pims-space-2xs);
   /* мессенджеры */
   --pims-msg-gap:var(--pims-space-xs);               /* между кнопками */
   /* человек с подписью */
@@ -407,7 +428,7 @@
   --pims-card-actions-cols:minmax(0,1.12fr) minmax(0,1fr);   /* две кнопки в строку; на телефоне и планшете — столбиком */
   --pims-card-actions-gap:var(--pims-space-xs);
   /* лента */
-  --pims-ribbon-item:calc((100% - 2.5 * var(--pims-space-card-gap)) / 3.5); /* ширина карточки: 3,5 в окне */
+  --pims-ribbon-item:calc((100% - 2.5 * var(--pims-ribbon-gap)) / 3.5); /* ширина карточки: 3,5 в окне */
   --pims-scrollbar-w:0px;                           /* ширина полосы прокрутки страницы; ставит pims-ui.js */
   --pims-page-width:calc(100vw - var(--pims-scrollbar-w));   /* видимая ширина страницы */
   --pims-ribbon-bleed:calc((100cqw - var(--pims-page-width)) / 2);   /* лента выходит к краям экрана, и шире контейнера 1720 (cqw — ширина ленты, она контейнер) */
@@ -478,7 +499,6 @@
   --pims-speaker-plate-pad:12px 14px;
   --pims-speaker-plate-radius:14px;
   --pims-speaker-role-size:12.5px;
-  --pims-speaker-role-min:2lh;                       /* должность — две строки у всех: плашки одной высоты (Артур, 8 дек.) */
   --pims-speaker-go:32px;                            /* кружок со стрелкой «О спикере» */
   --pims-speaker-gap:var(--pims-space-sm);           /* от текста до «О спикере» */
   --pims-speaker-plate-gap:3px;
@@ -527,13 +547,15 @@
   --pims-about-video-zoom:1.04;                     /* видео и кнопка при наведении */
   --pims-about-video-time:.6s;
   --pims-about-play-inset:var(--pims-space-xl);     /* «Экскурсия по ПИМС» от края видео */
-  --pims-about-play-gap:14px;
-  --pims-about-play-size:60px;                      /* красный кружок */
-  --pims-about-play-icon:33px;                      /* треугольник 15 × 18 */
-  --pims-about-play-title:var(--pims-font-size-lg);
-  --pims-about-play-note:var(--pims-font-size-xs);
-  --pims-about-play-note-wrap:nowrap;
-  --pims-about-play-text-gap:3px;
+  /* кнопка видео pims-play — красный круг с треугольником: «Экскурсия по ПИМС», обложка и стоимость «Мастер-классов» (Артур, 9 дек.: везде одна) */
+  --pims-play-bg:var(--pims-color-accent);           /* круг; при наведении — темнее */
+  --pims-play-gap:14px;
+  --pims-play-size:60px;                      /* красный кружок */
+  --pims-play-icon:33px;                      /* треугольник 15 × 18 */
+  --pims-play-title:var(--pims-font-size-lg);
+  --pims-play-note:var(--pims-font-size-xs);
+  --pims-play-note-wrap:nowrap;
+  --pims-play-text-gap:3px;
   --pims-about-stats-cols:repeat(4,minmax(0,1fr));
   --pims-about-stats-gap:var(--pims-space-sm);
   --pims-about-stat-pad:24px 26px;
@@ -571,15 +593,13 @@
   --pims-page-hero-nav-gap:var(--pims-space-2xs);
   --pims-page-hero-btns-gap:var(--pims-space-xs);
   --pims-page-hero-actions-gap:var(--pims-space-sm);
-  --pims-page-hero-play-icon:var(--pims-space-xl);
   --pims-page-hero-title:clamp(48px,3.5vw,68px);
   --pims-page-hero-lead-max:540px;
-  --pims-page-hero-nav:flex;                            /* ссылки на страницы в строке обложки; на планшете и телефоне — бургер */
+  --pims-page-hero-nav:flex;                            /* ссылки на страницы в строке обложки; уже 1440 — бургер */
   --pims-page-hero-wide:inline-flex;                    /* WhatsApp и MAX */
   --pims-page-hero-burger:none;
   --pims-page-hero-actions:row;
   --pims-page-hero-tiles-flow:column;                  /* плитки внизу: в ряд; на ноутбуке — друг под другом, как было */
-  --pims-page-hero-play:64px;
   --pims-page-hero-play-inset:20px;
   --pims-page-hero-ring:130vmax;                        /* кольца расходятся из правого нижнего угла плашки */
   --pims-page-hero-ring-line:var(--pims-color-white-a40);
@@ -602,7 +622,19 @@
   --pims-page-hero-fact-icon-size:18px;
   --pims-page-hero-fact-gap:12px;
   --pims-page-hero-pin:40px;                         /* «Контакты»: значок адреса в плитке */
-  --pims-page-hero-after:var(--pims-space-section-end);   /* _gap: отступ под обложкой, если ниже карточки, а не панель во всю ширину («Контакты») — как между секциями */
+  --pims-page-hero-after:var(--pims-space-section-end);   /* _gap: отступ под обложкой — как между секциями («Контакты», «Мастер-классы») */
+  --pims-page-hero-shade:var(--pims-color-page-hero-shade);   /* затемнение слева под текстом; у _video — мягкая подсветка, как под текстом главной */
+  --pims-page-hero-lead:block;                          /* подводка; у _video на телефоне скрыта */
+  /* _video — обложка «Мастер-классов» (Артур, 9 дек.): фон как на главной, одна кнопка, крупное видео с плашкой «Ближайший» */
+  --pims-page-hero-video-shade:var(--pims-color-hero-shade);
+  --pims-page-hero-video-title:clamp(48px,3.5vw,68px);   /* 3 строки по смыслу: «Научим аппаратным методикам, / на которых вы сможете / зарабатывать больше» */
+  --pims-page-hero-video-height:auto;                    /* видео по высоте плашки; на планшете и телефоне — крупно */
+  --pims-page-hero-video-lead:block;
+  --pims-page-hero-next-inset:var(--pims-space-md);      /* белая плашка «Ближайший» от края видео */
+  --pims-page-hero-next-pad:var(--pims-space-md) var(--pims-space-lg);
+  --pims-page-hero-next-gap:6px;
+  --pims-page-hero-next-title:20px;
+  --pims-page-hero-next-lines:2;                         /* название — не длиннее 2 строк */
   /* «Контакты»: форма обратного звонка и реквизиты */
   --pims-ct-form-gap:var(--pims-space-md);               /* между частями формы обратного звонка */
   --pims-ct-form-tight:var(--pims-space-2xs);             /* заголовок формы → текст */
@@ -748,9 +780,17 @@
   --pims-item-window-net-pad:6px 12px;
   --pims-item-window-main-btn:240px;
   --pims-item-window-actions-justify:flex-end;           /* кнопки справа от Марины; на планшете и телефоне — от левого края */
-  /* плавающая кнопка «Смотреть ближайшие мастер-классы» */
-  --pims-page-stick:inline-flex;                          /* на телефоне и планшете скрыта */
+  /* плавающая кнопка «Смотреть ближайшие мастер-классы» / «Выбрать аппарат»: внизу по центру; на планшете и телефоне — компактно слева, напротив кружка Марины (Артур, 9 дек.) */
   --pims-page-stick-up:-90deg;                            /* шеврон смотрит вверх */
+  --pims-page-stick-left:50%;
+  --pims-page-stick-shift:-50%;                           /* по центру; слева — 0% */
+  --pims-page-stick-bottom:var(--pims-fab-bottom);
+  --pims-page-stick-height:var(--pims-btn-height-lg);
+  --pims-page-stick-pad:var(--pims-btn-pad-lg);
+  --pims-page-stick-text:var(--pims-btn-text-lg);
+  --pims-page-stick-live:inline-block;                    /* точка «ближайшие»; на телефоне — без неё */
+  --pims-page-stick-full:inline;                          /* «Смотреть ближайшие»; на телефоне — «Ближайшие» */
+  --pims-page-stick-short:none;
   --pims-z-stick:80;                                    /* ниже «Менеджера на связи» и окон */
   /* лид-магнит pims-page-lead («Мастер-классы», «Аренда»): превью брошюры */
   --pims-page-lead-doc:60%;                              /* ширина листа брошюры в красном превью */
@@ -764,6 +804,8 @@
   --pims-page-lead-back:var(--pims-color-white-a60);
   --pims-page-lead-far:var(--pims-color-white-a40);
   --pims-page-lead-pad:var(--pims-space-xl);
+  --pims-page-lead-actions:flex;                        /* кнопки «Забрать в …»; на планшете — сеткой: две половины во всю ширину (Артур, 9 дек.) */
+  --pims-page-lead-actions-cols:none;
   --pims-page-lead-gap:var(--pims-space-sm);
   --pims-page-lead-title:var(--pims-font-size-xl);
   --pims-page-lead-logo:90px;
@@ -771,6 +813,14 @@
   /* «Поддержка и практика после мастер-класса» на «Мастер-классах» */
   --pims-mk-after-cols:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);   /* чат и две карточки в ряд; ноутбук и планшет — чат сверху, карточки рядом; телефон — столбиком */
   --pims-mk-after-chat-span:auto;
+  --pims-mk-after-head-cols:var(--pims-mk-after-cols);  /* заголовок секции по сетке: подводка — по левому краю второй карточки (Артур, 9 дек.) */
+  --pims-mk-after-head-lead:2;
+  --pims-mk-after-chat-cols:minmax(0,1fr);             /* чат: описание сверху, переписка снизу; на ноутбуке — рядом */
+  --pims-mk-after-chat-areas:"head" "msgs";
+  --pims-mk-after-chat-align:start;
+  --pims-mk-after-head-dir:row;                        /* значок Telegram справа от описания; на ноутбуке — в левом верхнем углу */
+  --pims-mk-after-bubble-w:auto;                       /* ширина пузыря — по тексту, ставит скрипт */
+  --pims-mk-after-br:none;                             /* переносы в текстах карточек — только на ноутбуке */
   --pims-mk-after-gap:var(--pims-space-sm);
   --pims-mk-after-pad:clamp(24px,2.2vw,32px);
   --pims-mk-after-flow:var(--pims-space-xl);
@@ -790,7 +840,7 @@
   --pims-mk-after-body-pad:var(--pims-space-md) var(--pims-space-md) var(--pims-space-sm);
   --pims-mk-after-dot-index:0;
   /* «Мастер-классы ведут практикующие врачи» — спикеры на «Мастер-классах» */
-  --pims-mk-speakers-item:calc((100% - 4 * var(--pims-space-card-gap)) / 5);   /* в окне 5 (как было) / 3,2 / 2,3 / 1,2 карточки */
+  --pims-mk-speakers-item:calc((100% - 4 * var(--pims-ribbon-gap)) / 5);   /* в окне 5 (как было) / 3,2 / 2,3 / 1,2 карточки */
   --pims-mk-speakers-initials:var(--pims-font-size-4xl);
   --pims-mk-speakers-value:var(--pims-font-size-sm);      /* образование и направления в окне спикера */
   /* «Обучение индивидуально или в вашей клинике» — форматы на «Мастер-классах» */
@@ -802,26 +852,59 @@
   --pims-mk-formats-inner:var(--pims-space-md);
   --pims-mk-formats-tight:var(--pims-space-xs);
   --pims-mk-formats-well-pad:0px var(--pims-space-lg);
-  --pims-mk-formats-who-pad:var(--pims-space-sm) var(--pims-space-lg);
+  --pims-mk-formats-who-pad:var(--pims-space-sm) var(--pims-space-sm) var(--pims-space-sm) var(--pims-space-lg);   /* справа уже — там кнопка */
   --pims-mk-formats-photo-time:.4s;
   --pims-mk-formats-value:var(--pims-font-size-sm);       /* цены в таблице — мельче, чем в карточке аппарата */
+  --pims-mk-formats-head-cols:var(--pims-mk-formats-cols);   /* заголовок секции по сетке: подводка — по левому краю карточки (Артур, 9 дек.) */
+  --pims-mk-formats-br:none;                              /* «Обучение индивидуально / или в вашей клинике» — перенос только на вертикальном планшете */
+  --pims-mk-formats-photos:block;                         /* фото; на ноутбуке нет (Артур, 9 дек.) */
+  --pims-mk-formats-pane-hidden:flex;                     /* скрытое описание держит высоту карточки; на телефоне — убирается */
+  --pims-mk-formats-title:var(--pims-text-h3-lg-size);    /* заголовок вкладки; на телефоне — H3 */
+  --pims-mk-formats-leading:1.4;                          /* описание и «Кому подходит» — плотнее основного 1,55 (Артур, 9 дек.) */
+  --pims-mk-formats-tabs-gap:var(--pims-tabs-fill-gap);
+  --pims-mk-formats-tab-pad:var(--pims-tab-fill-pad);
+  --pims-mk-formats-tab-icon:contents;                    /* значки вкладок; на телефоне нет — вкладки в строку */
+  --pims-mk-formats-row-dir:row;                          /* цена справа от названия; на телефоне — под ним */
+  --pims-mk-formats-row-align:baseline;
+  --pims-mk-formats-row-gap:var(--pims-kv-gap);
+  --pims-mk-formats-value-align:end;
+  --pims-mk-formats-hint-anchor:relative;                 /* подсказка у значка; на телефоне — над строкой во всю ширину */
+  --pims-mk-formats-hint-left:auto;
+  --pims-mk-formats-hint-width:max-content;
+  --pims-mk-formats-hint-max:var(--pims-hint-max);
+  --pims-mk-formats-who-dir:row;                          /* «Кому подходит» и «Оставить заявку» рядом; на телефоне кнопка под текстом во всю ширину */
+  --pims-mk-formats-who-align:center;
+  --pims-mk-formats-who-gap:var(--pims-space-md);
   /* «Приведите свою модель» — цены и абонемент на «Мастер-классах» */
   --pims-mk-price-cols:minmax(0,1.6fr) minmax(0,1fr);  /* «С вашей моделью» и колонка «Без модели» + абонемент; на планшете и телефоне — друг под другом */
   --pims-mk-price-side-cols:minmax(0,1fr);             /* колонка справа: карточки друг под другом; на планшете — рядом */
   --pims-mk-price-gap:var(--pims-space-sm);
   --pims-mk-price-pad:clamp(24px,2.6vw,40px);          /* поле внутри карточек */
-  --pims-mk-price-top-cols:minmax(0,1fr) minmax(0,1fr);  /* текст и видео; на ноутбуке и телефоне — видео под текстом */
+  --pims-mk-price-top-cols:minmax(0,1fr) minmax(0,1fr);  /* текст и квадратное видео рядом; на телефоне — видео под текстом */
   --pims-mk-price-top-gap:var(--pims-space-xl);
-  --pims-mk-price-video:auto;                          /* высота видео: по тексту; на ноутбуке и телефоне — своя */
-  --pims-mk-price-video-min:320px;
-  --pims-mk-price-steps:repeat(3,minmax(0,1fr));       /* «Как это работает»: в ряд; на ноутбуке и телефоне — столбиком */
+  --pims-mk-price-head-gap:var(--pims-section-head-gap-x);   /* между заголовком и подводкой; на ноутбуке — как между текстом и видео: подводка по левому краю видео */
+  --pims-mk-price-zoom:1;                              /* видео при наведении крупнее, как «Экскурсия по ПИМС» */
+  --pims-mk-price-video-ratio:1 / 1;                   /* видео квадратное на всех ширинах (Артур, 9 дек.) */
+  --pims-mk-price-steps:repeat(3,minmax(0,1fr));       /* «Как это работает»: в ряд; на телефоне — столбиком */
+  --pims-mk-price-sum-dir:column;                      /* «0 ₽» и пояснение; на телефоне — текст справа от цифры */
+  --pims-mk-price-sum-align:flex-start;
+  --pims-mk-price-model-btn:block;                     /* «Выбрать мастер-класс» в карточке; на телефоне нет */
+  --pims-mk-price-how-pad:var(--pims-mk-price-inner);  /* «Как это работает» под линией; на телефоне — без линии, ближе к видео */
+  --pims-mk-price-how-line:1px solid var(--pims-color-line);
+  --pims-mk-price-squares:flex;                        /* квадратики абонемента; на планшетах нет — карточки ровные (Артур, 9 дек.) */
+  --pims-mk-price-square-bg:var(--pims-color-glass-soft);   /* пустой квадратик; заполненный — лаймовый */
+  --pims-mk-price-square-line:var(--pims-color-glass-line);
+  --pims-mk-price-square-index:0;                      /* номер квадратика ставит разметка */
+  --pims-mk-price-square-time:var(--pims-duration-slow);
+  --pims-mk-price-square-step:.14s;                    /* заполняются по очереди */
+  --pims-mk-price-abn-more:grid;                       /* «Подробнее»; на планшете — шеврон в углу */
+  --pims-mk-price-abn-go:none;
+  --pims-mk-price-abn-head-end:0px;                    /* место под шеврон в углу (планшет) */
+  --pims-mk-price-more-flex:none;                      /* на телефоне «Подробнее» во всю ширину */
   --pims-mk-price-zero:clamp(72px,7vw,112px);          /* «0 ₽» */
   --pims-mk-price-plain:clamp(44px,4vw,64px);          /* «10 000 ₽» */
-  --pims-mk-price-plain-row:row;                       /* цена и расписание дня рядом; уже десктопа — расписание строкой под ценой */
-  --pims-mk-price-day:column;                          /* 10:00 / 13:00 / 13:30: столбиком; на телефоне — в строку */
   --pims-mk-price-step-num:28px;
   --pims-mk-price-step-rows:span 2;                    /* номер шага — слева от названия и текста */
-  --pims-mk-price-dot:8px;
   --pims-mk-price-square:22px;                         /* 6 мастер-классов абонемента */
   --pims-mk-price-square-big:30px;
   --pims-mk-price-square-radius:6px;
@@ -838,10 +921,24 @@
   --pims-mk-schedule-cols:repeat(4,minmax(0,1fr));     /* карточки: 4 / 3 / 2 / 1 */
   --pims-mk-schedule-gap:var(--pims-space-sm);
   --pims-grid-full:1 / -1;                            /* во всю ширину сетки */
-  --pims-mk-schedule-bar:row;                          /* фильтр и «Ближайшие / Прошедшие» в строку; на телефоне друг под другом */
-  --pims-mk-schedule-bar-align:center;
-  --pims-mk-schedule-bar-gap:var(--pims-space-sm);
-  --pims-mk-schedule-when-cols:minmax(0,1fr);         /* «Ближайшие / Прошедшие» — две равные половины (и на телефоне) */
+  --pims-mk-schedule-bar-gap:var(--pims-space-sm);     /* линия со счётчиком → темы → карточки */
+  --pims-mk-schedule-head-cols:var(--pims-section-head-cols);         /* заголовок секции; на ноутбуке — по сетке карточек: 3 колонки, подводка со второй */
+  --pims-mk-schedule-head-title:var(--pims-section-head-title-span);
+  --pims-mk-schedule-head-lead:var(--pims-section-head-lead-span);
+  --pims-mk-schedule-lead:block;                       /* подводка; на телефоне скрыта (Артур, 9 дек.) */
+  --pims-mk-schedule-line-gap:var(--pims-space-md);    /* счётчик — линия — «Ближайшие ▾» */
+  --pims-mk-schedule-when-pad:var(--pims-space-2xs) var(--pims-space-xs);
+  --pims-mk-schedule-when-icon:var(--pims-chevron-size-sm);
+  --pims-mk-schedule-when-turn:90deg;                  /* ▾ — вниз; меню открыто — вверх */
+  --pims-mk-schedule-when-turn-open:-90deg;
+  --pims-mk-schedule-menu-min:180px;
+  --pims-mk-schedule-menu-pad:var(--pims-space-2xs);
+  --pims-mk-schedule-option-pad:var(--pims-space-sm) var(--pims-space-md);
+  --pims-mk-schedule-filter-wrap:wrap;                 /* темы: на планшете и телефоне — одной строкой с прокруткой до края экрана (Артур, 9 дек.) */
+  --pims-mk-schedule-filter-bleed:0px;
+  --pims-mk-schedule-filter-inset:0px;
+  --pims-mk-schedule-swap-time:var(--pims-duration-slow);   /* при смене темы карточки появляются плавно */
+  --pims-mk-schedule-swap-shift:var(--pims-space-sm);
   /* окно с фото: «Заказать звонок», «Покупка аппаратов» */
   --pims-photo-modal-cols:minmax(0,.9fr) minmax(0,1fr);   /* фото слева; на планшете и телефоне — сверху */
   --pims-photo-modal-end-cols:minmax(0,1.1fr) minmax(0,1fr);   /* _photo_end: фото справа (абонемент); на планшете и телефоне — сверху */
@@ -960,7 +1057,6 @@
   --pims-way-bar-name:var(--pims-font-size-md);
   --pims-way-bar-desc:var(--pims-font-size-3xs);
   --pims-way-bar-more:inline-flex;                    /* «Подробнее» в полосе; на планшете и телефоне скрыто */
-  --pims-way-arrow:46px;
   --pims-way-long:inline;                            /* «, участие слушателем», «в ПИМС»; на телефоне скрыто */
   --pims-way-mode-inset:16px;
   --pims-way-bar-text-gap:3px;
@@ -1067,7 +1163,7 @@
   --pims-showcase-kicker:var(--pims-font-size-xs);  /* «Аренда» над заголовком; уже ноутбука скрыто */
   --pims-showcase-kicker-display:block;
   /* «Аренда» на главной и каталог «Аренды» */
-  --pims-home-rent-catalog-item:calc((100% - 3 * var(--pims-space-card-gap)) / 4); /* каталог «Аренды»: 4 в окне; уже — как лента */
+  --pims-home-rent-catalog-item:calc((100% - 3 * var(--pims-ribbon-gap)) / 4); /* каталог «Аренды»: 4 в окне; уже — как лента */
   --pims-home-rent-head-cols:4;                     /* заголовок на половину, преимущества — на вторую */
   --pims-home-rent-aside-span:2;
   --pims-home-rent-features:grid;                   /* 2 × 2; на телефоне — лентой */
@@ -1278,8 +1374,13 @@
   --pims-faq-bar:2px;                                /* толщина чёрточки плюса */
   --pims-faq-plus-angle:90deg;
   --pims-faq-icon-bg:var(--pims-color-surface-dark); /* значок плюса; при наведении — красный */
-  --pims-faq-ask-pad:10px;
-  --pims-faq-ask-radius:var(--pims-radius-pill);     /* «Спросите Марину»: таблетка; на телефоне — карточка */
+  --pims-faq-ask:flex;                               /* «Не нашли ответ?»: на компьютере и телефоне; на планшете нет (Артур, 9 дек.) */
+  --pims-faq-ask-pad:8px 20px 8px 8px;               /* компактная таблетка: значок Telegram, текст, шеврон */
+  --pims-faq-ask-gap:var(--pims-space-sm);
+  --pims-faq-ask-icon:40px;
+  --pims-faq-ask-go:var(--pims-space-sm);            /* шеврон в конце */
+  --pims-faq-ask-lift:-2px;                          /* при наведении приподнимается */
+  --pims-faq-time:var(--pims-duration-slow);         /* ответ раскрывается и закрывается плавно */
   /* вкладки и фильтр */
   --pims-tabs-gap:10px;
   --pims-tabs-wrap:wrap;                             /* на телефоне — одна строка с прокруткой */
@@ -1307,7 +1408,7 @@
   --pims-hero-nav-thumb:104px;
   --pims-hero-nav-title-size:18px;
   --pims-hero-nav-value-size:37px;                   /* «0 ₽» */
-  --pims-hero-nav-live:8px;                          /* точка «ближайший» */
+  --pims-hero-nav-live:var(--pims-live-dot);         /* точка «ближайший» */
   --pims-hero-nav-gap:12px;                          /* между плитками */
   --pims-hero-nav-pad:8px 20px 8px 8px;
   --pims-hero-nav-item-gap:16px;                     /* от миниатюры до текста */
@@ -1320,9 +1421,10 @@
   --pims-lead-cols:minmax(0,1.35fr) minmax(0,1fr);   /* текст + превью; на телефоне друг под другом */
   --pims-lead-inset:var(--pims-space-sm);            /* от края плашки до красного превью */
   --pims-lead-gap:20px;
-  --pims-lead-bullet:26px;                           /* отступ под кружок в списке */
-  --pims-lead-dot:16px;                              /* лаймовый кружок пункта */
-  --pims-lead-dot-top:3px;
+  --pims-lead-title:min(var(--pims-text-h2-size),9cqi);   /* заголовок не шире колонки текста: в узкой колонке меньше (Артур, 9 дек.: помещается при любом тексте) */
+  --pims-lead-bullet:18px;                           /* отступ под точку в списке */
+  --pims-lead-dot:8px;                               /* лаймовая точка пункта — мельче (Артур, 9 дек.) */
+  --pims-lead-dot-top:calc(.5lh - var(--pims-lead-dot) / 2);   /* по середине первой строки */
   --pims-lead-list-gap:14px;
   --pims-lead-cols-gap:var(--pims-space-xl);
   --pims-lead-preview-min:280px;                     /* высота красного превью на телефоне */
@@ -1495,7 +1597,7 @@
     --pims-way-head-span:2;
     --pims-person-avatar:62px;
     --pims-grid-cols-4:3;
-    --pims-ribbon-item:max(300px,calc((100% - 2 * var(--pims-space-card-gap)) / 3));
+    --pims-ribbon-item:max(300px,calc((100% - 2 * var(--pims-ribbon-gap)) / 3));
     --pims-footer-pad-top:64px;
     --pims-footer-cols:repeat(3,minmax(0,1fr)) minmax(0,1.3fr);
     --pims-footer-about-span:1 / -1;
@@ -1538,24 +1640,31 @@
     --pims-home-mk-head-lead-span:3;
     --pims-page-hero-flow:64px;
     --pims-page-hero-title:clamp(36px,3.5vw,50px);
+    --pims-page-hero-video-title:clamp(34px,3.5vw,50px);   /* как у других обложек; «Научим аппаратным методикам,» в строку и на 1001 */
     --pims-page-hero-tiles-flow:row;
+    --pims-page-hero-nav:none;                         /* ссылки не уходят по одной — прячутся целиком, вместо них бургер (Артур, 9 дек.) */
+    --pims-page-hero-burger:inline-flex;
     --pims-mk-schedule-cols:repeat(3,minmax(0,1fr));
-    --pims-mk-price-top-cols:minmax(0,1fr);
-    --pims-mk-price-video:260px;
-    --pims-mk-price-video-min:0px;
-    --pims-mk-price-steps:minmax(0,1fr);
+    --pims-mk-price-cols:minmax(0,1fr);                /* «С вашей моделью» во всю ширину, «Без модели» и «Для клиник» ниже двумя половинами (Артур, 9 дек.) */
+    --pims-mk-price-side-cols:repeat(2,minmax(0,1fr));
+    --pims-mk-price-head-gap:var(--pims-mk-price-top-gap);
     --pims-mk-price-zero:80px;
     --pims-mk-price-plain:48px;
-    --pims-mk-price-plain-row:column;
-    --pims-mk-price-day:row;
-    --pims-mk-speakers-item:calc((100% - 2.2 * var(--pims-space-card-gap)) / 3.2);   /* 3,2: имя спикера в одну строку от 1001 */
+    --pims-mk-speakers-item:calc((100% - 2.2 * var(--pims-ribbon-gap)) / 3.2);   /* 3,2: имя спикера в одну строку от 1001 */
     --pims-mk-after-cols:repeat(2,minmax(0,1fr));
     --pims-mk-after-chat-span:1 / -1;
-    --pims-faq-ask-radius:var(--pims-radius-card);   /* на ноутбуке в колонке не помещается в строку — карточкой */
+    --pims-mk-after-head-lead:1;
+    --pims-mk-after-chat-cols:repeat(2,minmax(0,1fr));   /* описание в 3 строки слева, переписка справа (Артур, 9 дек.) */
+    --pims-mk-after-chat-areas:"head msgs";
+    --pims-mk-after-chat-align:center;
+    --pims-mk-after-head-dir:column-reverse;
+    --pims-mk-after-br:inline;
     --pims-mk-formats-cols:minmax(0,1fr);
-    --pims-mk-formats-photo:300px;
-    --pims-mk-schedule-bar:column;
-    --pims-mk-schedule-bar-align:flex-start;
+    --pims-mk-formats-head-cols:repeat(var(--pims-section-head-cols),minmax(0,1fr));
+    --pims-mk-formats-photos:none;
+    --pims-mk-schedule-head-cols:3;                    /* подводка по сетке карточек — со второй колонки (Артур, 9 дек.) */
+    --pims-mk-schedule-head-title:1;
+    --pims-mk-schedule-head-lead:2;
     --pims-page-hero-bottom-cols:minmax(0,1fr);
     --pims-quiz-title-size:var(--pims-font-size-4xl);
     --pims-ar-quiz-pad:var(--pims-space-2xl);
@@ -1609,10 +1718,12 @@
     --pims-link-card-title-size:26px;
     --pims-link-card-title-size-sm:18px;
     --pims-link-card-media-radius:14px;
-    --pims-faq-ask-radius:var(--pims-radius-card);
+    --pims-faq-ask:none;
+    --pims-page-lead-actions:grid;
+    --pims-page-lead-actions-cols:repeat(2,minmax(0,1fr));
     --pims-person-role-size-sm:12px;
     --pims-faq-cols:minmax(0,1fr);
-    --pims-faq-areas:"head" "list" "ask";
+    --pims-faq-areas:"head" "list";
     --pims-faq-gap:var(--pims-space-2xl);
     --pims-tab-fill-height:48px;
     --pims-tab-fill-pad:12px;
@@ -1698,11 +1809,11 @@
     --pims-about-names-gap:2px;
     --pims-about-video-radius:var(--pims-radius-md);
     --pims-about-play-inset:var(--pims-space-md);
-    --pims-about-play-gap:10px;
-    --pims-about-play-size:48px;
-    --pims-about-play-icon:28px;
-    --pims-about-play-title:17px;
-    --pims-about-play-note:var(--pims-font-size-2xs);
+    --pims-play-gap:10px;
+    --pims-play-size:48px;
+    --pims-play-icon:28px;
+    --pims-play-title:17px;
+    --pims-play-note:var(--pims-font-size-2xs);
     --pims-about-stat-pad:var(--pims-space-md);
     --pims-about-stat-gap:6px;
     --pims-about-num-leading:1;
@@ -1849,15 +1960,19 @@
     --pims-page-hero-nav:none;
     --pims-page-hero-wide:none;
     --pims-page-hero-burger:inline-flex;
-    --pims-page-hero-play:56px;
     --pims-page-hero-play-inset:var(--pims-space-md);
     --pims-page-hero-media-height:420px;
+    --pims-page-hero-video-height:560px;              /* видео крупно */
+    --pims-page-hero-video-title:44px;
     --pims-page-hero-pad:14px var(--pims-layout-gutter) var(--pims-space-2xl);
     --pims-page-hero-flow:56px;
     --pims-page-hero-main-gap:20px;
     --pims-page-hero-title:44px;
     --pims-page-hero-lead-max:600px;
     --pims-mk-schedule-cols:repeat(2,minmax(0,1fr));
+    --pims-mk-schedule-filter-wrap:nowrap;
+    --pims-mk-schedule-filter-bleed:calc(-1 * var(--pims-layout-gutter));
+    --pims-mk-schedule-filter-inset:var(--pims-layout-gutter);
     --pims-mk-price-cols:minmax(0,1fr);
     --pims-photo-modal-end-cols:minmax(0,1fr);
     --pims-photo-modal-end-order:0;
@@ -1865,17 +1980,27 @@
     --pims-mk-price-zero:80px;
     --pims-mk-price-plain:48px;
     --pims-mk-price-side-cols:repeat(2,minmax(0,1fr));
-    --pims-mk-price-video-min:280px;
-    --pims-mk-price-plain-row:column;
-    --pims-mk-price-day:row;
+    --pims-mk-price-squares:none;
+    --pims-mk-price-abn-more:none;
+    --pims-mk-price-abn-go:block;
+    --pims-mk-price-abn-head-end:var(--pims-btn-round-size);
     --pims-mk-formats-cols:minmax(0,1fr);
+    --pims-mk-formats-head-cols:minmax(0,1fr);
+    --pims-mk-formats-br:inline;
     --pims-mk-formats-photo:360px;
     --pims-mk-formats-pad:var(--pims-space-xl);
-    --pims-mk-speakers-item:calc((100% - 1.3 * var(--pims-space-card-gap)) / 2.3);
+    --pims-mk-speakers-item:calc((100% - 1.3 * var(--pims-ribbon-gap)) / 2.3);
     --pims-mk-after-cols:repeat(2,minmax(0,1fr));
     --pims-mk-after-chat-span:1 / -1;
+    --pims-mk-after-head-cols:minmax(0,1fr);
+    --pims-mk-after-head-lead:1;
     --pims-mk-after-pad:var(--pims-space-xl);
-    --pims-page-stick:none;
+    --pims-page-stick-left:var(--pims-fab-inset);
+    --pims-page-stick-shift:0%;
+    --pims-page-stick-height:var(--pims-btn-height-md);
+    --pims-page-stick-pad:var(--pims-btn-pad-md);
+    --pims-page-stick-text:var(--pims-btn-text-md);
+    --pims-page-stick-bottom:calc(var(--pims-fab-bottom) + (var(--pims-person-avatar) - var(--pims-btn-height-md)) / 2);   /* по центру кружка Марины */
     --pims-item-window-cols:minmax(0,1fr);
     --pims-item-window-gallery-pos:static;
     --pims-item-window-photo:16 / 10;
@@ -1913,7 +2038,7 @@
     --pims-link-card-body-pad:18px 10px 10px;   /* больше воздуха от фото до названия (Артур, 9 дек.) */
     --pims-link-card-body-gap:8px;
     --pims-home-buy-options-col:auto;
-    --pims-home-buy-option-gap-x:var(--pims-space-card-gap);
+    --pims-home-buy-option-gap-x:var(--pims-ribbon-gap);
     --pims-home-buy-how-gap:var(--pims-space-lg);
     --pims-contacts-cols:minmax(0,1fr);   /* «Остались вопросы?» во всю ширину, карта под ним (Артур, 9 дек.) */
     --pims-contacts-card-cols:minmax(0,1fr) auto;
@@ -1972,7 +2097,7 @@
     --pims-radius-panel:var(--pims-radius-xl);
     --pims-chevron-gap:.22em;
     --pims-ribbon-nav-gap:var(--pims-space-lg);
-    --pims-ribbon-arrow-size:clamp(40px,calc(26.67vw - 60px),44px);                     /* 44; 375 → 40 */
+    --pims-ribbon-gap:var(--pims-space-xs);
     --pims-header-btn-size:clamp(42px,calc(26.67vw - 58px),46px);                       /* 46; 375 → 42 */
     --pims-way-word-size:var(--pims-font-size-3xl);
     --pims-section-head-cols:1;
@@ -1993,7 +2118,6 @@
     --pims-link-card-title-size:22px;
     --pims-link-card-title-size-sm:clamp(13px,3.45vw,14px);           /* 390 → 13,5; 320 → 13 */
     --pims-link-card-media-radius:14px;
-    --pims-faq-ask-radius:var(--pims-radius-card);
     --pims-person-role-size-sm:12px;
     --pims-faq-cols:minmax(0,1fr);
     --pims-faq-areas:"head" "list" "ask";
@@ -2105,11 +2229,11 @@
     --pims-about-names-gap:2px;
     --pims-about-video-radius:var(--pims-radius-md);
     --pims-about-play-inset:var(--pims-space-md);
-    --pims-about-play-gap:10px;
-    --pims-about-play-size:48px;
-    --pims-about-play-icon:28px;
-    --pims-about-play-title:17px;
-    --pims-about-play-note:var(--pims-font-size-2xs);
+    --pims-play-gap:10px;
+    --pims-play-size:48px;
+    --pims-play-icon:28px;
+    --pims-play-title:17px;
+    --pims-play-note:var(--pims-font-size-2xs);
     --pims-about-stat-pad:var(--pims-space-md);
     --pims-about-stat-gap:6px;
     --pims-about-num-leading:1;
@@ -2124,8 +2248,8 @@
     --pims-about-photo:clamp(56px,calc(14.55vw + 9.45px),64px);  /* 64; 320 → 56 */
     --pims-about-name-size:clamp(15px,calc(1.82vw + 9.18px),16px); /* 16; 320 → 15 */
     --pims-about-video-ratio:4 / 5;
-    --pims-about-play-note:clamp(12px,calc(5vw - 4px),13px);       /* 13; 320 → 12 */
-    --pims-about-play-note-wrap:normal;
+    --pims-play-note:clamp(12px,calc(5vw - 4px),13px);       /* 13; 320 → 12 */
+    --pims-play-note-wrap:normal;
     --pims-about-stats-cols:repeat(2,minmax(0,1fr));
     --pims-about-stats-gap:var(--pims-space-xs);
     --pims-about-num-size:clamp(30px,calc(9.6vw + 2.56px),40px);  /* 40; 320 → 33 */
@@ -2292,10 +2416,15 @@
     --pims-page-hero-nav:none;
     --pims-page-hero-wide:none;
     --pims-page-hero-burger:inline-flex;
-    --pims-page-hero-play:56px;
     --pims-page-hero-play-inset:var(--pims-space-md);
     --pims-page-hero-gap:var(--pims-space-xs);
     --pims-page-hero-media-height:360px;
+    --pims-page-hero-video-height:120vw;               /* видео крупно */
+    --pims-page-hero-video-title:calc((100vw - 2 * var(--pims-layout-gutter)) / 15);   /* «Научим аппаратным методикам,» — целиком в строку (Артур, 9 дек.) */
+    --pims-page-hero-video-lead:none;                  /* на телефоне: надзаголовок, заголовок, кнопка, видео */
+    --pims-page-hero-next-inset:var(--pims-space-sm);
+    --pims-page-hero-next-pad:var(--pims-space-sm) var(--pims-space-md);
+    --pims-page-hero-next-title:18px;
     --pims-page-hero-pad:10px var(--pims-layout-gutter) var(--pims-space-md);
     --pims-page-hero-flow:40px;
     --pims-page-hero-main-gap:var(--pims-space-md);
@@ -2304,8 +2433,10 @@
     --pims-page-hero-actions:column;
     --pims-mk-schedule-cols:minmax(0,1fr);
     --pims-mk-schedule-gap:var(--pims-space-xs);
-    --pims-mk-schedule-bar:column;
-    --pims-mk-schedule-bar-align:stretch;
+    --pims-mk-schedule-lead:none;
+    --pims-mk-schedule-filter-wrap:nowrap;
+    --pims-mk-schedule-filter-bleed:calc(-1 * var(--pims-layout-gutter));
+    --pims-mk-schedule-filter-inset:var(--pims-layout-gutter);
     --pims-mk-price-cols:minmax(0,1fr);
     --pims-photo-modal-end-cols:minmax(0,1fr);
     --pims-photo-modal-end-order:0;
@@ -2315,20 +2446,41 @@
     --pims-mk-price-gap:var(--pims-space-xs);
     --pims-mk-price-top-cols:minmax(0,1fr);
     --pims-mk-price-top-gap:var(--pims-space-md);
-    --pims-mk-price-video:auto;
-    --pims-mk-price-video-min:200px;
     --pims-mk-price-steps:minmax(0,1fr);
-    --pims-mk-price-plain-row:column;
-    --pims-mk-price-day:row;
+    --pims-mk-price-inner:var(--pims-space-md);
+    --pims-mk-price-sum-dir:row;
+    --pims-mk-price-sum-align:center;
+    --pims-mk-price-model-btn:none;
+    --pims-mk-price-how-pad:0px;
+    --pims-mk-price-how-line:none;
+    --pims-mk-price-more-flex:1 1 100%;
     --pims-mk-formats-cols:minmax(0,1fr);
+    --pims-mk-formats-head-cols:minmax(0,1fr);
+    --pims-mk-formats-pane-hidden:none;
+    --pims-mk-formats-title:var(--pims-text-h3-size);
+    --pims-mk-formats-tab-icon:none;
+    --pims-mk-formats-tabs-gap:var(--pims-space-2xs);
+    --pims-mk-formats-tab-pad:10px;
+    --pims-mk-formats-row-dir:column;
+    --pims-mk-formats-row-align:flex-start;
+    --pims-mk-formats-row-gap:var(--pims-space-2xs);
+    --pims-mk-formats-value-align:start;
+    --pims-mk-formats-hint-anchor:static;
+    --pims-mk-formats-hint-left:0px;
+    --pims-mk-formats-hint-width:auto;
+    --pims-mk-formats-hint-max:none;
+    --pims-mk-formats-who-dir:column;
+    --pims-mk-formats-who-align:stretch;
+    --pims-mk-formats-who-gap:var(--pims-space-sm);
     --pims-mk-formats-photo:260px;
     --pims-mk-formats-pad:var(--pims-space-md);
     --pims-mk-formats-gap:var(--pims-space-xs);
     --pims-mk-formats-well-pad:0px var(--pims-space-md);
-    --pims-mk-formats-who-pad:var(--pims-space-sm) var(--pims-space-md);
+    --pims-mk-formats-who-pad:var(--pims-space-md);
     --pims-mk-formats-value:var(--pims-font-size-xs);
-    --pims-mk-speakers-item:calc((100% - .2 * var(--pims-space-card-gap)) / 1.2);
+    --pims-mk-speakers-item:calc((100% - .2 * var(--pims-ribbon-gap)) / 1.2);
     --pims-mk-after-cols:minmax(0,1fr);
+    --pims-mk-after-head-lead:1;
     --pims-mk-after-gap:var(--pims-space-xs);
     --pims-mk-after-pad:var(--pims-space-md);
     --pims-mk-after-sale:48px;
@@ -2338,7 +2490,15 @@
     --pims-page-lead-title:var(--pims-font-size-lg);
     --pims-page-lead-logo:70px;
     --pims-page-lead-logo-h:25px;
-    --pims-page-stick:none;
+    --pims-page-stick-left:var(--pims-fab-inset);
+    --pims-page-stick-shift:0%;
+    --pims-page-stick-height:var(--pims-btn-round-size);
+    --pims-page-stick-pad:clamp(10px,calc(11.43vw - 26.6px),18px);     /* 18; 320 → 10 */
+    --pims-page-stick-text:clamp(13px,calc(1.82vw + 7.2px),14px);      /* 14; 320 → 13: не заходит под кружок Марины */
+    --pims-page-stick-live:none;
+    --pims-page-stick-full:none;
+    --pims-page-stick-short:inline;
+    --pims-page-stick-bottom:calc(var(--pims-fab-bottom) + (var(--pims-person-avatar) - var(--pims-btn-round-size)) / 2);   /* по центру кружка Марины */
     --pims-item-window-cols:minmax(0,1fr);
     --pims-item-window-gallery-pos:static;
     --pims-item-window-photo:16 / 10;
@@ -2425,7 +2585,7 @@
     --pims-home-rent-icon-col:2;
     --pims-home-rent-text-col:1;
     --pims-home-buy-options-col:auto;
-    --pims-home-buy-option-gap-x:var(--pims-space-card-gap);
+    --pims-home-buy-option-gap-x:var(--pims-ribbon-gap);
     --pims-home-buy-how-gap:var(--pims-space-lg);
     --pims-home-buy-option-item:72%;   /* уже — следующая карточка заметно выглядывает */
     --pims-home-buy-option-layout:auto minmax(0,1fr);   /* телефон: значок слева, справа цифра, название и пояснение */
