@@ -303,15 +303,16 @@ a{color:inherit}
 
     <article class="kit-card" id="field">
       <h3 class="pims-text-h3">Поле <code class="kit-code">pims-field</code></h3>
-      <div class="kit-meta"><span>Подпись <code>__label</code>, поле <code>__input</code> высотой <span class="kit-v" data-tok="--pims-field-height"></span>. Галочка согласия — <code>_type_check</code> с <code>__check</code> и <code>__text</code>. Ошибка — <code>_invalid</code>.</span><span>Где: окно «Заказать звонок», форма на «Контактах».</span></div>
+      <div class="kit-meta"><span>Подпись <code>__label</code>, поле <code>__input</code> высотой <span class="kit-v" data-tok="--pims-field-height"></span>. Галочка согласия — <code>_type_check</code> с <code>__check</code> и <code>__text</code>. Ошибка — <code>_invalid</code> и подсказка <code>__error</code> под полем; в форме <code>data-pims-form</code> их ставит скрипт (попробуйте «Жду звонка» в окне ниже).</span><span>Где: окно «Заказать звонок», форма на «Контактах».</span></div>
       <div class="kit-demo kit-demo_white">
         <div class="kit-grid kit-grid_2">
           <label class="pims-field"><span class="pims-field__label">Телефон</span><input class="pims-field__input" type="tel" placeholder="+7 (___) ___-__-__"></label>
           <label class="pims-field"><span class="pims-field__label">Имя</span><input class="pims-field__input" type="text" value="Анна"></label>
-          <label class="pims-field pims-field_invalid"><span class="pims-field__label">Телефон — ошибка</span><input class="pims-field__input" type="tel" value="+7 (981)"></label>
+          <label class="pims-field pims-field_invalid"><span class="pims-field__label">Телефон — ошибка</span><input class="pims-field__input" type="tel" value="+7 (981)" aria-invalid="true"><span class="pims-field__error">Проверьте номер телефона</span></label>
           <label class="pims-field"><span class="pims-field__label">Неактивное</span><input class="pims-field__input" type="text" value="Недоступно" disabled></label>
         </div>
         <label class="pims-field pims-field_type_check"><input class="pims-field__check" type="checkbox" checked><span class="pims-field__text">Соглашаюсь с&nbsp;<a class="pims-link" href="#field" style="text-decoration:underline">политикой конфиденциальности</a> и&nbsp;даю согласие на&nbsp;обработку персональных данных</span></label>
+        <label class="pims-field pims-field_type_check pims-field_invalid"><input class="pims-field__check" type="checkbox" aria-invalid="true"><span class="pims-field__text">Галочка — ошибка</span><span class="pims-field__error">Отметьте согласие</span></label>
       </div>
     </article>
   </div>
@@ -664,13 +665,13 @@ a{color:inherit}
     <div class="pims-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="kitModalT">
       <button class="pims-modal__close pims-btn pims-btn_shape_round pims-btn_color_dark" type="button" data-pims-modal-close aria-label="Закрыть"><svg class="pims-icon pims-btn__icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       <div class="pims-modal__body">
-        <div class="kit-modal-in">
+        <form class="kit-modal-in" data-pims-form onsubmit="event.preventDefault()">
           <h2 class="pims-text-h3-lg" id="kitModalT">Заказать звонок</h2>
           <p class="pims-text-body" style="color:var(--pims-color-text-secondary)">Марина перезвонит в&nbsp;течение 15&nbsp;минут в&nbsp;рабочее время.</p>
-          <label class="pims-field"><span class="pims-field__label">Телефон</span><input class="pims-field__input" type="tel" placeholder="+7 (___) ___-__-__"></label>
-          <label class="pims-field pims-field_type_check"><input class="pims-field__check" type="checkbox"><span class="pims-field__text">Соглашаюсь с&nbsp;политикой конфиденциальности</span></label>
-          <div class="pims-actions"><button class="pims-btn pims-btn_color_red" type="button">Жду звонка</button></div>
-        </div>
+          <label class="pims-field"><span class="pims-field__label">Телефон</span><input class="pims-field__input" type="tel" placeholder="+7 (___) ___-__-__" required data-pims-error="Введите телефон" data-pims-error-format="Проверьте номер телефона"></label>
+          <label class="pims-field pims-field_type_check"><input class="pims-field__check" type="checkbox" required data-pims-error="Отметьте согласие"><span class="pims-field__text">Соглашаюсь с&nbsp;политикой конфиденциальности</span></label>
+          <div class="pims-actions"><button class="pims-btn pims-btn_color_red" type="submit">Жду звонка</button></div>
+        </form>
       </div>
     </div>
   </div>

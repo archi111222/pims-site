@@ -228,6 +228,7 @@
   --pims-color-text-inverse:var(--pims-color-white);           /* текст на тёмном и красном */
   --pims-color-accent:var(--pims-color-red-500);               /* красная кнопка, активная точка, акцент */
   --pims-color-accent-hover:var(--pims-color-red-600);         /* красное при наведении */
+  --pims-color-error:var(--pims-color-red-600);                /* текст ошибки в форме: темнее акцента — читается мелким шрифтом */
   --pims-color-accent-soft:var(--pims-color-pink-100);         /* розовая заливка: метки, наведение белой кнопки */
   --pims-color-accent-soft-hover:var(--pims-color-pink-200);   /* розовая заливка при наведении */
   --pims-color-highlight:var(--pims-color-lime-300);           /* лаймовая метка-акцент */
@@ -398,6 +399,8 @@
   --pims-field-border:transparent;
   --pims-field-check:18px;                           /* квадрат галочки согласия */
   --pims-field-check-gap:var(--pims-space-sm);       /* от галочки до текста */
+  --pims-field-error-text:var(--pims-text-caption-size);   /* подсказка об ошибке под полем */
+  --pims-field-check-text-col:2;                     /* у галочки подсказка — под текстом согласия */
   /* заголовок секции с подводкой */
   --pims-section-head-cols:3;                        /* колонок: заголовок занимает 2, подводка 1 */
   --pims-section-head-title-span:2;
@@ -618,6 +621,7 @@
   --pims-page-hero-btns-gap:var(--pims-space-xs);
   --pims-page-hero-actions-gap:var(--pims-space-sm);
   --pims-page-hero-lead-max:540px;
+  --pims-page-hero-title-size:var(--pims-text-h1-size);   /* заголовок обложки — H1 главной; на телефоне на шаг меньше главной (проверка 10 дек.) */
   --pims-page-hero-nav:flex;                            /* ссылки на страницы в строке обложки; уже 1440 — бургер */
   --pims-page-hero-wide:inline-flex;                    /* WhatsApp и MAX */
   --pims-page-hero-burger:none;
@@ -795,6 +799,7 @@
   --pims-item-window-thumb-line:2px;
   --pims-item-window-thumbs:flex;                        /* миниатюры поверх фото; на телефоне — только стрелки */
   --pims-item-window-thumbs-end:200px;                  /* миниатюры не заходят под счётчик и стрелки справа; длинный ряд листается */
+  --pims-item-window-tag-long:inline;                    /* «… в вашей клинике» в метке формата; на телефоне — короткие «Почасово», «Посуточно» в одну строку */
   --pims-item-window-video-more:inline;                  /* «Видео: экономика Volnewmer — Алёна Кольке»; на телефоне без имени */
   /* окно каталога препаратов pims-cat-window */
   --pims-cat-window-cols:repeat(3,minmax(0,1fr));         /* карточки; планшет 2, телефон 1 */
@@ -867,7 +872,7 @@
   --pims-page-lead-actions:flex;                        /* кнопки «Забрать в …»; на планшете — сеткой: две половины во всю ширину (Артур, 9 дек.) */
   --pims-page-lead-actions-cols:none;
   --pims-page-lead-gap:var(--pims-space-sm);
-  --pims-page-lead-title:var(--pims-font-size-xl);
+  --pims-page-lead-title:min(var(--pims-font-size-xl),9.5cqi);   /* заголовок на листе — вместе с листом: на узком листе (1024, 320) мельче, «Рабочие / параметры спикеров» без висячего слова (проверка 10 дек.) */
   --pims-page-lead-logo:90px;
   --pims-page-lead-logo-h:32px;
   /* «Поддержка и практика после мастер-класса» на «Мастер-классах» */
@@ -923,13 +928,14 @@
   --pims-mk-formats-leading:1.4;                          /* описание и «Кому подходит» — плотнее основного 1,55 (Артур, 9 дек.) */
   --pims-mk-formats-tabs-gap:var(--pims-tabs-fill-gap);
   --pims-mk-formats-tab-pad:var(--pims-tab-fill-pad);
-  --pims-mk-formats-tabs-pad:0px;                         /* вкладки; на телефоне — переключатель: три равные части в одной плашке (Артур, 9 дек.) */
+  --pims-mk-formats-tabs-pad:0px;                         /* вкладки; на телефоне — переключатель из трёх частей в одной плашке (Артур, 9 дек.) */
   --pims-mk-formats-tabs-bg:transparent;
   --pims-mk-formats-tabs-cols:var(--pims-tabs-fill-cols);
   --pims-mk-formats-tab-bg:var(--pims-color-bg-page);
   --pims-mk-formats-tab-text:var(--pims-tab-text);
   --pims-mk-formats-tab-height:var(--pims-tab-fill-height);
   --pims-mk-formats-tab-icon:contents;                    /* значки вкладок; на телефоне нет — вкладки в строку */
+  --pims-mk-formats-tab-wrap:nowrap;                      /* на телефоне подпись может перейти на 2 строки («Рабочий день» на 320) */
   --pims-mk-formats-row-dir:row;                          /* цена справа от названия; на телефоне — под ним */
   --pims-mk-formats-row-align:baseline;
   --pims-mk-formats-row-gap:var(--pims-kv-gap);
@@ -1077,7 +1083,7 @@
   --pims-way-pad:clamp(80px,7vw,120px) 0px clamp(48px,4vw,72px);  /* красная панель */
   --pims-way-lead-max:612px;
   --pims-way-stack-gap:22vh;                         /* между ступенями: при прокрутке каждая прилипает и наезжает на предыдущую */
-  --pims-way-card-position:sticky;                   /* на планшете и телефоне — обычная колонка */
+  --pims-way-card-position:sticky;                   /* наложение — только от 1440; на ноутбуке, планшете и телефоне — обычная колонка (Артур, 10 дек.) */
   --pims-way-card-top:calc(var(--pims-header-live) + 6px);   /* +24 у первой ступени, дальше по 18 (номер × шаг) */
   --pims-way-card-step:18px;                         /* каждая следующая прилипает чуть ниже */
   --pims-way-card-height:min(660px,calc(100vh - var(--pims-header-live) - 80px));
@@ -1456,6 +1462,7 @@
   --pims-tab-fill-pad:18px;
   --pims-tab-icon:20px;
   --pims-tab-text:14px;
+  --pims-tab-wrap:nowrap;                            /* подпись в строку; блок может разрешить перенос («Форматы» на 320) */
   --pims-tab-bg:var(--pims-color-surface);           /* невыбранная вкладка; _fill — серая */
   --pims-tab-rich-height:64px;                       /* _rich: значок в круге и две строки («Аренда»: фильтр каталога, «Как проходит») */
   --pims-tab-rich-pad:0 24px 0 8px;
@@ -1671,6 +1678,12 @@
     --pims-section-head-title-span:1;
     --pims-way-head-cols:3;
     --pims-way-head-span:2;
+    --pims-way-stack-gap:var(--pims-space-md);
+    --pims-way-card-position:relative;
+    --pims-way-card-top:0px;
+    --pims-way-card-step:0px;
+    --pims-way-card-height:auto;
+    --pims-link-card-title-size-sm:19px;               /* «Покупка аппаратов» в одну строку и не подходит к стикеру «в рассрочку» (на 1200–1439 стикер в 7 px от названия) */
     --pims-person-avatar:62px;
     --pims-grid-cols-4:3;
     --pims-ribbon-item:max(300px,calc((100% - 2 * var(--pims-ribbon-gap)) / 3));
@@ -2522,6 +2535,7 @@
     --pims-page-hero-flow:40px;
     --pims-page-hero-main-gap:var(--pims-space-md);
     --pims-page-hero-lead-max:none;
+    --pims-page-hero-title-size:clamp(26px,calc(10.91vw - 8.9px),32px);   /* 32; 360 → 30; 320 → 26: на 2 px крупнее H2, не больше 4 строк, без висячего слова */
     --pims-page-hero-actions:column;
     --pims-mk-schedule-cols:minmax(0,1fr);
     --pims-ar-rent-cols:minmax(0,1fr);
@@ -2561,12 +2575,13 @@
     --pims-mk-formats-title:var(--pims-text-h3-size);
     --pims-mk-formats-tab-icon:none;
     --pims-mk-formats-tabs-gap:0px;
-    --pims-mk-formats-tab-pad:var(--pims-space-2xs);
+    --pims-mk-formats-tab-pad:clamp(7px,calc(2.5vw - 1px),8px);   /* поля внутри частей: 8; 320 → 7 (проверка 10 дек.) */
     --pims-mk-formats-tabs-pad:var(--pims-space-2xs);
     --pims-mk-formats-tabs-bg:var(--pims-color-bg-page);
-    --pims-mk-formats-tabs-cols:minmax(max-content,1fr);   /* три равные части; на 320 — не уже текста */
+    --pims-mk-formats-tabs-cols:auto;                    /* части по тексту, свободное место поровну — поля у всех подписей одинаковые; на 320 «Рабочий день» в 2 строки */
     --pims-mk-formats-tab-bg:transparent;
-    --pims-mk-formats-tab-text:clamp(12px,calc(1.82vw + 6.2px),13px);   /* 13; 320 → 12 — три части помещаются */
+    --pims-mk-formats-tab-text:var(--pims-font-size-2xs);   /* 13 на всех ширинах телефона (проверка 10 дек.) */
+    --pims-mk-formats-tab-wrap:normal;
     --pims-mk-formats-tab-height:40px;
     --pims-mk-formats-row-dir:column;
     --pims-mk-formats-row-align:flex-start;
@@ -2594,7 +2609,7 @@
     --pims-page-lead-doc:72%;
     --pims-page-lead-doc-top:10%;
     --pims-page-lead-pad:var(--pims-space-md);
-    --pims-page-lead-title:var(--pims-font-size-lg);
+    --pims-page-lead-title:min(var(--pims-font-size-lg),9.5cqi);
     --pims-page-lead-logo:70px;
     --pims-page-lead-logo-h:25px;
     --pims-page-stick-left:var(--pims-fab-inset);
@@ -2689,6 +2704,7 @@
     --pims-ct-req-copy-more:none;
     --pims-item-window-caption-max:calc(100% - 3 * var(--pims-media-inset) - var(--pims-btn-round-size));
     --pims-item-window-video-more:none;
+    --pims-item-window-tag-long:none;
     --pims-dawei-cols:minmax(0,1fr);
     --pims-dawei-pad:var(--pims-space-md);
     --pims-dawei-gap:var(--pims-space-lg);
@@ -3225,7 +3241,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 
 /* ---------- Атом: поле pims-field ----------
    Где: окно «Заказать звонок», форма на «Контактах».
-   Элементы: __label (подпись), __input; для галочки согласия — _type_check с __check и __text.
+   Элементы: __label (подпись), __input; для галочки согласия — _type_check с __check и __text; подсказка об ошибке __error («Введите телефон») — под полем, её ставит скрипт формы data-pims-form.
    Состояния: наведение, фокус (рамка + обводка), _invalid (ошибка), неактивное. Фон и рамку задаёт подложка: на белом — серое поле, в окне — белое с рамкой (--pims-field-bg, --pims-field-border). */
 .pims-field{display:grid;gap:var(--pims-field-gap);font-family:var(--pims-text-family-body)}
 .pims-field__label{font-size:var(--pims-text-card-size);line-height:var(--pims-text-card-leading);color:var(--pims-color-text-secondary)}
@@ -3235,11 +3251,14 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-field__input:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
 .pims-field__input:disabled{opacity:var(--pims-disabled-opacity);cursor:not-allowed}
 .pims-field_invalid .pims-field__input{border-color:var(--pims-color-accent)}
+.pims-field_invalid .pims-field__check{outline:var(--pims-focus-width) solid var(--pims-color-accent);outline-offset:var(--pims-focus-offset)}
 .pims-field_type_check{grid-template-columns:auto minmax(0,1fr);align-items:start;gap:var(--pims-field-check-gap)}
 .pims-field__check{width:var(--pims-field-check);height:var(--pims-field-check);margin:0;accent-color:var(--pims-color-accent);cursor:pointer}
 .pims-field__check:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
 .pims-field__check:disabled{opacity:var(--pims-disabled-opacity);cursor:not-allowed}
 .pims-field__text{font-size:var(--pims-text-card-size);line-height:var(--pims-text-card-leading);color:var(--pims-color-text-secondary)}
+.pims-field__error{font-size:var(--pims-field-error-text);font-weight:var(--pims-text-weight-medium);line-height:var(--pims-leading-caption);color:var(--pims-color-error)}
+.pims-field_type_check .pims-field__error{grid-column:var(--pims-field-check-text-col)}
 @media (hover:hover){
   .pims-field__input:hover{border-color:var(--pims-color-line-strong)}
 }
@@ -3498,7 +3517,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
    Состояния: наведение, нажатие, фокус, неактивная, выбранная. Скрипт: data-pims-tabs. */
 .pims-tabs{display:flex;flex-wrap:var(--pims-tabs-wrap);gap:var(--pims-tabs-gap);overflow-x:auto;scrollbar-width:none}
 .pims-tabs::-webkit-scrollbar{display:none}
-.pims-tabs__tab{touch-action:manipulation;box-sizing:border-box;display:inline-flex;flex:none;align-items:center;justify-content:center;gap:var(--pims-chip-gap);height:var(--pims-tab-height);margin:0;padding:0 var(--pims-tab-pad);border:0;border-radius:var(--pims-radius-pill);background-color:var(--pims-tab-bg);color:var(--pims-color-text);font-family:var(--pims-text-family-body);font-weight:var(--pims-text-weight-medium);font-size:var(--pims-tab-text);line-height:var(--pims-leading-tight);white-space:nowrap;cursor:pointer;transition:background-color var(--pims-duration-fast),color var(--pims-duration-fast),transform var(--pims-duration-fast)}
+.pims-tabs__tab{touch-action:manipulation;box-sizing:border-box;display:inline-flex;flex:none;align-items:center;justify-content:center;gap:var(--pims-chip-gap);height:var(--pims-tab-height);margin:0;padding:0 var(--pims-tab-pad);border:0;border-radius:var(--pims-radius-pill);background-color:var(--pims-tab-bg);color:var(--pims-color-text);font-family:var(--pims-text-family-body);font-weight:var(--pims-text-weight-medium);font-size:var(--pims-tab-text);line-height:var(--pims-leading-tight);white-space:var(--pims-tab-wrap);cursor:pointer;transition:background-color var(--pims-duration-fast),color var(--pims-duration-fast),transform var(--pims-duration-fast)}
 .pims-tabs__tab:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
 .pims-tabs__tab:active{transform:translateY(var(--pims-btn-press))}
 .pims-tabs__tab:disabled{opacity:var(--pims-disabled-opacity);pointer-events:none}
@@ -3728,8 +3747,8 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
    Элементы: __toggle (кнопка: __label + аватар pims-person__avatar), __pop (окошко, [hidden]): __head (__who: __name, __hours + __close), __text (свой для каждой страницы),
    _off-hours — вне часов работы (10:00–20:00 по Петербургу) подписи «Менеджер на связи» нет, только кружок;
    кнопки (pims-btn _size_md: Telegram _color_red, WhatsApp, MAX, телефон _color_soft), ссылка «Заказать обратный звонок».
-   Скрипт: data-pims-fab (открыть, закрыть, Esc, щелчок мимо; после выбора способа связи окошко закрывается); data-pims-fab="auto" — спрятан до 600 px прокрутки
-   и с блока, помеченного data-pims-fab-stop (контакты), до конца страницы; пока на экране блок data-pims-fab-hide (квиз «Аренды» — там своя Марина). Состояния кнопки — наведение, нажатие, фокус. */
+   Скрипт: data-pims-fab (открыть, закрыть, Esc, щелчок мимо; после выбора способа связи окошко закрывается); data-pims-fab="auto" — виден только после обложки,
+   спрятан, пока на экране блок со своими кнопками (data-pims-float-hide), и с подвала (data-pims-float-stop) до конца страницы — так же, как pims-page-stick. Состояния кнопки — наведение, нажатие, фокус. */
 .pims-fab{position:relative;z-index:var(--pims-z-fab);display:inline-grid;justify-items:end;transition:opacity var(--pims-duration-slow),transform var(--pims-duration-slow) var(--pims-easing)}
 .pims-fab_fixed{position:fixed;right:var(--pims-fab-inset);bottom:var(--pims-fab-bottom)}
 .pims-fab_hidden{opacity:0;pointer-events:none;transform:translateY(var(--pims-fab-hide-shift))}
@@ -3860,6 +3879,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-item-window__content{display:flex;flex-direction:column;gap:var(--pims-item-window-gap);min-width:0;padding:var(--pims-item-window-pad)}
 .pims-item-window__head{display:flex;flex-direction:column;align-items:flex-start;gap:var(--pims-item-window-stack);padding-inline-end:var(--pims-btn-round-size)}
 .pims-item-window__tags{display:flex;flex-wrap:wrap;gap:var(--pims-item-window-tight)}
+.pims-item-window__tag-long{display:var(--pims-item-window-tag-long)}
 .pims-item-window__title,.pims-item-window__lead,.pims-item-window__date,.pims-item-window__text,.pims-item-window__note{margin:0}
 .pims-item-window__lead,.pims-item-window__note{color:var(--pims-color-text-secondary)}
 .pims-item-window__date{font-weight:var(--pims-text-weight-semibold)}
@@ -3917,7 +3937,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 }
 
 /* ---------- Блок: плавающая кнопка внизу экрана pims-page-stick ----------
-   «Мастер-классы» — «Смотреть ближайшие мастер-классы», «Аренда» — «Выбрать аппарат» (+ pims-btn _color_dark). Видна, когда на экране нет обложки, расписания (каталога), лид-магнита и контактов (_on ставит скрипт страницы).
+   «Мастер-классы» — «Смотреть ближайшие мастер-классы», «Аренда» — «Выбрать аппарат» (+ pims-btn _color_dark). Видна только после обложки, пока на экране нет блока со своими кнопками (data-pims-float-hide) и подвала (data-pims-float-stop); _on ставит pims-ui.js по data-pims-float.
    Ноутбук и десктоп — внизу по центру; планшет и телефон — компактно слева, напротив кружка Марины (Артур, 9 дек.). Точка __live (на телефоне нет), шеврон вверх __up — значок, повёрнутый вокруг своего центра;
    длинная подпись __full и короткая __short («Ближайшие» на телефоне). */
 .pims-page-stick{position:fixed;left:var(--pims-page-stick-left);bottom:var(--pims-page-stick-bottom);z-index:var(--pims-z-stick);visibility:hidden;opacity:0;pointer-events:none;transform:translate(var(--pims-page-stick-shift),var(--pims-fab-hide-shift));transition:opacity var(--pims-duration-slow),transform var(--pims-duration-slow) var(--pims-easing),visibility var(--pims-duration-slow);--pims-btn-height-lg:var(--pims-page-stick-height);--pims-btn-pad-lg:var(--pims-page-stick-pad);--pims-btn-text-lg:var(--pims-page-stick-text)}
@@ -3929,13 +3949,13 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 
 /* ---------- Блок: лид-магнит на внутренних страницах pims-page-lead ----------
    Где: «Мастер-классы» (#lead, «Заберите рабочие параметры спикеров»), «Аренда» (#guide, «Сколько можно заработать», вместо фото — список цифр __doc-list → __doc-row: __doc-name, __doc-value). Компонент pims-lead; своё — наполнение превью: два листа позади __sheet (_far, _back) и брошюра __doc
-   (логотип __logo, метка «PDF» __pdf, __doc-title, __doc-sub, фото __doc-photo). Кнопки __actions — на планшете во всю ширину двумя половинами. На телефоне превью под кнопками, низ брошюры обрезан. */
+   (логотип __logo, метка «PDF» __pdf, __doc-title — размер от ширины листа (лист — контейнер, cqi), __doc-sub, фото __doc-photo). Кнопки __actions — на планшете во всю ширину двумя половинами. На телефоне превью под кнопками, низ брошюры обрезан. */
 .pims-page-lead{padding-block-end:var(--pims-space-section-end)}
 .pims-page-lead__actions{display:var(--pims-page-lead-actions);flex-direction:var(--pims-actions-direction);flex-wrap:wrap;align-items:stretch;grid-template-columns:var(--pims-page-lead-actions-cols);gap:var(--pims-actions-gap);justify-self:stretch}
 .pims-page-lead__sheet,.pims-page-lead__doc{position:absolute;top:var(--pims-page-lead-doc-top);bottom:var(--pims-page-lead-doc-bottom);left:50%;width:var(--pims-page-lead-doc);border-radius:var(--pims-radius-card)}
 .pims-page-lead__sheet{background-color:var(--pims-page-lead-back);transform:translateX(-50%) rotate(var(--pims-page-lead-tilt-back))}
 .pims-page-lead__sheet_far{background-color:var(--pims-page-lead-far);transform:translateX(-50%) rotate(var(--pims-page-lead-tilt-far))}
-.pims-page-lead__doc{display:flex;flex-direction:column;gap:var(--pims-page-lead-gap);padding:var(--pims-page-lead-pad);background-color:var(--pims-color-surface);box-shadow:var(--pims-shadow-card);transform:translateX(-50%) rotate(var(--pims-page-lead-tilt))}
+.pims-page-lead__doc{container-type:inline-size;display:flex;flex-direction:column;gap:var(--pims-page-lead-gap);padding:var(--pims-page-lead-pad);background-color:var(--pims-color-surface);box-shadow:var(--pims-shadow-card);transform:translateX(-50%) rotate(var(--pims-page-lead-tilt))}
 .pims-page-lead__logo{display:block;flex:none;width:var(--pims-page-lead-logo);height:var(--pims-page-lead-logo-h)}
 .pims-page-lead__pdf{position:absolute;top:var(--pims-page-lead-pad);right:var(--pims-page-lead-pad)}
 .pims-page-lead__doc-title{font-family:var(--pims-text-family-head);font-weight:var(--pims-text-head-weight);font-size:var(--pims-page-lead-title);line-height:var(--pims-text-h3-leading);letter-spacing:var(--pims-text-h3-tracking);text-wrap:balance}
@@ -4029,7 +4049,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-mk-formats__photo{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity var(--pims-mk-formats-photo-time) var(--pims-easing)}
 .pims-mk-formats__photo_on{opacity:var(--pims-opacity-visible)}
 .pims-mk-formats__card{display:flex;flex-direction:column;gap:var(--pims-mk-formats-flow);min-width:0;padding:var(--pims-mk-formats-pad);border-radius:var(--pims-radius-panel);background-color:var(--pims-color-surface)}
-.pims-mk-formats__tabs{padding:var(--pims-mk-formats-tabs-pad);border-radius:var(--pims-radius-pill);background-color:var(--pims-mk-formats-tabs-bg);--pims-tabs-fill-gap:var(--pims-mk-formats-tabs-gap);--pims-tab-fill-pad:var(--pims-mk-formats-tab-pad);--pims-tabs-fill-cols:var(--pims-mk-formats-tabs-cols);--pims-tab-bg:var(--pims-mk-formats-tab-bg);--pims-tab-text:var(--pims-mk-formats-tab-text);--pims-tab-fill-height:var(--pims-mk-formats-tab-height)}
+.pims-mk-formats__tabs{padding:var(--pims-mk-formats-tabs-pad);border-radius:var(--pims-radius-pill);background-color:var(--pims-mk-formats-tabs-bg);--pims-tabs-fill-gap:var(--pims-mk-formats-tabs-gap);--pims-tab-fill-pad:var(--pims-mk-formats-tab-pad);--pims-tabs-fill-cols:var(--pims-mk-formats-tabs-cols);--pims-tab-bg:var(--pims-mk-formats-tab-bg);--pims-tab-text:var(--pims-mk-formats-tab-text);--pims-tab-fill-height:var(--pims-mk-formats-tab-height);--pims-tab-wrap:var(--pims-mk-formats-tab-wrap)}
 .pims-mk-formats__tab-icon{display:var(--pims-mk-formats-tab-icon)}
 .pims-mk-formats__panes{display:grid;flex:1;grid-template-areas:"pane"}
 .pims-mk-formats__pane{grid-area:pane;display:flex;flex-direction:column;gap:var(--pims-mk-formats-inner);min-width:0}
@@ -4167,7 +4187,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 
 /* ---------- Блок: обложка внутренней страницы pims-page-hero ----------
    Где: «Мастер-классы» (#mkhero), «Аренда» (#arhero), «Контакты» (#cthero). Высота — по содержимому. _gap — отступ под обложкой, как между секциями (все внутренние страницы).
-   Заголовок __title — тем же токеном, что заголовок обложки главной (--pims-text-h1-size), без принудительных переносов: всегда крупнее H2.
+   Заголовок __title (--pims-page-hero-title-size) — как заголовок обложки главной (H1), на телефоне на шаг меньше главной (26–32, не больше 4 строк), без принудительных переносов: всегда крупнее H2.
    _soft («Мастер-классы», «Аренда»): фон как у обложки главной (.hero-gr внутри __bg), под текстом мягкая подсветка. Подводка __lead может быть длинной __lead-full и короткой __lead-short (телефон, «Аренда»).
    _video («Мастер-классы»): на телефоне вместо плиток __tiles — белая плашка «Ближайший» __next на видео (pims-link-card: __next-label с точкой __live и датой, __next-title — до 2 строк;
    справа круглая стрелка __next-go — pims-btn _shape_round, значок __next-icon), видео крупнее; на компьютере и планшетах — плитки, как раньше.
@@ -4199,7 +4219,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-page-hero__tiles{--pims-hero-nav-flow:var(--pims-page-hero-tiles-flow)}
 .pims-page-hero__main{display:flex;flex-direction:column;align-items:flex-start;gap:var(--pims-page-hero-main-gap)}
 .pims-page-hero__eyebrow{margin:0;color:var(--pims-color-text-inverse-quiet);text-wrap:balance}
-.pims-page-hero__title{margin:0;font-family:var(--pims-text-family-head);font-weight:var(--pims-text-head-weight);font-size:var(--pims-text-h1-size);line-height:var(--pims-text-h1-leading);letter-spacing:var(--pims-text-h1-tracking);text-wrap:balance}
+.pims-page-hero__title{margin:0;font-family:var(--pims-text-family-head);font-weight:var(--pims-text-head-weight);font-size:var(--pims-page-hero-title-size);line-height:var(--pims-text-h1-leading);letter-spacing:var(--pims-text-h1-tracking);text-wrap:balance}
 .pims-page-hero__lead{max-width:var(--pims-page-hero-lead-max);margin:0;color:var(--pims-color-text-inverse-soft)}
 .pims-page-hero__lead-full{display:var(--pims-page-hero-lead-full)}
 .pims-page-hero__lead-short{display:var(--pims-page-hero-lead-short)}
@@ -4282,7 +4302,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-ar-rent__foot{display:flex;flex-direction:column;align-items:center;gap:var(--pims-ar-rent-gap)}
 
 /* ---------- Блок: квиз «Забронируйте аппарат на свою дату» pims-ar-quiz ----------
-   Где: «Аренда» (#quiz; пока на экране — «Менеджер на связи» спрятан: data-pims-fab-hide). Тёмная плашка __panel (+ pims-inverse; на телефоне — во всю ширину экрана):
+   Где: «Аренда» (#quiz; пока на экране — «Менеджер на связи» и «Выбрать аппарат» спрятаны: data-pims-float-hide). Тёмная плашка __panel (+ pims-inverse; на телефоне — во всю ширину экрана):
    слева __intro (метка, __title, __text, разделитель __rule на всю колонку, мини-превью чата __preview → __phone: __phone-head с __phone-ava, сообщение __phone-msg — что уже подставлено;
    превью только на компьютере и ноутбуке, контейнер из-за него не растёт; Марина pims-person в __foot), справа шаги __box.
    Шаг (строит скрипт): __head (__count, полоса __bar → __seg _on, «Назад» __back — круглая pims-btn с шевроном), вопрос __q, варианты __options (_cols_2) → __option (_selected; до нажатия ничего не выбрано):
@@ -4600,7 +4620,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
    Где: главная, «Мастер-классы», «Аренда» (#way). Красная панель __panel (переливающийся фон — .hero-gr главной: остаётся до перевода панели прототипа, решение 8 декабря), заголовок pims-section-head слева (решение 7).
    Ступени __stack из карточек __card (номер --pims-way-index в разметке): __main (__head: крупное слово-ссылка __word с шевроном, __text; __body: список __facts с __fact (_accent, _total), подпись __calc, ссылка __more) и справа __media (видео или фото __media-img)
    или слайдер аппаратов __slider (скрипт: __slides с __slide, полоса __bar: __name, __desc, «Подробнее» __bar-more, стрелки; метка __mode).
-   Ноутбук и десктоп: карточки прилипают под шапкой и наезжают друг на друга, нижняя темнеет (скрипт ставит --pims-way-dim); телефон: заголовок, фото, список, ссылка. */
+   Десктоп (от 1440): карточки прилипают под шапкой и наезжают друг на друга, нижняя темнеет (скрипт ставит --pims-way-dim); ноутбук и планшет — обычная прокрутка (Артур, 10 дек.); телефон: заголовок, фото, список, ссылка. */
 .pims-way{padding-block-end:var(--pims-space-section-end);background:linear-gradient(to bottom,transparent 50%,var(--pims-color-bg-page) 50%)}
 .pims-way__panel{position:relative;overflow:clip;padding:var(--pims-way-pad);border-radius:var(--pims-section-panel-radius);background-color:var(--pims-color-plate);color:var(--pims-color-text-inverse)}
 .pims-way__in{position:relative;z-index:var(--pims-z-raised);display:flex;flex-direction:column;gap:var(--pims-space-section-head)}
@@ -5661,15 +5681,16 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 
     <article class="kit-card" id="field">
       <h3 class="pims-text-h3">Поле <code class="kit-code">pims-field</code></h3>
-      <div class="kit-meta"><span>Подпись <code>__label</code>, поле <code>__input</code> высотой <span class="kit-v" data-tok="--pims-field-height"></span>. Галочка согласия — <code>_type_check</code> с <code>__check</code> и <code>__text</code>. Ошибка — <code>_invalid</code>.</span><span>Где: окно «Заказать звонок», форма на «Контактах».</span></div>
+      <div class="kit-meta"><span>Подпись <code>__label</code>, поле <code>__input</code> высотой <span class="kit-v" data-tok="--pims-field-height"></span>. Галочка согласия — <code>_type_check</code> с <code>__check</code> и <code>__text</code>. Ошибка — <code>_invalid</code> и подсказка <code>__error</code> под полем; в форме <code>data-pims-form</code> их ставит скрипт (попробуйте «Жду звонка» в окне ниже).</span><span>Где: окно «Заказать звонок», форма на «Контактах».</span></div>
       <div class="kit-demo kit-demo_white">
         <div class="kit-grid kit-grid_2">
           <label class="pims-field"><span class="pims-field__label">Телефон</span><input class="pims-field__input" type="tel" placeholder="+7 (___) ___-__-__"></label>
           <label class="pims-field"><span class="pims-field__label">Имя</span><input class="pims-field__input" type="text" value="Анна"></label>
-          <label class="pims-field pims-field_invalid"><span class="pims-field__label">Телефон — ошибка</span><input class="pims-field__input" type="tel" value="+7 (981)"></label>
+          <label class="pims-field pims-field_invalid"><span class="pims-field__label">Телефон — ошибка</span><input class="pims-field__input" type="tel" value="+7 (981)" aria-invalid="true"><span class="pims-field__error">Проверьте номер телефона</span></label>
           <label class="pims-field"><span class="pims-field__label">Неактивное</span><input class="pims-field__input" type="text" value="Недоступно" disabled></label>
         </div>
         <label class="pims-field pims-field_type_check"><input class="pims-field__check" type="checkbox" checked><span class="pims-field__text">Соглашаюсь с&nbsp;<a class="pims-link" href="#field" style="text-decoration:underline">политикой конфиденциальности</a> и&nbsp;даю согласие на&nbsp;обработку персональных данных</span></label>
+        <label class="pims-field pims-field_type_check pims-field_invalid"><input class="pims-field__check" type="checkbox" aria-invalid="true"><span class="pims-field__text">Галочка — ошибка</span><span class="pims-field__error">Отметьте согласие</span></label>
       </div>
     </article>
   </div>
@@ -6022,13 +6043,13 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
     <div class="pims-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="kitModalT">
       <button class="pims-modal__close pims-btn pims-btn_shape_round pims-btn_color_dark" type="button" data-pims-modal-close aria-label="Закрыть"><svg class="pims-icon pims-btn__icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       <div class="pims-modal__body">
-        <div class="kit-modal-in">
+        <form class="kit-modal-in" data-pims-form onsubmit="event.preventDefault()">
           <h2 class="pims-text-h3-lg" id="kitModalT">Заказать звонок</h2>
           <p class="pims-text-body" style="color:var(--pims-color-text-secondary)">Марина перезвонит в&nbsp;течение 15&nbsp;минут в&nbsp;рабочее время.</p>
-          <label class="pims-field"><span class="pims-field__label">Телефон</span><input class="pims-field__input" type="tel" placeholder="+7 (___) ___-__-__"></label>
-          <label class="pims-field pims-field_type_check"><input class="pims-field__check" type="checkbox"><span class="pims-field__text">Соглашаюсь с&nbsp;политикой конфиденциальности</span></label>
-          <div class="pims-actions"><button class="pims-btn pims-btn_color_red" type="button">Жду звонка</button></div>
-        </div>
+          <label class="pims-field"><span class="pims-field__label">Телефон</span><input class="pims-field__input" type="tel" placeholder="+7 (___) ___-__-__" required data-pims-error="Введите телефон" data-pims-error-format="Проверьте номер телефона"></label>
+          <label class="pims-field pims-field_type_check"><input class="pims-field__check" type="checkbox" required data-pims-error="Отметьте согласие"><span class="pims-field__text">Соглашаюсь с&nbsp;политикой конфиденциальности</span></label>
+          <div class="pims-actions"><button class="pims-btn pims-btn_color_red" type="submit">Жду звонка</button></div>
+        </form>
       </div>
     </div>
   </div>
@@ -6273,7 +6294,8 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 /* ПИМС — поведение компонентов pims- (ds/components-pravila.md: скрипты цепляются за data-атрибуты, классы меняют только состояние).
    Лента: data-pims-ribbon (+ -viewport, -prev, -next, -dots); карточки поменялись — событие pims-ribbon-change на ленте. FAQ: data-pims-faq. Вкладки и манипулы: data-pims-tabs.
    Окно и меню: data-pims-modal-open="id", data-pims-modal-close; фото меню — data-pims-menu-photo / data-pims-menu-img.
-   Шапка: data-pims-header (светлая после прокрутки, прячется вниз). «Менеджер на связи»: data-pims-fab (="auto" — появляется после обложки). Подсказка «i»: data-pims-hint.
+   Шапка: data-pims-header (светлая после прокрутки, прячется вниз). «Менеджер на связи»: data-pims-fab. Подсказка «i»: data-pims-hint.
+   Плавающие кнопки внизу (data-pims-fab="auto", data-pims-float): после обложки, прячутся над data-pims-float-hide и с data-pims-float-stop. Форма с проверкой: data-pims-form.
    Подключает build.py на все страницы и в кит. */
 (function () {
   'use strict';
@@ -6492,7 +6514,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
     });
   }
 
-  /* ---------- «Менеджер на связи»: окошко; кнопка появляется после обложки и прячется с блока контактов (data-pims-fab="auto", data-pims-fab-stop) и пока на экране блок со своим менеджером (data-pims-fab-hide: квиз «Аренды») ---------- */
+  /* ---------- «Менеджер на связи»: окошко (data-pims-fab); когда кнопка видна (data-pims-fab="auto") — решает initFloat ---------- */
   function initFab(f) {
     var toggle = f.querySelector('[data-pims-fab-toggle]');
     var pop = f.querySelector('[data-pims-fab-pop]');
@@ -6509,20 +6531,76 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
     /* подпись «Менеджер на связи» — только в часы работы: ежедневно 10:00–20:00 по Петербургу (UTC+3) */
     var hours = function () { var h = (new Date().getUTCHours() + 3) % 24; f.classList.toggle('pims-fab_off-hours', h < 10 || h >= 20); };
     hours(); setInterval(hours, 60000);
-    if (f.getAttribute('data-pims-fab') === 'auto') {
-      var stop = document.querySelector('[data-pims-fab-stop]'), away = new Map();
-      var upd = function () {
-        var hide = false; away.forEach(function (v) { if (v) hide = true; });
-        f.classList.toggle('pims-fab_hidden', hide || window.scrollY < 600 || (!!stop && stop.getBoundingClientRect().top < window.innerHeight));
-      };
-      if ('IntersectionObserver' in window) {
-        var aio = new IntersectionObserver(function (es) { es.forEach(function (e) { away.set(e.target, e.isIntersecting); }); upd(); });
-        document.querySelectorAll('[data-pims-fab-hide]').forEach(function (el) { aio.observe(el); });
-      }
-      window.addEventListener('scroll', upd, { passive: true });
-      upd();
+  }
+
+  /* ---------- плавающие кнопки внизу экрана: «Менеджер на связи» (data-pims-fab="auto") и кнопка страницы pims-page-stick (data-pims-float) ----------
+     Видны только после обложки; прячутся, пока на экране блок со своими кнопками (data-pims-float-hide: обложка, каталог, расписание, квиз, покупка, FAQ, лид-магнит, контакты),
+     и с подвала (data-pims-float-stop) до конца страницы — на всех ширинах (проверка 10 дек.). Прилипшая и уже закрытая следующими секциями обложка (visibility:hidden) не считается.
+     Открытое окошко «Менеджер на связи» не прячется, пока его не закрыли. */
+  function initFloat() {
+    var fl = [].slice.call(document.querySelectorAll('[data-pims-fab="auto"], [data-pims-float]'));
+    if (!fl.length) return;
+    var hide = [].slice.call(document.querySelectorAll('[data-pims-float-hide]')), stop = document.querySelector('[data-pims-float-stop]'), raf = 0;
+    var upd = function () {
+      raf = 0;
+      var vh = window.innerHeight, away = !!stop && stop.getBoundingClientRect().top < vh;
+      hide.forEach(function (el) { if (away || el.style.visibility === 'hidden') return; var r = el.getBoundingClientRect(); if (r.height && r.top < vh && r.bottom > 0) away = true; });
+      fl.forEach(function (f) {
+        if (f.hasAttribute('data-pims-float')) { f.classList.toggle('pims-page-stick_on', !away); return; }
+        var pop = f.querySelector('[data-pims-fab-pop]');
+        f.classList.toggle('pims-fab_hidden', away && !(pop && !pop.hidden));
+      });
+    };
+    var later = function () { if (!raf) raf = requestAnimationFrame(upd); };
+    window.addEventListener('scroll', later, { passive: true });
+    window.addEventListener('resize', later);
+    upd();
+  }
+
+  /* ---------- форма с проверкой (data-pims-form): свои подсказки по-русски под полем вместо подсказок браузера ----------
+     Пустое обязательное поле — текст из data-pims-error («Введите имя», «Введите телефон», «Отметьте согласие»), неполный номер телефона (не 10 цифр после +7) — data-pims-error-format.
+     Поле с ошибкой — pims-field_invalid и подсказка pims-field__error под ним (для чтения с экрана — описание поля); исправили — подсказка уходит.
+     Пока есть ошибка, отправка дальше не идёт (обработчик страницы не срабатывает), фокус — на первое поле с ошибкой. window.pimsForm.clear(форма) — убрать ошибки. */
+  var formErr = 0;
+  function fieldProblem(i) {
+    var msg = i.getAttribute('data-pims-error') || '';
+    if (i.type === 'checkbox') return i.required && !i.checked ? msg : '';
+    var v = i.value.trim();
+    if (i.type === 'tel') {   /* номер без кода страны — 10 цифр; маска сайта начинает поле с «+7 » — без цифр после него поле пустое */
+      var d = v.replace(/\D/g, '');
+      if (/^\+7/.test(v) || (d.length === 11 && /^[78]/.test(d))) d = d.slice(1);
+      if (!d) return i.required ? msg : '';
+      return d.length !== 10 ? (i.getAttribute('data-pims-error-format') || msg) : '';
+    }
+    return i.required && !v ? msg : '';
+  }
+  function setFieldError(i, msg) {
+    var f = i.closest('.pims-field'); if (!f) return;
+    var e = f.querySelector('.pims-field__error');
+    f.classList.toggle('pims-field_invalid', !!msg);
+    if (msg) {
+      if (!e) { e = document.createElement('span'); e.className = 'pims-field__error'; e.id = 'pims-field-error-' + (++formErr); e.setAttribute('aria-hidden', 'true'); f.appendChild(e); }
+      e.textContent = msg; i.setAttribute('aria-invalid', 'true'); i.setAttribute('aria-describedby', e.id);
+    } else {
+      if (e) e.remove();
+      i.removeAttribute('aria-invalid'); i.removeAttribute('aria-describedby');
     }
   }
+  var fieldsOf = function (form) { return form.querySelectorAll('.pims-field__input, .pims-field__check'); };
+  function initForm(form) {
+    form.noValidate = true;   /* подсказки браузера (по-английски) не показываем — свои */
+    var recheck = function (e) { if (e.target.getAttribute('aria-invalid') === 'true') setFieldError(e.target, fieldProblem(e.target)); };
+    form.addEventListener('input', recheck);
+    form.addEventListener('change', recheck);
+  }
+  /* проверка раньше обработчиков страницы: перехват на document */
+  document.addEventListener('submit', function (e) {
+    var form = e.target; if (!form.matches || !form.matches('[data-pims-form]')) return;
+    var first = null;
+    fieldsOf(form).forEach(function (i) { var m = fieldProblem(i); setFieldError(i, m); if (m && !first) first = i; });
+    if (first) { e.preventDefault(); e.stopPropagation(); first.focus(); }
+  }, true);
+  window.pimsForm = { clear: function (form) { if (form) fieldsOf(form).forEach(function (i) { setFieldError(i, ''); }); } };
 
   /* ---------- подсказка «i»: на сенсорном экране открывается тапом, Esc и тап мимо закрывают ---------- */
   function initHint(h) {
@@ -6551,6 +6629,8 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
     document.querySelectorAll('[data-pims-header]').forEach(initHeader);
     document.querySelectorAll('[data-pims-menu]').forEach(initMenu);
     document.querySelectorAll('[data-pims-fab]').forEach(initFab);
+    initFloat();
+    document.querySelectorAll('[data-pims-form]').forEach(initForm);
     document.querySelectorAll('[data-pims-hint]').forEach(initHint);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

@@ -1,7 +1,8 @@
 /* ПИМС — поведение компонентов pims- (ds/components-pravila.md: скрипты цепляются за data-атрибуты, классы меняют только состояние).
    Лента: data-pims-ribbon (+ -viewport, -prev, -next, -dots); карточки поменялись — событие pims-ribbon-change на ленте. FAQ: data-pims-faq. Вкладки и манипулы: data-pims-tabs.
    Окно и меню: data-pims-modal-open="id", data-pims-modal-close; фото меню — data-pims-menu-photo / data-pims-menu-img.
-   Шапка: data-pims-header (светлая после прокрутки, прячется вниз). «Менеджер на связи»: data-pims-fab (="auto" — появляется после обложки). Подсказка «i»: data-pims-hint.
+   Шапка: data-pims-header (светлая после прокрутки, прячется вниз). «Менеджер на связи»: data-pims-fab. Подсказка «i»: data-pims-hint.
+   Плавающие кнопки внизу (data-pims-fab="auto", data-pims-float): после обложки, прячутся над data-pims-float-hide и с data-pims-float-stop. Форма с проверкой: data-pims-form.
    Подключает build.py на все страницы и в кит. */
 (function () {
   'use strict';
@@ -220,7 +221,7 @@
     });
   }
 
-  /* ---------- «Менеджер на связи»: окошко; кнопка появляется после обложки и прячется с блока контактов (data-pims-fab="auto", data-pims-fab-stop) и пока на экране блок со своим менеджером (data-pims-fab-hide: квиз «Аренды») ---------- */
+  /* ---------- «Менеджер на связи»: окошко (data-pims-fab); когда кнопка видна (data-pims-fab="auto") — решает initFloat ---------- */
   function initFab(f) {
     var toggle = f.querySelector('[data-pims-fab-toggle]');
     var pop = f.querySelector('[data-pims-fab-pop]');
@@ -237,20 +238,76 @@
     /* подпись «Менеджер на связи» — только в часы работы: ежедневно 10:00–20:00 по Петербургу (UTC+3) */
     var hours = function () { var h = (new Date().getUTCHours() + 3) % 24; f.classList.toggle('pims-fab_off-hours', h < 10 || h >= 20); };
     hours(); setInterval(hours, 60000);
-    if (f.getAttribute('data-pims-fab') === 'auto') {
-      var stop = document.querySelector('[data-pims-fab-stop]'), away = new Map();
-      var upd = function () {
-        var hide = false; away.forEach(function (v) { if (v) hide = true; });
-        f.classList.toggle('pims-fab_hidden', hide || window.scrollY < 600 || (!!stop && stop.getBoundingClientRect().top < window.innerHeight));
-      };
-      if ('IntersectionObserver' in window) {
-        var aio = new IntersectionObserver(function (es) { es.forEach(function (e) { away.set(e.target, e.isIntersecting); }); upd(); });
-        document.querySelectorAll('[data-pims-fab-hide]').forEach(function (el) { aio.observe(el); });
-      }
-      window.addEventListener('scroll', upd, { passive: true });
-      upd();
+  }
+
+  /* ---------- плавающие кнопки внизу экрана: «Менеджер на связи» (data-pims-fab="auto") и кнопка страницы pims-page-stick (data-pims-float) ----------
+     Видны только после обложки; прячутся, пока на экране блок со своими кнопками (data-pims-float-hide: обложка, каталог, расписание, квиз, покупка, FAQ, лид-магнит, контакты),
+     и с подвала (data-pims-float-stop) до конца страницы — на всех ширинах (проверка 10 дек.). Прилипшая и уже закрытая следующими секциями обложка (visibility:hidden) не считается.
+     Открытое окошко «Менеджер на связи» не прячется, пока его не закрыли. */
+  function initFloat() {
+    var fl = [].slice.call(document.querySelectorAll('[data-pims-fab="auto"], [data-pims-float]'));
+    if (!fl.length) return;
+    var hide = [].slice.call(document.querySelectorAll('[data-pims-float-hide]')), stop = document.querySelector('[data-pims-float-stop]'), raf = 0;
+    var upd = function () {
+      raf = 0;
+      var vh = window.innerHeight, away = !!stop && stop.getBoundingClientRect().top < vh;
+      hide.forEach(function (el) { if (away || el.style.visibility === 'hidden') return; var r = el.getBoundingClientRect(); if (r.height && r.top < vh && r.bottom > 0) away = true; });
+      fl.forEach(function (f) {
+        if (f.hasAttribute('data-pims-float')) { f.classList.toggle('pims-page-stick_on', !away); return; }
+        var pop = f.querySelector('[data-pims-fab-pop]');
+        f.classList.toggle('pims-fab_hidden', away && !(pop && !pop.hidden));
+      });
+    };
+    var later = function () { if (!raf) raf = requestAnimationFrame(upd); };
+    window.addEventListener('scroll', later, { passive: true });
+    window.addEventListener('resize', later);
+    upd();
+  }
+
+  /* ---------- форма с проверкой (data-pims-form): свои подсказки по-русски под полем вместо подсказок браузера ----------
+     Пустое обязательное поле — текст из data-pims-error («Введите имя», «Введите телефон», «Отметьте согласие»), неполный номер телефона (не 10 цифр после +7) — data-pims-error-format.
+     Поле с ошибкой — pims-field_invalid и подсказка pims-field__error под ним (для чтения с экрана — описание поля); исправили — подсказка уходит.
+     Пока есть ошибка, отправка дальше не идёт (обработчик страницы не срабатывает), фокус — на первое поле с ошибкой. window.pimsForm.clear(форма) — убрать ошибки. */
+  var formErr = 0;
+  function fieldProblem(i) {
+    var msg = i.getAttribute('data-pims-error') || '';
+    if (i.type === 'checkbox') return i.required && !i.checked ? msg : '';
+    var v = i.value.trim();
+    if (i.type === 'tel') {   /* номер без кода страны — 10 цифр; маска сайта начинает поле с «+7 » — без цифр после него поле пустое */
+      var d = v.replace(/\D/g, '');
+      if (/^\+7/.test(v) || (d.length === 11 && /^[78]/.test(d))) d = d.slice(1);
+      if (!d) return i.required ? msg : '';
+      return d.length !== 10 ? (i.getAttribute('data-pims-error-format') || msg) : '';
+    }
+    return i.required && !v ? msg : '';
+  }
+  function setFieldError(i, msg) {
+    var f = i.closest('.pims-field'); if (!f) return;
+    var e = f.querySelector('.pims-field__error');
+    f.classList.toggle('pims-field_invalid', !!msg);
+    if (msg) {
+      if (!e) { e = document.createElement('span'); e.className = 'pims-field__error'; e.id = 'pims-field-error-' + (++formErr); e.setAttribute('aria-hidden', 'true'); f.appendChild(e); }
+      e.textContent = msg; i.setAttribute('aria-invalid', 'true'); i.setAttribute('aria-describedby', e.id);
+    } else {
+      if (e) e.remove();
+      i.removeAttribute('aria-invalid'); i.removeAttribute('aria-describedby');
     }
   }
+  var fieldsOf = function (form) { return form.querySelectorAll('.pims-field__input, .pims-field__check'); };
+  function initForm(form) {
+    form.noValidate = true;   /* подсказки браузера (по-английски) не показываем — свои */
+    var recheck = function (e) { if (e.target.getAttribute('aria-invalid') === 'true') setFieldError(e.target, fieldProblem(e.target)); };
+    form.addEventListener('input', recheck);
+    form.addEventListener('change', recheck);
+  }
+  /* проверка раньше обработчиков страницы: перехват на document */
+  document.addEventListener('submit', function (e) {
+    var form = e.target; if (!form.matches || !form.matches('[data-pims-form]')) return;
+    var first = null;
+    fieldsOf(form).forEach(function (i) { var m = fieldProblem(i); setFieldError(i, m); if (m && !first) first = i; });
+    if (first) { e.preventDefault(); e.stopPropagation(); first.focus(); }
+  }, true);
+  window.pimsForm = { clear: function (form) { if (form) fieldsOf(form).forEach(function (i) { setFieldError(i, ''); }); } };
 
   /* ---------- подсказка «i»: на сенсорном экране открывается тапом, Esc и тап мимо закрывают ---------- */
   function initHint(h) {
@@ -279,6 +336,8 @@
     document.querySelectorAll('[data-pims-header]').forEach(initHeader);
     document.querySelectorAll('[data-pims-menu]').forEach(initMenu);
     document.querySelectorAll('[data-pims-fab]').forEach(initFab);
+    initFloat();
+    document.querySelectorAll('[data-pims-form]').forEach(initForm);
     document.querySelectorAll('[data-pims-hint]').forEach(initHint);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

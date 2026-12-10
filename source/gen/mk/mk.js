@@ -94,15 +94,6 @@ var L=MKD.L,TODAY=MKD.TODAY,WD=MKD.WD;
 
 })();
 
-/* закреплённая кнопка «Смотреть ближайшие мастер-классы» */
-(function(){var b=document.getElementById("mqStk");if(!b||!("IntersectionObserver" in window))return;
- var vis=new Map(),els=["mkhero","schedule","lead","contacts","mqAbn"].map(function(k){return document.getElementById(k)}).concat([].slice.call(document.querySelectorAll("[data-mk-stick-stop]"))).filter(Boolean);
- /* прилипшая и уже закрытая следующими секциями обложка (visibility:hidden) не считается видимой */
- function upd(){var on=true;vis.forEach(function(v,el){if(v&&el.style.visibility!=="hidden")on=false});b.classList.toggle("pims-page-stick_on",on)}
- window.addEventListener("scroll",function(){requestAnimationFrame(upd)},{passive:true});
- var io=new IntersectionObserver(function(es){es.forEach(function(e){vis.set(e.target,e.isIntersecting)});upd()},{threshold:0,rootMargin:"0px 0px -10% 0px"});
- els.forEach(function(el){io.observe(el)});})();
-
 /* после обучения: пузырь сообщения по ширине самой длинной строки — без пустоты справа у перенесённого текста */
 (function(){var bs=[].slice.call(document.querySelectorAll(".pims-mk-after__bubble"));if(!bs.length)return;
  function fit(){bs.forEach(function(b){b.style.removeProperty("--pims-mk-after-bubble-w")});

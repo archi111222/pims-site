@@ -109,13 +109,6 @@ document.addEventListener("click",function(e){var b=e.target.closest("#hwT [data
   $$("#hwT [data-hw]").forEach(function(x){var on=x===b;x.classList.toggle("pims-tabs__tab_selected",on);x.setAttribute("aria-selected",on)});
   $$("#how [data-hw-pane]").forEach(function(p){p.hidden=p.dataset.hwPane!==f})});
 
-/* закреплённая кнопка «Выбрать аппарат» */
-(function(){var b=document.getElementById("mqStk");if(!b||!("IntersectionObserver" in window))return;
- var vis={},ids=["arhero","rent","quiz","guide","contacts"];
- function upd(){b.classList.toggle("pims-page-stick_on",!ids.some(function(k){var el=document.getElementById(k);return vis[k]&&el&&el.style.visibility!=="hidden"}))}
- window.addEventListener("scroll",function(){requestAnimationFrame(upd)},{passive:true});
- var io=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.id]=e.isIntersecting});upd()},{threshold:0,rootMargin:"0px 0px -10% 0px"});
- ids.forEach(function(k){var el=document.getElementById(k);if(el)io.observe(el)})})();
 /* квиз: высота шагов = самый длинный шаг, чтобы панель не прыгала (на телефоне — по шагу: иначе пустота под вариантами) */
 (function(){function fit(){var bx=document.getElementById("hours");if(!bx)return;if(matchMedia("(max-width:760px)").matches){bx.style.removeProperty("--pims-ar-quiz-h");return}var st=bx.querySelector("[data-qz-step]"),c=st.cloneNode(false);c.style.cssText="position:absolute;visibility:hidden;left:-9999px;top:0;width:"+st.getBoundingClientRect().width+"px";bx.appendChild(c);
  var keep=JSON.stringify(mgS),mx=0;

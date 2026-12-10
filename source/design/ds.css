@@ -214,6 +214,7 @@
   --pims-color-text-inverse:var(--pims-color-white);           /* текст на тёмном и красном */
   --pims-color-accent:var(--pims-color-red-500);               /* красная кнопка, активная точка, акцент */
   --pims-color-accent-hover:var(--pims-color-red-600);         /* красное при наведении */
+  --pims-color-error:var(--pims-color-red-600);                /* текст ошибки в форме: темнее акцента — читается мелким шрифтом */
   --pims-color-accent-soft:var(--pims-color-pink-100);         /* розовая заливка: метки, наведение белой кнопки */
   --pims-color-accent-soft-hover:var(--pims-color-pink-200);   /* розовая заливка при наведении */
   --pims-color-highlight:var(--pims-color-lime-300);           /* лаймовая метка-акцент */
@@ -384,6 +385,8 @@
   --pims-field-border:transparent;
   --pims-field-check:18px;                           /* квадрат галочки согласия */
   --pims-field-check-gap:var(--pims-space-sm);       /* от галочки до текста */
+  --pims-field-error-text:var(--pims-text-caption-size);   /* подсказка об ошибке под полем */
+  --pims-field-check-text-col:2;                     /* у галочки подсказка — под текстом согласия */
   /* заголовок секции с подводкой */
   --pims-section-head-cols:3;                        /* колонок: заголовок занимает 2, подводка 1 */
   --pims-section-head-title-span:2;
@@ -604,6 +607,7 @@
   --pims-page-hero-btns-gap:var(--pims-space-xs);
   --pims-page-hero-actions-gap:var(--pims-space-sm);
   --pims-page-hero-lead-max:540px;
+  --pims-page-hero-title-size:var(--pims-text-h1-size);   /* заголовок обложки — H1 главной; на телефоне на шаг меньше главной (проверка 10 дек.) */
   --pims-page-hero-nav:flex;                            /* ссылки на страницы в строке обложки; уже 1440 — бургер */
   --pims-page-hero-wide:inline-flex;                    /* WhatsApp и MAX */
   --pims-page-hero-burger:none;
@@ -781,6 +785,7 @@
   --pims-item-window-thumb-line:2px;
   --pims-item-window-thumbs:flex;                        /* миниатюры поверх фото; на телефоне — только стрелки */
   --pims-item-window-thumbs-end:200px;                  /* миниатюры не заходят под счётчик и стрелки справа; длинный ряд листается */
+  --pims-item-window-tag-long:inline;                    /* «… в вашей клинике» в метке формата; на телефоне — короткие «Почасово», «Посуточно» в одну строку */
   --pims-item-window-video-more:inline;                  /* «Видео: экономика Volnewmer — Алёна Кольке»; на телефоне без имени */
   /* окно каталога препаратов pims-cat-window */
   --pims-cat-window-cols:repeat(3,minmax(0,1fr));         /* карточки; планшет 2, телефон 1 */
@@ -853,7 +858,7 @@
   --pims-page-lead-actions:flex;                        /* кнопки «Забрать в …»; на планшете — сеткой: две половины во всю ширину (Артур, 9 дек.) */
   --pims-page-lead-actions-cols:none;
   --pims-page-lead-gap:var(--pims-space-sm);
-  --pims-page-lead-title:var(--pims-font-size-xl);
+  --pims-page-lead-title:min(var(--pims-font-size-xl),9.5cqi);   /* заголовок на листе — вместе с листом: на узком листе (1024, 320) мельче, «Рабочие / параметры спикеров» без висячего слова (проверка 10 дек.) */
   --pims-page-lead-logo:90px;
   --pims-page-lead-logo-h:32px;
   /* «Поддержка и практика после мастер-класса» на «Мастер-классах» */
@@ -909,13 +914,14 @@
   --pims-mk-formats-leading:1.4;                          /* описание и «Кому подходит» — плотнее основного 1,55 (Артур, 9 дек.) */
   --pims-mk-formats-tabs-gap:var(--pims-tabs-fill-gap);
   --pims-mk-formats-tab-pad:var(--pims-tab-fill-pad);
-  --pims-mk-formats-tabs-pad:0px;                         /* вкладки; на телефоне — переключатель: три равные части в одной плашке (Артур, 9 дек.) */
+  --pims-mk-formats-tabs-pad:0px;                         /* вкладки; на телефоне — переключатель из трёх частей в одной плашке (Артур, 9 дек.) */
   --pims-mk-formats-tabs-bg:transparent;
   --pims-mk-formats-tabs-cols:var(--pims-tabs-fill-cols);
   --pims-mk-formats-tab-bg:var(--pims-color-bg-page);
   --pims-mk-formats-tab-text:var(--pims-tab-text);
   --pims-mk-formats-tab-height:var(--pims-tab-fill-height);
   --pims-mk-formats-tab-icon:contents;                    /* значки вкладок; на телефоне нет — вкладки в строку */
+  --pims-mk-formats-tab-wrap:nowrap;                      /* на телефоне подпись может перейти на 2 строки («Рабочий день» на 320) */
   --pims-mk-formats-row-dir:row;                          /* цена справа от названия; на телефоне — под ним */
   --pims-mk-formats-row-align:baseline;
   --pims-mk-formats-row-gap:var(--pims-kv-gap);
@@ -1063,7 +1069,7 @@
   --pims-way-pad:clamp(80px,7vw,120px) 0px clamp(48px,4vw,72px);  /* красная панель */
   --pims-way-lead-max:612px;
   --pims-way-stack-gap:22vh;                         /* между ступенями: при прокрутке каждая прилипает и наезжает на предыдущую */
-  --pims-way-card-position:sticky;                   /* на планшете и телефоне — обычная колонка */
+  --pims-way-card-position:sticky;                   /* наложение — только от 1440; на ноутбуке, планшете и телефоне — обычная колонка (Артур, 10 дек.) */
   --pims-way-card-top:calc(var(--pims-header-live) + 6px);   /* +24 у первой ступени, дальше по 18 (номер × шаг) */
   --pims-way-card-step:18px;                         /* каждая следующая прилипает чуть ниже */
   --pims-way-card-height:min(660px,calc(100vh - var(--pims-header-live) - 80px));
@@ -1442,6 +1448,7 @@
   --pims-tab-fill-pad:18px;
   --pims-tab-icon:20px;
   --pims-tab-text:14px;
+  --pims-tab-wrap:nowrap;                            /* подпись в строку; блок может разрешить перенос («Форматы» на 320) */
   --pims-tab-bg:var(--pims-color-surface);           /* невыбранная вкладка; _fill — серая */
   --pims-tab-rich-height:64px;                       /* _rich: значок в круге и две строки («Аренда»: фильтр каталога, «Как проходит») */
   --pims-tab-rich-pad:0 24px 0 8px;
@@ -1657,6 +1664,12 @@
     --pims-section-head-title-span:1;
     --pims-way-head-cols:3;
     --pims-way-head-span:2;
+    --pims-way-stack-gap:var(--pims-space-md);
+    --pims-way-card-position:relative;
+    --pims-way-card-top:0px;
+    --pims-way-card-step:0px;
+    --pims-way-card-height:auto;
+    --pims-link-card-title-size-sm:19px;               /* «Покупка аппаратов» в одну строку и не подходит к стикеру «в рассрочку» (на 1200–1439 стикер в 7 px от названия) */
     --pims-person-avatar:62px;
     --pims-grid-cols-4:3;
     --pims-ribbon-item:max(300px,calc((100% - 2 * var(--pims-ribbon-gap)) / 3));
@@ -2508,6 +2521,7 @@
     --pims-page-hero-flow:40px;
     --pims-page-hero-main-gap:var(--pims-space-md);
     --pims-page-hero-lead-max:none;
+    --pims-page-hero-title-size:clamp(26px,calc(10.91vw - 8.9px),32px);   /* 32; 360 → 30; 320 → 26: на 2 px крупнее H2, не больше 4 строк, без висячего слова */
     --pims-page-hero-actions:column;
     --pims-mk-schedule-cols:minmax(0,1fr);
     --pims-ar-rent-cols:minmax(0,1fr);
@@ -2547,12 +2561,13 @@
     --pims-mk-formats-title:var(--pims-text-h3-size);
     --pims-mk-formats-tab-icon:none;
     --pims-mk-formats-tabs-gap:0px;
-    --pims-mk-formats-tab-pad:var(--pims-space-2xs);
+    --pims-mk-formats-tab-pad:clamp(7px,calc(2.5vw - 1px),8px);   /* поля внутри частей: 8; 320 → 7 (проверка 10 дек.) */
     --pims-mk-formats-tabs-pad:var(--pims-space-2xs);
     --pims-mk-formats-tabs-bg:var(--pims-color-bg-page);
-    --pims-mk-formats-tabs-cols:minmax(max-content,1fr);   /* три равные части; на 320 — не уже текста */
+    --pims-mk-formats-tabs-cols:auto;                    /* части по тексту, свободное место поровну — поля у всех подписей одинаковые; на 320 «Рабочий день» в 2 строки */
     --pims-mk-formats-tab-bg:transparent;
-    --pims-mk-formats-tab-text:clamp(12px,calc(1.82vw + 6.2px),13px);   /* 13; 320 → 12 — три части помещаются */
+    --pims-mk-formats-tab-text:var(--pims-font-size-2xs);   /* 13 на всех ширинах телефона (проверка 10 дек.) */
+    --pims-mk-formats-tab-wrap:normal;
     --pims-mk-formats-tab-height:40px;
     --pims-mk-formats-row-dir:column;
     --pims-mk-formats-row-align:flex-start;
@@ -2580,7 +2595,7 @@
     --pims-page-lead-doc:72%;
     --pims-page-lead-doc-top:10%;
     --pims-page-lead-pad:var(--pims-space-md);
-    --pims-page-lead-title:var(--pims-font-size-lg);
+    --pims-page-lead-title:min(var(--pims-font-size-lg),9.5cqi);
     --pims-page-lead-logo:70px;
     --pims-page-lead-logo-h:25px;
     --pims-page-stick-left:var(--pims-fab-inset);
@@ -2675,6 +2690,7 @@
     --pims-ct-req-copy-more:none;
     --pims-item-window-caption-max:calc(100% - 3 * var(--pims-media-inset) - var(--pims-btn-round-size));
     --pims-item-window-video-more:none;
+    --pims-item-window-tag-long:none;
     --pims-dawei-cols:minmax(0,1fr);
     --pims-dawei-pad:var(--pims-space-md);
     --pims-dawei-gap:var(--pims-space-lg);

@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta charset="utf-8">
 <title>ПИМС — Мастер-классы</title>
-<meta name="pims-version" content="Мастер-классы · дизайн v0.90">
+<meta name="pims-version" content="Мастер-классы · дизайн v0.91">
 <meta name="description" content="Прототип главной страницы ПИМС">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -231,6 +231,7 @@
   --pims-color-text-inverse:var(--pims-color-white);           /* текст на тёмном и красном */
   --pims-color-accent:var(--pims-color-red-500);               /* красная кнопка, активная точка, акцент */
   --pims-color-accent-hover:var(--pims-color-red-600);         /* красное при наведении */
+  --pims-color-error:var(--pims-color-red-600);                /* текст ошибки в форме: темнее акцента — читается мелким шрифтом */
   --pims-color-accent-soft:var(--pims-color-pink-100);         /* розовая заливка: метки, наведение белой кнопки */
   --pims-color-accent-soft-hover:var(--pims-color-pink-200);   /* розовая заливка при наведении */
   --pims-color-highlight:var(--pims-color-lime-300);           /* лаймовая метка-акцент */
@@ -401,6 +402,8 @@
   --pims-field-border:transparent;
   --pims-field-check:18px;                           /* квадрат галочки согласия */
   --pims-field-check-gap:var(--pims-space-sm);       /* от галочки до текста */
+  --pims-field-error-text:var(--pims-text-caption-size);   /* подсказка об ошибке под полем */
+  --pims-field-check-text-col:2;                     /* у галочки подсказка — под текстом согласия */
   /* заголовок секции с подводкой */
   --pims-section-head-cols:3;                        /* колонок: заголовок занимает 2, подводка 1 */
   --pims-section-head-title-span:2;
@@ -621,6 +624,7 @@
   --pims-page-hero-btns-gap:var(--pims-space-xs);
   --pims-page-hero-actions-gap:var(--pims-space-sm);
   --pims-page-hero-lead-max:540px;
+  --pims-page-hero-title-size:var(--pims-text-h1-size);   /* заголовок обложки — H1 главной; на телефоне на шаг меньше главной (проверка 10 дек.) */
   --pims-page-hero-nav:flex;                            /* ссылки на страницы в строке обложки; уже 1440 — бургер */
   --pims-page-hero-wide:inline-flex;                    /* WhatsApp и MAX */
   --pims-page-hero-burger:none;
@@ -798,6 +802,7 @@
   --pims-item-window-thumb-line:2px;
   --pims-item-window-thumbs:flex;                        /* миниатюры поверх фото; на телефоне — только стрелки */
   --pims-item-window-thumbs-end:200px;                  /* миниатюры не заходят под счётчик и стрелки справа; длинный ряд листается */
+  --pims-item-window-tag-long:inline;                    /* «… в вашей клинике» в метке формата; на телефоне — короткие «Почасово», «Посуточно» в одну строку */
   --pims-item-window-video-more:inline;                  /* «Видео: экономика Volnewmer — Алёна Кольке»; на телефоне без имени */
   /* окно каталога препаратов pims-cat-window */
   --pims-cat-window-cols:repeat(3,minmax(0,1fr));         /* карточки; планшет 2, телефон 1 */
@@ -870,7 +875,7 @@
   --pims-page-lead-actions:flex;                        /* кнопки «Забрать в …»; на планшете — сеткой: две половины во всю ширину (Артур, 9 дек.) */
   --pims-page-lead-actions-cols:none;
   --pims-page-lead-gap:var(--pims-space-sm);
-  --pims-page-lead-title:var(--pims-font-size-xl);
+  --pims-page-lead-title:min(var(--pims-font-size-xl),9.5cqi);   /* заголовок на листе — вместе с листом: на узком листе (1024, 320) мельче, «Рабочие / параметры спикеров» без висячего слова (проверка 10 дек.) */
   --pims-page-lead-logo:90px;
   --pims-page-lead-logo-h:32px;
   /* «Поддержка и практика после мастер-класса» на «Мастер-классах» */
@@ -926,13 +931,14 @@
   --pims-mk-formats-leading:1.4;                          /* описание и «Кому подходит» — плотнее основного 1,55 (Артур, 9 дек.) */
   --pims-mk-formats-tabs-gap:var(--pims-tabs-fill-gap);
   --pims-mk-formats-tab-pad:var(--pims-tab-fill-pad);
-  --pims-mk-formats-tabs-pad:0px;                         /* вкладки; на телефоне — переключатель: три равные части в одной плашке (Артур, 9 дек.) */
+  --pims-mk-formats-tabs-pad:0px;                         /* вкладки; на телефоне — переключатель из трёх частей в одной плашке (Артур, 9 дек.) */
   --pims-mk-formats-tabs-bg:transparent;
   --pims-mk-formats-tabs-cols:var(--pims-tabs-fill-cols);
   --pims-mk-formats-tab-bg:var(--pims-color-bg-page);
   --pims-mk-formats-tab-text:var(--pims-tab-text);
   --pims-mk-formats-tab-height:var(--pims-tab-fill-height);
   --pims-mk-formats-tab-icon:contents;                    /* значки вкладок; на телефоне нет — вкладки в строку */
+  --pims-mk-formats-tab-wrap:nowrap;                      /* на телефоне подпись может перейти на 2 строки («Рабочий день» на 320) */
   --pims-mk-formats-row-dir:row;                          /* цена справа от названия; на телефоне — под ним */
   --pims-mk-formats-row-align:baseline;
   --pims-mk-formats-row-gap:var(--pims-kv-gap);
@@ -1080,7 +1086,7 @@
   --pims-way-pad:clamp(80px,7vw,120px) 0px clamp(48px,4vw,72px);  /* красная панель */
   --pims-way-lead-max:612px;
   --pims-way-stack-gap:22vh;                         /* между ступенями: при прокрутке каждая прилипает и наезжает на предыдущую */
-  --pims-way-card-position:sticky;                   /* на планшете и телефоне — обычная колонка */
+  --pims-way-card-position:sticky;                   /* наложение — только от 1440; на ноутбуке, планшете и телефоне — обычная колонка (Артур, 10 дек.) */
   --pims-way-card-top:calc(var(--pims-header-live) + 6px);   /* +24 у первой ступени, дальше по 18 (номер × шаг) */
   --pims-way-card-step:18px;                         /* каждая следующая прилипает чуть ниже */
   --pims-way-card-height:min(660px,calc(100vh - var(--pims-header-live) - 80px));
@@ -1459,6 +1465,7 @@
   --pims-tab-fill-pad:18px;
   --pims-tab-icon:20px;
   --pims-tab-text:14px;
+  --pims-tab-wrap:nowrap;                            /* подпись в строку; блок может разрешить перенос («Форматы» на 320) */
   --pims-tab-bg:var(--pims-color-surface);           /* невыбранная вкладка; _fill — серая */
   --pims-tab-rich-height:64px;                       /* _rich: значок в круге и две строки («Аренда»: фильтр каталога, «Как проходит») */
   --pims-tab-rich-pad:0 24px 0 8px;
@@ -1674,6 +1681,12 @@
     --pims-section-head-title-span:1;
     --pims-way-head-cols:3;
     --pims-way-head-span:2;
+    --pims-way-stack-gap:var(--pims-space-md);
+    --pims-way-card-position:relative;
+    --pims-way-card-top:0px;
+    --pims-way-card-step:0px;
+    --pims-way-card-height:auto;
+    --pims-link-card-title-size-sm:19px;               /* «Покупка аппаратов» в одну строку и не подходит к стикеру «в рассрочку» (на 1200–1439 стикер в 7 px от названия) */
     --pims-person-avatar:62px;
     --pims-grid-cols-4:3;
     --pims-ribbon-item:max(300px,calc((100% - 2 * var(--pims-ribbon-gap)) / 3));
@@ -2525,6 +2538,7 @@
     --pims-page-hero-flow:40px;
     --pims-page-hero-main-gap:var(--pims-space-md);
     --pims-page-hero-lead-max:none;
+    --pims-page-hero-title-size:clamp(26px,calc(10.91vw - 8.9px),32px);   /* 32; 360 → 30; 320 → 26: на 2 px крупнее H2, не больше 4 строк, без висячего слова */
     --pims-page-hero-actions:column;
     --pims-mk-schedule-cols:minmax(0,1fr);
     --pims-ar-rent-cols:minmax(0,1fr);
@@ -2564,12 +2578,13 @@
     --pims-mk-formats-title:var(--pims-text-h3-size);
     --pims-mk-formats-tab-icon:none;
     --pims-mk-formats-tabs-gap:0px;
-    --pims-mk-formats-tab-pad:var(--pims-space-2xs);
+    --pims-mk-formats-tab-pad:clamp(7px,calc(2.5vw - 1px),8px);   /* поля внутри частей: 8; 320 → 7 (проверка 10 дек.) */
     --pims-mk-formats-tabs-pad:var(--pims-space-2xs);
     --pims-mk-formats-tabs-bg:var(--pims-color-bg-page);
-    --pims-mk-formats-tabs-cols:minmax(max-content,1fr);   /* три равные части; на 320 — не уже текста */
+    --pims-mk-formats-tabs-cols:auto;                    /* части по тексту, свободное место поровну — поля у всех подписей одинаковые; на 320 «Рабочий день» в 2 строки */
     --pims-mk-formats-tab-bg:transparent;
-    --pims-mk-formats-tab-text:clamp(12px,calc(1.82vw + 6.2px),13px);   /* 13; 320 → 12 — три части помещаются */
+    --pims-mk-formats-tab-text:var(--pims-font-size-2xs);   /* 13 на всех ширинах телефона (проверка 10 дек.) */
+    --pims-mk-formats-tab-wrap:normal;
     --pims-mk-formats-tab-height:40px;
     --pims-mk-formats-row-dir:column;
     --pims-mk-formats-row-align:flex-start;
@@ -2597,7 +2612,7 @@
     --pims-page-lead-doc:72%;
     --pims-page-lead-doc-top:10%;
     --pims-page-lead-pad:var(--pims-space-md);
-    --pims-page-lead-title:var(--pims-font-size-lg);
+    --pims-page-lead-title:min(var(--pims-font-size-lg),9.5cqi);
     --pims-page-lead-logo:70px;
     --pims-page-lead-logo-h:25px;
     --pims-page-stick-left:var(--pims-fab-inset);
@@ -2692,6 +2707,7 @@
     --pims-ct-req-copy-more:none;
     --pims-item-window-caption-max:calc(100% - 3 * var(--pims-media-inset) - var(--pims-btn-round-size));
     --pims-item-window-video-more:none;
+    --pims-item-window-tag-long:none;
     --pims-dawei-cols:minmax(0,1fr);
     --pims-dawei-pad:var(--pims-space-md);
     --pims-dawei-gap:var(--pims-space-lg);
@@ -3912,8 +3928,6 @@ html.mkhm .mk-home{display:block!important}
 
 /* FAQ: плавное раскрытие */
 
-/* закреплённая кнопка */
-
 /* ===== v0.29 ===== */
 /* обложка: статичный тёмно-красный фон без анимации, кнопка чёрная */
 
@@ -4308,7 +4322,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 
 /* ---------- Атом: поле pims-field ----------
    Где: окно «Заказать звонок», форма на «Контактах».
-   Элементы: __label (подпись), __input; для галочки согласия — _type_check с __check и __text.
+   Элементы: __label (подпись), __input; для галочки согласия — _type_check с __check и __text; подсказка об ошибке __error («Введите телефон») — под полем, её ставит скрипт формы data-pims-form.
    Состояния: наведение, фокус (рамка + обводка), _invalid (ошибка), неактивное. Фон и рамку задаёт подложка: на белом — серое поле, в окне — белое с рамкой (--pims-field-bg, --pims-field-border). */
 .pims-field{display:grid;gap:var(--pims-field-gap);font-family:var(--pims-text-family-body)}
 .pims-field__label{font-size:var(--pims-text-card-size);line-height:var(--pims-text-card-leading);color:var(--pims-color-text-secondary)}
@@ -4318,11 +4332,14 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-field__input:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
 .pims-field__input:disabled{opacity:var(--pims-disabled-opacity);cursor:not-allowed}
 .pims-field_invalid .pims-field__input{border-color:var(--pims-color-accent)}
+.pims-field_invalid .pims-field__check{outline:var(--pims-focus-width) solid var(--pims-color-accent);outline-offset:var(--pims-focus-offset)}
 .pims-field_type_check{grid-template-columns:auto minmax(0,1fr);align-items:start;gap:var(--pims-field-check-gap)}
 .pims-field__check{width:var(--pims-field-check);height:var(--pims-field-check);margin:0;accent-color:var(--pims-color-accent);cursor:pointer}
 .pims-field__check:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
 .pims-field__check:disabled{opacity:var(--pims-disabled-opacity);cursor:not-allowed}
 .pims-field__text{font-size:var(--pims-text-card-size);line-height:var(--pims-text-card-leading);color:var(--pims-color-text-secondary)}
+.pims-field__error{font-size:var(--pims-field-error-text);font-weight:var(--pims-text-weight-medium);line-height:var(--pims-leading-caption);color:var(--pims-color-error)}
+.pims-field_type_check .pims-field__error{grid-column:var(--pims-field-check-text-col)}
 @media (hover:hover){
   .pims-field__input:hover{border-color:var(--pims-color-line-strong)}
 }
@@ -4581,7 +4598,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
    Состояния: наведение, нажатие, фокус, неактивная, выбранная. Скрипт: data-pims-tabs. */
 .pims-tabs{display:flex;flex-wrap:var(--pims-tabs-wrap);gap:var(--pims-tabs-gap);overflow-x:auto;scrollbar-width:none}
 .pims-tabs::-webkit-scrollbar{display:none}
-.pims-tabs__tab{touch-action:manipulation;box-sizing:border-box;display:inline-flex;flex:none;align-items:center;justify-content:center;gap:var(--pims-chip-gap);height:var(--pims-tab-height);margin:0;padding:0 var(--pims-tab-pad);border:0;border-radius:var(--pims-radius-pill);background-color:var(--pims-tab-bg);color:var(--pims-color-text);font-family:var(--pims-text-family-body);font-weight:var(--pims-text-weight-medium);font-size:var(--pims-tab-text);line-height:var(--pims-leading-tight);white-space:nowrap;cursor:pointer;transition:background-color var(--pims-duration-fast),color var(--pims-duration-fast),transform var(--pims-duration-fast)}
+.pims-tabs__tab{touch-action:manipulation;box-sizing:border-box;display:inline-flex;flex:none;align-items:center;justify-content:center;gap:var(--pims-chip-gap);height:var(--pims-tab-height);margin:0;padding:0 var(--pims-tab-pad);border:0;border-radius:var(--pims-radius-pill);background-color:var(--pims-tab-bg);color:var(--pims-color-text);font-family:var(--pims-text-family-body);font-weight:var(--pims-text-weight-medium);font-size:var(--pims-tab-text);line-height:var(--pims-leading-tight);white-space:var(--pims-tab-wrap);cursor:pointer;transition:background-color var(--pims-duration-fast),color var(--pims-duration-fast),transform var(--pims-duration-fast)}
 .pims-tabs__tab:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
 .pims-tabs__tab:active{transform:translateY(var(--pims-btn-press))}
 .pims-tabs__tab:disabled{opacity:var(--pims-disabled-opacity);pointer-events:none}
@@ -4811,8 +4828,8 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
    Элементы: __toggle (кнопка: __label + аватар pims-person__avatar), __pop (окошко, [hidden]): __head (__who: __name, __hours + __close), __text (свой для каждой страницы),
    _off-hours — вне часов работы (10:00–20:00 по Петербургу) подписи «Менеджер на связи» нет, только кружок;
    кнопки (pims-btn _size_md: Telegram _color_red, WhatsApp, MAX, телефон _color_soft), ссылка «Заказать обратный звонок».
-   Скрипт: data-pims-fab (открыть, закрыть, Esc, щелчок мимо; после выбора способа связи окошко закрывается); data-pims-fab="auto" — спрятан до 600 px прокрутки
-   и с блока, помеченного data-pims-fab-stop (контакты), до конца страницы; пока на экране блок data-pims-fab-hide (квиз «Аренды» — там своя Марина). Состояния кнопки — наведение, нажатие, фокус. */
+   Скрипт: data-pims-fab (открыть, закрыть, Esc, щелчок мимо; после выбора способа связи окошко закрывается); data-pims-fab="auto" — виден только после обложки,
+   спрятан, пока на экране блок со своими кнопками (data-pims-float-hide), и с подвала (data-pims-float-stop) до конца страницы — так же, как pims-page-stick. Состояния кнопки — наведение, нажатие, фокус. */
 .pims-fab{position:relative;z-index:var(--pims-z-fab);display:inline-grid;justify-items:end;transition:opacity var(--pims-duration-slow),transform var(--pims-duration-slow) var(--pims-easing)}
 .pims-fab_fixed{position:fixed;right:var(--pims-fab-inset);bottom:var(--pims-fab-bottom)}
 .pims-fab_hidden{opacity:0;pointer-events:none;transform:translateY(var(--pims-fab-hide-shift))}
@@ -4943,6 +4960,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-item-window__content{display:flex;flex-direction:column;gap:var(--pims-item-window-gap);min-width:0;padding:var(--pims-item-window-pad)}
 .pims-item-window__head{display:flex;flex-direction:column;align-items:flex-start;gap:var(--pims-item-window-stack);padding-inline-end:var(--pims-btn-round-size)}
 .pims-item-window__tags{display:flex;flex-wrap:wrap;gap:var(--pims-item-window-tight)}
+.pims-item-window__tag-long{display:var(--pims-item-window-tag-long)}
 .pims-item-window__title,.pims-item-window__lead,.pims-item-window__date,.pims-item-window__text,.pims-item-window__note{margin:0}
 .pims-item-window__lead,.pims-item-window__note{color:var(--pims-color-text-secondary)}
 .pims-item-window__date{font-weight:var(--pims-text-weight-semibold)}
@@ -5000,7 +5018,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 }
 
 /* ---------- Блок: плавающая кнопка внизу экрана pims-page-stick ----------
-   «Мастер-классы» — «Смотреть ближайшие мастер-классы», «Аренда» — «Выбрать аппарат» (+ pims-btn _color_dark). Видна, когда на экране нет обложки, расписания (каталога), лид-магнита и контактов (_on ставит скрипт страницы).
+   «Мастер-классы» — «Смотреть ближайшие мастер-классы», «Аренда» — «Выбрать аппарат» (+ pims-btn _color_dark). Видна только после обложки, пока на экране нет блока со своими кнопками (data-pims-float-hide) и подвала (data-pims-float-stop); _on ставит pims-ui.js по data-pims-float.
    Ноутбук и десктоп — внизу по центру; планшет и телефон — компактно слева, напротив кружка Марины (Артур, 9 дек.). Точка __live (на телефоне нет), шеврон вверх __up — значок, повёрнутый вокруг своего центра;
    длинная подпись __full и короткая __short («Ближайшие» на телефоне). */
 .pims-page-stick{position:fixed;left:var(--pims-page-stick-left);bottom:var(--pims-page-stick-bottom);z-index:var(--pims-z-stick);visibility:hidden;opacity:0;pointer-events:none;transform:translate(var(--pims-page-stick-shift),var(--pims-fab-hide-shift));transition:opacity var(--pims-duration-slow),transform var(--pims-duration-slow) var(--pims-easing),visibility var(--pims-duration-slow);--pims-btn-height-lg:var(--pims-page-stick-height);--pims-btn-pad-lg:var(--pims-page-stick-pad);--pims-btn-text-lg:var(--pims-page-stick-text)}
@@ -5012,13 +5030,13 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 
 /* ---------- Блок: лид-магнит на внутренних страницах pims-page-lead ----------
    Где: «Мастер-классы» (#lead, «Заберите рабочие параметры спикеров»), «Аренда» (#guide, «Сколько можно заработать», вместо фото — список цифр __doc-list → __doc-row: __doc-name, __doc-value). Компонент pims-lead; своё — наполнение превью: два листа позади __sheet (_far, _back) и брошюра __doc
-   (логотип __logo, метка «PDF» __pdf, __doc-title, __doc-sub, фото __doc-photo). Кнопки __actions — на планшете во всю ширину двумя половинами. На телефоне превью под кнопками, низ брошюры обрезан. */
+   (логотип __logo, метка «PDF» __pdf, __doc-title — размер от ширины листа (лист — контейнер, cqi), __doc-sub, фото __doc-photo). Кнопки __actions — на планшете во всю ширину двумя половинами. На телефоне превью под кнопками, низ брошюры обрезан. */
 .pims-page-lead{padding-block-end:var(--pims-space-section-end)}
 .pims-page-lead__actions{display:var(--pims-page-lead-actions);flex-direction:var(--pims-actions-direction);flex-wrap:wrap;align-items:stretch;grid-template-columns:var(--pims-page-lead-actions-cols);gap:var(--pims-actions-gap);justify-self:stretch}
 .pims-page-lead__sheet,.pims-page-lead__doc{position:absolute;top:var(--pims-page-lead-doc-top);bottom:var(--pims-page-lead-doc-bottom);left:50%;width:var(--pims-page-lead-doc);border-radius:var(--pims-radius-card)}
 .pims-page-lead__sheet{background-color:var(--pims-page-lead-back);transform:translateX(-50%) rotate(var(--pims-page-lead-tilt-back))}
 .pims-page-lead__sheet_far{background-color:var(--pims-page-lead-far);transform:translateX(-50%) rotate(var(--pims-page-lead-tilt-far))}
-.pims-page-lead__doc{display:flex;flex-direction:column;gap:var(--pims-page-lead-gap);padding:var(--pims-page-lead-pad);background-color:var(--pims-color-surface);box-shadow:var(--pims-shadow-card);transform:translateX(-50%) rotate(var(--pims-page-lead-tilt))}
+.pims-page-lead__doc{container-type:inline-size;display:flex;flex-direction:column;gap:var(--pims-page-lead-gap);padding:var(--pims-page-lead-pad);background-color:var(--pims-color-surface);box-shadow:var(--pims-shadow-card);transform:translateX(-50%) rotate(var(--pims-page-lead-tilt))}
 .pims-page-lead__logo{display:block;flex:none;width:var(--pims-page-lead-logo);height:var(--pims-page-lead-logo-h)}
 .pims-page-lead__pdf{position:absolute;top:var(--pims-page-lead-pad);right:var(--pims-page-lead-pad)}
 .pims-page-lead__doc-title{font-family:var(--pims-text-family-head);font-weight:var(--pims-text-head-weight);font-size:var(--pims-page-lead-title);line-height:var(--pims-text-h3-leading);letter-spacing:var(--pims-text-h3-tracking);text-wrap:balance}
@@ -5112,7 +5130,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-mk-formats__photo{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity var(--pims-mk-formats-photo-time) var(--pims-easing)}
 .pims-mk-formats__photo_on{opacity:var(--pims-opacity-visible)}
 .pims-mk-formats__card{display:flex;flex-direction:column;gap:var(--pims-mk-formats-flow);min-width:0;padding:var(--pims-mk-formats-pad);border-radius:var(--pims-radius-panel);background-color:var(--pims-color-surface)}
-.pims-mk-formats__tabs{padding:var(--pims-mk-formats-tabs-pad);border-radius:var(--pims-radius-pill);background-color:var(--pims-mk-formats-tabs-bg);--pims-tabs-fill-gap:var(--pims-mk-formats-tabs-gap);--pims-tab-fill-pad:var(--pims-mk-formats-tab-pad);--pims-tabs-fill-cols:var(--pims-mk-formats-tabs-cols);--pims-tab-bg:var(--pims-mk-formats-tab-bg);--pims-tab-text:var(--pims-mk-formats-tab-text);--pims-tab-fill-height:var(--pims-mk-formats-tab-height)}
+.pims-mk-formats__tabs{padding:var(--pims-mk-formats-tabs-pad);border-radius:var(--pims-radius-pill);background-color:var(--pims-mk-formats-tabs-bg);--pims-tabs-fill-gap:var(--pims-mk-formats-tabs-gap);--pims-tab-fill-pad:var(--pims-mk-formats-tab-pad);--pims-tabs-fill-cols:var(--pims-mk-formats-tabs-cols);--pims-tab-bg:var(--pims-mk-formats-tab-bg);--pims-tab-text:var(--pims-mk-formats-tab-text);--pims-tab-fill-height:var(--pims-mk-formats-tab-height);--pims-tab-wrap:var(--pims-mk-formats-tab-wrap)}
 .pims-mk-formats__tab-icon{display:var(--pims-mk-formats-tab-icon)}
 .pims-mk-formats__panes{display:grid;flex:1;grid-template-areas:"pane"}
 .pims-mk-formats__pane{grid-area:pane;display:flex;flex-direction:column;gap:var(--pims-mk-formats-inner);min-width:0}
@@ -5250,7 +5268,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 
 /* ---------- Блок: обложка внутренней страницы pims-page-hero ----------
    Где: «Мастер-классы» (#mkhero), «Аренда» (#arhero), «Контакты» (#cthero). Высота — по содержимому. _gap — отступ под обложкой, как между секциями (все внутренние страницы).
-   Заголовок __title — тем же токеном, что заголовок обложки главной (--pims-text-h1-size), без принудительных переносов: всегда крупнее H2.
+   Заголовок __title (--pims-page-hero-title-size) — как заголовок обложки главной (H1), на телефоне на шаг меньше главной (26–32, не больше 4 строк), без принудительных переносов: всегда крупнее H2.
    _soft («Мастер-классы», «Аренда»): фон как у обложки главной (.hero-gr внутри __bg), под текстом мягкая подсветка. Подводка __lead может быть длинной __lead-full и короткой __lead-short (телефон, «Аренда»).
    _video («Мастер-классы»): на телефоне вместо плиток __tiles — белая плашка «Ближайший» __next на видео (pims-link-card: __next-label с точкой __live и датой, __next-title — до 2 строк;
    справа круглая стрелка __next-go — pims-btn _shape_round, значок __next-icon), видео крупнее; на компьютере и планшетах — плитки, как раньше.
@@ -5282,7 +5300,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-page-hero__tiles{--pims-hero-nav-flow:var(--pims-page-hero-tiles-flow)}
 .pims-page-hero__main{display:flex;flex-direction:column;align-items:flex-start;gap:var(--pims-page-hero-main-gap)}
 .pims-page-hero__eyebrow{margin:0;color:var(--pims-color-text-inverse-quiet);text-wrap:balance}
-.pims-page-hero__title{margin:0;font-family:var(--pims-text-family-head);font-weight:var(--pims-text-head-weight);font-size:var(--pims-text-h1-size);line-height:var(--pims-text-h1-leading);letter-spacing:var(--pims-text-h1-tracking);text-wrap:balance}
+.pims-page-hero__title{margin:0;font-family:var(--pims-text-family-head);font-weight:var(--pims-text-head-weight);font-size:var(--pims-page-hero-title-size);line-height:var(--pims-text-h1-leading);letter-spacing:var(--pims-text-h1-tracking);text-wrap:balance}
 .pims-page-hero__lead{max-width:var(--pims-page-hero-lead-max);margin:0;color:var(--pims-color-text-inverse-soft)}
 .pims-page-hero__lead-full{display:var(--pims-page-hero-lead-full)}
 .pims-page-hero__lead-short{display:var(--pims-page-hero-lead-short)}
@@ -5365,7 +5383,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-ar-rent__foot{display:flex;flex-direction:column;align-items:center;gap:var(--pims-ar-rent-gap)}
 
 /* ---------- Блок: квиз «Забронируйте аппарат на свою дату» pims-ar-quiz ----------
-   Где: «Аренда» (#quiz; пока на экране — «Менеджер на связи» спрятан: data-pims-fab-hide). Тёмная плашка __panel (+ pims-inverse; на телефоне — во всю ширину экрана):
+   Где: «Аренда» (#quiz; пока на экране — «Менеджер на связи» и «Выбрать аппарат» спрятаны: data-pims-float-hide). Тёмная плашка __panel (+ pims-inverse; на телефоне — во всю ширину экрана):
    слева __intro (метка, __title, __text, разделитель __rule на всю колонку, мини-превью чата __preview → __phone: __phone-head с __phone-ava, сообщение __phone-msg — что уже подставлено;
    превью только на компьютере и ноутбуке, контейнер из-за него не растёт; Марина pims-person в __foot), справа шаги __box.
    Шаг (строит скрипт): __head (__count, полоса __bar → __seg _on, «Назад» __back — круглая pims-btn с шевроном), вопрос __q, варианты __options (_cols_2) → __option (_selected; до нажатия ничего не выбрано):
@@ -5683,7 +5701,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
    Где: главная, «Мастер-классы», «Аренда» (#way). Красная панель __panel (переливающийся фон — .hero-gr главной: остаётся до перевода панели прототипа, решение 8 декабря), заголовок pims-section-head слева (решение 7).
    Ступени __stack из карточек __card (номер --pims-way-index в разметке): __main (__head: крупное слово-ссылка __word с шевроном, __text; __body: список __facts с __fact (_accent, _total), подпись __calc, ссылка __more) и справа __media (видео или фото __media-img)
    или слайдер аппаратов __slider (скрипт: __slides с __slide, полоса __bar: __name, __desc, «Подробнее» __bar-more, стрелки; метка __mode).
-   Ноутбук и десктоп: карточки прилипают под шапкой и наезжают друг на друга, нижняя темнеет (скрипт ставит --pims-way-dim); телефон: заголовок, фото, список, ссылка. */
+   Десктоп (от 1440): карточки прилипают под шапкой и наезжают друг на друга, нижняя темнеет (скрипт ставит --pims-way-dim); ноутбук и планшет — обычная прокрутка (Артур, 10 дек.); телефон: заголовок, фото, список, ссылка. */
 .pims-way{padding-block-end:var(--pims-space-section-end);background:linear-gradient(to bottom,transparent 50%,var(--pims-color-bg-page) 50%)}
 .pims-way__panel{position:relative;overflow:clip;padding:var(--pims-way-pad);border-radius:var(--pims-section-panel-radius);background-color:var(--pims-color-plate);color:var(--pims-color-text-inverse)}
 .pims-way__in{position:relative;z-index:var(--pims-z-raised);display:flex;flex-direction:column;gap:var(--pims-space-section-head)}
@@ -6581,7 +6599,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 </div>
 
 <div class="proto min" id="proto">
-  <button class="proto-h" id="protoH">Мастер-классы · дизайн v0.90<i id="protoI">открыть</i></button>
+  <button class="proto-h" id="protoH">Мастер-классы · дизайн v0.91<i id="protoI">открыть</i></button>
   <div class="proto-b">
     <div class="proto-r"><span>Фото и видео<small class="proto-sm">временно, из Telegram ПИМС</small></span><div class="seg" data-k="vis"><button data-v="on" class="on">показать</button><button data-v="off">заглушки</button></div></div>
     <div class="proto-r"><span>Доп. блоки с Главной</span><div class="seg" data-k="mkhm"><button data-v="off" class="on">скрыть</button><button data-v="on">показать</button></div></div>
@@ -6609,7 +6627,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 </div>
 
 <main id="top">
-<section class="pims-page-hero pims-page-hero_soft pims-page-hero_video pims-page-hero_gap" id="mkhero">
+<section class="pims-page-hero pims-page-hero_soft pims-page-hero_video pims-page-hero_gap" id="mkhero" data-pims-float-hide>
   <div class="pims-page-hero__grid">
     <div class="pims-page-hero__panel pims-inverse">
       <div class="pims-page-hero__bg" aria-hidden="true"><div class="hero-gr"><i></i><i></i><i></i><i></i></div></div>
@@ -6630,7 +6648,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
   </div>
 </section>
 
-<section class="pims-mk-schedule" id="schedule">
+<section class="pims-mk-schedule" id="schedule" data-pims-float-hide>
   <div class="pims-mk-schedule__panel">
   <div class="pims-wrap pims-mk-schedule__in">
     <div class="pims-section-head pims-mk-schedule__head">
@@ -6653,7 +6671,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
   </div>
   </div>
 </section>
-<section class="pims-mk-price" id="price">
+<section class="pims-mk-price" id="price" data-pims-float-hide>
   <div class="pims-wrap pims-mk-price__in">
     <div class="pims-section-head pims-mk-price__head">
       <h2 class="pims-section-head__title pims-text-h2">Приведите свою&nbsp;модель&nbsp;— <span class="pims-text-accent">и&nbsp;учитесь&nbsp;бесплатно</span></h2>
@@ -6665,7 +6683,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
           <div class="pims-mk-price__model-text"><div class="pims-mk-price__model-head"><span class="pims-chip pims-chip_color_grey">С&nbsp;вашей моделью</span><div class="pims-mk-price__model-sum"><b class="pims-mk-price__zero">0&nbsp;₽</b><p class="pims-mk-price__model-note pims-text-body">за&nbsp;обучение&nbsp;— модель платит только за&nbsp;свою процедуру</p></div></div><span class="pims-mk-price__model-btn"><a class="pims-btn pims-btn_color_red" href="#schedule">Выбрать мастер‑класс&#8288;<svg class="pims-chevron pims-chevron_size_sm" aria-hidden="true"><use href="#i-chev-r"/></svg></a></span></div>
           <button class="pims-mk-price__video" type="button" data-video="Мастер-класс ПИМС" data-src="media/mk-promo.mp4" data-vert aria-label="Смотреть видео с мастер-класса"><video class="pims-mk-price__media" src="media/mk-pm.mp4" poster="media/mk-pm.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="pims-play pims-mk-price__play" aria-hidden="true"><span class="pims-play__icon"><svg class="pims-icon"><use href="#i-play"/></svg></span></span></button>
         </div>
-        <div class="pims-mk-price__how"><p class="pims-mk-price__how-title pims-text-eyebrow">Как это работает</p><ol class="pims-mk-price__steps"><li class="pims-mk-price__step"><span class="pims-mk-price__step-num">1</span><span class="pims-mk-price__step-title pims-text-body">Приводите модель</span><span class="pims-mk-price__step-text pims-text-card">Пациента&nbsp;или знакомого, которому&nbsp;нужна&nbsp;процедура.</span></li><li class="pims-mk-price__step"><span class="pims-mk-price__step-num">2</span><span class="pims-mk-price__step-title pims-text-body">Делаете процедуру</span><span class="pims-mk-price__step-text pims-text-card">У&nbsp;вас свой час на&nbsp;практике, спикер рядом и&nbsp;подскажет.</span></li><li class="pims-mk-price__step"><span class="pims-mk-price__step-num pims-mk-price__step-num_accent">3</span><span class="pims-mk-price__step-title pims-text-body">Учитесь бесплатно</span><span class="pims-mk-price__step-text pims-text-card">А&nbsp;модель получает&nbsp;процедуру по&nbsp;сниженной цене.<span class="pm">Lumecca — 7&nbsp;500&nbsp;₽, Morpheus8 на лицо — 23&nbsp;000&nbsp;₽</span></span></li></ol></div>
+        <div class="pims-mk-price__how"><p class="pims-mk-price__how-title pims-text-eyebrow">Как это работает</p><ol class="pims-mk-price__steps"><li class="pims-mk-price__step"><span class="pims-mk-price__step-num">1</span><span class="pims-mk-price__step-title pims-text-body">Приводите модель</span><span class="pims-mk-price__step-text pims-text-card">Пациента или знакомого, которому нужна&nbsp;процедура.</span></li><li class="pims-mk-price__step"><span class="pims-mk-price__step-num">2</span><span class="pims-mk-price__step-title pims-text-body">Делаете процедуру</span><span class="pims-mk-price__step-text pims-text-card">У&nbsp;вас свой час на&nbsp;практике, спикер рядом и&nbsp;подскажет.</span></li><li class="pims-mk-price__step"><span class="pims-mk-price__step-num pims-mk-price__step-num_accent">3</span><span class="pims-mk-price__step-title pims-text-body">Учитесь бесплатно</span><span class="pims-mk-price__step-text pims-text-card">А&nbsp;модель получает&nbsp;процедуру по&nbsp;сниженной цене.<span class="pm">Lumecca — 7&nbsp;500&nbsp;₽, Morpheus8 на лицо — 23&nbsp;000&nbsp;₽</span></span></li></ol></div>
       </article>
       <div class="pims-mk-price__side">
         <article class="pims-mk-price__card pims-mk-price__plain"><span class="pims-mk-price__plain-head"><span class="pims-chip pims-chip_color_grey pims-mk-price__label">Без модели</span><b class="pims-mk-price__plain-price">10&nbsp;000&nbsp;₽</b></span><div class="pims-mk-price__plain-note"><p class="pims-mk-price__plain-label pims-text-eyebrow">Участие слушателем</p><p class="pims-mk-price__plain-text pims-text-card">Теория со&nbsp;спикером, практику смотрите со&nbsp;стороны<span class="pm">можно ли руками?</span></p></div></article>
@@ -6692,7 +6710,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
   </div>
 </section>
 
-<section class="pims-mk-formats" id="formats">
+<section class="pims-mk-formats" id="formats" data-pims-float-hide>
   <div class="pims-mk-formats__panel">
   <div class="pims-wrap pims-mk-formats__in">
     <div class="pims-section-head pims-mk-formats__head">
@@ -6704,9 +6722,9 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
       <div class="pims-mk-formats__card">
         <div class="pims-tabs pims-tabs_fill pims-mk-formats__tabs" role="tablist" aria-label="Формат обучения" data-pims-tabs><button class="pims-tabs__tab pims-tabs__tab_selected" type="button" role="tab" aria-selected="true" data-fx="0"><span class="pims-mk-formats__tab-icon"><svg class="pims-icon pims-tabs__icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg></span>Индивидуально</button><button class="pims-tabs__tab" type="button" role="tab" aria-selected="false" data-fx="1"><span class="pims-mk-formats__tab-icon"><svg class="pims-icon pims-tabs__icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>Рабочий день</button><button class="pims-tabs__tab" type="button" role="tab" aria-selected="false" data-fx="2"><span class="pims-mk-formats__tab-icon"><svg class="pims-icon pims-tabs__icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span>Выездной</button></div>
         <div class="pims-mk-formats__panes">
-<div class="pims-mk-formats__pane" data-fx-pane="0"><h3 class="pims-mk-formats__title pims-text-h3-lg">Индивидуальная постановка руки</h3><p class="pims-mk-formats__text pims-text-body">Один на один со спикером и вашей моделью — в спокойном темпе, без группы.</p><div class="pims-mk-formats__prices"><div class="pims-kv pims-mk-formats__row"><span class="pims-kv__label">Volnewmer</span><b class="pims-kv__value pims-mk-formats__value">10&nbsp;000&nbsp;₽ + 95&nbsp;₽/импульс<span class="pims-hint" data-pims-hint><button class="pims-hint__btn" type="button" aria-label="Что ещё входит в цену" aria-expanded="false">i</button><span class="pims-hint__pop" role="tooltip">Электрод — 800&nbsp;₽</span></span></b></div><div class="pims-kv pims-mk-formats__row"><span class="pims-kv__label">Ultraformer III</span><b class="pims-kv__value pims-mk-formats__value">5&nbsp;000&nbsp;₽ + 25&nbsp;₽/линия</b></div><div class="pims-kv pims-mk-formats__row"><span class="pims-kv__label">BeeLift</span><b class="pims-kv__value pims-mk-formats__value">5&nbsp;000&nbsp;₽ + 14&nbsp;₽/линия</b></div><div class="pims-kv pims-mk-formats__row"><span class="pims-kv__label">InMode Lumecca</span><b class="pims-kv__value pims-mk-formats__value">7&nbsp;500&nbsp;₽</b></div><div class="pims-kv pims-mk-formats__row"><span class="pims-kv__label">InMode Morpheus8</span><b class="pims-kv__value pims-mk-formats__value">лицо 23&nbsp;000&nbsp;₽, тело 26&nbsp;000&nbsp;₽</b></div><div class="pims-kv pims-mk-formats__row"><span class="pims-kv__label">Нитевой лифтинг</span><b class="pims-kv__value pims-mk-formats__value">закупка 2&nbsp;упаковок нитей<span class="pims-hint" data-pims-hint><button class="pims-hint__btn" type="button" aria-label="Что ещё входит в цену" aria-expanded="false">i</button><span class="pims-hint__pop" role="tooltip">+ нити для модели и&nbsp;расходники 6&nbsp;000&nbsp;₽</span></span></b></div></div><div class="pims-mk-formats__who"><div class="pims-mk-formats__who-copy"><p class="pims-mk-formats__who-label pims-text-eyebrow">Кому подходит</p><p class="pims-mk-formats__who-text pims-text-body">Врачам, которые хотят разобрать свои случаи без группы</p></div><a class="pims-btn pims-btn_color_red pims-mk-formats__cta" href="https://t.me/marina_pims?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B8%D0%BD%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D1%83%D1%8E%20%D0%BF%D0%BE%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D1%83%20%D1%80%D1%83%D0%BA%D0%B8%20%D1%81%D0%BE%20%D1%81%D0%BF%D0%B8%D0%BA%D0%B5%D1%80%D0%BE%D0%BC." target="_blank" rel="noopener" data-mk-stick-stop>Оставить заявку</a></div></div>
-<div class="pims-mk-formats__pane pims-mk-formats__pane_off" data-fx-pane="1"><h3 class="pims-mk-formats__title pims-text-h3-lg">Рабочий день со спикером</h3><p class="pims-mk-formats__text pims-text-body">Вы принимаете пациентов, спикер рядом помогает с параметрами и техникой.</p><div class="pims-mk-formats__prices"><div class="pims-kv pims-mk-formats__row"><span class="pims-kv__label">Аренда аппарата</span><b class="pims-kv__value pims-mk-formats__value">по&nbsp;прайсу аренды</b></div><div class="pims-kv pims-mk-formats__row"><span class="pims-kv__label">Выезд спикера</span><b class="pims-kv__value pims-mk-formats__value">10&nbsp;000&nbsp;₽</b></div><div class="pims-kv pims-mk-formats__row"><span class="pims-kv__label">Пациенты</span><b class="pims-kv__value pims-mk-formats__value">по&nbsp;цене для&nbsp;моделей на&nbsp;обучении</b></div></div><div class="pims-mk-formats__who"><div class="pims-mk-formats__who-copy"><p class="pims-mk-formats__who-label pims-text-eyebrow">Кому подходит</p><p class="pims-mk-formats__who-text pims-text-body">Врачам, которые уже работают на&nbsp;аппарате и&nbsp;хотят работать увереннее</p></div><a class="pims-btn pims-btn_color_red pims-mk-formats__cta" href="https://t.me/marina_pims?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%80%D0%B0%D0%B1%D0%BE%D1%87%D0%B8%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%20%D1%81%D0%BE%20%D1%81%D0%BF%D0%B8%D0%BA%D0%B5%D1%80%D0%BE%D0%BC." target="_blank" rel="noopener" data-mk-stick-stop>Оставить заявку</a></div></div>
-<div class="pims-mk-formats__pane pims-mk-formats__pane_off" data-fx-pane="2"><h3 class="pims-mk-formats__title pims-text-h3-lg">Выездной мастер-класс</h3><p class="pims-mk-formats__text pims-text-body">Спикер и аппарат приезжают в вашу клинику, и команда проходит обучение.</p><div class="pims-mk-formats__prices"><div class="pims-kv pims-mk-formats__row"><span class="pims-kv__label">InMode</span><b class="pims-kv__value pims-mk-formats__value">45&nbsp;000&nbsp;₽ + 4–6 моделей<span class="pims-hint" data-pims-hint><button class="pims-hint__btn" type="button" aria-label="Что ещё входит в цену" aria-expanded="false">i</button><span class="pims-hint__pop" role="tooltip">Модель: фотоомоложение — 7&nbsp;500&nbsp;₽, Morpheus8 — лицо 23&nbsp;000&nbsp;₽, тело 26&nbsp;000&nbsp;₽</span></span></b></div><div class="pims-kv pims-mk-formats__row"><span class="pims-kv__label">SMAS-лифтинг</span><b class="pims-kv__value pims-mk-formats__value">10&nbsp;000&nbsp;₽ + от&nbsp;2&nbsp;000 линий на моделях</b></div><div class="pims-kv pims-mk-formats__row"><span class="pims-kv__label">Volnewmer</span><b class="pims-kv__value pims-mk-formats__value">10&nbsp;000&nbsp;₽ + от&nbsp;1&nbsp;000 импульсов на моделях</b></div><div class="pims-kv pims-mk-formats__row"><span class="pims-kv__label">На аппаратах клиники</span><b class="pims-kv__value pims-mk-formats__value">60&nbsp;000&nbsp;₽</b></div><div class="pims-kv pims-mk-formats__row"><span class="pims-kv__label">Нитевой лифтинг GT</span><b class="pims-kv__value pims-mk-formats__value">закупка нитей на&nbsp;200&nbsp;000&nbsp;₽</b></div></div><div class="pims-mk-formats__who"><div class="pims-mk-formats__who-copy"><p class="pims-mk-formats__who-label pims-text-eyebrow">Кому подходит</p><p class="pims-mk-formats__who-text pims-text-body">Клиникам, где учится сразу несколько врачей</p></div><a class="pims-btn pims-btn_color_red pims-mk-formats__cta" href="https://t.me/marina_pims?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B2%D1%8B%D0%B5%D0%B7%D0%B4%D0%BD%D0%BE%D0%B9%20%D0%BC%D0%B0%D1%81%D1%82%D0%B5%D1%80-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%20%D0%B2%20%D0%BD%D0%B0%D1%88%D0%B5%D0%B9%20%D0%BA%D0%BB%D0%B8%D0%BD%D0%B8%D0%BA%D0%B5." target="_blank" rel="noopener" data-mk-stick-stop>Оставить заявку</a></div></div>
+<div class="pims-mk-formats__pane" data-fx-pane="0"><h3 class="pims-mk-formats__title pims-text-h3-lg">Индивидуальная постановка руки</h3><p class="pims-mk-formats__text pims-text-body">Один на один со спикером и вашей моделью — в спокойном темпе, без группы.</p><div class="pims-mk-formats__prices"><div class="pims-kv pims-mk-formats__row"><span class="pims-kv__label">Volnewmer</span><b class="pims-kv__value pims-mk-formats__value">10&nbsp;000&nbsp;₽ + 95&nbsp;₽/импульс<span class="pims-hint" data-pims-hint><button class="pims-hint__btn" type="button" aria-label="Что ещё входит в цену" aria-expanded="false">i</button><span class="pims-hint__pop" role="tooltip">Электрод — 800&nbsp;₽</span></span></b></div><div class="pims-kv pims-mk-formats__row"><span class="pims-kv__label">Ultraformer III</span><b class="pims-kv__value pims-mk-formats__value">5&nbsp;000&nbsp;₽ + 25&nbsp;₽/линия</b></div><div class="pims-kv pims-mk-formats__row"><span class="pims-kv__label">BeeLift</span><b class="pims-kv__value pims-mk-formats__value">5&nbsp;000&nbsp;₽ + 14&nbsp;₽/линия</b></div><div class="pims-kv pims-mk-formats__row"><span class="pims-kv__label">InMode Lumecca</span><b class="pims-kv__value pims-mk-formats__value">7&nbsp;500&nbsp;₽</b></div><div class="pims-kv pims-mk-formats__row"><span class="pims-kv__label">InMode Morpheus8</span><b class="pims-kv__value pims-mk-formats__value">лицо 23&nbsp;000&nbsp;₽, тело 26&nbsp;000&nbsp;₽</b></div><div class="pims-kv pims-mk-formats__row"><span class="pims-kv__label">Нитевой лифтинг</span><b class="pims-kv__value pims-mk-formats__value">закупка 2&nbsp;упаковок нитей<span class="pims-hint" data-pims-hint><button class="pims-hint__btn" type="button" aria-label="Что ещё входит в цену" aria-expanded="false">i</button><span class="pims-hint__pop" role="tooltip">+ нити для модели и&nbsp;расходники 6&nbsp;000&nbsp;₽</span></span></b></div></div><div class="pims-mk-formats__who"><div class="pims-mk-formats__who-copy"><p class="pims-mk-formats__who-label pims-text-eyebrow">Кому подходит</p><p class="pims-mk-formats__who-text pims-text-body">Врачам, которые хотят разобрать свои случаи без группы</p></div><a class="pims-btn pims-btn_color_red pims-mk-formats__cta" href="https://t.me/marina_pims?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B8%D0%BD%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D1%83%D1%8E%20%D0%BF%D0%BE%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D1%83%20%D1%80%D1%83%D0%BA%D0%B8%20%D1%81%D0%BE%20%D1%81%D0%BF%D0%B8%D0%BA%D0%B5%D1%80%D0%BE%D0%BC." target="_blank" rel="noopener">Оставить заявку</a></div></div>
+<div class="pims-mk-formats__pane pims-mk-formats__pane_off" data-fx-pane="1"><h3 class="pims-mk-formats__title pims-text-h3-lg">Рабочий день со спикером</h3><p class="pims-mk-formats__text pims-text-body">Вы принимаете пациентов, спикер рядом помогает с параметрами и техникой.</p><div class="pims-mk-formats__prices"><div class="pims-kv pims-mk-formats__row"><span class="pims-kv__label">Аренда аппарата</span><b class="pims-kv__value pims-mk-formats__value">по&nbsp;прайсу аренды</b></div><div class="pims-kv pims-mk-formats__row"><span class="pims-kv__label">Выезд спикера</span><b class="pims-kv__value pims-mk-formats__value">10&nbsp;000&nbsp;₽</b></div><div class="pims-kv pims-mk-formats__row"><span class="pims-kv__label">Пациенты</span><b class="pims-kv__value pims-mk-formats__value">по&nbsp;цене для&nbsp;моделей на&nbsp;обучении</b></div></div><div class="pims-mk-formats__who"><div class="pims-mk-formats__who-copy"><p class="pims-mk-formats__who-label pims-text-eyebrow">Кому подходит</p><p class="pims-mk-formats__who-text pims-text-body">Врачам, которые уже работают на&nbsp;аппарате и&nbsp;хотят работать увереннее</p></div><a class="pims-btn pims-btn_color_red pims-mk-formats__cta" href="https://t.me/marina_pims?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%80%D0%B0%D0%B1%D0%BE%D1%87%D0%B8%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%20%D1%81%D0%BE%20%D1%81%D0%BF%D0%B8%D0%BA%D0%B5%D1%80%D0%BE%D0%BC." target="_blank" rel="noopener">Оставить заявку</a></div></div>
+<div class="pims-mk-formats__pane pims-mk-formats__pane_off" data-fx-pane="2"><h3 class="pims-mk-formats__title pims-text-h3-lg">Выездной мастер-класс</h3><p class="pims-mk-formats__text pims-text-body">Спикер и аппарат приезжают в вашу клинику, и команда проходит обучение.</p><div class="pims-mk-formats__prices"><div class="pims-kv pims-mk-formats__row"><span class="pims-kv__label">InMode</span><b class="pims-kv__value pims-mk-formats__value">45&nbsp;000&nbsp;₽ + 4–6 моделей<span class="pims-hint" data-pims-hint><button class="pims-hint__btn" type="button" aria-label="Что ещё входит в цену" aria-expanded="false">i</button><span class="pims-hint__pop" role="tooltip">Модель: фотоомоложение — 7&nbsp;500&nbsp;₽, Morpheus8 — лицо 23&nbsp;000&nbsp;₽, тело 26&nbsp;000&nbsp;₽</span></span></b></div><div class="pims-kv pims-mk-formats__row"><span class="pims-kv__label">SMAS-лифтинг</span><b class="pims-kv__value pims-mk-formats__value">10&nbsp;000&nbsp;₽ + от&nbsp;2&nbsp;000 линий на моделях</b></div><div class="pims-kv pims-mk-formats__row"><span class="pims-kv__label">Volnewmer</span><b class="pims-kv__value pims-mk-formats__value">10&nbsp;000&nbsp;₽ + от&nbsp;1&nbsp;000 импульсов на моделях</b></div><div class="pims-kv pims-mk-formats__row"><span class="pims-kv__label">На аппаратах клиники</span><b class="pims-kv__value pims-mk-formats__value">60&nbsp;000&nbsp;₽</b></div><div class="pims-kv pims-mk-formats__row"><span class="pims-kv__label">Нитевой лифтинг GT</span><b class="pims-kv__value pims-mk-formats__value">закупка нитей на&nbsp;200&nbsp;000&nbsp;₽</b></div></div><div class="pims-mk-formats__who"><div class="pims-mk-formats__who-copy"><p class="pims-mk-formats__who-label pims-text-eyebrow">Кому подходит</p><p class="pims-mk-formats__who-text pims-text-body">Клиникам, где учится сразу несколько врачей</p></div><a class="pims-btn pims-btn_color_red pims-mk-formats__cta" href="https://t.me/marina_pims?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B2%D1%8B%D0%B5%D0%B7%D0%B4%D0%BD%D0%BE%D0%B9%20%D0%BC%D0%B0%D1%81%D1%82%D0%B5%D1%80-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%20%D0%B2%20%D0%BD%D0%B0%D1%88%D0%B5%D0%B9%20%D0%BA%D0%BB%D0%B8%D0%BD%D0%B8%D0%BA%D0%B5." target="_blank" rel="noopener">Оставить заявку</a></div></div>
         </div>
       </div>
     </div>
@@ -6739,11 +6757,11 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
     </div>
     <div class="pims-ribbon" data-pims-ribbon>
       <div class="pims-ribbon__viewport" data-pims-ribbon-viewport><div class="pims-ribbon__track">
-        <div class="pims-ribbon__item"><figure class="pims-review-card"><span class="pims-review-card__stars" aria-label="5 из 5"><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><blockquote class="pims-review-card__quote pims-text-card">Очень интересная подача материала, глубокие академические знания и внимательное отношение к каждому&nbsp;обучающемуся.</blockquote><figcaption class="pims-review-card__author"><span class="pims-review-card__avatar"><svg class="pims-icon" aria-hidden="true"><use href="#i-chat"/></svg></span><span class="pims-review-card__who"><b class="pims-review-card__name">Имя врача</b><span class="pims-review-card__role">врач-косметолог,&nbsp;клиника</span></span></figcaption></figure></div>
-        <div class="pims-ribbon__item"><figure class="pims-review-card"><span class="pims-review-card__stars" aria-label="5 из 5"><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><blockquote class="pims-review-card__quote pims-text-card">Самое качественное, основательное обучение по Ultraformer, которое стимулирует практиковать уверенно.</blockquote><figcaption class="pims-review-card__author"><span class="pims-review-card__avatar"><svg class="pims-icon" aria-hidden="true"><use href="#i-chat"/></svg></span><span class="pims-review-card__who"><b class="pims-review-card__name">Имя врача</b><span class="pims-review-card__role">врач-косметолог,&nbsp;клиника</span></span></figcaption></figure></div>
-        <div class="pims-ribbon__item"><figure class="pims-review-card"><span class="pims-review-card__stars" aria-label="5 из 5"><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><blockquote class="pims-review-card__quote pims-text-card">Потрясающий тренер… всегда очень хорошая лёгкая атмосфера, при этом профессионализм и энтузиазм&nbsp;вдохновляет.</blockquote><figcaption class="pims-review-card__author"><span class="pims-review-card__avatar"><svg class="pims-icon" aria-hidden="true"><use href="#i-chat"/></svg></span><span class="pims-review-card__who"><b class="pims-review-card__name">Имя врача</b><span class="pims-review-card__role">врач-косметолог,&nbsp;клиника</span></span></figcaption></figure></div>
-        <div class="pims-ribbon__item"><figure class="pims-review-card"><span class="pims-review-card__stars" aria-label="5 из 5"><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><blockquote class="pims-review-card__quote pims-text-card">Очень доступно и щедро делитесь знаниями, наработками, опытом… Вы отличный преподаватель.</blockquote><figcaption class="pims-review-card__author"><span class="pims-review-card__avatar"><svg class="pims-icon" aria-hidden="true"><use href="#i-chat"/></svg></span><span class="pims-review-card__who"><b class="pims-review-card__name">Имя врача</b><span class="pims-review-card__role">врач-косметолог,&nbsp;клиника</span></span></figcaption></figure></div>
-        <div class="pims-ribbon__item"><figure class="pims-review-card"><span class="pims-review-card__stars" aria-label="5 из 5"><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><blockquote class="pims-review-card__quote pims-text-card">Огромная благодарность организаторам за высокий уровень организации. Отдельная благодарность за невероятно вкусный кофе и лёгкий обед.</blockquote><figcaption class="pims-review-card__author"><span class="pims-review-card__avatar"><svg class="pims-icon" aria-hidden="true"><use href="#i-chat"/></svg></span><span class="pims-review-card__who"><b class="pims-review-card__name">Имя врача</b><span class="pims-review-card__role">врач-косметолог,&nbsp;клиника</span></span></figcaption></figure></div>
+        <div class="pims-ribbon__item"><figure class="pims-review-card"><span class="pims-review-card__stars" aria-label="5 из 5"><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><blockquote class="pims-review-card__quote pims-text-card">Очень интересная подача материала, глубокие академические знания и внимательное отношение к&nbsp;каждому&nbsp;обучающемуся.</blockquote><figcaption class="pims-review-card__author"><span class="pims-review-card__avatar"><svg class="pims-icon" aria-hidden="true"><use href="#i-chat"/></svg></span><span class="pims-review-card__who"><b class="pims-review-card__name">Имя врача</b><span class="pims-review-card__role">врач-косметолог,&nbsp;клиника</span></span></figcaption></figure></div>
+        <div class="pims-ribbon__item"><figure class="pims-review-card"><span class="pims-review-card__stars" aria-label="5 из 5"><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><blockquote class="pims-review-card__quote pims-text-card">Самое качественное, основательное обучение по Ultraformer, которое стимулирует практиковать&nbsp;уверенно.</blockquote><figcaption class="pims-review-card__author"><span class="pims-review-card__avatar"><svg class="pims-icon" aria-hidden="true"><use href="#i-chat"/></svg></span><span class="pims-review-card__who"><b class="pims-review-card__name">Имя врача</b><span class="pims-review-card__role">врач-косметолог,&nbsp;клиника</span></span></figcaption></figure></div>
+        <div class="pims-ribbon__item"><figure class="pims-review-card"><span class="pims-review-card__stars" aria-label="5 из 5"><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><blockquote class="pims-review-card__quote pims-text-card">Потрясающий тренер… всегда очень хорошая лёгкая атмосфера, при этом профессионализм и&nbsp;энтузиазм&nbsp;вдохновляет.</blockquote><figcaption class="pims-review-card__author"><span class="pims-review-card__avatar"><svg class="pims-icon" aria-hidden="true"><use href="#i-chat"/></svg></span><span class="pims-review-card__who"><b class="pims-review-card__name">Имя врача</b><span class="pims-review-card__role">врач-косметолог,&nbsp;клиника</span></span></figcaption></figure></div>
+        <div class="pims-ribbon__item"><figure class="pims-review-card"><span class="pims-review-card__stars" aria-label="5 из 5"><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><blockquote class="pims-review-card__quote pims-text-card">Очень доступно и щедро делитесь знаниями, наработками, опытом… Вы отличный&nbsp;преподаватель.</blockquote><figcaption class="pims-review-card__author"><span class="pims-review-card__avatar"><svg class="pims-icon" aria-hidden="true"><use href="#i-chat"/></svg></span><span class="pims-review-card__who"><b class="pims-review-card__name">Имя врача</b><span class="pims-review-card__role">врач-косметолог,&nbsp;клиника</span></span></figcaption></figure></div>
+        <div class="pims-ribbon__item"><figure class="pims-review-card"><span class="pims-review-card__stars" aria-label="5 из 5"><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg class="pims-review-card__star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><blockquote class="pims-review-card__quote pims-text-card">Огромная благодарность организаторам за высокий уровень организации. Отдельная благодарность за невероятно вкусный кофе и лёгкий&nbsp;обед.</blockquote><figcaption class="pims-review-card__author"><span class="pims-review-card__avatar"><svg class="pims-icon" aria-hidden="true"><use href="#i-chat"/></svg></span><span class="pims-review-card__who"><b class="pims-review-card__name">Имя врача</b><span class="pims-review-card__role">врач-косметолог,&nbsp;клиника</span></span></figcaption></figure></div>
       </div></div>
       <div class="pims-ribbon__nav">
         <div class="pims-ribbon__dots" data-pims-ribbon-dots></div>
@@ -6812,7 +6830,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
   </div>
 </section>
 
-<section class="pims-page-faq" id="faq">
+<section class="pims-page-faq" id="faq" data-pims-float-hide>
   <div class="pims-wrap">
     <div class="pims-faq" data-pims-faq>
       <div class="pims-faq__head"><h2 class="pims-text-h2">Частые вопросы <span class="pims-text-accent">перед записью</span></h2><p class="pims-page-faq__lead pims-text-lead">Собрали то, что врачи спрашивают чаще всего: про&nbsp;стоимость, модель, запись и&nbsp;что будет после обучения.</p></div>
@@ -6836,7 +6854,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
   </div>
 </section>
 
-<section class="pims-page-lead" id="lead">
+<section class="pims-page-lead" id="lead" data-pims-float-hide>
   <div class="pims-wrap">
     <div class="pims-lead">
       <div class="pims-lead__content">
@@ -6847,7 +6865,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
         <p class="pims-lead__note pims-text-lead">Пришлём в&nbsp;мессенджер&nbsp;—&nbsp;бесплатно.</p>
         <div class="pims-page-lead__actions"><a class="pims-btn pims-btn_color_red" href="https://t.me/marina_pims" target="_blank" rel="noopener"><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-tg"/></svg>Забрать в&nbsp;Telegram</a><a class="pims-btn pims-btn_color_outline" href="#" data-wa><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-wa"/></svg>Забрать в&nbsp;WhatsApp</a></div>
       </div>
-      <div class="pims-lead__preview" aria-hidden="true"><span class="pims-page-lead__sheet pims-page-lead__sheet_far"></span><span class="pims-page-lead__sheet"></span><span class="pims-page-lead__doc"><svg class="pims-page-lead__logo"><use href="#i-logo"/></svg><span class="pims-chip pims-chip_size_sm pims-chip_color_dark pims-page-lead__pdf">PDF</span><b class="pims-page-lead__doc-title">Рабочие параметры спикеров</b><span class="pims-page-lead__doc-sub pims-text-caption">Morpheus8 · Lumecca · Ultraformer&nbsp;III</span><img class="pims-page-lead__doc-photo" src="media/bt-inmode2.jpg" alt=""></span></div>
+      <div class="pims-lead__preview" aria-hidden="true"><span class="pims-page-lead__sheet pims-page-lead__sheet_far"></span><span class="pims-page-lead__sheet"></span><span class="pims-page-lead__doc"><svg class="pims-page-lead__logo"><use href="#i-logo"/></svg><span class="pims-chip pims-chip_size_sm pims-chip_color_dark pims-page-lead__pdf">PDF</span><b class="pims-page-lead__doc-title">Рабочие параметры&nbsp;спикеров</b><span class="pims-page-lead__doc-sub pims-text-caption">Morpheus8&nbsp;· Lumecca&nbsp;· Ultraformer&nbsp;III</span><img class="pims-page-lead__doc-photo" src="media/bt-inmode2.jpg" alt=""></span></div>
     </div>
   </div>
 </section>
@@ -6869,7 +6887,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
   </div>
 </section>
 
-<section class="pims-home-preps" id="preps-b">
+<section class="pims-home-preps" id="preps-b" data-pims-float-hide>
   <div class="pims-wrap">
     <div class="pims-home-preps__panel">
       <div class="pims-home-preps__text">
@@ -6881,7 +6899,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
   </div>
 </section>
 
-<section class="pims-home-contacts" id="contacts" data-pims-fab-stop>
+<section class="pims-home-contacts" id="contacts" data-pims-float-hide>
   <div class="pims-wrap">
     <div class="pims-contacts">
       <div class="pims-contacts__card">
@@ -6892,7 +6910,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
         <div class="pims-contacts__phone"><a class="pims-contacts__number" href="tel:+79811707828">+7&nbsp;981&nbsp;170-78-28<span class="pims-contacts__hours">ежедневно, 10:00–20:00<span class="pm">время работы — пример, уточнить</span></span></a><button class="pims-contacts__callback" type="button" data-call><svg class="pims-icon pims-contacts__callback-icon" aria-hidden="true"><use href="#i-phone"/></svg>Обратный звонок</button></div>
       </div>
       <div class="pims-contacts__map">
-        <div class="pims-contacts__view"><svg class="pims-home-contacts__map-svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMin slice" role="img" aria-label="Схема: ПИМС на Кременчугской улице, между метро «Площадь Восстания» и «Площадь Александра Невского»"><rect width="800" height="600" fill="#F7EEF1"/><path d="M690 0 C700 120 760 210 800 260 L800 0Z" fill="#FFDCD8"/><g fill="#EFE3E8"><rect x="70" y="190" width="150" height="90" rx="10"/><rect x="250" y="190" width="160" height="90" rx="10"/><rect x="460" y="200" width="140" height="80" rx="10"/><rect x="60" y="330" width="170" height="110" rx="10"/><rect x="480" y="360" width="200" height="120" rx="10"/><rect x="620" y="210" width="120" height="110" rx="10"/></g><g stroke="#fff" stroke-linecap="round" fill="none"><path d="M40 140 L760 178" stroke-width="20"/><path d="M240 150 L232 600" stroke-width="10"/><path d="M440 162 L452 600" stroke-width="10"/><path d="M610 170 L640 600" stroke-width="10"/><path d="M60 310 L760 330" stroke-width="10"/><path d="M290 318 L600 344" stroke-width="14"/></g><g stroke="#D9C9D0" stroke-width="2" stroke-dasharray="10 7" fill="none"><path d="M150 158 L420 600"/><path d="M168 158 L438 600"/><path d="M186 158 L456 600"/></g><text font-family="Onest,system-ui,sans-serif" font-size="15" font-weight="500" fill="#8E7F86" letter-spacing=".15" x="300" y="128" transform="rotate(3 300 128)">Невский проспект</text><text font-family="Onest,system-ui,sans-serif" font-size="15" font-weight="500" fill="#8E7F86" letter-spacing=".15" x="318" y="322" transform="rotate(4.8 318 322)">Кременчугская ул.</text><g class="pims-home-contacts__walk" fill="none" stroke="#FF0500" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"><path d="M172 148 C200 230 260 300 410 318"/><path d="M640 178 C610 250 560 300 452 322"/></g><g font-family="Onest,system-ui,sans-serif" font-size="15" font-weight="700"><circle cx="172" cy="146" r="15" fill="#1C1919"/><text x="172" y="151" text-anchor="middle" fill="#fff">М</text><text font-family="Onest,system-ui,sans-serif" font-size="14" font-weight="600" fill="#1C1919" x="150" y="105" text-anchor="middle">пл. Восстания</text><circle cx="642" cy="176" r="15" fill="#1C1919"/><text x="642" y="181" text-anchor="middle" fill="#fff">М</text><text font-family="Onest,system-ui,sans-serif" font-size="14" font-weight="600" fill="#1C1919" x="704" y="222" text-anchor="end">пл. Александра Невского</text></g><g class="pims-home-contacts__pin"><g transform="translate(430 330) scale(.68) translate(-430 -330)"><ellipse cx="430" cy="330" rx="16" ry="5" fill="rgba(60,0,10,.18)"/><path d="M430 328 C410 300 398 288 398 270 a32 32 0 1 1 64 0 C462 288 450 300 430 328Z" fill="#FF0500"/><circle cx="430" cy="270" r="11" fill="#fff"/></g></g><g font-family="Onest,system-ui,sans-serif" font-size="15" font-weight="700" letter-spacing=".9"><rect x="470" y="244" width="72" height="30" rx="8" fill="#1C1919"/><text x="506" y="264" text-anchor="middle" fill="#fff">ПИМС</text></g><text font-family="Onest,system-ui,sans-serif" font-size="13" font-weight="600" fill="#FF0500" x="300" y="262" transform="rotate(32 300 262)">15 мин пешком</text></svg></div>
+        <div class="pims-contacts__view"><svg class="pims-home-contacts__map-svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMin slice" role="img" aria-label="Схема: ПИМС на Кременчугской улице, между метро «Площадь Восстания» и «Площадь Александра Невского»"><rect width="800" height="600" fill="#F7EEF1"/><path d="M690 0 C700 120 760 210 800 260 L800 0Z" fill="#FFDCD8"/><g fill="#EFE3E8"><rect x="70" y="190" width="150" height="90" rx="10"/><rect x="250" y="190" width="160" height="90" rx="10"/><rect x="460" y="200" width="140" height="80" rx="10"/><rect x="60" y="330" width="170" height="110" rx="10"/><rect x="480" y="360" width="200" height="120" rx="10"/><rect x="620" y="210" width="120" height="110" rx="10"/></g><g stroke="#fff" stroke-linecap="round" fill="none"><path d="M40 140 L760 178" stroke-width="20"/><path d="M240 150 L232 600" stroke-width="10"/><path d="M440 162 L452 600" stroke-width="10"/><path d="M610 170 L640 600" stroke-width="10"/><path d="M60 310 L760 330" stroke-width="10"/><path d="M290 318 L600 344" stroke-width="14"/></g><g stroke="#D9C9D0" stroke-width="2" stroke-dasharray="10 7" fill="none"><path d="M150 158 L420 600"/><path d="M168 158 L438 600"/><path d="M186 158 L456 600"/></g><text font-family="Onest,system-ui,sans-serif" font-size="15" font-weight="500" fill="#8E7F86" letter-spacing=".15" x="300" y="128" transform="rotate(3 300 128)">Невский проспект</text><text font-family="Onest,system-ui,sans-serif" font-size="15" font-weight="500" fill="#8E7F86" letter-spacing=".15" x="318" y="322" transform="rotate(4.8 318 322)">Кременчугская ул.</text><g class="pims-home-contacts__walk" fill="none" stroke="#FF0500" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"><path d="M172 148 C200 230 260 300 410 318"/><path d="M640 178 C610 250 560 300 452 322"/></g><g font-family="Onest,system-ui,sans-serif" font-size="15" font-weight="700"><circle cx="172" cy="146" r="15" fill="#1C1919"/><text x="172" y="151" text-anchor="middle" fill="#fff">М</text><text font-family="Onest,system-ui,sans-serif" font-size="14" font-weight="600" fill="#1C1919" x="178" y="105" text-anchor="middle">пл. Восстания</text><circle cx="642" cy="176" r="15" fill="#1C1919"/><text x="642" y="181" text-anchor="middle" fill="#fff">М</text><text font-family="Onest,system-ui,sans-serif" font-size="14" font-weight="600" fill="#1C1919" x="674" y="222" text-anchor="end">пл. Александра Невского</text></g><g class="pims-home-contacts__pin"><g transform="translate(430 330) scale(.68) translate(-430 -330)"><ellipse cx="430" cy="330" rx="16" ry="5" fill="rgba(60,0,10,.18)"/><path d="M430 328 C410 300 398 288 398 270 a32 32 0 1 1 64 0 C462 288 450 300 430 328Z" fill="#FF0500"/><circle cx="430" cy="270" r="11" fill="#fff"/></g></g><g font-family="Onest,system-ui,sans-serif" font-size="15" font-weight="700" letter-spacing=".9"><rect x="470" y="244" width="72" height="30" rx="8" fill="#1C1919"/><text x="506" y="264" text-anchor="middle" fill="#fff">ПИМС</text></g><text font-family="Onest,system-ui,sans-serif" font-size="13" font-weight="600" fill="#FF0500" x="300" y="262" transform="rotate(32 300 262)">15 мин пешком</text></svg></div>
         <span class="pims-contacts__tag pims-chip pims-chip_color_lime">Пространство ПИМС</span>
         <a class="pims-contacts__map-link" href="https://yandex.ru/maps/?text=%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%2C%20%D0%9A%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D1%87%D1%83%D0%B3%D1%81%D0%BA%D0%B0%D1%8F%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%2C%2011%D0%BA1" target="_blank" rel="noopener"><svg class="pims-icon pims-contacts__ymaps" aria-hidden="true"><use href="#i-ymaps"/></svg>Яндекс Карты</a>
         <a class="pims-contacts__address" href="https://yandex.ru/maps/?text=%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%2C%20%D0%9A%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D1%87%D1%83%D0%B3%D1%81%D0%BA%D0%B0%D1%8F%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%2C%2011%D0%BA1" target="_blank" rel="noopener"><span class="pims-contacts__address-title">Кременчугская ул., 11, к.&nbsp;1&#8288;<svg class="pims-chevron" aria-hidden="true"><use href="#i-chev-r"/></svg></span><span class="pims-contacts__address-text">Вход со&nbsp;стороны дома 13&nbsp;— между «Диалогом» и&nbsp;«Гастрономической лавкой». 15&nbsp;минут пешком от&nbsp;метро «Площадь Восстания» и&nbsp;«Площадь Александра&nbsp;Невского».</span></a>
@@ -6914,7 +6932,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
           <p class="pims-about__names"><b class="pims-about__name">Светлана Миленина и Иван Попов</b><span class="pims-about__role">основатели ПИМС<span class="pm">должность Ивана сверить</span></span></p>
         </div>
       </div>
-      <button class="pims-about__video" type="button" data-video="Ролик «Пимс Мастер-класс»" data-src="media/pims-mk.mp4" data-vert aria-label="Смотреть ролик о ПИМС"><video class="pims-about__media" data-pims-video src="media/about-sq.mp4" poster="media/about-sq.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="pims-about__play"><span class="pims-play"><span class="pims-play__icon"><svg class="pims-icon" aria-hidden="true"><use href="#i-play"/></svg></span><span class="pims-play__text">Экскурсия по ПИМС<small class="pims-play__note">1:14 · познакомьтесь с нами ближе</small></span></span></span></button>
+      <button class="pims-about__video" type="button" data-video="Ролик «Пимс Мастер-класс»" data-src="media/pims-mk.mp4" data-vert aria-label="Смотреть ролик о ПИМС"><video class="pims-about__media" data-pims-video src="media/about-sq.mp4" poster="media/about-sq.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="pims-about__play"><span class="pims-play"><span class="pims-play__icon"><svg class="pims-icon" aria-hidden="true"><use href="#i-play"/></svg></span><span class="pims-play__text">Экскурсия по ПИМС<small class="pims-play__note">1:14&nbsp;· познакомьтесь с&nbsp;нами&nbsp;ближе</small></span></span></span></button>
     </div>
     <!-- Фото команды с подписями (настройка прототипа «Фото команды», сейчас выключена): вернуть блоком, когда будет обработанное фото.
     <figure class="ab-team"><img src="media/team-wide5.jpg" alt="Команда ПИМС" loading="lazy"><button class="tm-tag" style="left:28.8%;top:48.3%" aria-label="Анна Кузовлева"><span class="tm-tip"><b>Анна Кузовлева</b><small>спикер, пластический хирург</small></span></button><button class="tm-tag" style="left:40.3%;top:41.4%" aria-label="Светлана Миленина"><span class="tm-tip"><b>Светлана Миленина</b><small>основатель ПИМС</small></span></button><button class="tm-tag" style="left:52.7%;top:48.3%" aria-label="Иван Попов"><span class="tm-tip"><b>Иван Попов</b><small>основатель ПИМС</small></span></button><button class="tm-tag" style="left:62.2%;top:37.9%" aria-label="Екатерина Пономарёва"><span class="tm-tip"><b>Екатерина Пономарёва</b><small>спикер, косметолог-дерматовенеролог</small></span></button><button class="tm-tag" style="left:72.9%;top:37.9%" aria-label="Имя Фамилия"><span class="tm-tip"><b>Имя Фамилия</b><small>должность уточним</small></span></button><figcaption>Команда ПИМС<span class="pm">имена и роли — уточнить на созвоне; фото ещё обработаем</span></figcaption></figure>
@@ -6928,7 +6946,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
   </div>
 </section>
 
-<section class="mk-home pims-home-rent" id="rent">
+<section class="mk-home pims-home-rent" id="rent" data-pims-float-hide>
   <div class="pims-home-rent__panel">
   <div class="pims-wrap pims-home-rent__in">
     <div class="pims-section-head pims-home-rent__head">
@@ -6954,7 +6972,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
   </div>
 </section>
 
-<section class="mk-home pims-home-buy" id="buy">
+<section class="mk-home pims-home-buy" id="buy" data-pims-float-hide>
   <div class="pims-wrap pims-home-buy__in">
     <div class="pims-section-head">
       <h2 class="pims-section-head__title pims-text-h2">Возьмите аппарат<br><span class="pims-text-accent">в собственность</span></h2>
@@ -6992,7 +7010,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
   </div>
 </section>
 
-<section class="mk-home pims-home-start" id="start">
+<section class="mk-home pims-home-start" id="start" data-pims-float-hide>
   <div class="pims-wrap pims-home-start__in">
     <p class="pims-home-start__kicker pims-text-eyebrow">С чего начать</p>
     <nav class="pims-home-start__grid" aria-label="Мастер-классы и аренда">
@@ -7001,7 +7019,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
     </nav>
   </div>
 </section>
-<section class="pims-home-hero mk-off" id="hm">
+<section class="pims-home-hero mk-off" id="hm" data-pims-float-hide>
   <div class="pims-home-hero__frame pims-inverse">
     <div class="hero-gr" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <b class="pims-home-hero__glow" aria-hidden="true"></b>
@@ -7036,7 +7054,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 </section>
 
 
-<section class="pims-home-mk mk-off" id="mk" data-pims-stack>
+<section class="pims-home-mk mk-off" id="mk" data-pims-stack data-pims-float-hide>
   <div class="pims-home-mk__panel">
   <div class="pims-wrap pims-home-mk__in">
     <div class="pims-section-head pims-home-mk__head">
@@ -7073,7 +7091,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 </section>
 
 <!-- ============ FOOTER ============ -->
-<footer class="pims-footer pims-inverse">
+<footer class="pims-footer pims-inverse" data-pims-float-stop>
   <div class="pims-wrap">
     <div class="pims-footer__top">
       <div class="pims-footer__about"><a class="pims-footer__logo" href="index.html" aria-label="ПИМС"><svg class="pims-footer__logo-img" aria-hidden="true"><use href="#i-logo"/></svg></a><p class="pims-footer__tagline">Пространство для&nbsp;врачей‑косметологов<br>в&nbsp;Санкт‑Петербурге</p><div class="pims-footer__social"><span class="pims-footer__social-title">Мы в&nbsp;соцсетях<span class="pm">ссылки уточнить</span></span><div class="pims-footer__social-row"><a class="pims-footer__social-link" href="https://t.me/pimsmasterclass" target="_blank" rel="noopener"><svg class="pims-icon" aria-hidden="true"><use href="#i-tg"/></svg>Telegram-канал</a><a class="pims-footer__social-icon pims-footer__social-icon_text" href="#" aria-label="Instagram*" title="Instagram*">IG*</a><a class="pims-footer__social-icon" href="https://vk.com/pims_arenda" target="_blank" rel="noopener" aria-label="ВКонтакте" title="ВКонтакте"><svg class="pims-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12.8 17.5c-5.5 0-8.6-3.8-8.8-10h2.8c.1 4.6 2.1 6.5 3.7 6.9V7.5h2.6v3.9c1.6-.2 3.3-2 3.8-3.9h2.6c-.4 2.4-2.2 4.2-3.4 4.9 1.3.6 3.3 2.1 4.1 5.1h-2.9c-.6-1.9-2.1-3.4-4.2-3.6v3.6h-.3z"/></svg></a></div></div></div>
@@ -7091,7 +7109,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
   </div>
 </footer>
 </main>
-<a class="pims-btn pims-btn_color_dark pims-page-stick" id="mqStk" href="#schedule"><i class="pims-page-stick__live" aria-hidden="true"></i><span><span class="pims-page-stick__full">Смотреть ближайшие</span><span class="pims-page-stick__short">Ближайшие</span> мастер‑классы</span><svg class="pims-icon pims-page-stick__up" aria-hidden="true"><use href="#i-chev-r"/></svg></a>
+<a class="pims-btn pims-btn_color_dark pims-page-stick" id="mqStk" href="#schedule" data-pims-float><i class="pims-page-stick__live" aria-hidden="true"></i><span><span class="pims-page-stick__full">Смотреть ближайшие</span><span class="pims-page-stick__short">Ближайшие</span> мастер‑классы</span><svg class="pims-icon pims-page-stick__up" aria-hidden="true"><use href="#i-chev-r"/></svg></a>
 
 <!-- ============ MODALS ============ -->
 <div class="pims-modal pims-modal_size_lg pims-item-window" id="devModal" data-pims-modal hidden>
@@ -7192,13 +7210,13 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
     <div class="pims-modal__body pims-photo-modal__body">
       <div class="pims-photo-modal__pics"><img class="pims-photo-modal__img pims-photo-modal__img_face" src="media/av-marina.jpg" alt="Марина, менеджер ПИМС"></div>
       <div class="pims-photo-modal__content">
-        <form class="pims-photo-modal__form" id="cbForm">
+        <form class="pims-photo-modal__form" id="cbForm" data-pims-form>
           <h3 class="pims-photo-modal__title pims-text-h3-lg" id="cbTitle">Перезвоним и&nbsp;ответим на&nbsp;вопросы</h3>
           <p class="pims-photo-modal__text pims-text-body">Оставьте телефон&nbsp;— менеджер Марина перезвонит в&nbsp;рабочее время: ежедневно, 10:00–20:00.<span class="pm">время работы — пример, уточнить</span></p>
           <p class="pims-photo-modal__choice pims-text-card" data-cb-choice hidden></p><input type="hidden" name="choice" value="" data-cb-choice-input>
-          <label class="pims-field"><span class="pims-field__label">Имя</span><input class="pims-field__input" name="name" autocomplete="name" required></label>
-          <label class="pims-field"><span class="pims-field__label">Телефон</span><input class="pims-field__input" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7" required></label>
-          <label class="pims-field pims-field_type_check"><input class="pims-field__check" type="checkbox" name="agree" required><span class="pims-field__text">Соглашаюсь с&nbsp;<a class="pims-link pims-link_underline" href="#" onclick="return false">политикой конфиденциальности</a> и&nbsp;даю <a class="pims-link pims-link_underline" href="#" onclick="return false">согласие на&nbsp;обработку персональных&nbsp;данных</a></span></label>
+          <label class="pims-field"><span class="pims-field__label">Имя</span><input class="pims-field__input" name="name" autocomplete="name" required data-pims-error="Введите имя"></label>
+          <label class="pims-field"><span class="pims-field__label">Телефон</span><input class="pims-field__input" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7" required data-pims-error="Введите телефон" data-pims-error-format="Проверьте номер телефона"></label>
+          <label class="pims-field pims-field_type_check"><input class="pims-field__check" type="checkbox" name="agree" required data-pims-error="Отметьте согласие"><span class="pims-field__text">Соглашаюсь с&nbsp;<a class="pims-link pims-link_underline" href="#" onclick="return false">политикой конфиденциальности</a> и&nbsp;даю <a class="pims-link pims-link_underline" href="#" onclick="return false">согласие на&nbsp;обработку персональных&nbsp;данных</a></span></label>
           <button class="pims-btn pims-btn_color_red" type="submit">Жду звонка</button>
         </form>
         <div class="pims-photo-modal__done" hidden><h3 class="pims-photo-modal__title pims-text-h3-lg">Спасибо, заявка у&nbsp;Марины</h3><p class="pims-photo-modal__text pims-text-body">Она перезвонит и&nbsp;ответит на&nbsp;вопросы.</p><button class="pims-btn pims-btn_color_outline pims-photo-modal__done-btn" type="button" data-pims-modal-close>Закрыть</button></div>
@@ -7338,8 +7356,8 @@ function openDev(k){var d=DEVS[k],M=$("#devModal");
     '<div class="pims-item-window__nav"'+(DMEDIA.length<2?' hidden':'')+'><span class="pims-chip pims-item-window__count"></span><button class="pims-btn pims-btn_shape_round pims-btn_color_soft" type="button" data-m="-1" aria-label="Предыдущее фото"><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-chev-l"/></svg></button><button class="pims-btn pims-btn_shape_round pims-btn_color_soft" type="button" data-m="1" aria-label="Следующее фото"><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-chev-r"/></svg></button></div>'+
     '<div class="pims-item-window__thumbs"'+(DMEDIA.length<2?' hidden':'')+'>'+DMEDIA.map(function(m,i){return '<button class="pims-item-window__thumb" type="button" data-mi="'+i+'" aria-label="'+m[1]+'"><img class="pims-item-window__thumb-img" src="media/'+m[0]+'.jpg" alt="" loading="lazy"></button>'}).join("")+'</div></div>';
   dmGo(0);
-  var fs=Object.keys(d.m),lab=function(x){return x==="day"&&d.long?"В вашей клинике":F[x]};
-  $("[data-dv-tags]",M).innerHTML=(d.badge?'<span class="pims-chip pims-chip_color_lime">'+d.badge+'</span>':'')+fs.map(function(x){return '<span class="pims-chip pims-chip_color_outline">'+(x==="day"&&d.long?"На 2 недели или месяц":F[x])+'</span>'}).join("");
+  var fs=["hour","day"].filter(function(x){return d.m[x]}),lab=function(x){return x==="day"&&d.long?"В вашей клинике":F[x]};
+  $("[data-dv-tags]",M).innerHTML=(d.badge?'<span class="pims-chip pims-chip_color_lime">'+d.badge+'</span>':'')+fs.map(function(x){return '<span class="pims-chip pims-chip_color_outline">'+(x==="day"&&d.long?"На 2 недели или месяц":x==="day"?'<span>Посуточно<span class="pims-item-window__tag-long"> в&nbsp;вашей клинике</span></span>':F[x])+'</span>'}).join("");
   $("[data-dv-title]",M).textContent=d.n;var sb=$("[data-dv-sub]",M);sb.hidden=!d.sub;sb.innerHTML=d.sub||"";
   $("[data-dv-desc]",M).innerHTML=DDESC[d.n]||d.t+". Описание — ждём от ПИМС.";$("[data-dv-desc-pm]",M).hidden=!DDESC[d.n];
   $("[data-dv-meta]",M).innerHTML=fs.map(function(x){return '<div class="pims-item-window__meta-item"><span class="pims-item-window__meta-label pims-text-caption">'+lab(x)+'</span><b class="pims-item-window__meta-value">'+d.m[x][0]+' '+d.m[x][1]+'</b></div>'}).join("");
@@ -7395,7 +7413,7 @@ function ex(k){var c=CALC[k],rev=c.pt*c.p,cost=c.fix.reduce(function(a,f){return
 /* формы */
 document.addEventListener("click",function(e){
   var c=e.target.closest("[data-call]");
-  if(c){e.preventDefault();$$("[data-pims-modal]").forEach(function(m){m.hidden=true});if(!$("#mnav").hidden)toggleNav(false);$("#cbForm").hidden=false;$("#cbModal .pims-photo-modal__done").hidden=true;var ch=c.getAttribute("data-call-note")||"";$("[data-cb-choice]").textContent=ch;$("[data-cb-choice]").hidden=!ch;$("[data-cb-choice-input]").value=ch;pimsModal.open($("#cbModal"));setTimeout(function(){var i=$("#cbForm input[name=name]");if(i)i.focus()},60)}
+  if(c){e.preventDefault();$$("[data-pims-modal]").forEach(function(m){m.hidden=true});if(!$("#mnav").hidden)toggleNav(false);$("#cbForm").hidden=false;if(window.pimsForm)pimsForm.clear($("#cbForm"));$("#cbModal .pims-photo-modal__done").hidden=true;var ch=c.getAttribute("data-call-note")||"";$("[data-cb-choice]").textContent=ch;$("[data-cb-choice]").hidden=!ch;$("[data-cb-choice-input]").value=ch;pimsModal.open($("#cbModal"));setTimeout(function(){var i=$("#cbForm input[name=name]");if(i)i.focus()},60)}
   if(e.target.closest("[data-wa],[data-max]"))e.preventDefault();
   var vv=e.target.closest("[data-video]");
   if(vv){e.preventDefault();var M=$("#vidModal"),fr=$("[data-vid-frame]",M),old=$("video",fr);if(old)old.remove();M.classList.toggle("pims-video-window_vert",vv.hasAttribute("data-vert"));
@@ -7527,7 +7545,7 @@ $$("[data-way-slider]").forEach(function(box){
 
 /* О ПИМС: карточки наезжают друг на друга */
 (function(){var cs2=$$("#path .pims-way__card");if(!cs2.length)return;
-  var mq=window.matchMedia("(min-width:1001px)");
+  var mq=window.matchMedia("(min-width:1440px)");
   function hh(){document.documentElement.style.setProperty("--pims-header-live",Math.round($("#hdr").getBoundingClientRect().height)+"px")}
   function upd(){cs2.forEach(function(c,k){var nx=cs2[k+1];
       if(!mq.matches||!nx||reduce){c.style.transform="";c.style.setProperty("--pims-way-dim",0);return}
@@ -7654,15 +7672,6 @@ var L=MKD.L,TODAY=MKD.TODAY,WD=MKD.WD;
  sp.addEventListener("click",function(e){var c=e.target.closest("[data-sp]");if(c&&!e.target.closest("[data-pims-ribbon-prev],[data-pims-ribbon-next]"))openSp(c)})})();
 
 })();
-
-/* закреплённая кнопка «Смотреть ближайшие мастер-классы» */
-(function(){var b=document.getElementById("mqStk");if(!b||!("IntersectionObserver" in window))return;
- var vis=new Map(),els=["mkhero","schedule","lead","contacts","mqAbn"].map(function(k){return document.getElementById(k)}).concat([].slice.call(document.querySelectorAll("[data-mk-stick-stop]"))).filter(Boolean);
- /* прилипшая и уже закрытая следующими секциями обложка (visibility:hidden) не считается видимой */
- function upd(){var on=true;vis.forEach(function(v,el){if(v&&el.style.visibility!=="hidden")on=false});b.classList.toggle("pims-page-stick_on",on)}
- window.addEventListener("scroll",function(){requestAnimationFrame(upd)},{passive:true});
- var io=new IntersectionObserver(function(es){es.forEach(function(e){vis.set(e.target,e.isIntersecting)});upd()},{threshold:0,rootMargin:"0px 0px -10% 0px"});
- els.forEach(function(el){io.observe(el)});})();
 
 /* после обучения: пузырь сообщения по ширине самой длинной строки — без пустоты справа у перенесённого текста */
 (function(){var bs=[].slice.call(document.querySelectorAll(".pims-mk-after__bubble"));if(!bs.length)return;
@@ -7894,7 +7903,8 @@ mark();var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(mar
 /* ПИМС — поведение компонентов pims- (ds/components-pravila.md: скрипты цепляются за data-атрибуты, классы меняют только состояние).
    Лента: data-pims-ribbon (+ -viewport, -prev, -next, -dots); карточки поменялись — событие pims-ribbon-change на ленте. FAQ: data-pims-faq. Вкладки и манипулы: data-pims-tabs.
    Окно и меню: data-pims-modal-open="id", data-pims-modal-close; фото меню — data-pims-menu-photo / data-pims-menu-img.
-   Шапка: data-pims-header (светлая после прокрутки, прячется вниз). «Менеджер на связи»: data-pims-fab (="auto" — появляется после обложки). Подсказка «i»: data-pims-hint.
+   Шапка: data-pims-header (светлая после прокрутки, прячется вниз). «Менеджер на связи»: data-pims-fab. Подсказка «i»: data-pims-hint.
+   Плавающие кнопки внизу (data-pims-fab="auto", data-pims-float): после обложки, прячутся над data-pims-float-hide и с data-pims-float-stop. Форма с проверкой: data-pims-form.
    Подключает build.py на все страницы и в кит. */
 (function () {
   'use strict';
@@ -8113,7 +8123,7 @@ mark();var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(mar
     });
   }
 
-  /* ---------- «Менеджер на связи»: окошко; кнопка появляется после обложки и прячется с блока контактов (data-pims-fab="auto", data-pims-fab-stop) и пока на экране блок со своим менеджером (data-pims-fab-hide: квиз «Аренды») ---------- */
+  /* ---------- «Менеджер на связи»: окошко (data-pims-fab); когда кнопка видна (data-pims-fab="auto") — решает initFloat ---------- */
   function initFab(f) {
     var toggle = f.querySelector('[data-pims-fab-toggle]');
     var pop = f.querySelector('[data-pims-fab-pop]');
@@ -8130,20 +8140,76 @@ mark();var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(mar
     /* подпись «Менеджер на связи» — только в часы работы: ежедневно 10:00–20:00 по Петербургу (UTC+3) */
     var hours = function () { var h = (new Date().getUTCHours() + 3) % 24; f.classList.toggle('pims-fab_off-hours', h < 10 || h >= 20); };
     hours(); setInterval(hours, 60000);
-    if (f.getAttribute('data-pims-fab') === 'auto') {
-      var stop = document.querySelector('[data-pims-fab-stop]'), away = new Map();
-      var upd = function () {
-        var hide = false; away.forEach(function (v) { if (v) hide = true; });
-        f.classList.toggle('pims-fab_hidden', hide || window.scrollY < 600 || (!!stop && stop.getBoundingClientRect().top < window.innerHeight));
-      };
-      if ('IntersectionObserver' in window) {
-        var aio = new IntersectionObserver(function (es) { es.forEach(function (e) { away.set(e.target, e.isIntersecting); }); upd(); });
-        document.querySelectorAll('[data-pims-fab-hide]').forEach(function (el) { aio.observe(el); });
-      }
-      window.addEventListener('scroll', upd, { passive: true });
-      upd();
+  }
+
+  /* ---------- плавающие кнопки внизу экрана: «Менеджер на связи» (data-pims-fab="auto") и кнопка страницы pims-page-stick (data-pims-float) ----------
+     Видны только после обложки; прячутся, пока на экране блок со своими кнопками (data-pims-float-hide: обложка, каталог, расписание, квиз, покупка, FAQ, лид-магнит, контакты),
+     и с подвала (data-pims-float-stop) до конца страницы — на всех ширинах (проверка 10 дек.). Прилипшая и уже закрытая следующими секциями обложка (visibility:hidden) не считается.
+     Открытое окошко «Менеджер на связи» не прячется, пока его не закрыли. */
+  function initFloat() {
+    var fl = [].slice.call(document.querySelectorAll('[data-pims-fab="auto"], [data-pims-float]'));
+    if (!fl.length) return;
+    var hide = [].slice.call(document.querySelectorAll('[data-pims-float-hide]')), stop = document.querySelector('[data-pims-float-stop]'), raf = 0;
+    var upd = function () {
+      raf = 0;
+      var vh = window.innerHeight, away = !!stop && stop.getBoundingClientRect().top < vh;
+      hide.forEach(function (el) { if (away || el.style.visibility === 'hidden') return; var r = el.getBoundingClientRect(); if (r.height && r.top < vh && r.bottom > 0) away = true; });
+      fl.forEach(function (f) {
+        if (f.hasAttribute('data-pims-float')) { f.classList.toggle('pims-page-stick_on', !away); return; }
+        var pop = f.querySelector('[data-pims-fab-pop]');
+        f.classList.toggle('pims-fab_hidden', away && !(pop && !pop.hidden));
+      });
+    };
+    var later = function () { if (!raf) raf = requestAnimationFrame(upd); };
+    window.addEventListener('scroll', later, { passive: true });
+    window.addEventListener('resize', later);
+    upd();
+  }
+
+  /* ---------- форма с проверкой (data-pims-form): свои подсказки по-русски под полем вместо подсказок браузера ----------
+     Пустое обязательное поле — текст из data-pims-error («Введите имя», «Введите телефон», «Отметьте согласие»), неполный номер телефона (не 10 цифр после +7) — data-pims-error-format.
+     Поле с ошибкой — pims-field_invalid и подсказка pims-field__error под ним (для чтения с экрана — описание поля); исправили — подсказка уходит.
+     Пока есть ошибка, отправка дальше не идёт (обработчик страницы не срабатывает), фокус — на первое поле с ошибкой. window.pimsForm.clear(форма) — убрать ошибки. */
+  var formErr = 0;
+  function fieldProblem(i) {
+    var msg = i.getAttribute('data-pims-error') || '';
+    if (i.type === 'checkbox') return i.required && !i.checked ? msg : '';
+    var v = i.value.trim();
+    if (i.type === 'tel') {   /* номер без кода страны — 10 цифр; маска сайта начинает поле с «+7 » — без цифр после него поле пустое */
+      var d = v.replace(/\D/g, '');
+      if (/^\+7/.test(v) || (d.length === 11 && /^[78]/.test(d))) d = d.slice(1);
+      if (!d) return i.required ? msg : '';
+      return d.length !== 10 ? (i.getAttribute('data-pims-error-format') || msg) : '';
+    }
+    return i.required && !v ? msg : '';
+  }
+  function setFieldError(i, msg) {
+    var f = i.closest('.pims-field'); if (!f) return;
+    var e = f.querySelector('.pims-field__error');
+    f.classList.toggle('pims-field_invalid', !!msg);
+    if (msg) {
+      if (!e) { e = document.createElement('span'); e.className = 'pims-field__error'; e.id = 'pims-field-error-' + (++formErr); e.setAttribute('aria-hidden', 'true'); f.appendChild(e); }
+      e.textContent = msg; i.setAttribute('aria-invalid', 'true'); i.setAttribute('aria-describedby', e.id);
+    } else {
+      if (e) e.remove();
+      i.removeAttribute('aria-invalid'); i.removeAttribute('aria-describedby');
     }
   }
+  var fieldsOf = function (form) { return form.querySelectorAll('.pims-field__input, .pims-field__check'); };
+  function initForm(form) {
+    form.noValidate = true;   /* подсказки браузера (по-английски) не показываем — свои */
+    var recheck = function (e) { if (e.target.getAttribute('aria-invalid') === 'true') setFieldError(e.target, fieldProblem(e.target)); };
+    form.addEventListener('input', recheck);
+    form.addEventListener('change', recheck);
+  }
+  /* проверка раньше обработчиков страницы: перехват на document */
+  document.addEventListener('submit', function (e) {
+    var form = e.target; if (!form.matches || !form.matches('[data-pims-form]')) return;
+    var first = null;
+    fieldsOf(form).forEach(function (i) { var m = fieldProblem(i); setFieldError(i, m); if (m && !first) first = i; });
+    if (first) { e.preventDefault(); e.stopPropagation(); first.focus(); }
+  }, true);
+  window.pimsForm = { clear: function (form) { if (form) fieldsOf(form).forEach(function (i) { setFieldError(i, ''); }); } };
 
   /* ---------- подсказка «i»: на сенсорном экране открывается тапом, Esc и тап мимо закрывают ---------- */
   function initHint(h) {
@@ -8172,6 +8238,8 @@ mark();var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(mar
     document.querySelectorAll('[data-pims-header]').forEach(initHeader);
     document.querySelectorAll('[data-pims-menu]').forEach(initMenu);
     document.querySelectorAll('[data-pims-fab]').forEach(initFab);
+    initFloat();
+    document.querySelectorAll('[data-pims-form]').forEach(initForm);
     document.querySelectorAll('[data-pims-hint]').forEach(initHint);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

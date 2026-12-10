@@ -1,12 +1,12 @@
 """Текст не шире своей рамки и нет одного слова на последней строке — на телефонных и промежуточных ширинах, где общая проверка сайта молчит.
-Запуск: python execution/text_fit.py <страница|all> [--click "кнопка;tab=вкладка1,вкладка2|кнопка2"] [--widths 360,375,390,414,430,768,1024,1280,1440] [--scope "section#start"] [--no-widows]
+Запуск: python execution/text_fit.py <страница|all> [--click "кнопка;tab=вкладка1,вкладка2|кнопка2"] [--widths 320,360,375,390,414,430,768,1024,1280,1440] [--scope "section#start"] [--no-widows]
   страница — index, master-klassy, arenda, kontakty или all; --scope — проверять только внутри этого селектора (блок).
 Что ищет:
   - «обрезан» (ошибка): строка текста выходит за свой блок и за край, который её срезает (overflow hidden/clip), или за экран —
     как неразрывное «для врача‑косметолога» на 320;
   - «заходит за свой блок» (предупреждение, в итог не идёт): выходит за рамку блочного родителя, но видна целиком — проверить глазом;
     на внутренний отступ блока заходить можно; текст с многоточием и ленты с прокруткой не считаются;
-  - «висячее слово»: в абзаце, заголовке, пункте списка, подписи из 2+ строк на последней строке одно слово
+  - «висячее слово»: в абзаце, заголовке, пункте списка, подписи из 4+ слов и 2+ строк на последней строке одно слово
     (перенос, заданный <br>, и слово, разорванное по дефису, не считаются).
 Сервер: PIMS_BASE (по умолчанию http://127.0.0.1:8770/). Код выхода 1, если что-то нашлось."""
 import argparse, os, sys
@@ -14,7 +14,7 @@ from playwright.sync_api import sync_playwright
 
 BASE = os.environ.get('PIMS_BASE', 'http://127.0.0.1:8770/')
 PAGES = ['index', 'master-klassy', 'arenda', 'kontakty']
-WIDTHS = [360, 375, 390, 414, 430, 768, 1024, 1280, 1440]
+WIDTHS = [320, 360, 375, 390, 414, 430, 768, 1024, 1280, 1440]
 
 JS = r"""([scope, widows]) => {
   const root = scope ? document.querySelector(scope) : document.body;
@@ -63,7 +63,7 @@ JS = r"""([scope, widows]) => {
         const re = /[^\s]+/g; let m;   // \s в JS — и неразрывный пробел: «в&nbsp;одном» считается двумя словами
         while ((m = re.exec(t.nodeValue))) { const r = document.createRange(); r.setStart(t, m.index); r.setEnd(t, m.index + m[0].length); const q = [...r.getClientRects()].filter(z => z.width > 0); if (q.length) words.push({w: m[0], top: q[q.length - 1].top, h: q[q.length - 1].height, split: new Set(q.map(z => Math.round(z.top))).size > 1, node: t, at: m.index}); }
       }
-      if (words.length < 4) continue;   // фраза из 2–3 слов («Кто может арендовать?») по-другому не перенести
+      if (words.length < 4) continue;   // фраза из 2–3 слов («Кто может арендовать?») по-другому не перенести; короткие заголовки из 3 слов (лист лид-магнита) — смотреть глазом
       const lines = []; for (const w of words) { const last = lines[lines.length - 1]; if (last && Math.abs(w.top - last.top) < w.h * 0.5) last.n++; else lines.push({top: w.top, n: 1, w: w.w}); }
       const lw = words[words.length - 1], pw = words[words.length - 2];
       // не висячее: перенос задан <br> («Как проходят<br>мастер‑классы») или слово разорвано по дефису (разрешено на телефоне и планшете)

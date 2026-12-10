@@ -8,7 +8,7 @@ s=open(D+'glavnaya.src.html',encoding='utf-8').read()
 def rr(a,b,n=1):
     global s
     c=s.count(a); assert c==n,(c,a[:120]); s=s.replace(a,b)
-VER='Аренда · дизайн v0.33'
+VER='Аренда · дизайн v0.34'
 s=re.sub(r'Главная · дизайн v0\.\d+',VER,s)
 s=re.sub(r'<title>[^<]*</title>','<title>ПИМС — Аренда</title>',s,count=1)
 # шапка и меню (компоненты pims-header, pims-menu): шапка появляется после прокрутки, текущая страница — своя
@@ -25,7 +25,7 @@ for sid in ['hm','mk','model','about','atm','reviews','start']:
     s=s.replace(m.group(0),'<section class="%s mk-off"%s'%(m.group(1),m.group(2)),1)
 HERO=open(A+'hero.html',encoding='utf-8').read()
 rr('<main id="top">\n','<main id="top">\n'+HERO)
-rr('</main>','</main>\n<a class="pims-btn pims-btn_color_dark pims-page-stick" id="mqStk" href="#rent"><i class="pims-page-stick__live" aria-hidden="true"></i>Выбрать аппарат<svg class="pims-icon pims-page-stick__up" aria-hidden="true"><use href="#i-chev-r"/></svg></a>')
+rr('</main>','</main>\n<a class="pims-btn pims-btn_color_dark pims-page-stick" id="mqStk" href="#rent" data-pims-float><i class="pims-page-stick__live" aria-hidden="true"></i>Выбрать аппарат<svg class="pims-icon pims-page-stick__up" aria-hidden="true"><use href="#i-chev-r"/></svg></a>')
 # каталог = блок аренды с главной: заголовок, фильтр, лента, стрелки
 blk={}
 for sid in ['rent','way','buy','preps-b','contacts']:
