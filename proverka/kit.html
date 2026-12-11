@@ -6296,16 +6296,39 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
    Окно и меню: data-pims-modal-open="id", data-pims-modal-close; фото меню — data-pims-menu-photo / data-pims-menu-img.
    Шапка: data-pims-header (светлая после прокрутки, прячется вниз). «Менеджер на связи»: data-pims-fab. Подсказка «i»: data-pims-hint.
    Плавающие кнопки внизу (data-pims-fab="auto", data-pims-float): после обложки, прячутся над data-pims-float-hide и с data-pims-float-stop. Форма с проверкой: data-pims-form.
-   Подключает build.py на все страницы и в кит. */
+   Подключает build.py на все страницы и в кит.
+   Модули «@mod имя … @end»: сборка для Тильды (execution/tilda_build.py) кладёт в Vibe-блок только нужные — каждый блок самодостаточен.
+   Модуль подключается один раз на страницу (проверка pimsUI.<имя>); pimsUI.run(корень) запускает компоненты внутри корня, каждый элемент — один раз. */
 (function () {
   'use strict';
+  /* @mod core */
+  var P = window.pimsUI = window.pimsUI || {};
+  if (!P.run) {
+    P.reg = [];
+    P.use = function (sel, fn) { P.reg.push([sel, fn]); };
+    P.run = function (scope) {
+      scope = scope || document;
+      P.reg.forEach(function (r) {
+        var els = Array.prototype.slice.call(scope.querySelectorAll(r[0]));
+        if (scope.matches && scope.matches(r[0])) els.unshift(scope);
+        els.forEach(function (el) { var on = el.pimsOn || (el.pimsOn = {}); if (on[r[0]]) return; on[r[0]] = 1; r[1](el); });
+      });
+    };
+  }
+  /* @end */
 
+  /* @mod scrollbar */
   /* ---------- ширина полосы прокрутки страницы: ленты уходят к видимому краю, а не под полосу ---------- */
-  function scrollbar() { document.documentElement.style.setProperty('--pims-scrollbar-w', (window.innerWidth - document.documentElement.clientWidth) + 'px'); }
-  scrollbar(); window.addEventListener('resize', scrollbar); window.addEventListener('load', scrollbar);
+  if (!P.scrollbar) {
+    P.scrollbar = function () { document.documentElement.style.setProperty('--pims-scrollbar-w', (window.innerWidth - document.documentElement.clientWidth) + 'px'); };
+    P.scrollbar(); window.addEventListener('resize', P.scrollbar); window.addEventListener('load', P.scrollbar);
+  }
+  /* @end */
 
+  /* @mod ribbon */
   /* ---------- лента ---------- */
-  function initRibbon(root) {
+  if (!P.ribbon) {
+  P.ribbon = function initRibbon(root) {
     var vp = root.querySelector('[data-pims-ribbon-viewport]');
     if (!vp) return;
     var track = vp.firstElementChild;
@@ -6388,10 +6411,15 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
     vp.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(update, 60); }, { passive: true });
     window.addEventListener('resize', update);
     update();
+  };
+  P.use('[data-pims-ribbon]', P.ribbon);
   }
+  /* @end */
 
+  /* @mod faq */
   /* ---------- FAQ: модификатор «открыт» вслед за <details>; ответ раскрывается и закрывается плавно (--pims-faq-time) ---------- */
-  function initFaq(root) {
+  if (!P.faq) {
+  P.faq = function initFaq(root) {
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     var time = function () { var v = getComputedStyle(root).getPropertyValue('--pims-faq-time').trim(); return /ms$/.test(v) ? parseFloat(v) : parseFloat(v) * 1000; };
     root.querySelectorAll('details').forEach(function (d) {
@@ -6418,10 +6446,15 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
         }
       });
     });
+  };
+  P.use('[data-pims-faq]', P.faq);
   }
+  /* @end */
 
+  /* @mod tabs */
   /* ---------- вкладки и манипулы: выбран один ---------- */
-  function initTabs(root) {
+  if (!P.tabs) {
+  P.tabs = function initTabs(root) {
     var sel = root.getAttribute('data-pims-tabs') || 'pims-tabs__tab_selected';
     var tabs = Array.prototype.slice.call(root.children).filter(function (c) { return c.tagName === 'BUTTON'; });
     tabs.forEach(function (tab) {
@@ -6434,11 +6467,16 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
         });
       });
     });
+  };
+  P.use('[data-pims-tabs]', P.tabs);
   }
+  /* @end */
 
+  /* @mod modal */
   /* ---------- окно ---------- */
+  if (!P.modal) {
   var lastFocus = null;
-  function openModal(m) {
+  var openModal = function (m) {
     var a = document.activeElement;
     if (!(a && a.closest && a.closest('[data-pims-modal]'))) lastFocus = a;   /* из окна в окно — фокус вернётся на кнопку на странице */
     m.hidden = false;
@@ -6446,13 +6484,13 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
     var d = m.querySelector('[role="dialog"]') || m;
     d.setAttribute('tabindex', '-1');
     d.focus();
-  }
-  function closeModal(m) {
+  };
+  var closeModal = function (m) {
     m.querySelectorAll('video').forEach(function (v) { v.pause(); });   /* видео в окне не играет после закрытия */
     m.hidden = true;
     document.documentElement.style.overflow = '';
     if (lastFocus && lastFocus.focus) lastFocus.focus();
-  }
+  };
   document.addEventListener('click', function (e) {
     var o = e.target.closest && e.target.closest('[data-pims-modal-open]');
     if (o) {
@@ -6464,15 +6502,19 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
     if (c) { closeModal(c.closest('[data-pims-modal]')); return; }
     if (e.target.hasAttribute && e.target.hasAttribute('data-pims-modal')) closeModal(e.target);
   });
-  window.pimsModal = { open: openModal, close: closeModal };   /* для скриптов страницы, которые сами решают, какое окно открыть */
+  P.modal = window.pimsModal = { open: openModal, close: closeModal };   /* для скриптов страницы, которые сами решают, какое окно открыть */
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
     var open = document.querySelector('[data-pims-modal]:not([hidden])');
     if (open) closeModal(open);
   });
+  }
+  /* @end */
 
+  /* @mod header */
   /* ---------- шапка: светлая после прокрутки, прячется при прокрутке вниз ---------- */
-  function initHeader(h) {
+  if (!P.header) {
+  P.header = function initHeader(h) {
     var last = window.scrollY, hide = h.getAttribute('data-pims-header') === 'hide';
     var links = Array.prototype.slice.call(h.querySelectorAll('.pims-header__sections a[href^="#"]'));
     var cur = -2;
@@ -6499,10 +6541,15 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
     }
     window.addEventListener('scroll', upd, { passive: true });
     upd();
+  };
+  P.use('[data-pims-header]', P.header);
   }
+  /* @end */
 
+  /* @mod menu */
   /* ---------- меню: фото справа меняется при наведении на пункт ---------- */
-  function initMenu(m) {
+  if (!P.menu) {
+  P.menu = function initMenu(m) {
     var imgs = m.querySelectorAll('[data-pims-menu-img]');
     m.querySelectorAll('[data-pims-menu-photo]').forEach(function (it) {
       var show = function () {
@@ -6512,10 +6559,15 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
       it.addEventListener('mouseenter', show);
       it.addEventListener('focus', show);
     });
+  };
+  P.use('[data-pims-menu]', P.menu);
   }
+  /* @end */
 
+  /* @mod fab */
   /* ---------- «Менеджер на связи»: окошко (data-pims-fab); когда кнопка видна (data-pims-fab="auto") — решает initFloat ---------- */
-  function initFab(f) {
+  if (!P.fab) {
+  P.fab = function initFab(f) {
     var toggle = f.querySelector('[data-pims-fab-toggle]');
     var pop = f.querySelector('[data-pims-fab-pop]');
     if (!toggle || !pop) return;
@@ -6531,38 +6583,63 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
     /* подпись «Менеджер на связи» — только в часы работы: ежедневно 10:00–20:00 по Петербургу (UTC+3) */
     var hours = function () { var h = (new Date().getUTCHours() + 3) % 24; f.classList.toggle('pims-fab_off-hours', h < 10 || h >= 20); };
     hours(); setInterval(hours, 60000);
+  };
+  P.use('[data-pims-fab]', P.fab);
   }
+  /* @end */
 
+  /* @mod float */
   /* ---------- плавающие кнопки внизу экрана: «Менеджер на связи» (data-pims-fab="auto") и кнопка страницы pims-page-stick (data-pims-float) ----------
      Видны только после обложки; прячутся, пока на экране блок со своими кнопками (data-pims-float-hide: обложка, каталог, расписание, квиз, покупка, FAQ, лид-магнит, контакты),
      и с подвала (data-pims-float-stop) до конца страницы — на всех ширинах (проверка 10 дек.). Прилипшая и уже закрытая следующими секциями обложка (visibility:hidden) не считается.
+     Ещё прячутся, пока под ними ссылка или кнопка страницы (стрелки лент, «Подробнее», карточки-ссылки), и возвращаются через полсекунды после (проверка 11 дек.).
      Открытое окошко «Менеджер на связи» не прячется, пока его не закрыли. */
-  function initFloat() {
-    var fl = [].slice.call(document.querySelectorAll('[data-pims-fab="auto"], [data-pims-float]'));
-    if (!fl.length) return;
-    var hide = [].slice.call(document.querySelectorAll('[data-pims-float-hide]')), stop = document.querySelector('[data-pims-float-stop]'), raf = 0;
+  if (!P.float) {
+  P.float = function initFloat(f) {
+    var raf = 0, until = 0, timer = 0;
+    /* под кнопкой ссылка или кнопка страницы (стрелки лент, «Подробнее», карточки-ссылки) — кнопку прячем, пока они не уйдут из-под неё */
+    var hit = f.hasAttribute('data-pims-float') ? f : (f.querySelector('[data-pims-fab-toggle]') || f);
+    var covers = function () {
+      var r = hit.getBoundingClientRect(); if (!r.width) return false;
+      /* сетка точек: шаг не больше 24 px — стрелка ленты (36 px) не проскочит между ними */
+      var pts = [], nx = Math.max(2, Math.ceil((r.width - 8) / 24)), rows = [r.top + 4, r.top + r.height / 2, r.bottom - 4];
+      for (var i = 0; i <= nx; i++) rows.forEach(function (y) { pts.push([r.left + 4 + (r.width - 8) * i / nx, y]); });
+      return pts.some(function (p) {
+        return document.elementsFromPoint(p[0], p[1]).some(function (x) {
+          return !x.closest('[data-pims-fab], [data-pims-float]') && !!x.closest('a, button, input, select, textarea, summary, [role="tab"]');
+        });
+      });
+    };
     var upd = function () {
       raf = 0;
-      var vh = window.innerHeight, away = !!stop && stop.getBoundingClientRect().top < vh;
-      hide.forEach(function (el) { if (away || el.style.visibility === 'hidden') return; var r = el.getBoundingClientRect(); if (r.height && r.top < vh && r.bottom > 0) away = true; });
-      fl.forEach(function (f) {
-        if (f.hasAttribute('data-pims-float')) { f.classList.toggle('pims-page-stick_on', !away); return; }
-        var pop = f.querySelector('[data-pims-fab-pop]');
-        f.classList.toggle('pims-fab_hidden', away && !(pop && !pop.hidden));
-      });
+      var stop = document.querySelector('[data-pims-float-stop]'), vh = window.innerHeight, away = !!stop && stop.getBoundingClientRect().top < vh;
+      document.querySelectorAll('[data-pims-float-hide]').forEach(function (el) { if (away || el.style.visibility === 'hidden') return; var r = el.getBoundingClientRect(); if (r.height && r.top < vh && r.bottom > 0) away = true; });
+      var pop = !f.hasAttribute('data-pims-float') && f.querySelector('[data-pims-fab-pop]'), open = !!pop && !pop.hidden;
+      if (!away && !open) {
+        var now = Date.now();
+        if (covers()) until = now + 500;   /* вернётся через полсекунды после того, как под ней ничего не стало, — без мигания */
+        if (now < until) { away = true; clearTimeout(timer); timer = setTimeout(later, until - now + 20); }
+      }
+      if (f.hasAttribute('data-pims-float')) { f.classList.toggle('pims-page-stick_on', !away); return; }
+      f.classList.toggle('pims-fab_hidden', away && !open);
     };
     var later = function () { if (!raf) raf = requestAnimationFrame(upd); };
     window.addEventListener('scroll', later, { passive: true });
     window.addEventListener('resize', later);
     upd();
+  };
+  P.use('[data-pims-fab="auto"], [data-pims-float]', P.float);
   }
+  /* @end */
 
+  /* @mod form */
   /* ---------- форма с проверкой (data-pims-form): свои подсказки по-русски под полем вместо подсказок браузера ----------
      Пустое обязательное поле — текст из data-pims-error («Введите имя», «Введите телефон», «Отметьте согласие»), неполный номер телефона (не 10 цифр после +7) — data-pims-error-format.
      Поле с ошибкой — pims-field_invalid и подсказка pims-field__error под ним (для чтения с экрана — описание поля); исправили — подсказка уходит.
      Пока есть ошибка, отправка дальше не идёт (обработчик страницы не срабатывает), фокус — на первое поле с ошибкой. window.pimsForm.clear(форма) — убрать ошибки. */
+  if (!P.form) {
   var formErr = 0;
-  function fieldProblem(i) {
+  var fieldProblem = function (i) {
     var msg = i.getAttribute('data-pims-error') || '';
     if (i.type === 'checkbox') return i.required && !i.checked ? msg : '';
     var v = i.value.trim();
@@ -6573,8 +6650,8 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
       return d.length !== 10 ? (i.getAttribute('data-pims-error-format') || msg) : '';
     }
     return i.required && !v ? msg : '';
-  }
-  function setFieldError(i, msg) {
+  };
+  var setFieldError = function (i, msg) {
     var f = i.closest('.pims-field'); if (!f) return;
     var e = f.querySelector('.pims-field__error');
     f.classList.toggle('pims-field_invalid', !!msg);
@@ -6585,14 +6662,15 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
       if (e) e.remove();
       i.removeAttribute('aria-invalid'); i.removeAttribute('aria-describedby');
     }
-  }
+  };
   var fieldsOf = function (form) { return form.querySelectorAll('.pims-field__input, .pims-field__check'); };
-  function initForm(form) {
+  P.form = function initForm(form) {
     form.noValidate = true;   /* подсказки браузера (по-английски) не показываем — свои */
     var recheck = function (e) { if (e.target.getAttribute('aria-invalid') === 'true') setFieldError(e.target, fieldProblem(e.target)); };
     form.addEventListener('input', recheck);
     form.addEventListener('change', recheck);
-  }
+  };
+  P.use('[data-pims-form]', P.form);
   /* проверка раньше обработчиков страницы: перехват на document */
   document.addEventListener('submit', function (e) {
     var form = e.target; if (!form.matches || !form.matches('[data-pims-form]')) return;
@@ -6601,9 +6679,13 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
     if (first) { e.preventDefault(); e.stopPropagation(); first.focus(); }
   }, true);
   window.pimsForm = { clear: function (form) { if (form) fieldsOf(form).forEach(function (i) { setFieldError(i, ''); }); } };
+  }
+  /* @end */
 
+  /* @mod hint */
   /* ---------- подсказка «i»: на сенсорном экране открывается тапом, Esc и тап мимо закрывают ---------- */
-  function initHint(h) {
+  if (!P.hint) {
+  P.hint = function initHint(h) {
     var b = h.querySelector('.pims-hint__btn'), pop = h.querySelector('.pims-hint__pop');
     if (!b || !pop) return;
     /* сверху мешает закреплённая шапка — пояснение открывается вниз */
@@ -6620,21 +6702,16 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
     h.addEventListener('mouseleave', function () { h.classList.remove('pims-hint_off'); });
     document.addEventListener('click', function (e) { if (!h.contains(e.target)) set(false); });
     document.addEventListener('keydown', function (e) { if (e.key !== 'Escape') return; set(false); if (h.matches(':hover')) h.classList.add('pims-hint_off'); });
+  };
+  P.use('[data-pims-hint]', P.hint);
   }
+  /* @end */
 
-  function init() {
-    document.querySelectorAll('[data-pims-ribbon]').forEach(initRibbon);
-    document.querySelectorAll('[data-pims-faq]').forEach(initFaq);
-    document.querySelectorAll('[data-pims-tabs]').forEach(initTabs);
-    document.querySelectorAll('[data-pims-header]').forEach(initHeader);
-    document.querySelectorAll('[data-pims-menu]').forEach(initMenu);
-    document.querySelectorAll('[data-pims-fab]').forEach(initFab);
-    initFloat();
-    document.querySelectorAll('[data-pims-form]').forEach(initForm);
-    document.querySelectorAll('[data-pims-hint]').forEach(initHint);
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
+  /* @mod run */
+  var start = function () { P.run(document); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+  /* @end */
 })();
 
 </script>

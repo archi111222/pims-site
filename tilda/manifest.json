@@ -1,0 +1,42 @@
+{
+ "header": {
+  "name": "Шапка и меню",
+  "page": "index",
+  "size": 49739,
+  "hash": "d70b1381",
+  "ver": "header@20261211-d70b1381",
+  "icons": 5
+ },
+ "home-hero": {
+  "name": "Обложка главной",
+  "page": "index",
+  "size": 46986,
+  "hash": "920e5dfa",
+  "ver": "home-hero@20261211-920e5dfa",
+  "icons": 1
+ },
+ "start": {
+  "name": "С чего начать",
+  "page": "index",
+  "size": 21836,
+  "hash": "f3727566",
+  "ver": "start@20261211-f3727566",
+  "icons": 1
+ },
+ "footer": {
+  "name": "Подвал",
+  "page": "index",
+  "size": 38991,
+  "hash": "c188b0a4",
+  "ver": "footer@20261211-c188b0a4",
+  "icons": 7
+ },
+ "win-call": {
+  "name": "Окно: заказать звонок",
+  "page": "index",
+  "size": 29066,
+  "hash": "5de02d4f",
+  "ver": "win-call@20261211-5de02d4f",
+  "icons": 0
+ }
+}

@@ -1,0 +1,79 @@
+{
+  "header": {
+    "page": "index",
+    "name": "Шапка и меню",
+    "roots": [
+      "#hdr",
+      "#mnav"
+    ],
+    "mods": [
+      "scrollbar",
+      "modal",
+      "header",
+      "menu"
+    ],
+    "variants": {
+      "#pnav": [
+        "index",
+        "master-klassy",
+        "arenda",
+        "kontakty"
+      ],
+      ".pims-header__nav": [
+        "index",
+        "master-klassy",
+        "arenda",
+        "kontakty"
+      ]
+    },
+    "css": "[data-tilda-mode=\"edit\"] .pims-b-header .pims-header{position:relative}",
+    "bg": "transparent"
+  },
+  "home-hero": {
+    "page": "index",
+    "name": "Обложка главной",
+    "roots": [
+      "#hm"
+    ],
+    "prerender": [
+      "#offer",
+      "#offerS"
+    ]
+  },
+  "start": {
+    "page": "index",
+    "name": "С чего начать",
+    "roots": [
+      "#start"
+    ]
+  },
+  "footer": {
+    "page": "index",
+    "name": "Подвал",
+    "roots": [
+      "footer.pims-footer"
+    ],
+    "home_anchors": true
+  },
+  "win-call": {
+    "page": "index",
+    "name": "Окно: заказать звонок",
+    "roots": [
+      "#cbModal"
+    ],
+    "mods": [
+      "modal",
+      "form"
+    ],
+    "forms": {
+      "#cbForm": {
+        "name": "Имя",
+        "phone": "Телефон",
+        "agree": "Согласие",
+        "choice": "Выбор"
+      }
+    },
+    "callback": "pimsCallDone",
+    "bg": "transparent"
+  }
+}
