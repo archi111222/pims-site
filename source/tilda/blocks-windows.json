@@ -1,0 +1,57 @@
+{
+  "win-dev": {
+    "page": "index",
+    "name": "Окно: аппарат",
+    "roots": [
+      "#devModal"
+    ],
+    "mods": [
+      "modal"
+    ],
+    "bg": "transparent"
+  },
+  "win-video": {
+    "page": "index",
+    "name": "Окно: видео",
+    "roots": [
+      "#vidModal"
+    ],
+    "mods": [
+      "modal"
+    ],
+    "bg": "transparent"
+  },
+  "win-dawei": {
+    "page": "index",
+    "name": "Окно: УЗИ DAWEI",
+    "roots": [
+      "#dwModal"
+    ],
+    "mods": [
+      "modal"
+    ],
+    "bg": "transparent"
+  },
+  "win-buy": {
+    "page": "index",
+    "name": "Окно: покупка аппаратов",
+    "roots": [
+      "#buyModal"
+    ],
+    "mods": [
+      "modal"
+    ],
+    "bg": "transparent"
+  },
+  "win-cat": {
+    "page": "index",
+    "name": "Окно: каталог препаратов",
+    "roots": [
+      "#catModal"
+    ],
+    "mods": [
+      "modal"
+    ],
+    "bg": "transparent"
+  }
+}

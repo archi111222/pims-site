@@ -7,9 +7,9 @@
   - значки — внутрь <svg> (без общего спрайта); картинки — адреса CDN Тильды из source/tilda/cdn-map.json, видео — с GitHub Pages; ссылки страниц — /alias;
   - JS — модули pims-ui.js по меткам «@mod» + свой файл source/tilda/js/<id>.js, одна IIFE; запуск pimsUI.run(корень);
   - метка версии data-pims-ver; блок больше 80 КБ — ошибка.
-Результат: tilda/blocks/<id>.html, tilda/manifest.json (размер, хэш, версия). Картинки без адреса CDN — список и код выхода 2.
+Описания блоков — все файлы source/tilda/blocks*.json. Результат: tilda/blocks/<id>.html, tilda/manifest.json (размер, хэш, версия). Картинки без адреса CDN — список и код выхода 2.
 Сервер: PIMS_BASE (по умолчанию http://127.0.0.1:8770/). Для сравнений: PIMS_TILDA_CFG — другой файл описаний, PIMS_TILDA_OUT — другая папка результата."""
-import hashlib, json, os, re, sys, time
+import glob, hashlib, json, os, re, sys, time
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
@@ -39,6 +39,9 @@ JS = r'''async ([b, pages]) => {
     const a = doc.querySelectorAll(sel), z = document.querySelectorAll(sel);
     if (a.length !== z.length || !a.length) return {err: 'prerender ' + sel + ': ' + a.length + '/' + z.length};
     a.forEach((x, i) => { x.innerHTML = z[i].innerHTML; });
+    // без состояния появления при прокрутке (pims-reveal: скрипт главной скрывает то, что ниже экрана)
+    a.forEach(x => x.querySelectorAll('.pims-reveal, .pims-reveal_hidden').forEach(e => { e.classList.remove('pims-reveal', 'pims-reveal_hidden');
+      const st = (e.getAttribute('style') || '').replace(/--pims-reveal-delay:[^;]*;?\s*/, '').trim(); if (st) e.setAttribute('style', st); else e.removeAttribute('style'); }));
   }
   // варианты по страницам: тот же элемент со всех страниц, data-pims-page, на чужих — hidden
   for (const [sel, list] of Object.entries(b.variants || {})) {
@@ -58,6 +61,8 @@ JS = r'''async ([b, pages]) => {
   }
   // заметки прототипа (.pm: «сверить», «пример, уточнить») на сайт не идут — и в «Контент» тоже
   roots.forEach(r => r.querySelectorAll('.pm').forEach(x => x.remove()));
+  // комментарии разметки (отложенные куски прототипа) — тоже
+  roots.forEach(r => { const w = doc.createTreeWalker(r, NodeFilter.SHOW_COMMENT), cm = []; while (w.nextNode()) cm.push(w.currentNode); cm.forEach(c => c.remove()); });
   // значки — внутрь svg
   const sym = id => document.getElementById(id) || doc.getElementById(id);
   const icons = new Set();
@@ -214,8 +219,9 @@ def css_text(res, runtime):
     chunks = []
     def emit(media, rule):
         chunks.append('@media ' + media + '{' + rule + '}' if media else rule)
-    # токены: каждое объявление отдельным правилом на корне, по приоритету исходного селектора и порядку
-    td = sorted(res['tdecl'], key=lambda d: (tuple(d['spec']), d['ord']))
+    # токены: каждое объявление отдельным правилом на корне, по приоритету исходного селектора и порядку;
+    # токены, которые ставит скрипт на <html> (runtime), на корне не объявляем — иначе корень перекроет значение скрипта (ниже — запасное в var())
+    td = sorted((d for d in res['tdecl'] if d['decl'].split(':', 1)[0].strip() not in runtime), key=lambda d: (tuple(d['spec']), d['ord']))
     # склеить подряд идущие с одинаковым @media
     cur_m, buf = None, []
     def flush():
@@ -323,7 +329,15 @@ def modules(names):
 
 
 def main():
-    cfg = json.load(open(CFG, encoding='utf-8'))
+    if os.environ.get('PIMS_TILDA_CFG'):
+        cfg = json.load(open(CFG, encoding='utf-8'))
+    else:   # все описания: source/tilda/blocks*.json (у каждой группы блоков свой файл), id не повторяются
+        cfg = {}
+        for f in sorted(glob.glob(os.path.join(os.path.dirname(CFG), 'blocks*.json'))):
+            part = json.load(open(f, encoding='utf-8'))
+            dup = set(part) & set(cfg)
+            if dup: raise SystemExit('повтор id в ' + os.path.basename(f) + ': ' + ', '.join(sorted(dup)))
+            cfg.update(part)
     cdn = json.load(open(CDN, encoding='utf-8')) if os.path.exists(CDN) else {}
     ids = sys.argv[1:] or list(cfg)
     os.makedirs(OUT, exist_ok=True)

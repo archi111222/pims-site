@@ -38,5 +38,117 @@
   "hash": "5de02d4f",
   "ver": "win-call@20261211-5de02d4f",
   "icons": 0
+ },
+ "atm": {
+  "name": "Как проходят мастер-классы",
+  "page": "index",
+  "size": 12127,
+  "hash": "add4e130",
+  "ver": "atm@20261211-add4e130",
+  "icons": 0
+ },
+ "preps-b": {
+  "name": "Препараты",
+  "page": "index",
+  "size": 21668,
+  "hash": "ee436692",
+  "ver": "preps-b@20261211-ee436692",
+  "icons": 2
+ },
+ "way": {
+  "name": "Мастер-классы и аренда в одном пространстве",
+  "page": "index",
+  "size": 48131,
+  "hash": "316cdcaa",
+  "ver": "way@20261211-316cdcaa",
+  "icons": 2
+ },
+ "reviews": {
+  "name": "Что говорят врачи",
+  "page": "index",
+  "size": 33164,
+  "hash": "c7d1c74c",
+  "ver": "reviews@20261211-c7d1c74c",
+  "icons": 3
+ },
+ "contacts": {
+  "name": "Остались вопросы? Напишите Марине",
+  "page": "index",
+  "size": 36019,
+  "hash": "0ac3eed0",
+  "ver": "contacts@20261211-0ac3eed0",
+  "icons": 6
+ },
+ "win-dev": {
+  "name": "Окно: аппарат",
+  "page": "index",
+  "size": 71427,
+  "hash": "bc90fe53",
+  "ver": "win-dev@20261211-bc90fe53",
+  "icons": 4
+ },
+ "win-video": {
+  "name": "Окно: видео",
+  "page": "index",
+  "size": 13237,
+  "hash": "d365eecc",
+  "ver": "win-video@20261211-d365eecc",
+  "icons": 0
+ },
+ "win-dawei": {
+  "name": "Окно: УЗИ DAWEI",
+  "page": "index",
+  "size": 43968,
+  "hash": "b61d22c8",
+  "ver": "win-dawei@20261211-b61d22c8",
+  "icons": 4
+ },
+ "win-buy": {
+  "name": "Окно: покупка аппаратов",
+  "page": "index",
+  "size": 20000,
+  "hash": "0e906d95",
+  "ver": "win-buy@20261211-0e906d95",
+  "icons": 2
+ },
+ "win-cat": {
+  "name": "Окно: каталог препаратов",
+  "page": "index",
+  "size": 24744,
+  "hash": "70377758",
+  "ver": "win-cat@20261211-70377758",
+  "icons": 1
+ },
+ "home-about": {
+  "name": "О ПИМС",
+  "page": "index",
+  "size": 31218,
+  "hash": "45162393",
+  "ver": "home-about@20261211-45162393",
+  "icons": 1
+ },
+ "home-mk": {
+  "name": "Ближайшие мастер-классы",
+  "page": "index",
+  "size": 57001,
+  "hash": "907569e0",
+  "ver": "home-mk@20261211-907569e0",
+  "icons": 2
+ },
+ "home-rent": {
+  "name": "Аренда аппаратов",
+  "page": "index",
+  "size": 64373,
+  "hash": "f5c003d6",
+  "ver": "home-rent@20261211-f5c003d6",
+  "icons": 5
+ },
+ "home-buy": {
+  "name": "Покупка аппаратов",
+  "page": "index",
+  "size": 50035,
+  "hash": "541015ab",
+  "ver": "home-buy@20261211-541015ab",
+  "icons": 6
  }
 }

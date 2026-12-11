@@ -1,0 +1,49 @@
+{
+  "home-about": {
+    "page": "index",
+    "name": "О ПИМС",
+    "roots": [
+      "#about"
+    ],
+    "css": ".t-rec .pims-reveal{transition:opacity var(--pims-reveal-time,.9s) var(--pims-easing,cubic-bezier(.2,.7,.2,1)) var(--pims-reveal-delay,0ms),translate var(--pims-reveal-time,.9s) var(--pims-easing,cubic-bezier(.2,.7,.2,1)) var(--pims-reveal-delay,0ms)}\n.t-rec .pims-reveal_hidden{opacity:0;translate:0 var(--pims-reveal-shift,24px)}\n@media (prefers-reduced-motion:reduce){.t-rec .pims-reveal{transition:none}.t-rec .pims-reveal_hidden{opacity:1;translate:none}}"
+  },
+  "home-mk": {
+    "page": "index",
+    "name": "Ближайшие мастер-классы",
+    "roots": [
+      "#mk"
+    ],
+    "mods": [
+      "scrollbar",
+      "ribbon"
+    ],
+    "prerender": [
+      "#mkp"
+    ]
+  },
+  "home-rent": {
+    "page": "index",
+    "name": "Аренда аппаратов",
+    "roots": [
+      "#rent"
+    ],
+    "mods": [
+      "scrollbar",
+      "ribbon"
+    ],
+    "prerender": [
+      "#hmRent"
+    ]
+  },
+  "home-buy": {
+    "page": "index",
+    "name": "Покупка аппаратов",
+    "roots": [
+      "#buy"
+    ],
+    "mods": [
+      "scrollbar",
+      "ribbon"
+    ]
+  }
+}

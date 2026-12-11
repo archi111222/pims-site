@@ -41,7 +41,8 @@ def main():
                 # окно звонка из меню: открыть меню → «Заказать звонок» → пустая отправка
                 win = form = '—'
                 if not pg.locator('[data-pims-modal-open="mnav"]:visible').count():   # на 1280+ и на внутренних страницах кнопка меню — после прокрутки
-                    pg.mouse.wheel(0, 700); pg.wait_for_timeout(500); pg.mouse.wheel(0, -60); pg.wait_for_timeout(500)
+                    # прямо, не колесом: на главной колесо перехватывает плавная прокрутка; вниз — шапка прячется, чуть вверх — показывается
+                    pg.evaluate('window.scrollTo(0, 700)'); pg.wait_for_timeout(400); pg.evaluate('window.scrollTo(0, 640)'); pg.wait_for_timeout(500)
                 if pg.locator('[data-pims-modal-open="mnav"]:visible').count():
                     pg.locator('[data-pims-modal-open="mnav"]:visible').first.click(); pg.wait_for_timeout(300)
                     call = pg.locator('#mnav [data-call]')

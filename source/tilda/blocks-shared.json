@@ -1,0 +1,44 @@
+{
+  "atm": {
+    "page": "index",
+    "name": "Как проходят мастер-классы",
+    "roots": [
+      "#atm"
+    ]
+  },
+  "preps-b": {
+    "page": "index",
+    "name": "Препараты",
+    "roots": [
+      "#preps-b"
+    ]
+  },
+  "way": {
+    "page": "index",
+    "name": "Мастер-классы и аренда в одном пространстве",
+    "roots": [
+      "#way"
+    ],
+    "prerender": [
+      "[data-way-slider]"
+    ]
+  },
+  "reviews": {
+    "page": "index",
+    "name": "Что говорят врачи",
+    "roots": [
+      "#reviews"
+    ],
+    "mods": [
+      "scrollbar",
+      "ribbon"
+    ]
+  },
+  "contacts": {
+    "page": "index",
+    "name": "Остались вопросы? Напишите Марине",
+    "roots": [
+      "#contacts"
+    ]
+  }
+}
