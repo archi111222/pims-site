@@ -150,5 +150,197 @@
   "hash": "541015ab",
   "ver": "home-buy@20261211-541015ab",
   "icons": 6
+ },
+ "mk-speakers": {
+  "name": "Мастер-классы ведут практикующие врачи",
+  "page": "master-klassy",
+  "size": 49418,
+  "hash": "a4282934",
+  "ver": "mk-speakers@20261211-a4282934",
+  "icons": 2
+ },
+ "mk-after": {
+  "name": "Поддержка и практика после мастер-класса",
+  "page": "master-klassy",
+  "size": 31926,
+  "hash": "42cbad95",
+  "ver": "mk-after@20261211-42cbad95",
+  "icons": 2
+ },
+ "mk-faq": {
+  "name": "Частые вопросы перед записью",
+  "page": "master-klassy",
+  "size": 23864,
+  "hash": "7d43ebe1",
+  "ver": "mk-faq@20261211-7d43ebe1",
+  "icons": 2
+ },
+ "mk-lead": {
+  "name": "Шпаргалка: рабочие параметры спикеров",
+  "page": "master-klassy",
+  "size": 24075,
+  "hash": "2bb0c604",
+  "ver": "mk-lead@20261211-2bb0c604",
+  "icons": 3
+ },
+ "ct-hero": {
+  "name": "Обложка «Контакты»",
+  "page": "kontakty",
+  "size": 42862,
+  "hash": "10fd1d8c",
+  "ver": "ct-hero@20261211-10fd1d8c",
+  "icons": 9
+ },
+ "ct-contacts": {
+  "name": "Контакты: Марина и форма звонка",
+  "page": "kontakty",
+  "size": 35890,
+  "hash": "7daad339",
+  "ver": "ct-contacts@20261211-7daad339",
+  "icons": 3
+ },
+ "ct-requisites": {
+  "name": "Реквизиты",
+  "page": "kontakty",
+  "size": 17093,
+  "hash": "2179d7ef",
+  "ver": "ct-requisites@20261211-2179d7ef",
+  "icons": 1
+ },
+ "ar-how": {
+  "name": "Как проходит аренда",
+  "page": "arenda",
+  "size": 33806,
+  "hash": "a8bee990",
+  "ver": "ar-how@20261211-a8bee990",
+  "icons": 4
+ },
+ "ar-buy": {
+  "name": "Возьмите аппарат в собственность",
+  "page": "arenda",
+  "size": 30386,
+  "hash": "f416c30b",
+  "ver": "ar-buy@20261211-f416c30b",
+  "icons": 2
+ },
+ "ar-faq": {
+  "name": "Частые вопросы об аренде",
+  "page": "arenda",
+  "size": 23046,
+  "hash": "5b620593",
+  "ver": "ar-faq@20261211-5b620593",
+  "icons": 2
+ },
+ "ar-guide": {
+  "name": "Гайд: сколько можно заработать на аренде",
+  "page": "arenda",
+  "size": 25652,
+  "hash": "a521f1a6",
+  "ver": "ar-guide@20261211-a521f1a6",
+  "icons": 3
+ },
+ "ar-win-price": {
+  "name": "Окно: весь прайс",
+  "page": "arenda",
+  "size": 30699,
+  "hash": "0416fee1",
+  "ver": "ar-win-price@20261211-0416fee1",
+  "icons": 0
+ },
+ "ar-hero": {
+  "name": "Обложка «Аренды»",
+  "page": "arenda",
+  "size": 52904,
+  "hash": "82e0acdb",
+  "ver": "ar-hero@20261211-82e0acdb",
+  "icons": 9
+ },
+ "ar-rent": {
+  "name": "Аренда: каталог аппаратов",
+  "page": "arenda",
+  "size": 51078,
+  "hash": "3059245e",
+  "ver": "ar-rent@20261211-3059245e",
+  "icons": 4
+ },
+ "ar-quiz": {
+  "name": "Аренда: забронируйте аппарат (квиз)",
+  "page": "arenda",
+  "size": 59155,
+  "hash": "c91e3d6e",
+  "ver": "ar-quiz@20261211-c91e3d6e",
+  "icons": 4
+ },
+ "ar-earn": {
+  "name": "Аренда: заработок на аппарате",
+  "page": "arenda",
+  "size": 49616,
+  "hash": "cd18a8d7",
+  "ver": "ar-earn@20261211-cd18a8d7",
+  "icons": 2
+ },
+ "ar-reviews": {
+  "name": "Аренда: отзывы врачей и клиник",
+  "page": "arenda",
+  "size": 29711,
+  "hash": "08c2a71c",
+  "ver": "ar-reviews@20261211-08c2a71c",
+  "icons": 3
+ },
+ "mk-win-abn": {
+  "name": "Окно: абонемент",
+  "page": "master-klassy",
+  "size": 27006,
+  "hash": "42af577c",
+  "ver": "mk-win-abn@20261211-42af577c",
+  "icons": 1
+ },
+ "mk-win-sp": {
+  "name": "Окно: спикер",
+  "page": "master-klassy",
+  "size": 20178,
+  "hash": "60d56332",
+  "ver": "mk-win-sp@20261211-60d56332",
+  "icons": 0
+ },
+ "mk-win-mk": {
+  "name": "Окно: мастер-класс",
+  "page": "master-klassy",
+  "size": 63794,
+  "hash": "caa6cd52",
+  "ver": "mk-win-mk@20261211-caa6cd52",
+  "icons": 0
+ },
+ "mk-hero": {
+  "name": "Обложка «Мастер-классов»",
+  "page": "master-klassy",
+  "size": 55160,
+  "hash": "fb982ba8",
+  "ver": "mk-hero@20261211-fb982ba8",
+  "icons": 6
+ },
+ "mk-schedule": {
+  "name": "Расписание мастер-классов",
+  "page": "master-klassy",
+  "size": 64987,
+  "hash": "9b37f890",
+  "ver": "mk-schedule@20261211-9b37f890",
+  "icons": 1
+ },
+ "mk-price": {
+  "name": "Стоимость: с моделью, без модели, абонемент",
+  "page": "master-klassy",
+  "size": 41201,
+  "hash": "959729c1",
+  "ver": "mk-price@20261211-959729c1",
+  "icons": 2
+ },
+ "mk-formats": {
+  "name": "Обучение индивидуально или в клинике",
+  "page": "master-klassy",
+  "size": 45056,
+  "hash": "aaa21f89",
+  "ver": "mk-formats@20261211-aaa21f89",
+  "icons": 0
  }
 }

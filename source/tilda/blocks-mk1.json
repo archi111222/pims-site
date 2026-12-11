@@ -1,0 +1,45 @@
+{
+  "mk-hero": {
+    "page": "master-klassy",
+    "name": "Обложка «Мастер-классов»",
+    "roots": [
+      "#mkhero"
+    ],
+    "prerender": [
+      ".pims-page-hero__tiles",
+      ".pims-page-hero__next"
+    ],
+    "css": ".t-rec .pims-reveal{transition:opacity var(--pims-reveal-time,.9s) var(--pims-easing,cubic-bezier(.2,.7,.2,1)) var(--pims-reveal-delay,0ms),translate var(--pims-reveal-time,.9s) var(--pims-easing,cubic-bezier(.2,.7,.2,1)) var(--pims-reveal-delay,0ms)}\n.t-rec .pims-reveal_hidden{opacity:0;translate:0 var(--pims-reveal-shift,24px)}\n@media (prefers-reduced-motion:reduce){.t-rec .pims-reveal{transition:none}.t-rec .pims-reveal_hidden{opacity:1;translate:none}}"
+  },
+  "mk-schedule": {
+    "page": "master-klassy",
+    "name": "Расписание мастер-классов",
+    "roots": [
+      "#schedule"
+    ],
+    "prerender": [
+      ".pims-mk-schedule__body"
+    ]
+  },
+  "mk-price": {
+    "page": "master-klassy",
+    "name": "Стоимость: с моделью, без модели, абонемент",
+    "roots": [
+      "#price"
+    ],
+    "prerender": [
+      "#price"
+    ]
+  },
+  "mk-formats": {
+    "page": "master-klassy",
+    "name": "Обучение индивидуально или в клинике",
+    "roots": [
+      "#formats"
+    ],
+    "mods": [
+      "tabs",
+      "hint"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "ar-how": {
+    "page": "arenda",
+    "name": "Как проходит аренда",
+    "roots": [
+      "#how"
+    ]
+  },
+  "ar-buy": {
+    "page": "arenda",
+    "name": "Возьмите аппарат в собственность",
+    "roots": [
+      "#buy"
+    ]
+  },
+  "ar-faq": {
+    "page": "arenda",
+    "name": "Частые вопросы об аренде",
+    "roots": [
+      "#faq"
+    ],
+    "mods": [
+      "faq"
+    ]
+  },
+  "ar-guide": {
+    "page": "arenda",
+    "name": "Гайд: сколько можно заработать на аренде",
+    "roots": [
+      "#guide"
+    ]
+  },
+  "ar-win-price": {
+    "page": "arenda",
+    "name": "Окно: весь прайс",
+    "roots": [
+      "#prModal"
+    ],
+    "mods": [
+      "modal"
+    ],
+    "bg": "transparent"
+  }
+}

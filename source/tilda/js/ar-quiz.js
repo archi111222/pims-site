@@ -1,0 +1,132 @@
+  /* «Забронируйте аппарат на свою дату» (#quiz): три вопроса → готовое сообщение менеджеру в Telegram; «Оставить заявку» — окно звонка ([data-call], выбор — data-call-note).
+     Шаги — шаблоны в разметке (<template> в #hours), первый шаг — готовой разметкой (prerender); скрипт подставляет аппараты и выбор.
+     Аппараты шага 3 — по порядку каталога «Аренды»; есть ли у аппарата формат (почасово, посуточно) — из окна аппарата (window.pimsDev, в момент показа шага).
+     Время смены шагов — из токенов var(--pims-ar-quiz-pick) и var(--pims-ar-quiz-swap). */
+  var box = root.querySelector('#hours'), stepEl = box && box.querySelector('[data-qz-step]');
+  if (box && stepEl) {
+    var TG = 'https://t.me/marina_pims', NB = String.fromCharCode(160);
+    var tg = function (t) { var D = window.pimsDev; return D && D.tg ? D.tg(t) : TG + '?text=' + encodeURIComponent(t); };
+    var attr = function (v) { return String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
+    var el = function (t, cls, at, inner) {
+      var s = '<' + t + (cls ? ' class="' + cls + '"' : '');
+      for (var k in at || {}) s += ' ' + k + '="' + attr(at[k]) + '"';
+      return s + '>' + (t === 'img' ? '' : (inner || '') + '</' + t + '>');
+    };
+    /* значки шаблонов: у блока Тильды нет общего спрайта — в шаблоны кладём сами значки (как сборщик делает в разметке) */
+    var IC = {
+    'i-ask': ['0 0 24 24', '<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M9.7 9.6a2.4 2.4 0 1 1 3.3 2.2c-.7.3-1 .8-1 1.5v.5"/><path d="M12 16.5v.2"/></g>'],
+    'i-chev-l': ['7.6 5.1 7.8 13.8', '<path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m14.5 6-6 6 6 6"/>'],
+    'i-chev-r': ['8.6 5.1 7.8 13.8', '<path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m9.5 6 6 6-6 6"/>'],
+    'i-clock': ['0 0 24 24', '<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g>'],
+    'i-tg': ['0 0 24 24', '<path fill="currentColor" d="M21.5 4.3 2.9 11.4c-.9.4-.9 1.6.1 1.9l4.6 1.4 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.4 4.8 3.5c.6.4 1.4.1 1.6-.6l3-15.6c.2-.9-.7-1.6-1.5-1.3zm-4 4.1-7.7 6.9-.3 3-1.3-4 9-6.2c.3-.2.6.1.3.3z"/>'],
+    'i-today': ['0 0 24 24', '<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.8"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M6 6l1.4 1.4M16.6 16.6 18 18M6 18l1.4-1.4M16.6 7.4 18 6"/></g>'],
+    'i-tomorrow': ['0 0 24 24', '<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 18h17"/><path d="M7.5 18a4.5 4.5 0 0 1 9 0"/><path d="M12 5.5v5M9.8 7.7 12 5.5l2.2 2.2"/><path d="M4.8 13.2l1.4.7M19.2 13.2l-1.4.7"/></g>'],
+    'i-truck': ['0 0 24 24', '<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5h11v9h-11zM13.5 9.5h4l3 3v3h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></g>'],
+    'i-wa': ['0 0 24 24', '<path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path fill="currentColor" d="M9.2 8.2c.3-.6.6-.6.9-.6h.6c.2 0 .4.1.5.4l.8 1.9c.1.2 0 .5-.1.7l-.5.6c-.1.1-.2.3 0 .5.6 1 1.5 1.9 2.5 2.4.2.1.4.1.5-.1l.6-.7c.2-.2.4-.2.6-.1l1.8.9c.2.1.4.3.3.5 0 .5-.2 1.2-.7 1.5-.6.4-1.5.6-2.6.2-1.6-.6-3.6-2.2-4.6-4-.6-1.1-.8-2.3-.6-3.1z"/>'],
+    'i-week': ['0 0 24 24', '<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="M7 14.5h10" stroke-width="2.6"/></g>'],
+    'i-week-next': ['0 0 24 24', '<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="M8.5 15h7M13 12.5l2.5 2.5-2.5 2.5"/></g>'],
+    'i-weekend': ['0 0 24 24', '<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11V9a2.5 2.5 0 0 1 2.5-2.5h9A2.5 2.5 0 0 1 19 9v2"/><path d="M3.5 13.2a1.8 1.8 0 0 1 3.5-.6V15h10v-2.4a1.8 1.8 0 0 1 3.5.6v4.3h-17z"/><path d="M6 17.5v2M18 17.5v2"/></g>']
+    };
+    box.querySelectorAll('template').forEach(function (t) {
+      t.content.querySelectorAll('use').forEach(function (u) {
+        var s = IC[(u.getAttribute('href') || u.getAttribute('xlink:href') || '').replace('#', '')], svg = u.parentNode;
+        if (!s || !svg) return;
+        if (!svg.getAttribute('viewBox')) svg.setAttribute('viewBox', s[0]);
+        var tmp = document.createElement('div'); tmp.innerHTML = '<svg>' + s[1] + '</svg>';
+        var g = tmp.firstChild; while (g.firstChild) svg.insertBefore(g.firstChild, u);
+        svg.removeChild(u);
+      });
+    });
+    /* аппараты: порядок каталога «Аренды», название, фото */
+    var ORD = [['Morpheus8', 'InMode', 'media/dv-inmode3.webp'], ['Ultraformer III', 'Ultraformer III', 'media/dv-uf3.webp'], ['Ultraformer MPT', 'Ultraformer MPT', 'media/dv-ufmpt.webp'],
+      ['Volnewmer', 'Volnewmer', 'media/dv-vol.webp'], ['BeeLift', 'BeeLift', 'media/dv-bee.webp'], ['Heleo 4', 'Heleo 4', 'media/dv-heleo.webp']];
+    var has = function (n, f) {
+      var D = window.pimsDev, L = D && D.list, d = L && L.filter(function (x) { return x.n === n; })[0];
+      return f === 'any' || !d || !d.m || !!d.m[f];
+    };
+    var label = function (v) { var o = ORD.filter(function (x) { return x[0] === v; })[0]; return o ? o[1] : ''; };
+    var S = { f: 'day', fc: false, w: -1, d: '', step: 0 };   /* ничего не выбрано, пока человек не нажмёт (Артур, 9 дек.) */
+    var qzT = function (sel) { var t = box.querySelector('template' + sel); return t ? t.innerHTML : ''; };
+    var qzTitle = function (sel) { var e = document.createElement('div'); e.innerHTML = qzT(sel); return e; };
+    var qzDev = function (o) {
+      return el('button', 'pims-ar-quiz__option', { type: 'button', 'data-qa': '2', 'data-qv': o[0] },
+        el('span', 'pims-ar-quiz__ic' + ' ' + 'pims-ar-quiz__ic_photo', { 'aria-hidden': 'true' }, el('img', 'pims-ar-quiz__ic-img', { src: o[2], alt: '' })) +
+        el('span', 'pims-ar-quiz__opt-text', {}, el('b', 'pims-ar-quiz__opt-title', {}, o[1])) +
+        el('svg', 'pims-chevron' + ' ' + 'pims-chevron_size_sm', { 'aria-hidden': 'true', viewBox: IC['i-chev-r'][0] }, IC['i-chev-r'][1]));
+    };
+    var qzWhen = function () { var e = qzTitle('[data-qz="1"][data-f="' + S.f + '"]').querySelector('[data-qv="' + S.w + '"] .pims-ar-quiz__opt-title'); return e ? e.textContent : ''; };
+    var pick = function () { return S.d === 'pick' || S.d === ''; };
+    var qzDevName = function () { return pick() ? qzTitle('[data-qz="2"]').querySelector('[data-qv="pick"] .pims-ar-quiz__opt-title').textContent : label(S.d); };
+    var mgText = function () {
+      var a = qzWhen().toLowerCase(), d = qzDevName(), p = pick();
+      if (S.f === 'hour') return 'Здравствуйте! Хочу поработать почасово в ПИМС — ' + a + (p ? '. Помогите подобрать аппарат и время.' : ', на ' + d + '. Какое время свободно?');
+      if (S.f === 'day') return 'Здравствуйте! Нужен аппарат в клинику — ' + a + (p ? '. Помогите подобрать аппарат.' : ': ' + d + '. Свободен ли он?');
+      return p ? 'Здравствуйте! Хочу арендовать аппарат — ' + a + '. Помогите подобрать аппарат и формат.' : 'Здравствуйте! Хочу арендовать ' + d + ' — ' + a + '. Подскажите, когда он свободен и в каком формате удобнее.';
+    };
+    var fLabel = function () { return qzTitle('[data-qz="0"]').querySelector('[data-qv="' + S.f + '"]'); };
+    var qzRender = function (r) {
+      var s = S.step;
+      r.innerHTML = s === 0 ? qzT('[data-qz="0"]') : s === 1 ? qzT('[data-qz="1"][data-f="' + S.f + '"]') : s === 2 ? qzT('[data-qz="2"]') : qzT('[data-qz="3"]');
+      if (s === 2) r.querySelector('[data-qz-devs]').insertAdjacentHTML('afterbegin', ORD.filter(function (o) { return has(o[0], S.f); }).map(qzDev).join(''));
+      var cur = s === 0 ? (S.fc ? S.f : '') : s === 1 ? String(S.w) : s === 2 ? String(S.d) : '';
+      r.querySelectorAll('[data-qa]').forEach(function (x) { x.classList.toggle('pims-ar-quiz__option_selected', x.getAttribute('data-qv') === cur); });
+      if (s === 3) {
+        var lb = fLabel(), lt = lb ? lb.getAttribute('data-qz-label') : '';
+        r.querySelector('[data-qz-val="f"]').innerHTML = lt; r.querySelector('[data-qz-val="w"]').textContent = qzWhen(); r.querySelector('[data-qz-val="d"]').textContent = qzDevName();
+        r.querySelector('[data-qz-send]').href = tg(mgText());
+        var cl = r.querySelector('[data-qz-call]'); if (cl) cl.setAttribute('data-call-note', 'Ваш выбор: ' + lt.replace(/&nbsp;/g, NB) + ' · ' + qzWhen() + ' · ' + qzDevName());
+      }
+    };
+    /* мини-превью чата (компьютер и ноутбук): что уже подставлено в сообщение */
+    var qzPreview = function () {
+      var p = root.querySelector('[data-qz-preview]'); if (!p) return;
+      if (S.step === 3) { p.textContent = mgText(); return; }
+      var lb = S.fc ? fLabel() : null, t = 'Здравствуйте! Хочу арендовать аппарат.';
+      if (lb) t += '\nФормат: ' + lb.getAttribute('data-qz-label').replace(/&nbsp;/g, NB);
+      if (S.w >= 0) t += '\nКогда: ' + qzWhen();
+      p.textContent = t;
+    };
+    var qzMs = function (e, name) { var v = getComputedStyle(e).getPropertyValue(name).trim(), n = parseFloat(v) || 0; return /ms$/.test(v) ? n : n * 1000; };   /* «.2s» или «340ms» */
+    var go = function (anim) {
+      qzPreview();
+      if (!anim) { qzRender(stepEl); return; }
+      stepEl.classList.add('pims-ar-quiz__step_out');
+      setTimeout(function () { qzRender(stepEl); void stepEl.offsetWidth; stepEl.classList.remove('pims-ar-quiz__step_out'); }, qzMs(stepEl, '--pims-ar-quiz-swap'));
+    };
+    /* первый шаг уже в разметке (его видно и в редакторе Тильды) */
+    if (stepEl.children.length) qzPreview(); else go(false);
+    var busy = false;
+    box.addEventListener('click', function (e) {
+      if (busy) return;
+      if (e.target.closest('[data-qb]')) { S.step = Math.max(0, S.step - 1); go(true); return; }
+      var b = e.target.closest('[data-qa]'); if (!b) return;
+      var i = +b.getAttribute('data-qa'), v = b.getAttribute('data-qv');
+      b.parentNode.querySelectorAll('[data-qa]').forEach(function (x) { x.classList.toggle('pims-ar-quiz__option_selected', x === b); });
+      busy = true;
+      setTimeout(function () {
+        if (i === 0) { if (v !== S.f) { S.w = -1; S.d = ''; } S.f = v; S.fc = true; S.step = 1; }
+        else if (i === 1) { S.w = +v; S.step = 2; }
+        else { S.d = v; S.step = 3; }
+        go(true);
+        setTimeout(function () { busy = false; }, qzMs(stepEl, '--pims-ar-quiz-swap') * 2);
+      }, qzMs(stepEl, '--pims-ar-quiz-pick'));
+    });
+    /* WhatsApp — пока без номера, как на сайте */
+    root.addEventListener('click', function (e) { if (e.target.closest('[data-wa],[data-max]')) e.preventDefault(); });
+    /* высота шагов = самый длинный шаг, чтобы панель не прыгала (на телефоне — по шагу: иначе пустота под вариантами) */
+    var fit = function () {
+      if (window.matchMedia('(max-width:760px)').matches) { box.style.removeProperty('--pims-ar-quiz-h'); return; }
+      var c = stepEl.cloneNode(false);
+      c.style.cssText = 'position:absolute;visibility:hidden;left:-9999px;top:0;width:' + stepEl.getBoundingClientRect().width + 'px';
+      box.appendChild(c);
+      var keep = JSON.stringify(S), mx = 0;
+      ['day', 'hour', 'any'].forEach(function (f) { for (var s = 0; s < 4; s++) { S.f = f; S.step = s; S.w = 0; S.d = 'pick'; S.fc = true; qzRender(c); mx = Math.max(mx, c.getBoundingClientRect().height); } });
+      var o = JSON.parse(keep); for (var k in o) S[k] = o[k];
+      c.remove();
+      var p = getComputedStyle(box);
+      box.style.setProperty('--pims-ar-quiz-h', Math.ceil(mx + parseFloat(p.paddingTop) + parseFloat(p.paddingBottom)) + 'px');
+    };
+    window.addEventListener('load', fit);
+    window.addEventListener('resize', function () { clearTimeout(fit.t); fit.t = setTimeout(fit, 150); });
+    setTimeout(fit, 50);
+  }

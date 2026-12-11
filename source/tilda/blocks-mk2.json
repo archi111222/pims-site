@@ -1,0 +1,40 @@
+{
+  "mk-speakers": {
+    "page": "master-klassy",
+    "name": "Мастер-классы ведут практикующие врачи",
+    "roots": [
+      "#speakers"
+    ],
+    "mods": [
+      "scrollbar",
+      "ribbon"
+    ],
+    "prerender": [
+      "#speakers"
+    ]
+  },
+  "mk-after": {
+    "page": "master-klassy",
+    "name": "Поддержка и практика после мастер-класса",
+    "roots": [
+      "#after"
+    ]
+  },
+  "mk-faq": {
+    "page": "master-klassy",
+    "name": "Частые вопросы перед записью",
+    "roots": [
+      "#faq"
+    ],
+    "mods": [
+      "faq"
+    ]
+  },
+  "mk-lead": {
+    "page": "master-klassy",
+    "name": "Шпаргалка: рабочие параметры спикеров",
+    "roots": [
+      "#lead"
+    ]
+  }
+}

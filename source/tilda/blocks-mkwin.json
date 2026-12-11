@@ -1,0 +1,35 @@
+{
+  "mk-win-mk": {
+    "page": "master-klassy",
+    "name": "Окно: мастер-класс",
+    "roots": [
+      "#mkModal"
+    ],
+    "mods": [
+      "modal"
+    ],
+    "bg": "transparent"
+  },
+  "mk-win-abn": {
+    "page": "master-klassy",
+    "name": "Окно: абонемент",
+    "roots": [
+      "#abnModal"
+    ],
+    "mods": [
+      "modal"
+    ],
+    "bg": "transparent"
+  },
+  "mk-win-sp": {
+    "page": "master-klassy",
+    "name": "Окно: спикер",
+    "roots": [
+      "#spModal"
+    ],
+    "mods": [
+      "modal"
+    ],
+    "bg": "transparent"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "ar-hero": {
+    "page": "arenda",
+    "name": "Обложка «Аренды»",
+    "roots": [
+      "#arhero"
+    ],
+    "css": ".t-rec .pims-reveal{transition:opacity var(--pims-reveal-time,.9s) var(--pims-easing,cubic-bezier(.2,.7,.2,1)) var(--pims-reveal-delay,0ms),translate var(--pims-reveal-time,.9s) var(--pims-easing,cubic-bezier(.2,.7,.2,1)) var(--pims-reveal-delay,0ms)}\n.t-rec .pims-reveal_hidden{opacity:0;translate:0 var(--pims-reveal-shift,24px)}\n@media (prefers-reduced-motion:reduce){.t-rec .pims-reveal{transition:none}.t-rec .pims-reveal_hidden{opacity:1;translate:none}}"
+  },
+  "ar-rent": {
+    "page": "arenda",
+    "name": "Аренда: каталог аппаратов",
+    "roots": [
+      "#rent"
+    ],
+    "prerender": [
+      "#hmRent"
+    ]
+  },
+  "ar-quiz": {
+    "page": "arenda",
+    "name": "Аренда: забронируйте аппарат (квиз)",
+    "roots": [
+      "#quiz"
+    ],
+    "prerender": [
+      "[data-qz-step]"
+    ]
+  },
+  "ar-earn": {
+    "page": "arenda",
+    "name": "Аренда: заработок на аппарате",
+    "roots": [
+      "#earn"
+    ],
+    "mods": [
+      "scrollbar",
+      "ribbon"
+    ],
+    "prerender": [
+      "#erT"
+    ]
+  },
+  "ar-reviews": {
+    "page": "arenda",
+    "name": "Аренда: отзывы врачей и клиник",
+    "roots": [
+      "#arrev"
+    ],
+    "mods": [
+      "scrollbar",
+      "ribbon"
+    ]
+  }
+}

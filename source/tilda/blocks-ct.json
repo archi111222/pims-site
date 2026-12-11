@@ -1,0 +1,35 @@
+{
+  "ct-hero": {
+    "page": "kontakty",
+    "name": "Обложка «Контакты»",
+    "roots": [
+      "#cthero"
+    ],
+    "css": ".t-rec .pims-reveal{transition:opacity var(--pims-reveal-time,.9s) var(--pims-easing,cubic-bezier(.2,.7,.2,1)) var(--pims-reveal-delay,0ms),translate var(--pims-reveal-time,.9s) var(--pims-easing,cubic-bezier(.2,.7,.2,1)) var(--pims-reveal-delay,0ms)}\n.t-rec .pims-reveal_hidden{opacity:0;translate:0 var(--pims-reveal-shift,24px)}\n@media (prefers-reduced-motion:reduce){.t-rec .pims-reveal{transition:none}.t-rec .pims-reveal_hidden{opacity:1;translate:none}}"
+  },
+  "ct-contacts": {
+    "page": "kontakty",
+    "name": "Контакты: Марина и форма звонка",
+    "roots": [
+      "#contacts"
+    ],
+    "mods": [
+      "form"
+    ],
+    "forms": {
+      "#ctCbForm": {
+        "name": "Имя",
+        "phone": "Телефон",
+        "agree": "Согласие"
+      }
+    },
+    "callback": "pimsCtDone"
+  },
+  "ct-requisites": {
+    "page": "kontakty",
+    "name": "Реквизиты",
+    "roots": [
+      "#requisites"
+    ]
+  }
+}
