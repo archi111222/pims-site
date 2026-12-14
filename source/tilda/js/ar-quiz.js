@@ -1,4 +1,5 @@
-  /* «Забронируйте аппарат на свою дату» (#quiz): три вопроса → готовое сообщение менеджеру в Telegram; «Оставить заявку» — окно звонка ([data-call], выбор — data-call-note).
+  /* «Забронируйте аппарат на свою дату» (#quiz): три вопроса → готовое сообщение менеджеру (пузырь на последнем шаге) в Telegram;
+     «Отправить заявку» — окно «Заказать звонок» с тем же сообщением: window.pimsCall.open({ text }), без него — [data-call] с data-call-note.
      Шаги — шаблоны в разметке (<template> в #hours), первый шаг — готовой разметкой (prerender); скрипт подставляет аппараты и выбор.
      Аппараты шага 3 — по порядку каталога «Аренды»; есть ли у аппарата формат (почасово, посуточно) — из окна аппарата (window.pimsDev, в момент показа шага).
      Время смены шагов — из токенов var(--pims-ar-quiz-pick) и var(--pims-ar-quiz-swap). */
@@ -14,6 +15,7 @@
     };
     /* значки шаблонов: у блока Тильды нет общего спрайта — в шаблоны кладём сами значки (как сборщик делает в разметке) */
     var IC = {
+    'i-phone': ['0 0 24 24', '<path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M6.6 3.5h3l1.6 4.4-2 1.3a11.5 11.5 0 0 0 5.6 5.6l1.3-2 4.4 1.6v3a2 2 0 0 1-2.1 2A16.6 16.6 0 0 1 4.6 5.6a2 2 0 0 1 2-2.1z"/>'],
     'i-ask': ['0 0 24 24', '<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M9.7 9.6a2.4 2.4 0 1 1 3.3 2.2c-.7.3-1 .8-1 1.5v.5"/><path d="M12 16.5v.2"/></g>'],
     'i-chev-l': ['7.6 5.1 7.8 13.8', '<path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m14.5 6-6 6 6 6"/>'],
     'i-chev-r': ['8.6 5.1 7.8 13.8', '<path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m9.5 6 6 6-6 6"/>'],
@@ -54,14 +56,15 @@
         el('span', 'pims-ar-quiz__opt-text', {}, el('b', 'pims-ar-quiz__opt-title', {}, o[1])) +
         el('svg', 'pims-chevron' + ' ' + 'pims-chevron_size_sm', { 'aria-hidden': 'true', viewBox: IC['i-chev-r'][0] }, IC['i-chev-r'][1]));
     };
-    var qzWhen = function () { var e = qzTitle('[data-qz="1"][data-f="' + S.f + '"]').querySelector('[data-qv="' + S.w + '"] .pims-ar-quiz__opt-title'); return e ? e.textContent : ''; };
+    var qzWhenEl = function () { return qzTitle('[data-qz="1"][data-f="' + S.f + '"]').querySelector('[data-qv="' + S.w + '"] .pims-ar-quiz__opt-title'); };
+    var qzWhen = function () { var e = qzWhenEl(); return e ? e.textContent : ''; };
     var pick = function () { return S.d === 'pick' || S.d === ''; };
     var qzDevName = function () { return pick() ? qzTitle('[data-qz="2"]').querySelector('[data-qv="pick"] .pims-ar-quiz__opt-title').textContent : label(S.d); };
+    /* сообщение менеджеру с ответами квиза — как на сайте: «Здравствуйте! Хочу арендовать InMode почасово, сегодня.»; «когда» — data-qz-msg варианта или его название строчными */
     var mgText = function () {
-      var a = qzWhen().toLowerCase(), d = qzDevName(), p = pick();
-      if (S.f === 'hour') return 'Здравствуйте! Хочу поработать почасово в ПИМС — ' + a + (p ? '. Помогите подобрать аппарат и время.' : ', на ' + d + '. Какое время свободно?');
-      if (S.f === 'day') return 'Здравствуйте! Нужен аппарат в клинику — ' + a + (p ? '. Помогите подобрать аппарат.' : ': ' + d + '. Свободен ли он?');
-      return p ? 'Здравствуйте! Хочу арендовать аппарат — ' + a + '. Помогите подобрать аппарат и формат.' : 'Здравствуйте! Хочу арендовать ' + d + ' — ' + a + '. Подскажите, когда он свободен и в каком формате удобнее.';
+      var e = qzWhenEl(), a = e ? (e.getAttribute('data-qz-msg') || e.textContent.toLowerCase()) : '', p = pick(), f = S.f === 'hour' ? ' почасово' : S.f === 'day' ? ' посуточно' : '';
+      return 'Здравствуйте! Хочу арендовать ' + (p ? 'аппарат' : qzDevName()) + f + (a ? ', ' + a : '') + '.' +
+        (p ? (S.f === 'any' ? ' Помогите подобрать аппарат и формат.' : ' Помогите подобрать аппарат.') : (S.f === 'any' ? ' Подскажите, в каком формате удобнее.' : ''));
     };
     var fLabel = function () { return qzTitle('[data-qz="0"]').querySelector('[data-qv="' + S.f + '"]'); };
     var qzRender = function (r) {
@@ -70,11 +73,11 @@
       if (s === 2) r.querySelector('[data-qz-devs]').insertAdjacentHTML('afterbegin', ORD.filter(function (o) { return has(o[0], S.f); }).map(qzDev).join(''));
       var cur = s === 0 ? (S.fc ? S.f : '') : s === 1 ? String(S.w) : s === 2 ? String(S.d) : '';
       r.querySelectorAll('[data-qa]').forEach(function (x) { x.classList.toggle('pims-ar-quiz__option_selected', x.getAttribute('data-qv') === cur); });
-      if (s === 3) {
-        var lb = fLabel(), lt = lb ? lb.getAttribute('data-qz-label') : '';
-        r.querySelector('[data-qz-val="f"]').innerHTML = lt; r.querySelector('[data-qz-val="w"]').textContent = qzWhen(); r.querySelector('[data-qz-val="d"]').textContent = qzDevName();
-        r.querySelector('[data-qz-send]').href = tg(mgText());
-        var cl = r.querySelector('[data-qz-call]'); if (cl) cl.setAttribute('data-call-note', 'Ваш выбор: ' + lt.replace(/&nbsp;/g, NB) + ' · ' + qzWhen() + ' · ' + qzDevName());
+      if (s === 3) {   /* итог: пузырь с сообщением; тот же текст — в Telegram и в заявку окна звонка */
+        var msg = mgText();
+        r.querySelector('[data-qz-msg]').textContent = msg;
+        r.querySelector('[data-qz-send]').href = tg(msg);
+        var cl = r.querySelector('[data-qz-call]'); if (cl) cl.setAttribute('data-call-note', msg);
       }
     };
     /* мини-превью чата (компьютер и ноутбук): что уже подставлено в сообщение */
@@ -97,6 +100,8 @@
     if (stepEl.children.length) qzPreview(); else go(false);
     var busy = false;
     box.addEventListener('click', function (e) {
+      var call = e.target.closest('[data-qz-call]');
+      if (call && window.pimsCall && window.pimsCall.open) { e.preventDefault(); e.stopPropagation(); window.pimsCall.open({ text: mgText() }); return; }
       if (busy) return;
       if (e.target.closest('[data-qb]')) { S.step = Math.max(0, S.step - 1); go(true); return; }
       var b = e.target.closest('[data-qa]'); if (!b) return;

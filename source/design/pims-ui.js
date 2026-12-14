@@ -2,7 +2,7 @@
    Лента: data-pims-ribbon (+ -viewport, -prev, -next, -dots); карточки поменялись — событие pims-ribbon-change на ленте. FAQ: data-pims-faq. Вкладки и манипулы: data-pims-tabs.
    Окно и меню: data-pims-modal-open="id", data-pims-modal-close; фото меню — data-pims-menu-photo / data-pims-menu-img.
    Шапка: data-pims-header (светлая после прокрутки, прячется вниз). «Менеджер на связи»: data-pims-fab. Подсказка «i»: data-pims-hint.
-   Плавающие кнопки внизу (data-pims-fab="auto", data-pims-float): после обложки, прячутся над data-pims-float-hide и с data-pims-float-stop. Форма с проверкой: data-pims-form.
+   Плавающие кнопки внизу (data-pims-fab="auto", data-pims-float): после обложки, прячутся над data-pims-float-hide и с data-pims-float-stop. Форма с проверкой: data-pims-form. Плашка cookie: data-pims-cookie.
    Подключает build.py на все страницы и в кит.
    Модули «@mod имя … @end»: сборка для Тильды (execution/tilda_build.py) кладёт в Vibe-блок только нужные — каждый блок самодостаточен.
    Модуль подключается один раз на страницу (проверка pimsUI.<имя>); pimsUI.run(корень) запускает компоненты внутри корня, каждый элемент — один раз. */
@@ -117,6 +117,7 @@
     var t;
     vp.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(update, 60); }, { passive: true });
     window.addEventListener('resize', update);
+    if (window.ResizeObserver) new ResizeObserver(update).observe(vp);   /* лента в окне: при открытии окна из скрытой становится видимой — точки и стрелки по месту */
     update();
   };
   P.use('[data-pims-ribbon]', P.ribbon);
@@ -159,7 +160,9 @@
   /* @end */
 
   /* @mod tabs */
-  /* ---------- вкладки и манипулы: выбран один ---------- */
+  /* ---------- вкладки и манипулы: выбран один ----------
+     Ряд вкладок, который листается (телефон): pims-tabs_more, пока справа есть ещё вкладки (затухание у края); нажатая вкладка выезжает к середине ряда.
+     Вкладки, которые скрипт окна строит заново (мастер-класс, «Весь прайс»), — тот же ряд data-pims-tabs: скрипт зовёт pimsUI.run(окно) или ряд стоит в разметке. */
   if (!P.tabs) {
   P.tabs = function initTabs(root) {
     var sel = root.getAttribute('data-pims-tabs') || 'pims-tabs__tab_selected';
@@ -174,6 +177,18 @@
         });
       });
     });
+    if (!root.classList.contains('pims-tabs')) return;   /* манипулы карточки аппарата — не ряд вкладок */
+    var more = function () { root.classList.toggle('pims-tabs_more', root.scrollWidth - root.clientWidth - root.scrollLeft > 1); };
+    root.addEventListener('scroll', more, { passive: true });
+    if (window.ResizeObserver) new ResizeObserver(more).observe(root); else window.addEventListener('resize', more);   /* и при открытии окна: ряд из скрытого становится видимым */
+    if (window.MutationObserver) new MutationObserver(more).observe(root, { childList: true });   /* вкладки построены заново */
+    root.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('button');
+      if (!b || b.parentNode !== root || root.scrollWidth <= root.clientWidth) return;
+      var r = root.getBoundingClientRect(), q = b.getBoundingClientRect();
+      root.scrollBy({ left: q.left + q.width / 2 - (r.left + r.width / 2), behavior: 'smooth' });
+    });
+    more();
   };
   P.use('[data-pims-tabs]', P.tabs);
   }
@@ -215,6 +230,83 @@
     var open = document.querySelector('[data-pims-modal]:not([hidden])');
     if (open) closeModal(open);
   });
+  }
+  /* @end */
+
+  /* @mod gallery */
+  /* ---------- фото в окне: плавное пролистывание и свайп ----------
+     data-pims-gallery — галерея (окна мастер-класса, аппарата, Dawei); внутри: фото data-pims-gallery-photo (его src меняет скрипт окна), стрелки data-pims-gallery-step="-1" / "1",
+     миниатюры data-pims-gallery-thumb (выбранная — aria-pressed="true"). Фото переключает по-прежнему скрипт окна; модуль перед нажатием стрелки или миниатюры кладёт поверх копию
+     прежнего фото, а когда новое готово — прежнее уезжает в сторону, новое въезжает (--pims-gallery-time, --pims-easing). Свайп по фото на сенсорном экране нажимает стрелку. */
+  if (!P.gallery) {
+  P.gallery = function initGallery(root) {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var photo = function () { return root.querySelector('[data-pims-gallery-photo]'); };
+    var time = function () { var v = getComputedStyle(root).getPropertyValue('--pims-gallery-time').trim(); return /ms$/.test(v) ? parseFloat(v) : (parseFloat(v) * 1000 || 400); };
+    var slide = function (dir) {
+      var im = photo();
+      if (!im || !im.animate || reduce.matches || !im.getAttribute('src')) return;
+      var was = im.getAttribute('src'), frame = im.parentNode, cs = getComputedStyle(im);
+      Array.prototype.forEach.call(frame.querySelectorAll('[data-pims-gallery-ghost]'), function (g) { g.remove(); });
+      var ghost = im.cloneNode(false);
+      ghost.removeAttribute('data-pims-gallery-photo'); ghost.removeAttribute('id'); ghost.setAttribute('data-pims-gallery-ghost', ''); ghost.setAttribute('alt', ''); ghost.setAttribute('aria-hidden', 'true');
+      ghost.style.objectFit = cs.objectFit; ghost.style.objectPosition = cs.objectPosition; ghost.style.backgroundColor = getComputedStyle(frame).backgroundColor;
+      frame.insertBefore(ghost, im.nextSibling);
+      setTimeout(function () {   /* скрипт окна уже сменил фото */
+        if (im.getAttribute('src') === was) { ghost.remove(); return; }
+        var run = function () {
+          if (!ghost.parentNode) return;
+          var t = time(), ease = getComputedStyle(root).getPropertyValue('--pims-easing').trim() || 'ease';
+          ghost.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(' + (-dir * 100) + '%)' }], { duration: t, easing: ease }).onfinish = function () { ghost.remove(); };
+          im.animate([{ transform: 'translateX(' + (dir * 100) + '%)' }, { transform: 'translateX(0)' }], { duration: t, easing: ease });
+        };
+        if (im.decode) im.decode().then(run, run); else run();
+      }, 0);
+    };
+    /* направление: стрелка — её шаг; миниатюра — левее или правее выбранной */
+    root.addEventListener('click', function (e) {
+      if (!e.target.closest) return;
+      var s = e.target.closest('[data-pims-gallery-step]');
+      if (s) { slide(+s.getAttribute('data-pims-gallery-step') < 0 ? -1 : 1); return; }
+      var th = e.target.closest('[data-pims-gallery-thumb]');
+      if (!th || th.getAttribute('aria-pressed') === 'true') return;
+      var all = Array.prototype.slice.call(root.querySelectorAll('[data-pims-gallery-thumb]')), cur = -1;
+      all.forEach(function (x, i) { if (x.getAttribute('aria-pressed') === 'true') cur = i; });
+      slide(all.indexOf(th) < cur ? -1 : 1);
+    }, true);
+    /* свайп по фото: влево — следующее, вправо — предыдущее */
+    var sx = null, sy = 0;
+    root.addEventListener('touchstart', function (e) {
+      sx = null;
+      var im = photo();
+      if (e.touches.length !== 1 || !im || !im.parentNode.contains(e.target) || e.target.closest('button, a')) return;
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+    }, { passive: true });
+    root.addEventListener('touchend', function (e) {
+      if (sx === null) return;
+      var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+      sx = null;
+      if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      var b = root.querySelector('[data-pims-gallery-step="' + (dx < 0 ? 1 : -1) + '"]');
+      if (b && !b.closest('[hidden]')) b.click();
+    }, { passive: true });
+  };
+  P.use('[data-pims-gallery]', P.gallery);
+  }
+  /* @end */
+
+  /* @mod mkslug */
+  /* ---------- адрес мастер-класса: pimsUI.mkslug(название, день, месяц) → «morpheus8-lumecca-0311» ----------
+     Название — короткое, как на карточке расписания (поле t в данных); латиница транслитом, нижний регистр, слова через «-», в конце день и месяц ДДММ.
+     Ссылка мастер-класса — страница «Мастер-классы» с этим адресом после #: окно мастер-класса открывается сразу. pimsUI.mkslugDate(адрес) → [день, месяц] или null. */
+  if (!P.mkslug) {
+    var slugTR = { 'а': 'a', 'б': 'b', 'в': 'v', 'г': 'g', 'д': 'd', 'е': 'e', 'ё': 'e', 'ж': 'zh', 'з': 'z', 'и': 'i', 'й': 'y', 'к': 'k', 'л': 'l', 'м': 'm', 'н': 'n', 'о': 'o', 'п': 'p', 'р': 'r', 'с': 's', 'т': 't', 'у': 'u', 'ф': 'f', 'х': 'kh', 'ц': 'ts', 'ч': 'ch', 'ш': 'sh', 'щ': 'shch', 'ъ': '', 'ы': 'y', 'ь': '', 'э': 'e', 'ю': 'yu', 'я': 'ya' };
+    var slugTwo = function (n) { n = String(+n || 0); return n.length < 2 ? '0' + n : n; };
+    P.mkslug = function (title, d, m) {
+      var s = String(title || '').toLowerCase().replace(/[а-яё]/g, function (c) { return slugTR[c]; }).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+      return (s ? s + '-' : '') + slugTwo(d) + slugTwo(m);
+    };
+    P.mkslugDate = function (slug) { var r = /(?:^|-)(\d\d)(\d\d)$/.exec(String(slug || '')); return r ? [+r[1], +r[2]] : null; };
   }
   /* @end */
 
@@ -411,6 +503,27 @@
     document.addEventListener('keydown', function (e) { if (e.key !== 'Escape') return; set(false); if (h.matches(':hover')) h.classList.add('pims-hint_off'); });
   };
   P.use('[data-pims-hint]', P.hint);
+  }
+  /* @end */
+
+  /* @mod cookie */
+  /* ---------- плашка cookie (data-pims-cookie): видна, пока не нажали «Понятно» (data-pims-cookie-ok); ответ — в localStorage.
+     Хранилище недоступно (приватный режим, запрет) — плашка просто прячется до перезагрузки. Показ и скрытие пересчитывают плавающие кнопки (модуль float слушает прокрутку). ---------- */
+  if (!P.cookie) {
+  P.cookie = function initCookie(c) {
+    var key = 'pims-cookie-ok', seen = false;
+    try { seen = window.localStorage.getItem(key) === '1'; } catch (e) {}
+    if (seen) return;
+    var ok = c.querySelector('[data-pims-cookie-ok]');
+    if (ok) ok.addEventListener('click', function () {
+      try { window.localStorage.setItem(key, '1'); } catch (e) {}
+      c.hidden = true;
+      window.dispatchEvent(new Event('scroll'));
+    });
+    c.hidden = false;
+    window.dispatchEvent(new Event('scroll'));
+  };
+  P.use('[data-pims-cookie]', P.cookie);
   }
   /* @end */
 

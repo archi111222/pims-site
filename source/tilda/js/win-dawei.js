@@ -1,4 +1,5 @@
   /* окно DAWEI (#dwModal): фото галереи — в разметке (data-dw-src, data-dw-fit), скрипт переключает; открывается по [data-dawei] из любого блока (и с клавиатуры) */
+  /* фото листаются плавно и свайпом — модуль gallery (токены --pims-gallery-time:, --pims-easing:); модели — лента pims-ribbon на телефоне */
   var M = root.querySelector('#dwModal');
   if (M && !P.daweiWin) {
     P.daweiWin = M;

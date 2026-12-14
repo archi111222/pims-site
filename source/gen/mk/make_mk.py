@@ -23,6 +23,8 @@ for sid in ['hm','mk','model']:
     s=s.replace(m.group(0),'<section class="%s mk-off"%s'%(m.group(1),m.group(2)),1)
 HERO=open(SRC+'gen/mk/hero.html',encoding='utf-8').read()
 rr('<main id="top">\n','<main id="top">\n'+HERO)
+# H1 на странице один — надзаголовок своей обложки; у скрытой обложки главной он абзацем (приёмка 14 дек., п. 1.10)
+s,n=re.subn(r'<h1 (class="pims-home-hero__eyebrow[^"]*">.*?)</h1>',r'<p \1</p>',s,count=1,flags=re.S); assert n==1
 rr('</main>','</main>\n<a class="pims-btn pims-btn_color_dark pims-page-stick" id="mqStk" href="#schedule" data-pims-float><i class="pims-page-stick__live" aria-hidden="true"></i><span><span class="pims-page-stick__full">Смотреть ближайшие</span><span class="pims-page-stick__short">Ближайшие</span> мастер‑классы</span><svg class="pims-icon pims-page-stick__up" aria-hidden="true"><use href="#i-chev-r"/></svg></a>')
 ORDER=['atm','reviews','way','about','rent','buy','preps-b','contacts','start']
 blk={}

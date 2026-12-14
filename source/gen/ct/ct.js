@@ -1,4 +1,4 @@
-/* «Контакты»: форма обратного звонка на странице — после отправки «Спасибо» с фокусом */
+/* «Контакты»: форма обратного звонка на странице — после отправки «Заявка отправлена» и «Написать в Telegram», фокус на заголовке */
 (function(){var f=document.querySelector("[data-ct-form]"),ok=document.querySelector("[data-ct-done]");if(!f||!ok)return;f.addEventListener("submit",function(e){e.preventDefault();f.hidden=true;ok.hidden=false;ok.querySelector("[data-ct-done-title]").focus()})})();
 
 /* реквизиты: скопировать (подписи кнопки — в разметке) */

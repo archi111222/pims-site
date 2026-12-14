@@ -1,4 +1,4 @@
-<section class="pims-b-ar-earn" id="pims-b-ar-earn" data-section-name="Аренда: заработок на аппарате" data-vibeblock-unique-section="yes" data-pims-ver="ar-earn@20261211-cd18a8d7">
+<section class="pims-b-ar-earn" id="pims-b-ar-earn" data-section-name="Аренда: заработок на аппарате" data-vibeblock-unique-section="yes" data-pims-ver="ar-earn@20261214-f3e487b6">
 <section class="pims-ar-earn" id="earn">
 <div class="pims-wrap pims-ar-earn__in">
 <div class="pims-section-head">
@@ -127,6 +127,7 @@ if (next) next.addEventListener('click', function () { vp.scrollBy({ left: step(
 var t;
 vp.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(update, 60); }, { passive: true });
 window.addEventListener('resize', update);
+if (window.ResizeObserver) new ResizeObserver(update).observe(vp);
 update();
 };
 P.use('[data-pims-ribbon]', P.ribbon);

@@ -1,7 +1,9 @@
   /* «Выберите мастер-класс»: расписание — данные и карточки как на сайте (скрипт страницы «Мастер-классов»). В разметке — готовые карточки (prerender), скрипт их перерисовывает:
      тема (вкладки с числом), «Ближайшие / Прошедшие» (меню из двух пунктов: Esc и щелчок мимо закрывают), «Показать ещё» (телефон — 4 карточки, ноутбук — 6, остальные — 8).
-     «Подробнее» (data-mkd, data-mkmo) открывает окно мастер-класса — его ловит само окно; нажатие на карточку мимо кнопок — как «Подробнее».
-     Плитка «Ближайший» на обложке (data-mk-next) — первый предстоящий мастер-класс отсюда же: дата, название, картинка и data-d / data-m для окна.
+     «Подробнее» — ссылка мастер-класса (#адрес из модуля mkslug; data-mkd, data-mkmo — окно мастер-класса открывает его сразу, его ловит само окно); нажатие на карточку мимо кнопок — как «Подробнее».
+     Прошедшие и ближайшие — по настоящей дате: прошедший уходит в «Прошедшие» (без записи, вместо даты «Прошёл»). Ближайших нет совсем — карточка «Новые даты скоро» (шаблон #schSoon), фильтр скрыт.
+     Плитка «Ближайший» на обложке (data-mk-next) — первый предстоящий мастер-класс отсюда же: дата, название, картинка, ссылка мастер-класса и data-d / data-m для окна;
+     ближайших нет — запасной вид из разметки (название — data-mk-soon, подпись [data-mk-next-soon] вместо [data-mk-next-when]), ссылка к расписанию.
      Разметка карточек — через el(): каждый класс отдельной строкой, чтобы сборщик взял его стили. */
   var $ = function (s, r) { return (r || root).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || root).querySelectorAll(s)); };
@@ -25,7 +27,7 @@
     /* плитка «Ближайший» на обложке: аппарат без фона */
     var CUT = {inmode: 'media/dv-inmode3.webp', vol: 'media/dv-vol2.webp', smas: 'media/dv-uf3.webp'};
     var CAT = [['all', 'Все'], ['inmode', 'InMode'], ['smas', 'SMAS-лифтинг'], ['vol', 'Volnewmer'], ['inj', 'Инъекции и нити']];
-    var MG = {10: 'октября', 11: 'ноября', 12: 'декабря'};
+    var MG = ['', 'января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
     var L = [
       {d: 3, m: 11, w: 'вт', t: 'Morpheus8 + Lumecca', p: 'Игольчатый RF-лифтинг и фотоомоложение', f: 'Теория и практика', sp: 'kolke', cat: 'inmode', cv: 'inmode'},
       {d: 6, m: 11, w: 'пт', t: 'Volnewmer', p: 'Монополярный RF-лифтинг лица и тела', f: 'Теория и практика', tag: 'Новинка', sp: 'ponomareva', cat: 'vol', cv: 'vol'},
@@ -43,9 +45,12 @@
       {d: 22, m: 10, w: 'чт', t: 'Volnewmer', p: 'Монополярный RF-лифтинг лица и тела', f: 'Теория и практика', sp: 'kolke', cat: 'vol', cv: 'vol'},
       {d: 27, m: 10, w: 'вт', t: 'Morpheus8 + Lumecca', p: 'Игольчатый RF-лифтинг и фотоомоложение', f: 'Теория и практика', sp: 'ponomareva', cat: 'inmode', cv: 'inmode'}
     ];
-    /* «сегодня» — 1 ноября, как в прототипе (даты — пример из ноябрьской афиши) */
-    var TODAY = new Date(2026, 10, 1);
-    L.forEach(function (x) { x.dt = new Date(2026, x.m - 1, x.d); x.past = x.dt < TODAY; });
+    /* прошедшие — по настоящей дате (начало сегодняшнего дня); y — год, если не 2026 (данные — как MKL на сайте) */
+    var TODAY = new Date(); TODAY.setHours(0, 0, 0, 0);
+    L.forEach(function (x) { x.dt = new Date(x.y || 2026, x.m - 1, x.d); x.past = x.dt < TODAY; });
+    var UP = L.filter(function (x) { return !x.past; }).sort(function (a, b) { return a.dt - b.dt; });
+    var slug = function (x) { return P.mkslug ? P.mkslug(x.t, x.d, x.m) : 'schedule'; };
+    var soon = $('#schSoon');
 
     var st = {c: 'all', s: 'up', all: false}, MQP = window.matchMedia('(max-width:760px)'), MQL = window.matchMedia('(min-width:1001px) and (max-width:1439px)');
     var lim = function () { return MQP.matches ? 4 : MQL.matches ? 6 : 8; };
@@ -56,10 +61,12 @@
       var tags = x.tag ? el('span', 'pims-chip', {}, x.tag) : (/^Под закупку/.test(x.f) ? el('span', 'pims-chip', { title: 'Участие без оплаты — при закупке у ПИМС, условия в карточке' }, x.f) : '');
       var ac = x.past ? el('a', 'pims-btn pims-btn_size_md pims-btn_color_dark', { href: tg('Здравствуйте! Хочу на следующий мастер-класс «' + x.t + '». Напишите, когда будет дата.'), target: '_blank', rel: 'noopener' }, 'Напомнить о&nbsp;дате')
         : el('a', 'pims-btn pims-btn_size_md pims-btn_color_red', { href: tg('Здравствуйте! Хочу записаться на мастер-класс «' + x.t + '» ' + dm + '.'), target: '_blank', rel: 'noopener' }, 'Записаться') +
-          el('button', 'pims-btn pims-btn_size_md pims-btn_color_outline', { type: 'button', 'data-mkd': x.d, 'data-mkmo': x.m }, 'Подробнее');
+          el('a', 'pims-btn pims-btn_size_md pims-btn_color_outline', { href: '#' + slug(x), 'data-mkd': x.d, 'data-mkmo': x.m }, 'Подробнее');
+      /* прошедший — вместо даты «Прошёл» */
+      var date = x.past ? el('span', 'pims-mk-card__date' + ' ' + 'pims-mk-card__date_past', {}, el('span', 'pims-mk-card__weekday', {}, 'Прошёл'))
+        : el('span', 'pims-mk-card__date', {}, el('b', 'pims-mk-card__day', {}, x.d + '.' + x.m) + el('span', 'pims-mk-card__weekday', {}, x.w));
       return el('article', 'pims-mk-card', {},
-        el('div', 'pims-mk-card__media', {}, el('img', 'pims-mk-card__photo', { src: cv[1], alt: x.t, loading: 'lazy' }) + (tags ? el('span', 'pims-mk-card__tags', {}, tags) : '') +
-          el('span', 'pims-mk-card__date', {}, el('b', 'pims-mk-card__day', {}, x.d + '.' + x.m) + el('span', 'pims-mk-card__weekday', {}, x.w))) +
+        el('div', 'pims-mk-card__media', {}, el('img', 'pims-mk-card__photo', { src: cv[1], alt: x.t, loading: 'lazy' }) + (tags ? el('span', 'pims-mk-card__tags', {}, tags) : '') + date) +
         el('div', 'pims-mk-card__body', {}, el('h3', 'pims-mk-card__title pims-text-h3', {}, nwh(x.t)) + el('p', 'pims-mk-card__text pims-text-card', {}, nwh(x.p)) +
           el('div', 'pims-mk-card__speaker pims-person pims-person_size_sm', {}, el('span', 'pims-person__avatar', {}, av ? el('img', 'pims-person__photo', { src: av, alt: s[0], loading: 'lazy' }) : el('span', 'pims-person__initials', {}, ini(s[0]))) +
             el('span', 'pims-person__text', {}, el('b', 'pims-person__name', {}, s[0]) + el('span', 'pims-person__role', {}, s[1]))) +
@@ -69,8 +76,9 @@
     var count = function (n) { return n + ' ' + (st.s === 'past' ? plural(n, ['прошедший', 'прошедших', 'прошедших']) : plural(n, ['мастер‑класс', 'мастер‑класса', 'мастер‑классов'])); };
     /* anim — карточки появляются плавно (смена темы или «Ближайшие / Прошедшие») */
     var draw = function (anim) {
-      var a = list(), n = st.all ? a.length : Math.min(lim(), a.length);
-      g.innerHTML = a.length ? a.slice(0, n).map(card).join('') : el('p', 'pims-mk-schedule__empty pims-text-body', {}, 'В этом месяце мастер‑классов по&nbsp;теме нет&nbsp;— напишите менеджеру, подскажем ближайшую дату.');
+      var a = list(), n = st.all ? a.length : Math.min(lim(), a.length), none = st.s === 'up' && !UP.length && !!soon;
+      g.innerHTML = none ? soon.innerHTML : a.length ? a.slice(0, n).map(card).join('') : el('p', 'pims-mk-schedule__empty pims-text-body', {}, 'В этом месяце мастер‑классов по&nbsp;теме нет&nbsp;— напишите менеджеру, подскажем ближайшую дату.');
+      fl.hidden = none;
       mb.parentNode.hidden = a.length <= n; mb.textContent = 'Показать ещё ' + (a.length - n);
       fl.innerHTML = CAT.map(function (c) {
         var k = L.filter(function (x) { return (st.s === 'past') === x.past && (c[0] === 'all' || x.cat === c[0]); }).length, on = c[0] === st.c;
@@ -108,12 +116,19 @@
     });
     /* обложка: плитка «Ближайший» (компьютер, планшеты) и плашка на видео (телефон) — первый предстоящий мастер-класс: дата, название, картинка;
        data-d и data-m — для окна мастер-класса (его кнопки ловит само окно) */
-    var nx = L.filter(function (x) { return x.dt >= TODAY; }).sort(function (a, b) { return a.dt - b.dt; })[0];
-    if (nx) document.querySelectorAll('[data-mk-next]').forEach(function (c) {
+    var nx = UP[0];
+    document.querySelectorAll('[data-mk-next]').forEach(function (c) {
       var d = c.querySelector('[data-mk-next-date]'), t = c.querySelector('[data-mk-next-title]'), im = c.querySelector('[data-mk-next-img]');
+      var wn = c.querySelector('[data-mk-next-when]'), sn = c.querySelector('[data-mk-next-soon]');
+      if (wn) wn.hidden = !nx; if (sn) sn.hidden = !!nx;
+      if (!nx) {
+        if (t) t.textContent = t.getAttribute('data-mk-soon');
+        c.removeAttribute('data-d'); c.removeAttribute('data-m'); c.setAttribute('href', '#schedule');
+        return;
+      }
       if (d) d.textContent = nx.d + ' ' + MG[nx.m];
       if (t) t.textContent = nx.t;
       if (im) im.src = CUT[nx.cv] || COV[nx.cv][1];
-      c.setAttribute('data-d', nx.d); c.setAttribute('data-m', nx.m);
+      c.setAttribute('data-d', nx.d); c.setAttribute('data-m', nx.m); c.setAttribute('href', '#' + slug(nx));
     });
   }

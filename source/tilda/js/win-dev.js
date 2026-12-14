@@ -2,6 +2,7 @@
      Открывается по [data-dev="<номер>"] из любого блока; другим блокам — window.pimsDev = { list, open(k), tg(text) } (договор блоков).
      Разметка, которую рисует скрипт, собирается через el(): каждый класс — отдельной строкой, чтобы сборщик взял его стили в блок.
      Пометки прототипа (.pm, «сверить») на сайт не идут. Данные и тексты — как в скрипте главной (source/design/glavnaya.src.html). */
+  /* фото листаются плавно и свайпом — модуль gallery (токены --pims-gallery-time:, --pims-easing:); вкладки — дорожка _track с затуханием у края (модуль tabs) */
   var M = root.querySelector('#devModal');
   if (M && !window.pimsDev) {
     var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -90,7 +91,7 @@ var CALC={
     /* галерея: фото аппарата целиком — на цвете фото, «до и после» — целиком на белом */
     var gal = $('#dvL', M), media = [], mi = 0;
     var chev = function (d) { return el('svg', 'pims-icon pims-btn__icon', { viewBox: d < 0 ? '7.6 5.1 7.8 13.8' : '8.6 5.1 7.8 13.8', 'aria-hidden': 'true' }, el('path', 0, { fill: 'none', stroke: 'currentColor', 'stroke-width': '1.8', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', d: d < 0 ? 'm14.5 6-6 6 6 6' : 'm9.5 6 6 6-6 6' })); };
-    var arrow = function (d) { return el('button', 'pims-btn pims-btn_shape_round pims-btn_color_soft', { type: 'button', 'data-m': d, 'aria-label': d < 0 ? 'Предыдущее фото' : 'Следующее фото' }, chev(d)); };
+    var arrow = function (d) { return el('button', 'pims-btn pims-btn_shape_round pims-btn_color_soft', { type: 'button', 'data-m': d, 'data-pims-gallery-step': d, 'aria-label': d < 0 ? 'Предыдущее фото' : 'Следующее фото' }, chev(d)); };
     var go = function (i) {
       if (!media.length) return;
       mi = (i + media.length) % media.length;
@@ -122,10 +123,10 @@ var CALC={
       media = DMED[d.n] || [['media/rc-m8.jpg', d.n, '', '']]; mi = 0;
       var one = media.length < 2 ? { hidden: '' } : {};
       gal.innerHTML = el('div', 'pims-item-window__main', {},
-        el('img', 'pims-item-window__photo', { alt: null }) + el('span', 'pims-chip pims-item-window__caption') +
+        el('img', 'pims-item-window__photo', { alt: null, 'data-pims-gallery-photo': true }) + el('span', 'pims-chip pims-item-window__caption') +
         el('div', 'pims-item-window__nav', one, el('span', 'pims-chip pims-item-window__count') + arrow(-1) + arrow(1)) +
         el('div', 'pims-item-window__thumbs', one, media.map(function (m, i) {
-          return el('button', 'pims-item-window__thumb', { type: 'button', 'data-mi': i, 'aria-label': m[1] }, el('img', 'pims-item-window__thumb-img', { src: m[0], alt: null, loading: 'lazy' }));
+          return el('button', 'pims-item-window__thumb', { type: 'button', 'data-mi': i, 'data-pims-gallery-thumb': true, 'aria-label': m[1] }, el('img', 'pims-item-window__thumb-img', { src: m[0], alt: null, loading: 'lazy' }));
         }).join('')));
       go(0);
       var fs = ['hour', 'day'].filter(function (x) { return d.m[x]; }), lab = function (x) { return x === 'day' && d.long ? 'В вашей клинике' : F[x]; };
@@ -134,23 +135,24 @@ var CALC={
       }).join('');
       $('[data-dv-title]', M).textContent = d.n;
       var sb = $('[data-dv-sub]', M); sb.hidden = !d.sub; sb.innerHTML = d.sub || '';
-      $('[data-dv-desc]', M).innerHTML = DDESC[d.n] || d.t + '. Описание — ждём от ПИМС.';
+      $('[data-dv-desc]', M).innerHTML = DDESC[d.n] || d.t + '.';
       $('[data-dv-meta]', M).innerHTML = fs.map(function (x) { return el('div', 'pims-item-window__meta-item', {}, el('span', 'pims-item-window__meta-label pims-text-caption', {}, lab(x)) + el('b', 'pims-item-window__meta-value', {}, d.m[x][0] + ' ' + d.m[x][1])); }).join('');
       var own = $('[data-dv-own]', M); own.hidden = !DBUY[d.n];
       if (DBUY[d.n]) { $('[data-dv-own-price]', own).textContent = DBUY[d.n][0]; $('[data-dv-own-text]', own).textContent = DBUY[d.n][1]; }
       var pr = $('[data-dv-prices]', M);
       pr.innerHTML = d.rows.map(function (r) { return sec(r[0], sub(r[1]) + (r[2] ? el('p', 'pims-item-window__note pims-text-card', {}, r[2]) : '')); }).join('') +
         (d.tips ? sec(pr.dataset.tipsTitle, sub(d.tips)) : '');
-      var cl = $('[data-dv-calcs]', M), kind = d.calcs ? 'calc' : (d.earn ? 'earn' : (d.vid ? '' : 'wait'));
+      /* данных нет — вкладка скрыта целиком, без «ждём» (как на сайте, приёмка 14 дек., п. 1.7) */
+      var cl = $('[data-dv-calcs]', M), kind = d.calcs ? 'calc' : (d.earn ? 'earn' : ''); $('[data-dv-tabs] [data-t=earn]', M).hidden = !d.calcs && !d.earn && !d.vid;
       cl.innerHTML = d.calcs ? d.calcs.map(function (c) { var e = ex(c); return calcCard(CALC[c].n, '', fmt(e.net) + '&nbsp;₽', [[e.l1, fmt(e.rev) + '&nbsp;₽'], [e.l2, '−' + fmt(e.cost) + '&nbsp;₽']], '≈&nbsp;' + fmt(e.net * 2) + '&nbsp;₽'); }).join('') :
         (d.earn ? calcCard(d.n, d.earn.k, d.earn.b, d.earn.li, '') : '');
       cl.hidden = !cl.innerHTML; $('[data-dv-vid]', M).hidden = !d.vid;
-      $$('[data-dv-note]', M).forEach(function (n) { n.hidden = n.dataset.dvNote !== kind || (kind === 'wait' && !!d.vid); });
+      $$('[data-dv-note]', M).forEach(function (n) { n.hidden = n.dataset.dvNote !== kind; });
       $('[data-dv-hp-tab]', M).hidden = !d.hp;
       $('[data-dv-hps]', M).innerHTML = (d.hp || []).map(function (h) { return el('div', 'pims-item-window__hp', {}, el('b', 'pims-item-window__hp-name', {}, h[0]) + el('span', 'pims-item-window__hp-text pims-text-card', {}, h[1])); }).join('');
       var z = DZN[d.n];
       $('[data-dv-zones]', M).innerHTML = z ? z.map(function (g) { return sec(g[0], el('ul', 'pims-item-window__list pims-text-body', {}, g[1].map(function (x) { return el('li', 'pims-item-window__item pims-item-window__item_dash', {}, x); }).join(''))); }).join('') : '';
-      $('[data-dv-zone-note]', M).hidden = !z; $('[data-dv-zone-wait]', M).hidden = !!z;
+      $('[data-dv-zone-note]', M).hidden = !z; $('[data-dv-tabs] [data-t=zone]', M).hidden = !z;
       tab('price');
       var md = d.m.day ? 'day' : 'hour', rent = $('[data-dv-rent]', M);
       rent.href = tg('Здравствуйте! ' + FT[md].replace('%s', d.n)); $('[data-dv-rent-day]', rent).hidden = md !== 'day'; $('[data-dv-rent-hour]', rent).hidden = md === 'day';

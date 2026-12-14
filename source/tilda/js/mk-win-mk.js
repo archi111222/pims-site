@@ -3,6 +3,7 @@
      Открывается из любого блока: [data-mkd="<число>"][data-mkmo="<номер месяца>"] — «Подробнее» в карточке расписания (и щелчок по самой карточке .pims-mk-card);
      [data-mk-next] — плитка «Ближайший» на обложке (data-d, data-m; без них — ближайший мастер-класс). «Внести предоплату» — [data-call], его ловит окно звонка.
      Другим блокам — window.pimsMK = { list, up, past, open(i), openDate(d, m), tg(x), remind(x) }.
+     Ссылка мастер-класса — /master-klassy#<pimsUI.mkslug(t, день, месяц)>: окно открывается сразу; открытое окно ставит свою ссылку в адрес, закрытое — убирает. «Поделиться» — [data-mk-share].
      Разметка, которую рисует скрипт, собирается через el(): каждый класс — отдельной строкой, чтобы сборщик взял его стили в блок. Пометки прототипа (.pm) на сайт не идут. */
   var M = root.querySelector('#mkModal');
   if (M && !window.pimsMK) {
@@ -29,7 +30,7 @@
     };
     var ico = function (n, cls) { return el('svg', cls, { 'aria-hidden': 'true', viewBox: ICO[n][0] }, ICO[n][1]); };
 
-    /* данные — как в скрипте страницы сайта (прототип: «сегодня» — 1 ноября 2026) */
+    /* данные — как в скрипте страницы сайта; прошедший — по настоящей дате */
 var TYPES={
   inmode:{grp:"InMode",forw:"Для врачей, которые хотят начать работать на InMode или уже работают, но не уверены в параметрах. Уходите с поставленной рукой и протоколами, которые можно применять на следующий день.",
     learn:["как подбирать глубину и энергию под тип кожи и зону","как сочетать Morpheus8 и Lumecca и в каком порядке","как подготовить пациента и вести его после процедуры","что делать, если реакция пошла не по плану"],
@@ -57,10 +58,10 @@ var MK=[
   {d:12,m:"ноя",w:"чт",t:"Полимолочная кислота и пилинг Exo-Clarity",p:"Коллагеностимуляция и пилинг с ПДРН и экзосомами",f:"Под закупку препарата",n:"Полимолочная кислота и пилинг Exo-Clarity System",sp:["anganova"],type:"inj",cat:"inj"},
   {d:13,m:"ноя",w:"пт",t:"Ultraformer III и BeeLift",p:"SMAS-лифтинг лица и тела",f:"Теория и практика",n:"SMAS-лифтинг: Ultraformer III и BeeLift",sp:["ponomareva"],type:"smas",cat:"smas"},
   {d:17,m:"ноя",w:"вт",t:"Нитевой лифтинг",p:"Нити Gruzdev Trend и методика Triple face lift",f:"Под закупку нитей",n:"Нитевой лифтинг: нити Gruzdev Trend и Triple face lift",sp:["abaev"],type:"thr",cat:"inj"},
-  {d:19,m:"ноя",w:"чт",t:"Volnewmer",p:"Индивидуальная постановка руки со спикером",f:"Постановка руки",tag:"Новинка",n:"Индивидуальная постановка руки: Volnewmer",ps:"Монополярный RF-лифтинг — один на один со спикером",sp:["kolke"],type:"ind",cat:"vol"},
+  {d:19,m:"ноя",w:"чт",t:"Постановка руки на Volnewmer",p:"Индивидуальная постановка руки со спикером",f:"Постановка руки",tag:"Новинка",n:"Индивидуальная постановка руки: Volnewmer",ps:"Монополярный RF-лифтинг — один на один со спикером",sp:["kolke"],type:"ind",cat:"vol"},
   {d:23,m:"ноя",w:"пн",t:"Morpheus8 + Lumecca",p:"Игольчатый RF-лифтинг и фотоомоложение",f:"Теория и практика",sp:["ponomareva"],type:"inmode",cat:"inmode"},
-  {d:30,m:"ноя",w:"пн",t:"Volnewmer",p:"Интенсив: протоколы, практика и экономика процедуры",f:"Интенсив",tag:"Новинка",n:"Интенсив по Volnewmer",ps:"Протоколы, практика на моделях и экономика процедуры",sp:["kolke"],type:"volint",cat:"vol"},
-  {d:4,m:"окт",w:"вс",t:"Morpheus8 + Lumecca",p:"Индивидуальная постановка руки со спикером",f:"Постановка руки",n:"Индивидуальная постановка руки: Morpheus8 + Lumecca",ps:"Игольчатый RF-лифтинг и фотоомоложение — один на один со спикером",sp:["kuzovleva"],type:"indm",cat:"inmode"},
+  {d:30,m:"ноя",w:"пн",t:"Интенсив по Volnewmer",p:"Интенсив: протоколы, практика и экономика процедуры",f:"Интенсив",tag:"Новинка",n:"Интенсив по Volnewmer",ps:"Протоколы, практика на моделях и экономика процедуры",sp:["kolke"],type:"volint",cat:"vol"},
+  {d:4,m:"окт",w:"вс",t:"Постановка руки на Morpheus8 + Lumecca",p:"Индивидуальная постановка руки со спикером",f:"Постановка руки",n:"Индивидуальная постановка руки: Morpheus8 + Lumecca",ps:"Игольчатый RF-лифтинг и фотоомоложение — один на один со спикером",sp:["kuzovleva"],type:"indm",cat:"inmode"},
   {d:6,m:"окт",w:"вт",t:"Morpheus8 + Lumecca",p:"Игольчатый RF-лифтинг и фотоомоложение",f:"Теория и практика",sp:["kolke"],type:"inmode",cat:"inmode"},
   {d:8,m:"окт",w:"чт",t:"Volnewmer",p:"Монополярный RF-лифтинг лица и тела",f:"Теория и практика",sp:["ponomareva"],type:"vol",cat:"vol"},
   {d:12,m:"окт",w:"пн",t:"Juvelook и Lenisna",p:"Инъекционные коллагеностимуляторы",f:"Под закупку препарата",sp:["svyatogor"],type:"inj",cat:"inj"},
@@ -72,8 +73,8 @@ var MN={"окт":"10","ноя":"11"},WD={"пн":"понедельник","вт":
 var MF={"окт":"октября","ноя":"ноября"};
 TYPES.indm=Object.assign({},TYPES.ind,{grp:"InMode",solo:"по запросу"});
 TYPES.gt=Object.assign({},TYPES.thr,{forw:"Экспертный курс по нитям Gruzdev Trend. Проходит под закупку.",rows:null});
-/* прошедшие: в прототипе «сегодня» — 1 ноября; на сайте — текущая дата */
-var TODAY=new Date(2026,10,1);
+/* прошедшие — по настоящей дате (начало сегодняшнего дня), как в расписании (mk-schedule) и на сайте */
+var TODAY=new Date();TODAY.setHours(0,0,0,0);
 MK.forEach(function(x,i){x.i=i;x.dt=new Date(2026,+MN[x.m]-1,x.d);x.past=x.dt<TODAY});
 var UP=MK.filter(function(x){return !x.past}).sort(function(a,b){return a.dt-b.dt});
 var PAST=MK.filter(function(x){return x.past}).sort(function(a,b){return b.dt-a.dt});
@@ -95,7 +96,7 @@ GAL.volint=GAL.vol;GAL.ind=GAL.vol;GAL.indm=GAL.inmode;GAL.thr=GAL.inj;GAL.gt=GA
       im.src = m[2]; im.alt = m[1]; $('.pims-item-window__caption', gal).textContent = m[1]; $('.pims-item-window__count', gal).textContent = (mI + 1) + ' / ' + MEDIA.length;
       $$('.pims-item-window__thumb', gal).forEach(function (b, k) { var on = k === mI; b.classList.toggle('pims-item-window__thumb_on', on); b.setAttribute('aria-pressed', on); });
     };
-    var arrow = function (d) { return el('button', 'pims-btn pims-btn_shape_round pims-btn_color_soft', { type: 'button', 'data-m': d, 'aria-label': d < 0 ? 'Предыдущее фото' : 'Следующее фото' }, ico(d < 0 ? 'chev-l' : 'chev-r', 'pims-icon pims-btn__icon')); };
+    var arrow = function (d) { return el('button', 'pims-btn pims-btn_shape_round pims-btn_color_soft', { type: 'button', 'data-m': d, 'data-pims-gallery-step': d, 'aria-label': d < 0 ? 'Предыдущее фото' : 'Следующее фото' }, ico(d < 0 ? 'chev-l' : 'chev-r', 'pims-icon pims-btn__icon')); };
 
     /* куски окна */
     var chip = function (cls, t) { return el('span', cls, {}, t); };
@@ -123,10 +124,10 @@ GAL.volint=GAL.vol;GAL.ind=GAL.vol;GAL.indm=GAL.inmode;GAL.thr=GAL.inj;GAL.gt=GA
       var T = TYPES[x.type];
       MEDIA = GAL[x.type] || GAL.inmode;
       var one = MEDIA.length < 2 ? { hidden: true } : {};
-      gal.innerHTML = el('div', 'pims-item-window__main', {}, el('img', 'pims-item-window__photo', { alt: null }) + el('span', 'pims-chip pims-item-window__caption') +
+      gal.innerHTML = el('div', 'pims-item-window__main', {}, el('img', 'pims-item-window__photo', { alt: null, 'data-pims-gallery-photo': true }) + el('span', 'pims-chip pims-item-window__caption') +
         el('div', 'pims-item-window__nav', one, el('span', 'pims-chip pims-item-window__count') + arrow(-1) + arrow(1)) +
         el('div', 'pims-item-window__thumbs', one, MEDIA.map(function (m, k) {
-          return el('button', 'pims-item-window__thumb', { type: 'button', 'data-mi': k, 'aria-label': m[1] }, el('img', 'pims-item-window__thumb-img', { src: m[2], alt: null }));
+          return el('button', 'pims-item-window__thumb', { type: 'button', 'data-mi': k, 'data-pims-gallery-thumb': true, 'aria-label': m[1] }, el('img', 'pims-item-window__thumb-img', { src: m[2], alt: null }));
         }).join('')));
       mediaGo(0);
       $('#mkHd', M).innerHTML = el('div', 'pims-item-window__tags', {}, (x.past ? chip('pims-chip pims-chip_color_grey', 'Прошёл') : '') + tags(x)) +
@@ -140,11 +141,11 @@ GAL.volint=GAL.vol;GAL.ind=GAL.vol;GAL.indm=GAL.inmode;GAL.thr=GAL.inj;GAL.gt=GA
       else if (T.solo) pr = kvrow('Постановка руки', T.solo, 'Один на&nbsp;один со&nbsp;спикером и&nbsp;вашей моделью.');
       else pr = kvrow(x.f || 'Под закупку', '0&nbsp;₽', 'Участие без оплаты&nbsp;— при закупке ' + (/нит/.test(x.f) ? 'нитей' : 'препарата') + ' у&nbsp;ПИМС. ' + (/Под закупку/.test(T.buy) ? 'Объём закупки подскажет менеджер.' : T.buy + '.'));
       var prepay = x.past ? '' : kvrow('Предоплата при записи', '5&nbsp;000&nbsp;₽', 'Вносит врач, а&nbsp;не&nbsp;модель,&nbsp;— она бронирует за&nbsp;вами место на&nbsp;мастер‑классе. На&nbsp;следующий день менеджер свяжется и&nbsp;уточнит детали.',
-        el('button', 'pims-btn pims-btn_size_md pims-btn_color_outline pims-item-window__prepay', { type: 'button', 'data-call': true }, 'Внести предоплату'));
+        el('div', 'pims-item-window__prepay', {}, el('button', 'pims-btn pims-btn_size_md pims-btn_color_outline', { type: 'button', 'data-call': true }, 'Внести предоплату')));
       var note = T.model ? el('p', 'pims-item-window__note pims-text-card', {}, 'Модель&nbsp;— ваш пациент или знакомый: на&nbsp;нём вы делаете процедуру под&nbsp;контролем спикера. У&nbsp;каждого врача на&nbsp;практике свой час и&nbsp;своя модель.') : '';
       var dayH = T.solo ? el('p', 'pims-item-window__text pims-text-body', {}, 'Время согласуете с&nbsp;менеджером. Спикер работает только с&nbsp;вами и&nbsp;вашей моделью&nbsp;— без группы, в&nbsp;спокойном темпе.') :
         el('ol', 'pims-item-window__timeline', {}, DAY.map(function (r) { return el('li', 'pims-item-window__step', {}, el('b', 'pims-item-window__time', {}, r[0]) + el('span', 'pims-text-card', {}, r[1])); }).join(''));
-      var resH = el('div', 'pims-item-window__results', {}, result('cert', 'Сертификат ПИМС', 'о&nbsp;прохождении мастер‑класса') + result('tg', 'Чат врачей со&nbsp;спикерами', 'вопросы спикерам после&nbsp;обучения'));
+      var resH = el('div', 'pims-item-window__results', {}, result('cert', 'Сертификат ПИМС', 'о&nbsp;прохождении мастер‑класса') + result('tg', 'Чат&nbsp;со&nbsp;спикерами', 'вопросы спикерам после&nbsp;обучения'));
       var progH = sec('Что разберём', el('ul', 'pims-item-window__list pims-text-body', {}, T.learn.map(function (t) { return el('li', 'pims-item-window__item pims-item-window__item_dash', {}, t); }).join(''))) + sec('Что получите', resH);
       var stepsH = el('ol', 'pims-item-window__steps pims-text-body', {}, li('Напишите менеджеру, на&nbsp;какой мастер‑класс и&nbsp;дату хотите.') +
         li('Скажите, придёте&nbsp;ли с&nbsp;моделью и&nbsp;на&nbsp;какую процедуру,&nbsp;— менеджер подберёт вам час на&nbsp;практике. Модель приходит к&nbsp;своему времени.') +
@@ -152,7 +153,7 @@ GAL.volint=GAL.vol;GAL.ind=GAL.vol;GAL.indm=GAL.inmode;GAL.thr=GAL.inj;GAL.gt=GA
       var TB = [['prog', 'Программа', progH], ['price', 'Стоимость', el('div', 'pims-item-window__prices', {}, pr + prepay) + note],
         ['day', 'Как проходит', sec(T.solo ? 'Как проходит' : 'Расписание дня', dayH) + sec('Что взять с&nbsp;собой', el('p', 'pims-item-window__text pims-text-body', {}, 'Медицинский костюм и&nbsp;сменную обувь.'))],
         ['rec', 'Как записаться', stepsH]];
-      $('#mkBd', M).innerHTML = el('div', 'pims-tabs pims-tabs_fill pims-item-window__tablist', { role: 'tablist', 'aria-label': 'О мастер-классе', 'data-pims-tabs': true }, TB.map(function (t, k) {
+      $('#mkBd', M).innerHTML = el('div', 'pims-tabs pims-tabs_track pims-item-window__tablist', { role: 'tablist', 'aria-label': 'О мастер-классе', 'data-pims-tabs': true }, TB.map(function (t, k) {
         return el('button', k === 0 ? 'pims-tabs__tab pims-tabs__tab_selected' : 'pims-tabs__tab', { type: 'button', role: 'tab', 'aria-selected': String(k === 0), 'data-t': t[0] }, t[1]);
       }).join('')) + TB.map(function (t, k) { return el('div', 'pims-item-window__pane', k === 0 ? { role: 'tabpanel', 'data-p': t[0] } : { role: 'tabpanel', 'data-p': t[0], hidden: true }, t[2]); }).join('');
       $('#mkAct', M).innerHTML = el('div', 'pims-person pims-item-window__manager', {}, el('span', 'pims-person__avatar', {}, el('img', 'pims-person__photo', { src: 'media/av-marina.jpg', alt: null })) +
@@ -161,9 +162,34 @@ GAL.volint=GAL.vol;GAL.ind=GAL.vol;GAL.indm=GAL.inmode;GAL.thr=GAL.inj;GAL.gt=GA
           el('a', 'pims-btn pims-btn_color_red pims-item-window__main-btn', { href: tgText(x), target: '_blank', rel: 'noopener' }, ico('tg', 'pims-icon pims-btn__icon') + 'Записаться')) +
           el('a', 'pims-btn pims-btn_color_ghost pims-item-window__call', { href: 'tel:+79811707828' }, ico('phone', 'pims-icon pims-btn__icon') + el('span', 'pims-item-window__call-label', {}, 'Позвонить')) +
           (!x.past ? el('button', 'pims-btn pims-btn_color_ghost pims-item-window__bar-prepay', { type: 'button', 'data-call': true }, 'Внести предоплату') : ''));
+      P.run(M);   /* вкладки построены заново: затухание у края ряда (модуль tabs); галерея — пролистывание и свайп (gallery, --pims-gallery-time:, --pims-easing:) */
       others(); P.modal.open(M);
       $('.pims-item-window__body', M).scrollTop = 0;
+      cur = x; var sh = $('[data-mk-share-done]', M); if (sh) sh.hidden = true; setUrl(slugOf(x));
     };
+    /* ссылка мастер-класса (модуль mkslug): страница с #адресом — окно этого мастер-класса открывается сразу (и при смене адреса);
+       открыли окно — адрес страницы становится ссылкой мастер-класса, закрыли — без #. Адрес — из короткого названия t и даты, как на сайте */
+    var cur = null;
+    var slugOf = function (x) { return P.mkslug(x.t, x.d, +MN[x.m]); };
+    var bySlug = function (h) {
+      h = String(h || '').replace(/^#/, ''); try { h = decodeURIComponent(h); } catch (e) {}
+      var dm = P.mkslugDate(h); if (!dm) return null;
+      var a = MK.filter(function (x) { return slugOf(x) === h; }); if (a.length) return a[0];
+      a = MK.filter(function (x) { return x.d === dm[0] && +MN[x.m] === dm[1]; }); return a.length === 1 ? a[0] : null;   /* название поменяли — старая ссылка находит мастер-класс по дате */
+    };
+    var setUrl = function (h) { if (history.replaceState) history.replaceState(history.state, '', location.pathname + location.search + (h ? '#' + h : '')); };
+    var fromHash = function () { var x = bySlug(location.hash); if (x && !(cur === x && !M.hidden)) openMK(x.i); };
+    new MutationObserver(function () { if (M.hidden && bySlug(location.hash)) setUrl(''); }).observe(M, { attributes: true, attributeFilter: ['hidden'] });
+    window.addEventListener('hashchange', fromHash);
+    /* «Поделиться»: на телефоне — системное меню «Отправить», на компьютере — ссылка в буфер и «Ссылка скопирована» (текст — в разметке окна) */
+    M.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-mk-share]'); if (!b || !cur) return;
+      var url = location.origin + location.pathname + location.search + '#' + slugOf(cur), s = $('[data-mk-share-done]', M);
+      if (navigator.share && window.matchMedia('(pointer:coarse)').matches) { navigator.share({ title: cur.n || cur.t, url: url }).catch(function () {}); return; }
+      var done = function () { if (!s) return; s.hidden = false; clearTimeout(M.pimsShareT); M.pimsShareT = setTimeout(function () { s.hidden = true; }, 2000); };
+      var fb = function () { var a = document.createElement('textarea'); a.value = url; a.setAttribute('readonly', ''); a.style.cssText = 'position:fixed;opacity:0;pointer-events:none'; M.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (x) {} a.remove(); b.focus(); done(); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, fb); else fb();
+    });
     var openDate = function (d, m) { var x = MK.filter(function (y) { return y.d === d && y.m === NM[m]; })[0]; if (x) openMK(x.i); };
 
     gal.addEventListener('click', function (e) { var b = e.target.closest('[data-m]'); if (b) { mediaGo(mI + +b.dataset.m); return; } var t = e.target.closest('[data-mi]'); if (t) mediaGo(+t.dataset.mi); });
@@ -178,10 +204,16 @@ GAL.volint=GAL.vol;GAL.ind=GAL.vol;GAL.indm=GAL.inmode;GAL.thr=GAL.inj;GAL.gt=GA
       var b = e.target.closest('[data-mkd]');
       if (b) { e.preventDefault(); openDate(+b.dataset.mkd, +b.dataset.mkmo); return; }
       var n = e.target.closest('[data-mk-next]');
-      if (n) { e.preventDefault(); if (n.dataset.d && n.dataset.m) openDate(+n.dataset.d, +n.dataset.m); else if (UP[0]) openMK(UP[0].i); return; }
+      if (n) {   /* ближайших нет — плитка ведёт к расписанию («Новые даты скоро») обычной ссылкой */
+        if (n.dataset.d && n.dataset.m) { e.preventDefault(); openDate(+n.dataset.d, +n.dataset.m); } else if (UP[0]) { e.preventDefault(); openMK(UP[0].i); }
+        return;
+      }
       /* щелчок по карточке расписания (не по ссылке и не по кнопке) — как «Подробнее» */
       var c = e.target.closest('.pims-mk-card');
       if (c && !e.target.closest('a, button')) { var k = c.querySelector('[data-mkd]'); if (k) openDate(+k.dataset.mkd, +k.dataset.mkmo); }
     }, true);
     window.pimsMK = { list: MK, up: UP, past: PAST, open: openMK, openDate: openDate, tg: tgText, remind: remText };
+    if (!(all && all.getAttribute('data-tilda-mode') === 'edit')) {   /* в редакторе окно по адресу не открываем */
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fromHash); else fromHash();
+    }
   }

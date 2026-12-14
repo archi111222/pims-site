@@ -12,3 +12,9 @@
       if (!run) { run = true; requestAnimationFrame(step); }
     });
   }
+  /* видео обложки: сначала постер, ролик — после загрузки страницы (не отнимает сеть у текста, шрифтов и картинок); разметку готовит сборщик (video_later) */
+  var hv = root.querySelector('.pims-home-hero__video');
+  if (hv && hv.getAttribute('data-src') && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var hgo = function () { hv.src = hv.getAttribute('data-src'); hv.autoplay = true; var pr = hv.play(); if (pr && pr.catch) pr.catch(function () {}); };
+    if (document.readyState === 'complete') hgo(); else window.addEventListener('load', hgo);
+  }

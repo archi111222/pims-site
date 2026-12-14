@@ -38,6 +38,9 @@
     "prerender": [
       "#offer",
       "#offerS"
+    ],
+    "video_later": [
+      "pims-home-hero__video"
     ]
   },
   "start": {
@@ -70,7 +73,7 @@
         "name": "Имя",
         "phone": "Телефон",
         "agree": "Согласие",
-        "choice": "Выбор"
+        "choice": "Ответы квиза"
       }
     },
     "callback": "pimsCallDone",

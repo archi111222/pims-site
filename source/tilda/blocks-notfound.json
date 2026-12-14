@@ -1,0 +1,9 @@
+{
+  "notfound": {
+    "page": ".tmp/notfound-src/index",
+    "name": "Страница 404",
+    "roots": [
+      "#notfound"
+    ]
+  }
+}

@@ -6,7 +6,9 @@
       "#devModal"
     ],
     "mods": [
-      "modal"
+      "modal",
+      "tabs",
+      "gallery"
     ],
     "bg": "transparent"
   },
@@ -28,7 +30,9 @@
       "#dwModal"
     ],
     "mods": [
-      "modal"
+      "modal",
+      "ribbon",
+      "gallery"
     ],
     "bg": "transparent"
   },

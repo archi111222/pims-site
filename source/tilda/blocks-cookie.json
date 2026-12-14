@@ -1,0 +1,13 @@
+{
+  "cookie": {
+    "page": "index",
+    "name": "Плашка cookie",
+    "roots": [
+      "#pimsCookie"
+    ],
+    "mods": [
+      "cookie"
+    ],
+    "bg": "transparent"
+  }
+}

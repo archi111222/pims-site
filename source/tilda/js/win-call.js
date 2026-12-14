@@ -1,20 +1,28 @@
-  /* окно «Заказать звонок»: открывается из любого блока по [data-call] (в момент нажатия); выбор из квиза — data-call-note.
-     Отправка — библиотекой форм Тильды (получатели проекта); своя проверка полей — модуль form; после отправки — «Спасибо» в окне (callback, без всплывающего окна Тильды) */
+  /* окно «Заказать звонок»: открывается из любого блока по [data-call] (в момент нажатия) — без подставленного текста;
+     window.pimsCall.open({ text, title }) — с подставленным текстом (виден над полями и уходит в заявке скрытым полем «Ответы квиза») и своим заголовком (необязательно), как на сайте.
+     Отправка — библиотекой форм Тильды (получатели проекта); своя проверка полей — модуль form; после отправки — «Заявка отправлена» в окне (callback, без всплывающего окна Тильды) */
   var M = root.querySelector('#cbModal'), form = M && M.querySelector('#cbForm'), done = M && M.querySelector('.pims-photo-modal__done');
   if (M && form && !P.callWin) {
     P.callWin = M;
-    var showDone = function () { form.hidden = true; done.hidden = false; };
+    var tt = M.querySelector('#cbTitle'), T0 = tt.innerHTML, box = M.querySelector('[data-cb-choice]'), inp = M.querySelector('[data-cb-choice-input]');
+    var showDone = function () { form.hidden = true; done.hidden = false; var h = done.querySelector('[data-cb-done-title]'); if (h) h.focus(); };
     window.pimsCallDone = function () { showDone(); };
+    window.pimsCall = {
+      open: function (o) {
+        o = o || {}; var t = o.text || '';
+        document.querySelectorAll('[data-pims-modal]').forEach(function (m) { if (m !== M && !m.hidden) P.modal.close(m); });
+        form.hidden = false; done.hidden = true; if (window.pimsForm) window.pimsForm.clear(form);
+        box.textContent = t; box.hidden = !t; inp.value = t;
+        if (o.title) tt.textContent = o.title; else tt.innerHTML = T0;
+        P.modal.open(M);
+        setTimeout(function () { var i = form.querySelector('.pims-field__input'); if (i) i.focus(); }, 60);
+      }
+    };
     document.addEventListener('click', function (e) {
       var c = e.target.closest && e.target.closest('[data-call]');
       if (!c) return;
       e.preventDefault();
-      document.querySelectorAll('[data-pims-modal]').forEach(function (m) { if (m !== M && !m.hidden) P.modal.close(m); });
-      form.hidden = false; done.hidden = true; if (window.pimsForm) window.pimsForm.clear(form);
-      var ch = c.getAttribute('data-call-note') || '', box = M.querySelector('[data-cb-choice]');
-      box.textContent = ch; box.hidden = !ch; M.querySelector('[data-cb-choice-input]').value = ch;
-      P.modal.open(M);
-      setTimeout(function () { var i = form.querySelector('.pims-field__input'); if (i) i.focus(); }, 60);
+      window.pimsCall.open();
     });
     form.addEventListener('submit', function (e) {
       e.preventDefault();

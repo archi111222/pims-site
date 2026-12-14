@@ -2,42 +2,42 @@
  "header": {
   "name": "Шапка и меню",
   "page": "index",
-  "size": 49739,
-  "hash": "d70b1381",
-  "ver": "header@20261211-d70b1381",
+  "size": 49607,
+  "hash": "e2669687",
+  "ver": "header@20261214-e2669687",
   "icons": 5
  },
  "home-hero": {
   "name": "Обложка главной",
   "page": "index",
-  "size": 46986,
-  "hash": "920e5dfa",
-  "ver": "home-hero@20261211-920e5dfa",
+  "size": 47204,
+  "hash": "a0111d79",
+  "ver": "home-hero@20261214-a0111d79",
   "icons": 1
  },
  "start": {
   "name": "С чего начать",
   "page": "index",
-  "size": 21836,
-  "hash": "f3727566",
-  "ver": "start@20261211-f3727566",
+  "size": 21951,
+  "hash": "ea4c46c9",
+  "ver": "start@20261214-ea4c46c9",
   "icons": 1
  },
  "footer": {
   "name": "Подвал",
   "page": "index",
-  "size": 38991,
-  "hash": "c188b0a4",
-  "ver": "footer@20261211-c188b0a4",
+  "size": 39576,
+  "hash": "9f5fcdd6",
+  "ver": "footer@20261214-9f5fcdd6",
   "icons": 7
  },
  "win-call": {
   "name": "Окно: заказать звонок",
   "page": "index",
-  "size": 29066,
-  "hash": "5de02d4f",
-  "ver": "win-call@20261211-5de02d4f",
-  "icons": 0
+  "size": 30739,
+  "hash": "0bd715d0",
+  "ver": "win-call@20261214-0bd715d0",
+  "icons": 1
  },
  "atm": {
   "name": "Как проходят мастер-классы",
@@ -66,57 +66,57 @@
  "reviews": {
   "name": "Что говорят врачи",
   "page": "index",
-  "size": 33164,
-  "hash": "c7d1c74c",
-  "ver": "reviews@20261211-c7d1c74c",
-  "icons": 3
+  "size": 29025,
+  "hash": "e162570c",
+  "ver": "reviews@20261214-e162570c",
+  "icons": 2
  },
  "contacts": {
   "name": "Остались вопросы? Напишите Марине",
   "page": "index",
-  "size": 36019,
-  "hash": "0ac3eed0",
-  "ver": "contacts@20261211-0ac3eed0",
+  "size": 36122,
+  "hash": "43eef37c",
+  "ver": "contacts@20261214-43eef37c",
   "icons": 6
  },
  "win-dev": {
   "name": "Окно: аппарат",
   "page": "index",
-  "size": 71427,
-  "hash": "bc90fe53",
-  "ver": "win-dev@20261211-bc90fe53",
+  "size": 77608,
+  "hash": "cfdd55c6",
+  "ver": "win-dev@20261214-cfdd55c6",
   "icons": 4
  },
  "win-video": {
   "name": "Окно: видео",
   "page": "index",
-  "size": 13237,
-  "hash": "d365eecc",
-  "ver": "win-video@20261211-d365eecc",
+  "size": 13883,
+  "hash": "4b8f09b5",
+  "ver": "win-video@20261214-4b8f09b5",
   "icons": 0
  },
  "win-dawei": {
   "name": "Окно: УЗИ DAWEI",
   "page": "index",
-  "size": 43968,
-  "hash": "b61d22c8",
-  "ver": "win-dawei@20261211-b61d22c8",
+  "size": 58379,
+  "hash": "38d3c434",
+  "ver": "win-dawei@20261214-38d3c434",
   "icons": 4
  },
  "win-buy": {
   "name": "Окно: покупка аппаратов",
   "page": "index",
-  "size": 20000,
-  "hash": "0e906d95",
-  "ver": "win-buy@20261211-0e906d95",
+  "size": 20728,
+  "hash": "35ce4afb",
+  "ver": "win-buy@20261214-35ce4afb",
   "icons": 2
  },
  "win-cat": {
   "name": "Окно: каталог препаратов",
   "page": "index",
-  "size": 24744,
-  "hash": "70377758",
-  "ver": "win-cat@20261211-70377758",
+  "size": 23571,
+  "hash": "a9eff6c1",
+  "ver": "win-cat@20261214-a9eff6c1",
   "icons": 1
  },
  "home-about": {
@@ -130,33 +130,33 @@
  "home-mk": {
   "name": "Ближайшие мастер-классы",
   "page": "index",
-  "size": 57001,
-  "hash": "907569e0",
-  "ver": "home-mk@20261211-907569e0",
+  "size": 49772,
+  "hash": "fe191ef9",
+  "ver": "home-mk@20261214-fe191ef9",
   "icons": 2
  },
  "home-rent": {
   "name": "Аренда аппаратов",
   "page": "index",
-  "size": 64373,
-  "hash": "f5c003d6",
-  "ver": "home-rent@20261211-f5c003d6",
+  "size": 64440,
+  "hash": "d28d4b55",
+  "ver": "home-rent@20261214-d28d4b55",
   "icons": 5
  },
  "home-buy": {
   "name": "Покупка аппаратов",
   "page": "index",
-  "size": 50035,
-  "hash": "541015ab",
-  "ver": "home-buy@20261211-541015ab",
+  "size": 49549,
+  "hash": "f47ae24b",
+  "ver": "home-buy@20261214-f47ae24b",
   "icons": 6
  },
  "mk-speakers": {
   "name": "Мастер-классы ведут практикующие врачи",
   "page": "master-klassy",
-  "size": 49418,
-  "hash": "a4282934",
-  "ver": "mk-speakers@20261211-a4282934",
+  "size": 47056,
+  "hash": "806095ac",
+  "ver": "mk-speakers@20261214-806095ac",
   "icons": 2
  },
  "mk-after": {
@@ -186,18 +186,18 @@
  "ct-hero": {
   "name": "Обложка «Контакты»",
   "page": "kontakty",
-  "size": 42862,
-  "hash": "10fd1d8c",
-  "ver": "ct-hero@20261211-10fd1d8c",
+  "size": 46889,
+  "hash": "66b48455",
+  "ver": "ct-hero@20261214-66b48455",
   "icons": 9
  },
  "ct-contacts": {
   "name": "Контакты: Марина и форма звонка",
   "page": "kontakty",
-  "size": 35890,
-  "hash": "7daad339",
-  "ver": "ct-contacts@20261211-7daad339",
-  "icons": 3
+  "size": 36391,
+  "hash": "2600b868",
+  "ver": "ct-contacts@20261214-2600b868",
+  "icons": 4
  },
  "ct-requisites": {
   "name": "Реквизиты",
@@ -218,9 +218,9 @@
  "ar-buy": {
   "name": "Возьмите аппарат в собственность",
   "page": "arenda",
-  "size": 30386,
-  "hash": "f416c30b",
-  "ver": "ar-buy@20261211-f416c30b",
+  "size": 29773,
+  "hash": "06432ea7",
+  "ver": "ar-buy@20261214-06432ea7",
   "icons": 2
  },
  "ar-faq": {
@@ -242,17 +242,17 @@
  "ar-win-price": {
   "name": "Окно: весь прайс",
   "page": "arenda",
-  "size": 30699,
-  "hash": "0416fee1",
-  "ver": "ar-win-price@20261211-0416fee1",
+  "size": 34414,
+  "hash": "ceff07c3",
+  "ver": "ar-win-price@20261214-ceff07c3",
   "icons": 0
  },
  "ar-hero": {
   "name": "Обложка «Аренды»",
   "page": "arenda",
-  "size": 52904,
-  "hash": "82e0acdb",
-  "ver": "ar-hero@20261211-82e0acdb",
+  "size": 52645,
+  "hash": "c8ef704e",
+  "ver": "ar-hero@20261214-c8ef704e",
   "icons": 9
  },
  "ar-rent": {
@@ -266,81 +266,97 @@
  "ar-quiz": {
   "name": "Аренда: забронируйте аппарат (квиз)",
   "page": "arenda",
-  "size": 59155,
-  "hash": "c91e3d6e",
-  "ver": "ar-quiz@20261211-c91e3d6e",
+  "size": 56457,
+  "hash": "0072f56b",
+  "ver": "ar-quiz@20261214-0072f56b",
   "icons": 4
  },
  "ar-earn": {
   "name": "Аренда: заработок на аппарате",
   "page": "arenda",
-  "size": 49616,
-  "hash": "cd18a8d7",
-  "ver": "ar-earn@20261211-cd18a8d7",
+  "size": 49683,
+  "hash": "f3e487b6",
+  "ver": "ar-earn@20261214-f3e487b6",
   "icons": 2
  },
  "ar-reviews": {
   "name": "Аренда: отзывы врачей и клиник",
   "page": "arenda",
-  "size": 29711,
-  "hash": "08c2a71c",
-  "ver": "ar-reviews@20261211-08c2a71c",
+  "size": 29002,
+  "hash": "0c979541",
+  "ver": "ar-reviews@20261214-0c979541",
   "icons": 3
  },
  "mk-win-abn": {
   "name": "Окно: абонемент",
   "page": "master-klassy",
-  "size": 27006,
-  "hash": "42af577c",
-  "ver": "mk-win-abn@20261211-42af577c",
+  "size": 27746,
+  "hash": "f9294ed5",
+  "ver": "mk-win-abn@20261214-f9294ed5",
   "icons": 1
  },
  "mk-win-sp": {
   "name": "Окно: спикер",
   "page": "master-klassy",
-  "size": 20178,
-  "hash": "60d56332",
-  "ver": "mk-win-sp@20261211-60d56332",
+  "size": 20581,
+  "hash": "d1642f43",
+  "ver": "mk-win-sp@20261214-d1642f43",
   "icons": 0
  },
  "mk-win-mk": {
   "name": "Окно: мастер-класс",
   "page": "master-klassy",
-  "size": 63794,
-  "hash": "caa6cd52",
-  "ver": "mk-win-mk@20261211-caa6cd52",
-  "icons": 0
+  "size": 76231,
+  "hash": "79ff4f78",
+  "ver": "mk-win-mk@20261214-79ff4f78",
+  "icons": 1
  },
  "mk-hero": {
   "name": "Обложка «Мастер-классов»",
   "page": "master-klassy",
-  "size": 55160,
-  "hash": "fb982ba8",
-  "ver": "mk-hero@20261211-fb982ba8",
+  "size": 55075,
+  "hash": "3d38f5df",
+  "ver": "mk-hero@20261214-3d38f5df",
   "icons": 6
  },
  "mk-schedule": {
   "name": "Расписание мастер-классов",
   "page": "master-klassy",
-  "size": 64987,
-  "hash": "9b37f890",
-  "ver": "mk-schedule@20261211-9b37f890",
+  "size": 56389,
+  "hash": "d3cef5f9",
+  "ver": "mk-schedule@20261214-d3cef5f9",
   "icons": 1
  },
  "mk-price": {
   "name": "Стоимость: с моделью, без модели, абонемент",
   "page": "master-klassy",
-  "size": 41201,
-  "hash": "959729c1",
-  "ver": "mk-price@20261211-959729c1",
+  "size": 41189,
+  "hash": "c29feeb9",
+  "ver": "mk-price@20261214-c29feeb9",
   "icons": 2
  },
  "mk-formats": {
   "name": "Обучение индивидуально или в клинике",
   "page": "master-klassy",
-  "size": 45056,
-  "hash": "aaa21f89",
-  "ver": "mk-formats@20261211-aaa21f89",
+  "size": 46033,
+  "hash": "4dbaf203",
+  "ver": "mk-formats@20261214-4dbaf203",
+  "icons": 0
+ },
+ "cookie": {
+  "name": "Плашка cookie",
+  "page": "index",
+  "size": 10549,
+  "hash": "2d4678d8",
+  "ver": "cookie@20261214-2d4678d8",
+  "icons": 0
+ },
+ "notfound": {
+  "name": "Страница 404",
+  "page": ".tmp/notfound-src/index",
+  "size": 20714,
+  "hash": "fcd7b6b6",
+  "ver": "notfound@20261214-fcd7b6b6",
   "icons": 0
  }
 }

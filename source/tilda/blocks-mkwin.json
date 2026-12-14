@@ -6,7 +6,10 @@
       "#mkModal"
     ],
     "mods": [
-      "modal"
+      "modal",
+      "mkslug",
+      "tabs",
+      "gallery"
     ],
     "bg": "transparent"
   },

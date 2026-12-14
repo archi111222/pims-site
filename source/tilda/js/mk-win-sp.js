@@ -7,7 +7,7 @@
     var all = document.getElementById('allrecords');
     if (!(all && all.getAttribute('data-tilda-mode') === 'edit')) document.body.appendChild(root);
     /* классы того, что окно копирует из карточки: по этим строкам сборщик кладёт их стили в блок окна */
-    var COPIED = ['pims-photo-modal__img pims-photo-modal__img_face', 'pims-mk-speakers__initials', 'pims-mk-speakers__wait', 'pims-mk-speakers__bio', 'pims-mk-speakers__bio-title',
+    var COPIED = ['pims-photo-modal__img pims-photo-modal__img_face', 'pims-mk-speakers__initials', 'pims-mk-speakers__bio', 'pims-mk-speakers__bio-title',
       'pims-mk-speakers__facts', 'pims-mk-speakers__fact', 'pims-mk-speakers__value', 'pims-kv', 'pims-kv__label', 'pims-kv__value', 'pims-text-eyebrow', 'pims-text-body'];
     var pic = M.querySelector('#spPic'), bio = M.querySelector('#spBio');
     var openSp = function (c) {

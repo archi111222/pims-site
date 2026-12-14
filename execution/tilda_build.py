@@ -7,7 +7,7 @@
   - значки — внутрь <svg> (без общего спрайта); картинки — адреса CDN Тильды из source/tilda/cdn-map.json, видео — с GitHub Pages; ссылки страниц — /alias;
   - JS — модули pims-ui.js по меткам «@mod» + свой файл source/tilda/js/<id>.js, одна IIFE; запуск pimsUI.run(корень);
   - метка версии data-pims-ver; блок больше 80 КБ — ошибка.
-Описания блоков — все файлы source/tilda/blocks*.json. Результат: tilda/blocks/<id>.html, tilda/manifest.json (размер, хэш, версия). Картинки без адреса CDN — список и код выхода 2.
+Описания блоков — все файлы source/tilda/blocks*.json; "video_later": [класс ролика] — ролик первого экрана грузится после load. Результат: tilda/blocks/<id>.html, tilda/manifest.json (размер, хэш, версия). Картинки без адреса CDN — список и код выхода 2.
 Сервер: PIMS_BASE (по умолчанию http://127.0.0.1:8770/). Для сравнений: PIMS_TILDA_CFG — другой файл описаний, PIMS_TILDA_OUT — другая папка результата."""
 import glob, hashlib, json, os, re, sys, time
 from playwright.sync_api import sync_playwright
@@ -260,6 +260,12 @@ def assets(text, cdn, missing):
     return text
 
 
+def video_later(m):
+    t = re.sub(r'\ssrc="', ' data-src="', m.group(0), count=1)
+    t = re.sub(r'\sautoplay(="[^"]*")?', '', t)
+    return re.sub(r'\spreload="[^"]*"', ' preload="none"', t)
+
+
 def tilda_forms(html, b):
     """Форма → библиотека форм Тильды (vibe_block_forms_instructions, F.1 + своя проверка): классы и атрибуты формы, названия полей по-русски,
     кнопка t-submit, получатели — скрытые поля formservices[] (хэши только из get_form_integrations этого проекта), «Спасибо» — callback без всплывающего окна."""
@@ -363,6 +369,8 @@ def main():
             for a, z in TILDA_FONTS.items(): css = css.replace(a, z)
             css = '.' + R + '{overflow-x:clip}\n' + (b.get('css', '') + '\n' if b.get('css') else '') + css
             html = tilda_forms(res['html'], b)
+            for vc in b.get('video_later', []):   # ролик первого экрана — после загрузки страницы: в разметке data-src, без autoplay, preload="none"; запускает скрипт блока
+                html = re.sub(r'<video\b[^>]*\bclass="[^"]*\b' + re.escape(vc) + r'\b[^"]*"[^>]*>', video_later, html)
             if b.get('home_anchors'):   # общий блок на всех страницах (подвал): якоря разделов главной — с адресом главной
                 html = re.sub(r'href="#([\w-]+)"', r'href="/#\1"', html).replace('href="/#top"', 'href="/"')
             js = ''

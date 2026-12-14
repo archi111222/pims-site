@@ -37,7 +37,8 @@
       "#prModal"
     ],
     "mods": [
-      "modal"
+      "modal",
+      "tabs"
     ],
     "bg": "transparent"
   }

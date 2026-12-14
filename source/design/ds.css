@@ -64,8 +64,6 @@
   --pims-gradient-glow-pink:radial-gradient(closest-side,rgba(255,170,200,.55),transparent);
   --pims-gradient-glow-coral:radial-gradient(closest-side,rgba(255,155,153,.6),transparent);
   --pims-gradient-page-hero:radial-gradient(38% 46% at 55% 52%,rgba(255,5,0,.9) 0%,rgba(255,5,0,.55) 45%,rgba(255,5,0,0) 100%),radial-gradient(62% 78% at 90% 4%,#FF0500 0%,rgba(255,5,0,.78) 34%,rgba(255,5,0,0) 78%),radial-gradient(58% 70% at 4% 104%,#FF8A80 0%,rgba(255,138,128,0) 74%),#FF5A4C;
-  --pims-gradient-page-hero-shade:linear-gradient(100deg,rgba(226,0,12,.92) 0%,rgba(226,0,12,.78) 38%,rgba(226,0,12,.25) 68%,rgba(226,0,12,0) 85%);
-  --pims-gradient-page-hero-glow:radial-gradient(closest-side,rgba(255,6,0,.8),rgba(255,6,0,.42) 52%,rgba(255,6,0,0));
   --pims-gradient-haze-coral:radial-gradient(60% 80% at 0% 0%,#FFDCD8 0%,rgba(255,220,216,0) 70%),radial-gradient(55% 65% at 100% 100%,#FFE4DE 0%,rgba(255,228,222,0) 70%),#FFF4F1;
   --pims-gradient-shine:linear-gradient(110deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.38) 50%,rgba(255,255,255,0) 70%);
   --pims-gradient-coral:radial-gradient(62% 78% at 90% 4%,#FF0500 0%,rgba(255,5,0,.78) 34%,rgba(255,5,0,0) 78%),radial-gradient(58% 70% at 4% 104%,#FF8A80 0%,rgba(255,138,128,0) 74%),#FF5A4C;
@@ -279,8 +277,6 @@
   --pims-color-plate-glow-2:var(--pims-gradient-glow-coral);
   --pims-line-outline:var(--pims-color-line-strong);           /* контур панели «Как можно купить» */
   --pims-color-plate-page-hero:var(--pims-gradient-page-hero);         /* красная плашка обложек внутренних страниц */
-  --pims-color-page-hero-shade:var(--pims-gradient-page-hero-shade);
-  --pims-color-page-hero-glow:var(--pims-gradient-page-hero-glow);
   --pims-color-haze:var(--pims-gradient-haze-coral);           /* светло-розовая подложка иллюстраций */
   --pims-color-plate:var(--pims-color-coral-500);            /* красная панель секции под переливающимся фоном */
   --pims-color-row-accent:var(--pims-color-rose-100);         /* выделенная строка в карточке-ступени */
@@ -300,6 +296,7 @@
   --pims-z-header:60;                                          /* шапка */
   --pims-z-menu:80;                                            /* меню */
   --pims-z-fab:85;                                             /* «Менеджер на связи» */
+  --pims-z-cookie:70;                                          /* плашка cookie: над страницей и шапкой, под меню и окнами */
   /* скругления по ролям */
   --pims-radius-card:var(--pims-radius-xl);    /* карточки: мастер-класс, аппарат, отзыв, обложка, покупка */
   --pims-radius-panel:var(--pims-radius-2xl);  /* большие плашки: контакты, «Учитесь…», «С чего начать» */
@@ -397,6 +394,7 @@
   /* строка «название — значение» */
   --pims-kv-value-wrap:nowrap;                      /* значение в одну строку; блок может разрешить перенос */
   --pims-kv-value-shrink:0;                         /* значение не сжимается; с переносом — 1 */
+  --pims-kv-value-shrink-last:.01;                  /* с переносом: значение сжимается последним — сначала переносится название, цена переносится, только когда название уже не сжать (окна аппарата, мастер-класса, прайс) */
   --pims-kv-label-min:0px;                          /* название может сжиматься; с переносом значения — min-content */
   --pims-kv-gap:var(--pims-space-sm);                /* между названием и значением */
   --pims-kv-dir:row;                                 /* значение справа; блок может поставить его под названием (column) */
@@ -607,24 +605,13 @@
   --pims-page-hero-btns-gap:var(--pims-space-xs);
   --pims-page-hero-actions-gap:var(--pims-space-sm);
   --pims-page-hero-lead-max:540px;
-  --pims-page-hero-title-size:var(--pims-text-h1-size);   /* заголовок обложки — H1 главной; на телефоне на шаг меньше главной (проверка 10 дек.) */
+  --pims-page-hero-title-size:clamp(48px,3.5vw,68px);   /* крупный заголовок обложки внутренних страниц — размер до 10 дек. (Артур, 14 дек.: H1 главной слишком крупно); ноутбук 36–50, планшет 44, телефон не меньше H2 */
   --pims-page-hero-nav:flex;                            /* ссылки на страницы в строке обложки; уже 1440 — бургер */
   --pims-page-hero-wide:inline-flex;                    /* WhatsApp и MAX */
   --pims-page-hero-burger:none;
   --pims-page-hero-actions:row;
   --pims-page-hero-tiles-flow:column;                  /* плитки внизу: в ряд; на ноутбуке — друг под другом, как было */
   --pims-page-hero-play-inset:20px;
-  --pims-page-hero-ring:130vmax;                        /* кольца расходятся из правого нижнего угла плашки */
-  --pims-page-hero-ring-line:var(--pims-color-white-a40);
-  --pims-page-hero-ring-time:16s;
-  --pims-page-hero-ring-step:-2.66s;
-  --pims-page-hero-ring-index:0;                       /* номер кольца ставит разметка */
-  --pims-page-hero-ring-from:.04;
-  --pims-page-hero-ring-to:1;
-  --pims-page-hero-ring-peak:.85;
-  --pims-page-hero-ring-fade:.35;
-  --pims-page-hero-ring-ease:cubic-bezier(.37,0,.63,1);
-  --pims-page-hero-glow:74vmax;
   /* низ обложки «Аренды» и «Контактов»: плитка и карточка из трёх фактов */
   --pims-page-hero-bottom-cols:minmax(0,1.1fr) minmax(0,1fr);   /* рядом; на ноутбуке, планшете и телефоне — друг под другом */
   --pims-page-hero-facts-pad:8px;
@@ -636,12 +623,11 @@
   --pims-page-hero-fact-gap:12px;
   --pims-page-hero-pin:40px;                         /* «Контакты»: значок адреса в плитке */
   --pims-page-hero-after:var(--pims-space-section-end);   /* _gap: отступ под обложкой — как между секциями («Контакты», «Мастер-классы») */
-  --pims-page-hero-shade:var(--pims-color-page-hero-shade);   /* затемнение слева под текстом; у _video — мягкая подсветка, как под текстом главной */
+  --pims-page-hero-shade:var(--pims-color-hero-shade);   /* мягкая подсветка под текстом, как на обложке главной: фон одинаковый на всех внутренних страницах (Артур, 14 дек.) */
   --pims-page-hero-lead-full:inline;                    /* подводка: длинная; на телефоне — короткая («Аренда») */
   --pims-page-hero-lead-short:none;
   --pims-page-hero-facts-wide:grid;                     /* _wide: факты только на компьютере («Аренда») */
-  /* _soft — фон как на обложке главной («Мастер-классы», «Аренда»); _video — плашка «Ближайший» на видео на телефоне («Мастер-классы») */
-  --pims-page-hero-soft-shade:var(--pims-color-hero-shade);
+  /* _video — плашка «Ближайший» на видео на телефоне («Мастер-классы») */
   --pims-page-hero-video-height:var(--pims-page-hero-media-height);   /* _video: как у всех; на телефоне — крупнее */
   --pims-page-hero-video-tiles:block;                    /* плитки «Ближайший» и «0 ₽»; на телефоне — плашка на видео */
   --pims-page-hero-next:none;
@@ -744,6 +730,7 @@
   --pims-ar-price-actions:row;                          /* кнопки; на телефоне столбиком */
   --pims-ar-price-btn-name:inline;                      /* «Арендовать InMode»; на телефоне — просто «Арендовать» */
   --pims-ar-price-pad:var(--pims-space-xl);
+  --pims-ar-price-body-pad:var(--pims-modal-body-pad);   /* поле окна — как у других больших окон; на телефоне карточка шире, как в окне аппарата */
   --pims-ar-price-gap:var(--pims-space-md);
   --pims-ar-price-thumb:72px;
   --pims-ar-price-inner:var(--pims-space-sm);
@@ -770,11 +757,14 @@
   --pims-ar-quiz-phone-ava:20px;
   --pims-ar-quiz-phone-msg:92%;
   --pims-ar-quiz-phone-msg-pad:var(--pims-space-xs) var(--pims-space-sm);
+  --pims-ar-quiz-bubble-w:88%;                            /* пузырь с сообщением менеджеру на последнем шаге */
+  --pims-ar-quiz-bubble-pad:var(--pims-space-sm) var(--pims-space-md);
   --pims-ar-quiz-shift:-6px;                              /* шаг уходит чуть вверх */
   --pims-ar-quiz-opt-cols-2:repeat(2,minmax(0,1fr));    /* «Когда» и «Какой аппарат» — в две колонки; на телефоне в одну */
   /* окно-карточка pims-item-window (мастер-класс, аппарат) */
   --pims-item-window-cols:minmax(0,1fr) minmax(0,1fr);   /* галерея и описание рядом; на планшете и телефоне — галерея сверху */
   --pims-item-window-gallery-pos:sticky;                 /* галерея стоит, пока прокручивается описание */
+  --pims-item-window-fade-skip:calc((100% - var(--pims-item-window-gap)) / 2);   /* стоящая галерея слева не уходит в градиент над панелью; на планшете и телефоне галерея сверху — 0 */
   --pims-item-window-photo:4 / 4.4;
   --pims-item-window-gap:var(--pims-space-xl);
   --pims-item-window-pad:var(--pims-space-md) var(--pims-space-sm) var(--pims-space-xl) 0px;
@@ -791,34 +781,37 @@
   --pims-cat-window-cols:repeat(3,minmax(0,1fr));         /* карточки; планшет 2, телефон 1 */
   --pims-cat-window-gap:var(--pims-space-sm);
   --pims-cat-window-pad:var(--pims-space-md);             /* поле карточки */
-  --pims-cat-window-photo:16 / 10;                         /* заглушка фото */
   /* окно видео pims-video-window: горизонтальное 16:9, вертикальное (_vert) 9:16 */
   --pims-video-window-width:960px;
   --pims-video-window-vert:440px;
   --pims-video-window-ratio:16 / 9;
   --pims-video-window-ratio-vert:9 / 16;
+  --pims-video-window-max:calc(var(--pims-modal-max-height) - var(--pims-modal-top) - var(--pims-modal-inner));   /* видео не выше окна за вычетом полей (на телефоне — и полосы под крестик) */
   --pims-video-window-wait-max:540px;                     /* надпись «видео ждём» */
   --pims-video-window-pad:var(--pims-space-xl);             /* поле надписи «видео ждём» */
   /* окно DAWEI pims-dawei: вверху текст и галерея, ниже модели и этапы, внизу панель с Иваном */
   --pims-dawei-cols:minmax(0,1fr) minmax(0,1fr);         /* текст и галерея рядом; на планшете и телефоне — галерея под текстом */
-  --pims-dawei-pad:var(--pims-space-xl);                  /* поле содержимого окна */
+  --pims-dawei-pad:var(--pims-modal-body-pad);            /* поле содержимого окна — как у других больших окон */
+  --pims-dawei-ribbon-bleed:calc(-1 * var(--pims-dawei-pad));   /* лента моделей на телефоне — до краёв прокрутки окна */
   --pims-dawei-gap:var(--pims-space-xl);                  /* между частями окна */
   --pims-dawei-tight:var(--pims-space-xs);                /* мелкие зазоры: карточки, миниатюры */
   --pims-dawei-stack:var(--pims-space-sm);                /* внутри карточек */
   --pims-dawei-photo:16 / 10;                             /* пропорция фото галереи */
-  --pims-dawei-facts:repeat(3,minmax(0,1fr));             /* три факта в ряд; на телефоне столбиком */
-  --pims-dawei-models:repeat(5,minmax(0,1fr));            /* пять моделей; ноутбук 3, планшет 2, телефон 1 */
+  --pims-dawei-facts:repeat(3,minmax(0,1fr));             /* три факта в ряд на всех ширинах; на телефоне компактнее */
+  --pims-dawei-fact-pad:var(--pims-dawei-stack);          /* поле плашки факта; на телефоне меньше */
+  --pims-dawei-fact-value:var(--pims-dawei-value);        /* «24 месяца», «10 лет»; на телефоне мельче, чтобы три плашки стояли в ряд */
+  --pims-dawei-models:repeat(5,minmax(0,1fr));            /* пять моделей; ноутбук 3, планшет 2, телефон — лентой */
   --pims-dawei-stages:repeat(3,minmax(0,1fr));            /* три этапа; на телефоне столбиком */
   --pims-dawei-thumbs:repeat(5,minmax(0,1fr));            /* миниатюры галереи */
   --pims-dawei-thumb-h:72px;
-  --pims-dawei-value:18px;                                /* значение факта и телефон Ивана */
+  --pims-dawei-value:18px;                                /* значение факта и ник Ивана в Telegram */
   --pims-dawei-num:32px;                                  /* кружок номера этапа */
   --pims-dawei-main-flex:0 1 auto;                        /* «Записаться на демонстрацию» — по тексту; на телефоне во всю ширину */
   --pims-dawei-demo-long:inline;                          /* на телефоне — «Записаться» */
   --pims-dawei-demo-short:none;
   --pims-dawei-call-label:inline;                         /* «Позвонить Ивану»; на телефоне — только значок */
   --pims-dawei-person:flex;                               /* Иван в панели; на телефоне скрыт — кнопки во всю ширину */
-  --pims-item-window-caption-max:none;                   /* подпись фото; на телефоне — не под крестик окна */
+  --pims-item-window-caption-max:none;                   /* подпись фото; на планшете фото под крестиком — подпись не заходит под него; на телефоне крестик на своей полосе */
   --pims-item-window-bar-pad:var(--pims-space-sm) var(--pims-space-sm) var(--pims-space-sm) var(--pims-space-md);
   --pims-item-window-manager:flex;                       /* Марина в панели; на телефоне — только кнопки */
   --pims-item-window-call-label:inline;                  /* «Позвонить»; на телефоне — круглая кнопка со значком */
@@ -830,6 +823,7 @@
   --pims-item-window-net:var(--pims-font-size-lg);         /* «остаётся вам за день» — лаймовая плашка */
   --pims-item-window-net-pad:6px 12px;
   --pims-item-window-main-btn:240px;
+  --pims-item-window-prepay-space:var(--pims-space-sm);  /* над «Внести предоплату» в карточке цены — к зазору строк карточки */
   --pims-item-window-actions-justify:flex-end;           /* кнопки справа от Марины; на планшете и телефоне — от левого края */
   /* плавающая кнопка «Смотреть ближайшие мастер-классы» / «Выбрать аппарат»: внизу по центру; на планшете и телефоне — компактно слева, напротив кружка Марины (Артур, 9 дек.) */
   --pims-page-stick-up:-90deg;                            /* шеврон смотрит вверх */
@@ -985,7 +979,10 @@
   --pims-mk-schedule-head-lead:var(--pims-section-head-lead-span);
   --pims-mk-schedule-lead:block;                       /* подводка; на телефоне скрыта (Артур, 9 дек.) */
   --pims-mk-schedule-line-gap:var(--pims-space-md);    /* счётчик — линия — «Ближайшие ▾» */
-  --pims-mk-schedule-when-pad:var(--pims-space-2xs) var(--pims-space-xs);
+  --pims-mk-schedule-when-pad:0 var(--pims-chip-pad-md);   /* фильтр «Ближайшие ▾» — как средняя метка: белая подложка и обводка (приёмка 14 дек., п. 3.3) */
+  --pims-mk-schedule-when-height:var(--pims-chip-height-md);
+  --pims-mk-schedule-when-bg:var(--pims-color-surface);
+  --pims-mk-schedule-when-line:var(--pims-color-line-strong);
   --pims-mk-schedule-when-icon:var(--pims-chevron-size-sm);
   --pims-mk-schedule-when-turn:90deg;                  /* ▾ — вниз; меню открыто — вверх */
   --pims-mk-schedule-when-turn-open:-90deg;
@@ -1007,7 +1004,7 @@
   --pims-photo-modal-pics-flow:row;                     /* два фото друг под другом; на планшете и телефоне — рядом */
   --pims-photo-modal-pad:28px var(--pims-space-xl) var(--pims-space-xl) 32px;
   --pims-photo-modal-gap:var(--pims-space-md);
-  --pims-photo-modal-title-end:44px;                    /* заголовок не заходит под крестик */
+  --pims-photo-modal-title-end:var(--pims-modal-actions-room);   /* заголовок не заходит под крестик */
   --pims-photo-modal-item-pad:14px;
   --pims-photo-modal-pics-gap:var(--pims-space-xs);
   --pims-photo-modal-item-gap:var(--pims-space-sm);
@@ -1037,6 +1034,7 @@
   --pims-home-start-mk-pic-h:84%;
   --pims-home-start-mk-fit:contain;
   --pims-home-start-mk-pos:right bottom;
+  --pims-home-start-mk-fade:linear-gradient(90deg,transparent 0%,#000 24%);   /* левый край фото уходит в фон — без среза кресла снизу слева, на всех ширинах (приёмка 14 дек., п. 2.3) */
   /* светлая «Аренда аппаратов»: два аппарата справа; уже десктопа — один */
   --pims-home-start-rent-title:7.5em;                /* «Аренда / аппаратов» в две строки */
   --pims-home-start-rent-text:46%;
@@ -1375,7 +1373,6 @@
   --pims-home-hero-zoom:1.04;                        /* видео при наведении */
   --pims-home-hero-rise-shift:22px;                  /* карточки обложки выезжают снизу */
   --pims-home-hero-word-from:translateY(.5em) rotate(2deg);   /* слова заголовка появляются */
-  --pims-home-hero-word-blur:12px;
   --pims-home-hero-video-scale:1;
   --pims-home-hero-pic-time:.6s;
   --pims-home-hero-lift-main:-6px;
@@ -1461,6 +1458,14 @@
   --pims-tabs-fill-note:block;                       /* _fill + _rich: на телефоне вторая строка не помещается — только название */
   --pims-tabs-fill-gap:6px;
   --pims-tabs-fill-cols:minmax(0,1fr);               /* _fill: равные колонки; на телефоне — по ширине текста с прокруткой */
+  --pims-tabs-track-bg:var(--pims-color-surface);    /* _track: дорожка-подложка вкладок в окнах — белая на сером окне */
+  --pims-tabs-track-pad:var(--pims-space-2xs);       /* _track: от края дорожки до вкладок */
+  --pims-tabs-track-gap:var(--pims-space-2xs);
+  --pims-tabs-track-cols:minmax(max-content,1fr);    /* _track: вкладки делят дорожку поровну; не помещаются — по тексту, ряд листается */
+  --pims-tab-track-height:var(--pims-tab-height);    /* _track: вкладка на дорожке; на телефоне ниже */
+  --pims-tab-track-pad:var(--pims-tab-fill-pad);
+  --pims-tab-track-text:var(--pims-tab-text);        /* на телефоне мельче — помещается больше вкладок */
+  --pims-tabs-fade:var(--pims-space-4xl);            /* _more: затухание у правого края, когда ряд вкладок листается дальше */
   /* плитки-навигация обложки */
   --pims-hero-nav-flow:column;                       /* плитки в ряд; блок может поставить друг под другом (row) */
   --pims-hero-nav-item:minmax(0,1fr);                /* ширина плитки; на телефоне — лентой */
@@ -1477,7 +1482,9 @@
   --pims-hero-nav-thumb-radius:var(--pims-radius-inner);
   --pims-hero-nav-thumb-align:auto;
   --pims-hero-nav-thumb-min:0px;
-  --pims-hero-nav-flush-min:var(--pims-hero-nav-thumb-h);   /* _flush: картинка не ниже обычной миниатюры */
+  --pims-hero-nav-flush-size:152px;                 /* _flush: картинка почти квадратная, аппарат целиком («Аренда»: «До 140 000 ₽ в день», приёмка 14 дек., п. 4.1); ноутбук и планшет 136, телефон 104 */
+  --pims-hero-nav-img-pad:0px;                       /* поле вокруг картинки в миниатюре; у _flush — чтобы аппарат не касался краёв */
+  --pims-hero-nav-flush-img-pad:var(--pims-space-xs);
   --pims-hero-nav-img-fit:contain;
   --pims-hero-nav-img-pos:50% 50%;
   --pims-hero-nav-flush-pad:0 20px 0 0;              /* _flush: картинка от края до края плитки */
@@ -1505,6 +1512,15 @@
   --pims-modal-radius-bottom:32px;                   /* на телефоне окно выезжает снизу — низ без скругления */
   --pims-modal-inner:var(--pims-space-sm);           /* поле внутри окна */
   --pims-modal-close-inset:14px;
+  --pims-modal-top:var(--pims-modal-inner);          /* поле окна сверху; на телефоне — своя полоса под кнопки в углу, содержимое не уходит под крестик */
+  --pims-modal-actions-pos:var(--pims-modal-close-inset) var(--pims-modal-close-inset) auto auto;   /* кнопки в углу (__actions): поверх окна; на телефоне — на полосе */
+  --pims-modal-actions-gap:var(--pims-space-xs);     /* между кнопками в углу («Поделиться» и крестик) */
+  --pims-modal-actions-room:var(--pims-btn-round-size);   /* место под крестик у заголовка окна; на телефоне не нужно */
+  --pims-modal-actions-room-2:calc(2 * var(--pims-btn-round-size) + var(--pims-modal-actions-gap));   /* то же для двух кнопок в углу (мастер-класс: «Поделиться» и крестик) */
+  --pims-modal-fade:var(--pims-space-xl);            /* градиент, под которым содержимое уходит под закреплённую панель кнопок (__body_fade) */
+  --pims-modal-fade-skip:0px;                        /* __body_fade: левая полоса без градиента — блок ставит ширину стоящей галереи */
+  --pims-modal-body-pad:var(--pims-space-xl);        /* поле содержимого большого окна: Dawei, препараты, прайс */
+  --pims-gallery-time:var(--pims-duration-slow);     /* фото в окне: прежнее уезжает в сторону, новое въезжает (pims-ui.js, модуль gallery) */
   --pims-modal-blur:6px;
   --pims-modal-align:center;                         /* на телефоне — к низу экрана */
   --pims-modal-max-height:calc(100dvh - 48px);
@@ -1622,6 +1638,19 @@
   --pims-fab-row-cols:repeat(2,minmax(0,1fr));      /* WhatsApp и MAX рядом */
   --pims-fab-call-pad:12px;
   --pims-fab-lift:-2px;                              /* приподнимается при наведении */
+  /* плашка cookie */
+  --pims-cookie-width:520px;                         /* компактная плашка слева внизу; на телефоне — во всю ширину */
+  --pims-cookie-inset:var(--pims-fab-inset);         /* от края экрана, как «Менеджер на связи» */
+  --pims-cookie-bottom:var(--pims-fab-bottom);       /* снизу — над полоской «домой» айфона */
+  --pims-cookie-right:auto;                          /* на телефоне — отступ справа: плашка во всю ширину */
+  --pims-cookie-cols:minmax(0,1fr) auto;             /* текст и «Понятно» в строку; на телефоне кнопка под текстом */
+  --pims-cookie-gap:var(--pims-space-md);
+  --pims-cookie-pad:var(--pims-space-md) var(--pims-space-md) var(--pims-space-md) var(--pims-space-lg);
+  --pims-cookie-radius:var(--pims-fab-pop-radius);   /* как окошко «Менеджер на связи» */
+  /* страница 404 (только Тильда) */
+  --pims-notfound-cols:minmax(0,1fr);                /* обложка без видео: плашка во всю ширину на всех диапазонах */
+  --pims-notfound-panel-col:1 / -1;
+  --pims-notfound-shift:max(0px,calc(var(--pims-layout-gutter) - 3vw));   /* текст — по линии логотипа шапки: поле шапки минус поле обложки (3vw — --pims-page-hero-pad); планшет и телефон — поля равны */
   --pims-link-underline-offset:3px;
   /* блок контактов */
   --pims-contacts-cols:minmax(0,1.05fr) minmax(0,1fr);
@@ -1645,6 +1674,9 @@
   --pims-contacts-callback-gap:8px;
   --pims-contacts-addr-gap:6px;
   --pims-contacts-addr-inset:12px;               /* адрес поверх карты, от краёв */
+  --pims-contacts-row-item:0 1 auto;               /* «Контакты»: мессенджеры и кнопка с номером в одном ряду (__row); на телефоне — каждый во всю ширину */
+  --pims-contacts-row-cols:minmax(0,1fr);           /* «Контакты»: карточка столбиком на всех ширинах — ряду с номером нужна вся ширина */
+  --pims-contacts-row-areas:"head" "msg" "phone";
   --pims-contacts-map-pad:8px;
   /* квиз «подбор аппарата» */
   --pims-quiz-title-size:var(--pims-font-size-5xl);  /* заголовок квиза «Забронируйте аппарат» */
@@ -1653,6 +1685,7 @@
 /* ноутбук 1001–1439 */
 @media (min-width:1001px) and (max-width:1439px){
   :root{
+    --pims-hero-nav-flush-size:136px;
     --pims-space-section:var(--pims-space-8xl);
     --pims-space-section-head:var(--pims-space-4xl);
     --pims-space-panel-pad:var(--pims-space-3xl);
@@ -1713,7 +1746,7 @@
     --pims-home-mk-head-span:2;
     --pims-home-mk-head-lead-span:3;
     --pims-page-hero-flow:64px;
-    --pims-page-hero-cols:minmax(0,3fr) minmax(0,1fr);   /* заголовок крупный (H1 главной) — колонке текста шире, иначе по слову в строке */
+    --pims-page-hero-title-size:clamp(36px,3.5vw,50px);
     --pims-page-hero-tiles-flow:row;
     --pims-page-hero-nav:none;                         /* ссылки не уходят по одной — прячутся целиком, вместо них бургер (Артур, 9 дек.) */
     --pims-page-hero-burger:inline-flex;
@@ -1763,6 +1796,7 @@
 /* планшет 761–1000 */
 @media (min-width:761px) and (max-width:1000px){
   :root{
+    --pims-hero-nav-flush-size:136px;
     --pims-layout-gutter:var(--pims-space-2xl);
     --pims-layout-edge:var(--pims-space-2xl);
     --pims-space-section:var(--pims-space-7xl);
@@ -2042,6 +2076,8 @@
     --pims-page-hero-media-height:420px;
     --pims-page-hero-pad:14px var(--pims-layout-gutter) var(--pims-space-2xl);
     --pims-page-hero-flow:56px;
+    --pims-notfound-shift:0px;
+    --pims-page-hero-title-size:44px;
     --pims-page-hero-main-gap:20px;
     --pims-page-hero-lead-max:600px;
     --pims-page-hero-facts-wide:none;                  /* «Аренда»: факты только на компьютере (Артур, 9 дек.) */
@@ -2080,8 +2116,10 @@
     --pims-page-stick-bottom:calc(var(--pims-fab-bottom) + (var(--pims-person-avatar) - var(--pims-btn-height-md)) / 2);   /* по центру кружка Марины */
     --pims-item-window-cols:minmax(0,1fr);
     --pims-item-window-gallery-pos:static;
+    --pims-item-window-fade-skip:0px;
     --pims-item-window-photo:16 / 10;
     --pims-item-window-pad:var(--pims-space-md) var(--pims-space-xs) var(--pims-space-xl);
+    --pims-item-window-caption-max:calc(100% - 3 * var(--pims-media-inset) - var(--pims-modal-actions-room-2));
     --pims-page-hero-col-gap:0px;
     --pims-item-window-actions-justify:flex-start;
     --pims-page-hero-bottom-cols:minmax(0,1fr);
@@ -2166,6 +2204,7 @@
 /* телефон до 760; узкие (375 и уже, 320) — clamp() по ds/adaptiv.md */
 @media (max-width:760px){
   :root{
+    --pims-hero-nav-flush-size:104px;
     --pims-layout-gutter:var(--pims-space-md);
     --pims-layout-edge:var(--pims-space-xs);
     --pims-space-section:var(--pims-space-6xl);
@@ -2216,6 +2255,8 @@
     --pims-tabs-fill-cols:max-content;
     --pims-tab-fill-height:48px;
     --pims-tab-fill-pad:12px;
+    --pims-tab-track-height:40px;
+    --pims-tab-track-text:var(--pims-font-size-2xs);
     --pims-hero-nav-item:84%;
     --pims-hero-nav-overflow:auto;
     --pims-hero-nav-thumb:80px;                       /* на телефоне миниатюра меньше — тексту плитки шире */
@@ -2228,6 +2269,12 @@
     --pims-modal-radius-bottom:0px;
     --pims-modal-align:end;
     --pims-modal-max-height:88dvh;
+    --pims-modal-top:calc(var(--pims-btn-round-size) + 2 * var(--pims-space-xs));   /* полоса под крестик: содержимое прокручивается ниже неё */
+    --pims-modal-actions-pos:var(--pims-space-xs) var(--pims-modal-inner) auto auto;
+    --pims-modal-actions-room:0px;
+    --pims-modal-actions-room-2:0px;
+    --pims-modal-fade:var(--pims-space-md);
+    --pims-modal-body-pad:var(--pims-space-md);
     --pims-logo-width:92px;
     --pims-logo-height:32px;
     --pims-header-inset:0px;
@@ -2457,6 +2504,7 @@
     --pims-way-long:none;
     --pims-way-slider-ratio:4 / 5;
     --pims-home-contacts-tg-pre:none;
+    --pims-contacts-row-item:1 1 100%;
     --pims-home-start-gap:var(--pims-space-xs);
     --pims-home-start-min:340px;
     --pims-home-start-pad:var(--pims-space-xl) var(--pims-space-md) var(--pims-space-md);
@@ -2496,6 +2544,11 @@
     --pims-home-mk-head-span:1;
     --pims-home-mk-head-lead-span:1;
     --pims-fab-label:none;
+    --pims-cookie-width:auto;
+    --pims-cookie-right:var(--pims-cookie-inset);
+    --pims-cookie-cols:minmax(0,1fr);
+    --pims-cookie-gap:var(--pims-space-sm);
+    --pims-cookie-pad:var(--pims-space-md);
     --pims-page-hero-cols:var(--pims-layout-edge) minmax(0,1fr) var(--pims-layout-edge);
     --pims-page-hero-panel-col:1 / -1;
     --pims-page-hero-media-col:2;
@@ -2519,6 +2572,7 @@
     --pims-page-hero-next-title:18px;
     --pims-page-hero-pad:10px var(--pims-layout-gutter) var(--pims-space-md);
     --pims-page-hero-flow:40px;
+    --pims-notfound-shift:0px;
     --pims-page-hero-main-gap:var(--pims-space-md);
     --pims-page-hero-lead-max:none;
     --pims-page-hero-title-size:clamp(26px,calc(10.91vw - 8.9px),32px);   /* 32; 360 → 30; 320 → 26: на 2 px крупнее H2, не больше 4 строк, без висячего слова */
@@ -2609,6 +2663,7 @@
     --pims-page-stick-bottom:calc(var(--pims-fab-bottom) + (var(--pims-person-avatar) - var(--pims-btn-round-size)) / 2);   /* по центру кружка Марины */
     --pims-item-window-cols:minmax(0,1fr);
     --pims-item-window-gallery-pos:static;
+    --pims-item-window-fade-skip:0px;
     --pims-item-window-photo:16 / 10;
     --pims-item-window-pad:var(--pims-space-md) var(--pims-space-xs) var(--pims-space-xl);
     --pims-item-window-gap:var(--pims-space-md);
@@ -2682,20 +2737,20 @@
     --pims-ar-price-actions:column;
     --pims-ar-price-btn-name:none;
     --pims-ar-price-pad:var(--pims-space-md);
+    --pims-ar-price-body-pad:var(--pims-space-md) var(--pims-space-xs) var(--pims-space-xl);
     --pims-ar-price-thumb:56px;
     --pims-page-hero-fact-wrap:normal;
     --pims-faq-q-size:min(20px,4.8vw);                   /* вопрос FAQ на узком телефоне чуть меньше: без одного слова в строке */
     --pims-ct-req-cols:minmax(0,1fr);
     --pims-ct-form-cols:minmax(0,1fr);
     --pims-ct-req-copy-more:none;
-    --pims-item-window-caption-max:calc(100% - 3 * var(--pims-media-inset) - var(--pims-btn-round-size));
+    --pims-item-window-caption-max:calc(100% - 2 * var(--pims-media-inset));
     --pims-item-window-video-more:none;
     --pims-item-window-tag-long:none;
     --pims-dawei-cols:minmax(0,1fr);
-    --pims-dawei-pad:var(--pims-space-md);
     --pims-dawei-gap:var(--pims-space-lg);
-    --pims-dawei-facts:minmax(0,1fr);
-    --pims-dawei-models:minmax(0,1fr);
+    --pims-dawei-fact-pad:var(--pims-space-sm) var(--pims-space-xs);
+    --pims-dawei-fact-value:var(--pims-font-size-sm);
     --pims-dawei-stages:minmax(0,1fr);
     --pims-dawei-thumb-h:52px;
     --pims-dawei-call-label:none;

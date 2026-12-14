@@ -21,6 +21,8 @@ for sid in ['hm','about','mk','atm','rent','buy','preps-b','way','reviews','star
     s=s.replace(m.group(0),'<section class="%s mk-off"%s'%(m.group(1),m.group(2)),1)
 HERO=open(S+'ct/hero.html',encoding='utf-8').read()
 rr('<main id="top">\n','<main id="top">\n'+HERO)
+# H1 на странице один — надзаголовок своей обложки; у скрытой обложки главной он абзацем (приёмка 14 дек., п. 1.10)
+s,n=re.subn(r'<h1 (class="pims-home-hero__eyebrow[^"]*">.*?)</h1>',r'<p \1</p>',s,count=1,flags=re.S); assert n==1
 mm=re.search(r'<section[^>]*id="contacts"[^>]*>.*?\n</section>\n',s,flags=re.S); c=mm.group(0); s=s.replace(c,'',1)
 FORM=open(S+'ct/form.html',encoding='utf-8').read()
 i=c.index('<div class="pims-contacts__map">'); j=c.rindex('    </div>\n  </div>\n</section>')
@@ -31,6 +33,14 @@ c=_re.sub(r'\s*<div class="cphone".*?</div></div></div>\n','\n',c,count=1,flags=
 assert 'cphone' not in c
 c=c.replace('<button class="pims-contacts__callback" type="button" data-call><svg class="pims-icon pims-contacts__callback-icon" aria-hidden="true"><use href="#i-phone"/></svg>Обратный звонок</button>','')
 assert 'pims-contacts__callback' not in c
+# 14 дек. (Артур, п. 5.2): номер — кнопкой в одном ряду с мессенджерами, «ежедневно, 10:00–20:00» — под рядом. Номер и подпись берутся из разметки общего блока
+mp=_re.search(r'\s*<div class="pims-contacts__phone"><a class="pims-contacts__number" href="(tel:[^"]+)">(.*?)<span class="pims-contacts__hours">(.*?)</span></a></div>\n',c,flags=_re.S); assert mp
+c=c.replace(mp.group(0),'\n        <p class="pims-contacts__hours pims-contacts__phone-note">'+mp.group(3)+'</p>\n',1)
+mm2=_re.search(r'<div class="pims-msg pims-msg_size_row pims-msg_fill-phone pims-contacts__msg">.*?</a></div>\n',c,flags=_re.S); assert mm2
+c=c.replace(mm2.group(0),'<div class="pims-contacts__row">'+mm2.group(0)[:-1]+'<a class="pims-btn pims-btn_color_outline pims-contacts__call" href="'+mp.group(1)+'"><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-phone"/></svg>'+mp.group(2)+'</a></div>\n',1)
+assert c.count('<section class="pims-home-contacts" id="contacts"')==1
+c=c.replace('<section class="pims-home-contacts" id="contacts"','<section class="pims-home-contacts pims-home-contacts_page" id="contacts"',1)
+assert 'pims-contacts__number' not in c
 # «Препараты» в шапке, меню и подвале: блока препаратов на «Контактах» нет — ссылка открывает окно каталога препаратов
 assert s.count('href="#preps-b">Препараты')>=1
 s=s.replace('href="#preps-b">Препараты','href="#" data-cat>Препараты')
