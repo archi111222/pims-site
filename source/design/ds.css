@@ -774,7 +774,8 @@
   --pims-item-window-video-more:inline;                  /* «Видео: экономика Volnewmer — Алёна Кольке»; на телефоне без имени */
   /* окно каталога препаратов pims-cat-window */
   --pims-cat-window-pic-ratio:4 / 3;                    /* фото упаковки над названием */
-  --pims-cat-window-pic-bg:#c3c3c3;                      /* фон предметки ПИМС — пока фото грузится */
+  --pims-cat-window-pic-bg:var(--pims-color-surface);   /* упаковки на белом (Артур, 14 дек.) */
+  --pims-cat-window-head-cols:minmax(0,1fr) auto;          /* заголовок слева, кнопка заказа справа; на телефоне — под заголовком */
   --pims-cat-window-cols:repeat(3,minmax(0,1fr));         /* карточки; планшет 2, телефон 1 */
   --pims-cat-window-gap:var(--pims-space-sm);
   --pims-cat-window-pad:var(--pims-space-md);             /* поле карточки */
@@ -2754,6 +2755,7 @@
     --pims-dawei-demo-short:inline;
     --pims-dawei-main-flex:1 1 auto;
     --pims-cat-window-cols:minmax(0,1fr);
+    --pims-cat-window-head-cols:minmax(0,1fr);
     --pims-video-window-vert:100%;
     --pims-dawei-value:17px;
     --pims-home-rent-feature-cols:minmax(0,1fr) var(--pims-home-rent-icon);
