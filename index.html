@@ -1399,9 +1399,10 @@
   --pims-home-hero-pics-height:auto;
   --pims-home-hero-pics-radius:0px;
   --pims-home-hero-pics-bg:transparent;
-  --pims-home-hero-ill-inset:auto 3% -2% auto;       /* картинка маленькой карточки: «Покупка», «Препараты» */
+  --pims-home-hero-pics-overflow:visible;           /* тень картинки не режется краем; обрезает только скругление карточки */
+  --pims-home-hero-ill-inset:auto -1% -4% auto;       /* картинка маленькой карточки: «Покупка», «Препараты» */
   --pims-home-hero-ill-position:right bottom;
-  --pims-home-hero-ill-width:94%;
+  --pims-home-hero-ill-width:108%;
   --pims-home-hero-ill-height:auto;
   --pims-home-hero-ill-ratio:16 / 10;
   --pims-home-hero-sticker-top:12%;                  /* наклейка «в рассрочку» */
@@ -1715,6 +1716,7 @@
     --pims-menu-item-size:28px;
     --pims-menu-gap:20px;
     --pims-home-hero-eyebrow-tracking:.06em;
+    --pims-home-hero-ill-width:86%;                  /* маленькие карточки ниже — картинка меньше, чтобы не упираться в верх */
     --pims-about-num-size:clamp(36px,4.2vw,76px);    /* 1024 → 43: четыре плашки в ряд */
     --pims-about-chip-num:16px;
     --pims-about-chip-pad:6px 8px 7px;
@@ -1887,6 +1889,7 @@
     --pims-home-hero-pics-width:100%;
     --pims-home-hero-pics-radius:var(--pims-link-card-media-radius);
     --pims-home-hero-pics-bg:var(--pims-color-glass);
+    --pims-home-hero-pics-overflow:hidden;
     --pims-home-hero-ill-inset:6px 6px 0 6px;
     --pims-home-hero-ill-position:center bottom;
     --pims-home-hero-ill-width:calc(100% - 12px);
@@ -2326,6 +2329,7 @@
     --pims-home-hero-pics-width:100%;
     --pims-home-hero-pics-radius:var(--pims-link-card-media-radius);
     --pims-home-hero-pics-bg:var(--pims-color-glass);
+    --pims-home-hero-pics-overflow:hidden;
     --pims-home-hero-ill-inset:6px 6px 0 6px;
     --pims-home-hero-ill-position:center bottom;
     --pims-home-hero-ill-width:calc(100% - 12px);
@@ -5862,8 +5866,9 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-home-hero__small-text{display:var(--pims-home-hero-small-text)}
 .pims-home-hero__text{max-width:var(--pims-home-hero-text-max);text-wrap:balance}
 .pims-home-hero__tag{--pims-chip-height-md:var(--pims-home-hero-tag-height);--pims-chip-pad-md:var(--pims-home-hero-tag-pad);--pims-chip-text-md:var(--pims-home-hero-tag-text);--pims-chip-weight-md:var(--pims-home-hero-tag-weight)}
+.pims-home-hero__tag_end{--pims-link-card-tag-left:auto;--pims-link-card-tag-right:var(--pims-media-inset)}   /* метка справа: не закрывает аппараты на фото аренды */
 .pims-home-hero__video,.pims-home-hero__photo{scale:var(--pims-home-hero-video-scale);transition:scale var(--pims-home-hero-pic-time) var(--pims-easing)}
-.pims-home-hero__pics{position:var(--pims-home-hero-pics-position);inset:0 0 0 auto;z-index:var(--pims-z-raised);flex:none;width:var(--pims-home-hero-pics-width);height:var(--pims-home-hero-pics-height);overflow:hidden;border-radius:var(--pims-home-hero-pics-radius);background-color:var(--pims-home-hero-pics-bg);pointer-events:none}
+.pims-home-hero__pics{position:var(--pims-home-hero-pics-position);inset:0 0 0 auto;z-index:var(--pims-z-raised);flex:none;width:var(--pims-home-hero-pics-width);height:var(--pims-home-hero-pics-height);overflow:var(--pims-home-hero-pics-overflow);border-radius:var(--pims-home-hero-pics-radius);background-color:var(--pims-home-hero-pics-bg);pointer-events:none}
 .pims-home-hero__ill{position:absolute;inset:var(--pims-home-hero-ill-inset);width:var(--pims-home-hero-ill-width);height:var(--pims-home-hero-ill-height);max-width:none;aspect-ratio:var(--pims-home-hero-ill-ratio);object-fit:contain;object-position:var(--pims-home-hero-ill-position);filter:var(--pims-shadow-picture);translate:0 calc(var(--pims-home-hero-lift) * var(--pims-home-hero-lift-main));transition:translate var(--pims-home-hero-pic-time) var(--pims-easing)}
 .pims-home-hero__sticker{position:absolute;top:var(--pims-home-hero-sticker-top);left:var(--pims-home-hero-sticker-left);right:var(--pims-home-hero-sticker-right);z-index:var(--pims-z-raised);padding:var(--pims-home-hero-sticker-pad);border-radius:var(--pims-home-hero-sticker-radius);background-color:var(--pims-color-highlight);color:var(--pims-color-text);font-family:var(--pims-text-family-body);font-weight:var(--pims-text-weight-semibold);font-size:var(--pims-home-hero-sticker-size);line-height:var(--pims-home-hero-sticker-leading);white-space:nowrap;rotate:var(--pims-home-hero-sticker-rotate)}
 @media (hover:hover){
@@ -6489,7 +6494,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
           <span class="pims-link-card__body"><span class="pims-link-card__title">Мастер-классы&#8288;<svg class="pims-chevron" aria-hidden="true"><use href="#i-chev-r"/></svg></span><span class="pims-link-card__text pims-text-card pims-home-hero__text">Теория со спикером и практика на своей модели</span></span>
         </a>
         <a class="pims-link-card pims-home-hero__card pims-home-hero__rise" style="--pims-home-hero-rise-index:4" href="arenda.html">
-          <span class="pims-link-card__media"><img class="pims-link-card__photo pims-home-hero__photo" src="media/home-hero-rent.jpg" alt="Аппараты ПИМС для аренды" loading="eager"><span class="pims-link-card__tag pims-chip pims-chip_color_lime pims-home-hero__tag">Тест-драйв перед покупкой</span></span>
+          <span class="pims-link-card__media"><img class="pims-link-card__photo pims-home-hero__photo" src="media/home-hero-rent.jpg" alt="Аппараты ПИМС для аренды" loading="eager"><span class="pims-link-card__tag pims-chip pims-chip_color_lime pims-home-hero__tag pims-home-hero__tag_end">Тест-драйв перед покупкой</span></span>
           <span class="pims-link-card__body"><span class="pims-link-card__title">Аренда аппаратов&#8288;<svg class="pims-chevron" aria-hidden="true"><use href="#i-chev-r"/></svg></span><span class="pims-link-card__text pims-text-card pims-home-hero__text">Почасово или посуточно в вашей клинике</span></span>
         </a>
         <div class="pims-home-hero__more">

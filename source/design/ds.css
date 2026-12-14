@@ -1382,9 +1382,10 @@
   --pims-home-hero-pics-height:auto;
   --pims-home-hero-pics-radius:0px;
   --pims-home-hero-pics-bg:transparent;
-  --pims-home-hero-ill-inset:auto 3% -2% auto;       /* картинка маленькой карточки: «Покупка», «Препараты» */
+  --pims-home-hero-pics-overflow:visible;           /* тень картинки не режется краем; обрезает только скругление карточки */
+  --pims-home-hero-ill-inset:auto -1% -4% auto;       /* картинка маленькой карточки: «Покупка», «Препараты» */
   --pims-home-hero-ill-position:right bottom;
-  --pims-home-hero-ill-width:94%;
+  --pims-home-hero-ill-width:108%;
   --pims-home-hero-ill-height:auto;
   --pims-home-hero-ill-ratio:16 / 10;
   --pims-home-hero-sticker-top:12%;                  /* наклейка «в рассрочку» */
@@ -1698,6 +1699,7 @@
     --pims-menu-item-size:28px;
     --pims-menu-gap:20px;
     --pims-home-hero-eyebrow-tracking:.06em;
+    --pims-home-hero-ill-width:86%;                  /* маленькие карточки ниже — картинка меньше, чтобы не упираться в верх */
     --pims-about-num-size:clamp(36px,4.2vw,76px);    /* 1024 → 43: четыре плашки в ряд */
     --pims-about-chip-num:16px;
     --pims-about-chip-pad:6px 8px 7px;
@@ -1870,6 +1872,7 @@
     --pims-home-hero-pics-width:100%;
     --pims-home-hero-pics-radius:var(--pims-link-card-media-radius);
     --pims-home-hero-pics-bg:var(--pims-color-glass);
+    --pims-home-hero-pics-overflow:hidden;
     --pims-home-hero-ill-inset:6px 6px 0 6px;
     --pims-home-hero-ill-position:center bottom;
     --pims-home-hero-ill-width:calc(100% - 12px);
@@ -2309,6 +2312,7 @@
     --pims-home-hero-pics-width:100%;
     --pims-home-hero-pics-radius:var(--pims-link-card-media-radius);
     --pims-home-hero-pics-bg:var(--pims-color-glass);
+    --pims-home-hero-pics-overflow:hidden;
     --pims-home-hero-ill-inset:6px 6px 0 6px;
     --pims-home-hero-ill-position:center bottom;
     --pims-home-hero-ill-width:calc(100% - 12px);
