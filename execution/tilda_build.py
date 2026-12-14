@@ -364,6 +364,27 @@ def kit_keys():
     walk(s, '')
     return keys
 
+# классы, которые только кажутся живыми: совпали со словом в скрипте (транслитерация 'sh', id 'mkp', тег 'path', 'h3') или пометки прототипа
+KIT_DEAD = {'pm', 'h3', 'sh', 'mkp', 'path', 'stick'}
+KIT_BASE_TAGS = r'(\*|html|body|h[1-6]|p|li|ul|ol|blockquote|a|button|img|video|\[hidden\])'
+
+
+def kit_clean(css, R):
+    """Режим кита: из стилей блока уходит то, что даёт базовый слой кита (сброс тегов, тело блока), мёртвые правила старого
+    прототипа (main > section, классы KIT_DEAD) и общий «уменьшить движение» с !important. Остаётся только своё у блока."""
+    out = []
+    for ch in css.split('\n'):
+        m = re.match(r'^(@media [^{]+\{)?(.*?)\{(.*)\}(\})?$', ch.strip(), re.S)
+        if not m: out.append(ch); continue
+        sel, body = m.group(2).strip(), m.group(3)
+        parts = [x.strip() for x in re.sub(r':where\(\.' + re.escape(R) + r',\s*\.' + re.escape(R) + r' \*\)', '', sel).split(',')]
+        if sel == '.' + R and body.startswith('margin:0px;background:var(--bg)'): continue   # тело блока — в ките
+        if all(re.fullmatch(KIT_BASE_TAGS + r'(::?[\w-]+)?', x) for x in parts): continue    # сброс тегов — в ките
+        if all(x.startswith('main >') for x in parts): continue                                # в Тильде нет <main>
+        if any(c in KIT_DEAD for x in parts for c in re.findall(r'\.([\w-]+)', x)): continue
+        out.append(ch)
+    return '\n'.join(out)
+
 
 KIT_KEYS = []
 
@@ -404,7 +425,8 @@ def main():
             R = res['R']
             css = css_text(res, RUNTIME_TOKENS)
             for a, z in TILDA_FONTS.items(): css = css.replace(a, z)
-            css = '.' + R + '{overflow-x:clip}\n' + (b.get('css', '') + '\n' if b.get('css') else '') + css
+            if KIT_KEYS: css = kit_clean(css, R)
+            css = ('' if KIT_KEYS else '.' + R + '{overflow-x:clip}\n') + (b.get('css', '') + '\n' if b.get('css') else '') + css   # в режиме кита — в базовом слое
             html = tilda_forms(res['html'], b)
             for vc in b.get('video_later', []):   # ролик первого экрана — после загрузки страницы: в разметке data-src, без autoplay, preload="none"; запускает скрипт блока
                 html = re.sub(r'<video\b[^>]*\bclass="[^"]*\b' + re.escape(vc) + r'\b[^"]*"[^>]*>', video_later, html)
@@ -418,7 +440,7 @@ def main():
             html = assets(html, cdn, blk_missing); css = assets(css, cdn, blk_missing); js = assets(js, cdn, blk_missing)
             css = mini_css(css); js = mini_js(js); html = re.sub(r'\n[ \t]+', '\n', html)
             missing |= blk_missing
-            tail = '\n<style>\n' + css + '\n</style>' + ('\n<script>\n' + js + '\n</script>' if js else '')
+            tail = ('\n<style>\n' + css + '\n</style>' if css.strip() else '') + ('\n<script>\n' + js + '\n</script>' if js else '')
             h = hashlib.sha1((html + tail).encode('utf-8')).hexdigest()[:8]
             ver = bid + '@' + time.strftime('%Y%m%d') + '-' + h
             # как в шаблоне Vibe-блока: секция, за ней стили и скрипт
