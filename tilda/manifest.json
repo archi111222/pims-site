@@ -338,9 +338,9 @@
  "mk-formats": {
   "name": "Обучение индивидуально или в клинике",
   "page": "master-klassy",
-  "size": 46033,
-  "hash": "4dbaf203",
-  "ver": "mk-formats@20261214-4dbaf203",
+  "size": 46192,
+  "hash": "a42c71f2",
+  "ver": "mk-formats@20261214-a42c71f2",
   "icons": 0
  },
  "cookie": {
