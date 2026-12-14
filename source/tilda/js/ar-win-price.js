@@ -29,7 +29,7 @@
     var ready = function () { list(); if (!edit) (document.getElementById('t-footer') || document.body).appendChild(root); };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready); else ready();
     /* вкладки — в порядке каталога аренды; фото аппаратов — как в каталоге (InMode — платформа целиком) */
-    var ORDER = ['Morpheus8', 'Ultraformer III', 'Ultraformer MPT', 'Volnewmer', 'BeeLift', 'Heleo 4'];
+    var ORDER = ['Morpheus8', 'Ultraformer III', 'Volnewmer', 'BeeLift', 'Heleo 4'];   /* Ultraformer MPT не показываем (Артур, 14 декабря) */
     var IMG = {'Morpheus8': 'media/dv-inmode3.webp', 'Ultraformer III': 'media/dv-uf3.webp', 'Ultraformer MPT': 'media/dv-ufmpt.webp', 'Volnewmer': 'media/dv-vol.webp', 'BeeLift': 'media/dv-bee.webp', 'Heleo 4': 'media/dv-heleo.webp'};
     var nm = function (d) { return d.n === 'Morpheus8' ? 'InMode' : d.n; };
     var tpl = M.querySelector('#prTpl'), tabs = M.querySelector('#prTabs'), body = M.querySelector('#prBody'), L = null, ks = [], cur = 0;
