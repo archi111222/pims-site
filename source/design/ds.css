@@ -931,8 +931,7 @@
   --pims-mk-price-top-cols:minmax(0,1fr) minmax(0,1fr);  /* текст и квадратное видео рядом; на телефоне — видео под текстом */
   --pims-mk-price-top-gap:var(--pims-space-xl);
   --pims-mk-price-head-gap:var(--pims-section-head-gap-x);   /* между заголовком и подводкой; на ноутбуке — как между текстом и видео: подводка по левому краю видео */
-  --pims-mk-price-zoom:1;                              /* видео при наведении крупнее, как «Экскурсия по ПИМС» */
-  --pims-mk-price-video-ratio:1 / 1;                   /* видео квадратное на всех ширинах (Артур, 9 дек.) */
+  --pims-mk-price-pic-ratio:1 / 1;                     /* фото карточки «0 ₽» квадратное на всех ширинах (Артур, 9 дек.; фото вместо видео — 14 дек.) */
   --pims-mk-price-steps:repeat(3,minmax(0,1fr));       /* «Как это работает»: в ряд; на телефоне — столбиком */
   --pims-mk-price-sum-dir:column;                      /* «0 ₽» и пояснение; на телефоне — текст справа от цифры */
   --pims-mk-price-sum-align:flex-start;

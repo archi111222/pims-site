@@ -945,8 +945,7 @@
   --pims-mk-price-top-cols:minmax(0,1fr) minmax(0,1fr);  /* текст и квадратное видео рядом; на телефоне — видео под текстом */
   --pims-mk-price-top-gap:var(--pims-space-xl);
   --pims-mk-price-head-gap:var(--pims-section-head-gap-x);   /* между заголовком и подводкой; на ноутбуке — как между текстом и видео: подводка по левому краю видео */
-  --pims-mk-price-zoom:1;                              /* видео при наведении крупнее, как «Экскурсия по ПИМС» */
-  --pims-mk-price-video-ratio:1 / 1;                   /* видео квадратное на всех ширинах (Артур, 9 дек.) */
+  --pims-mk-price-pic-ratio:1 / 1;                     /* фото карточки «0 ₽» квадратное на всех ширинах (Артур, 9 дек.; фото вместо видео — 14 дек.) */
   --pims-mk-price-steps:repeat(3,minmax(0,1fr));       /* «Как это работает»: в ряд; на телефоне — столбиком */
   --pims-mk-price-sum-dir:column;                      /* «0 ₽» и пояснение; на телефоне — текст справа от цифры */
   --pims-mk-price-sum-align:flex-start;
@@ -4153,10 +4152,8 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-mk-price__zero,.pims-mk-price__plain-price,.pims-mk-price__abn-price{font-family:var(--pims-text-family-head);font-weight:var(--pims-text-head-weight);line-height:var(--pims-mk-price-leading);letter-spacing:var(--pims-text-h1-tracking);white-space:nowrap}
 .pims-mk-price__zero{font-size:var(--pims-mk-price-zero)}
 .pims-mk-price__model-note{max-width:var(--pims-mk-price-note-max);margin:0;color:var(--pims-color-text-secondary)}
-.pims-mk-price__video{position:relative;display:block;width:100%;aspect-ratio:var(--pims-mk-price-video-ratio);margin:0;padding:0;overflow:hidden;border:0;border-radius:var(--pims-radius-card);background-color:var(--pims-color-surface-dark-2);cursor:pointer}
-.pims-mk-price__video:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
-.pims-mk-price__media{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;scale:var(--pims-mk-price-zoom);transition:scale var(--pims-duration-hover) var(--pims-easing-hover)}
-.pims-mk-price__play{position:absolute;right:var(--pims-mk-price-stack);bottom:var(--pims-mk-price-stack);pointer-events:none}
+.pims-mk-price__pic{position:relative;width:100%;aspect-ratio:var(--pims-mk-price-pic-ratio);overflow:hidden;border-radius:var(--pims-radius-card);background-color:var(--pims-color-surface-dark-2)}
+.pims-mk-price__photo{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
 .pims-mk-price__how{display:grid;gap:var(--pims-mk-price-stack);padding-block-start:var(--pims-mk-price-how-pad);border-top:var(--pims-mk-price-how-line)}
 .pims-mk-price__how-title{margin:0;color:var(--pims-color-text-muted)}
 .pims-mk-price__steps{display:grid;grid-template-columns:var(--pims-mk-price-steps);gap:var(--pims-mk-price-stack);margin:0;padding:0;list-style:none}
@@ -4201,9 +4198,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-photo-modal_photo_end .pims-photo-modal__pics{order:var(--pims-photo-modal-end-order)}
 @media (hover:hover){
   .pims-mk-price__abn:hover{translate:0 var(--pims-mk-card-lift);--pims-chevron-shift:var(--pims-chevron-shift-hover)}
-  .pims-mk-price__video:hover{--pims-mk-price-zoom:var(--pims-about-video-zoom);--pims-play-bg:var(--pims-color-accent-hover)}
 }
-.pims-mk-price__video:active{--pims-mk-price-zoom:1}   /* после наведения: при нажатии видео возвращается на место */
 @media (prefers-reduced-motion:reduce){
   .pims-mk-price__square{transition:none}
 }

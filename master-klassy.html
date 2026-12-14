@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta charset="utf-8">
 <title>ПИМС — Мастер-классы</title>
-<meta name="pims-version" content="Мастер-классы · дизайн v0.92">
+<meta name="pims-version" content="Мастер-классы · дизайн v0.93">
 <meta name="description" content="Прототип главной страницы ПИМС">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -948,8 +948,7 @@
   --pims-mk-price-top-cols:minmax(0,1fr) minmax(0,1fr);  /* текст и квадратное видео рядом; на телефоне — видео под текстом */
   --pims-mk-price-top-gap:var(--pims-space-xl);
   --pims-mk-price-head-gap:var(--pims-section-head-gap-x);   /* между заголовком и подводкой; на ноутбуке — как между текстом и видео: подводка по левому краю видео */
-  --pims-mk-price-zoom:1;                              /* видео при наведении крупнее, как «Экскурсия по ПИМС» */
-  --pims-mk-price-video-ratio:1 / 1;                   /* видео квадратное на всех ширинах (Артур, 9 дек.) */
+  --pims-mk-price-pic-ratio:1 / 1;                     /* фото карточки «0 ₽» квадратное на всех ширинах (Артур, 9 дек.; фото вместо видео — 14 дек.) */
   --pims-mk-price-steps:repeat(3,minmax(0,1fr));       /* «Как это работает»: в ряд; на телефоне — столбиком */
   --pims-mk-price-sum-dir:column;                      /* «0 ₽» и пояснение; на телефоне — текст справа от цифры */
   --pims-mk-price-sum-align:flex-start;
@@ -5234,10 +5233,8 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-mk-price__zero,.pims-mk-price__plain-price,.pims-mk-price__abn-price{font-family:var(--pims-text-family-head);font-weight:var(--pims-text-head-weight);line-height:var(--pims-mk-price-leading);letter-spacing:var(--pims-text-h1-tracking);white-space:nowrap}
 .pims-mk-price__zero{font-size:var(--pims-mk-price-zero)}
 .pims-mk-price__model-note{max-width:var(--pims-mk-price-note-max);margin:0;color:var(--pims-color-text-secondary)}
-.pims-mk-price__video{position:relative;display:block;width:100%;aspect-ratio:var(--pims-mk-price-video-ratio);margin:0;padding:0;overflow:hidden;border:0;border-radius:var(--pims-radius-card);background-color:var(--pims-color-surface-dark-2);cursor:pointer}
-.pims-mk-price__video:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
-.pims-mk-price__media{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;scale:var(--pims-mk-price-zoom);transition:scale var(--pims-duration-hover) var(--pims-easing-hover)}
-.pims-mk-price__play{position:absolute;right:var(--pims-mk-price-stack);bottom:var(--pims-mk-price-stack);pointer-events:none}
+.pims-mk-price__pic{position:relative;width:100%;aspect-ratio:var(--pims-mk-price-pic-ratio);overflow:hidden;border-radius:var(--pims-radius-card);background-color:var(--pims-color-surface-dark-2)}
+.pims-mk-price__photo{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
 .pims-mk-price__how{display:grid;gap:var(--pims-mk-price-stack);padding-block-start:var(--pims-mk-price-how-pad);border-top:var(--pims-mk-price-how-line)}
 .pims-mk-price__how-title{margin:0;color:var(--pims-color-text-muted)}
 .pims-mk-price__steps{display:grid;grid-template-columns:var(--pims-mk-price-steps);gap:var(--pims-mk-price-stack);margin:0;padding:0;list-style:none}
@@ -5282,9 +5279,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-photo-modal_photo_end .pims-photo-modal__pics{order:var(--pims-photo-modal-end-order)}
 @media (hover:hover){
   .pims-mk-price__abn:hover{translate:0 var(--pims-mk-card-lift);--pims-chevron-shift:var(--pims-chevron-shift-hover)}
-  .pims-mk-price__video:hover{--pims-mk-price-zoom:var(--pims-about-video-zoom);--pims-play-bg:var(--pims-color-accent-hover)}
 }
-.pims-mk-price__video:active{--pims-mk-price-zoom:1}   /* после наведения: при нажатии видео возвращается на место */
 @media (prefers-reduced-motion:reduce){
   .pims-mk-price__square{transition:none}
 }
@@ -6660,7 +6655,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 </div>
 
 <div class="proto min" id="proto">
-  <button class="proto-h" id="protoH">Мастер-классы · дизайн v0.92<i id="protoI">открыть</i></button>
+  <button class="proto-h" id="protoH">Мастер-классы · дизайн v0.93<i id="protoI">открыть</i></button>
   <div class="proto-b">
     <div class="proto-r"><span>Фото и видео<small class="proto-sm">временно, из Telegram ПИМС</small></span><div class="seg" data-k="vis"><button data-v="on" class="on">показать</button><button data-v="off">заглушки</button></div></div>
     <div class="proto-r"><span>Доп. блоки с Главной</span><div class="seg" data-k="mkhm"><button data-v="off" class="on">скрыть</button><button data-v="on">показать</button></div></div>
@@ -6743,7 +6738,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
       <article class="pims-mk-price__card pims-mk-price__model">
         <div class="pims-mk-price__top">
           <div class="pims-mk-price__model-text"><div class="pims-mk-price__model-head"><span class="pims-chip pims-chip_color_grey">С&nbsp;вашей моделью</span><div class="pims-mk-price__model-sum"><b class="pims-mk-price__zero">0&nbsp;₽</b><p class="pims-mk-price__model-note pims-text-body">за&nbsp;обучение&nbsp;— модель платит только за&nbsp;свою процедуру</p></div></div><span class="pims-mk-price__model-btn"><a class="pims-btn pims-btn_color_red" href="#schedule">Выбрать мастер‑класс<svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-chev-r"/></svg></a></span></div>
-          <button class="pims-mk-price__video" type="button" data-video="Мастер-класс ПИМС" data-src="media/mk-promo.mp4" data-vert aria-label="Смотреть видео с мастер-класса"><video class="pims-mk-price__media" src="media/mk-pm.mp4" poster="media/mk-pm.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="pims-play pims-mk-price__play" aria-hidden="true"><span class="pims-play__icon"><svg class="pims-icon"><use href="#i-play"/></svg></span></span></button>
+          <div class="pims-mk-price__pic"><img class="pims-mk-price__photo" src="media/mk-model.jpg" alt="Врач размечает лицо своей модели на мастер-классе, коллеги снимают" loading="lazy"></div>
         </div>
         <div class="pims-mk-price__how"><p class="pims-mk-price__how-title pims-text-eyebrow">Как это работает</p><ol class="pims-mk-price__steps"><li class="pims-mk-price__step"><span class="pims-mk-price__step-num">1</span><span class="pims-mk-price__step-title pims-text-body">Приводите модель</span><span class="pims-mk-price__step-text pims-text-card">Пациента или знакомого, которому нужна&nbsp;процедура.</span></li><li class="pims-mk-price__step"><span class="pims-mk-price__step-num">2</span><span class="pims-mk-price__step-title pims-text-body">Делаете процедуру</span><span class="pims-mk-price__step-text pims-text-card">У&nbsp;вас свой час на&nbsp;практике, спикер рядом и&nbsp;подскажет.</span></li><li class="pims-mk-price__step"><span class="pims-mk-price__step-num pims-mk-price__step-num_accent">3</span><span class="pims-mk-price__step-title pims-text-body">Учитесь бесплатно</span><span class="pims-mk-price__step-text pims-text-card">А&nbsp;модель получает&nbsp;процедуру по&nbsp;сниженной цене.<span class="pm">Lumecca — 7&nbsp;500&nbsp;₽, Morpheus8 на лицо — 23&nbsp;000&nbsp;₽</span></span></li></ol></div>
       </article>
