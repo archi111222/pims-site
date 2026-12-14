@@ -1092,14 +1092,18 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-mk-speakers{padding-block-end:var(--pims-space-section-end)}
 .pims-mk-speakers__in{display:flex;flex-direction:column;gap:var(--pims-space-section-head)}
 .pims-mk-speakers__ribbon{--pims-ribbon-item:var(--pims-mk-speakers-item)}
+.pims-mk-speakers__modal-text{min-height:var(--pims-mk-speakers-modal-text-min)}   /* окно одной высоты у всех спикеров */
+.pims-mk-speakers__modal{--pims-photo-modal-pics:var(--pims-mk-speakers-modal-pics);--pims-photo-modal-pics-min:var(--pims-mk-speakers-modal-pics-min)}
 .pims-mk-speakers__card{cursor:pointer}
 .pims-mk-speakers__initials{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--pims-chip-gap);font-family:var(--pims-text-family-head);font-weight:var(--pims-text-head-weight);font-size:var(--pims-mk-speakers-initials);color:var(--pims-color-accent)}
 .pims-mk-speakers__bio{display:grid;gap:var(--pims-chip-gap);--pims-kv-value-wrap:normal;--pims-kv-value-shrink:1;--pims-kv-label-min:min-content;--pims-kv-value-size:var(--pims-mk-speakers-value)}
 .pims-mk-speakers__bio[hidden]{display:none}
 .pims-mk-speakers__value{text-align:end}
 .pims-mk-speakers__bio-title{margin:0;padding-block-start:var(--pims-chip-pad-md);color:var(--pims-color-text-muted)}
-.pims-mk-speakers__facts{display:grid;gap:var(--pims-chip-gap);margin:0;padding-inline-start:var(--pims-chip-pad-md);color:var(--pims-color-text-secondary)}
-.pims-mk-speakers__pic{position:relative;display:grid;min-height:0;overflow:hidden;border-radius:var(--pims-radius-card);background-color:var(--pims-color-surface)}
+.pims-mk-speakers__facts{display:grid;gap:var(--pims-chip-gap);margin:0;padding:0;list-style:none;color:var(--pims-color-text-secondary)}
+.pims-mk-speakers__fact{position:relative;padding-inline-start:var(--pims-mk-speakers-bullet)}
+.pims-mk-speakers__fact::before{content:"";position:absolute;top:var(--pims-mk-speakers-dot-top);left:0;width:var(--pims-mk-speakers-dot);height:var(--pims-mk-speakers-dot);border-radius:var(--pims-radius-pill);background-color:var(--pims-color-highlight)}
+.pims-mk-speakers__pic{position:relative;display:grid;min-height:0;aspect-ratio:var(--pims-mk-speakers-pic-ratio);overflow:hidden;border-radius:var(--pims-radius-card);background-color:var(--pims-color-surface)}
 
 /* ---------- Блок: «Обучение индивидуально или в вашей клинике» pims-mk-formats ----------
    Где: «Мастер-классы» (#formats). Розовая панель __panel, заголовок pims-section-head (__head — на десктопе подводка по левому краю карточки; перенос __br — на вертикальном планшете «или» на второй строке);

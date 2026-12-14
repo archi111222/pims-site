@@ -882,6 +882,13 @@
   /* «Мастер-классы ведут практикующие врачи» — спикеры на «Мастер-классах» */
   --pims-mk-speakers-item:calc((100% - 4 * var(--pims-ribbon-gap)) / 5);   /* в окне 5 (как было) / 3,2 / 2,3 / 1,2 карточки */
   --pims-mk-speakers-initials:var(--pims-font-size-4xl);
+  --pims-mk-speakers-bullet:var(--pims-lead-bullet);     /* пункты «О спикере» — с точкой, как в лид-магните */
+  --pims-mk-speakers-dot:var(--pims-lead-dot);
+  --pims-mk-speakers-dot-top:var(--pims-lead-dot-top);
+  --pims-mk-speakers-pic-ratio:4 / 5;                    /* окно спикера: высота по фото — у всех спикеров одна; на планшете и телефоне — фото полосой */
+  --pims-mk-speakers-modal-pics:auto;
+  --pims-mk-speakers-modal-pics-min:0px;
+  --pims-mk-speakers-modal-text-min:0px;                 /* на компьютере высоту задаёт фото */
   --pims-mk-speakers-value:var(--pims-font-size-sm);      /* образование и направления в окне спикера */
   /* «Обучение индивидуально или в вашей клинике» — форматы на «Мастер-классах» */
   --pims-mk-formats-cols:minmax(0,1fr) minmax(0,1.2fr);   /* фото и карточка рядом; на планшете и телефоне — фото сверху */
@@ -2039,6 +2046,9 @@
     --pims-photo-modal-cols:minmax(0,1fr);
     --pims-photo-modal-name:var(--pims-font-size-lg);
     --pims-photo-modal-pics:200px;
+    --pims-mk-speakers-pic-ratio:auto;
+    --pims-mk-speakers-modal-pics:200px;
+    --pims-mk-speakers-modal-text-min:340px;
     --pims-photo-modal-pics-min:0px;
     --pims-photo-modal-pics-flow:column;
     --pims-photo-modal-pad:18px var(--pims-space-xs) var(--pims-space-xs);
@@ -2515,6 +2525,9 @@
     --pims-photo-modal-cols:minmax(0,1fr);
     --pims-photo-modal-name:var(--pims-font-size-lg);
     --pims-photo-modal-pics:200px;
+    --pims-mk-speakers-pic-ratio:auto;
+    --pims-mk-speakers-modal-pics:200px;
+    --pims-mk-speakers-modal-text-min:440px;
     --pims-photo-modal-pics-min:0px;
     --pims-photo-modal-pics-flow:column;
     --pims-photo-modal-pad:18px var(--pims-space-xs) var(--pims-space-xs);
