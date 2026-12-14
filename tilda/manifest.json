@@ -114,9 +114,9 @@
  "win-cat": {
   "name": "Окно: каталог препаратов",
   "page": "index",
-  "size": 22804,
-  "hash": "da2d48d5",
-  "ver": "win-cat@20261214-da2d48d5",
+  "size": 22801,
+  "hash": "7aac1991",
+  "ver": "win-cat@20261214-7aac1991",
   "icons": 1
  },
  "home-about": {
