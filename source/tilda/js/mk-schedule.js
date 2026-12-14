@@ -142,4 +142,6 @@
     };
     nextTile();
     if (P.mkData) P.mkData(function (a) { if (!a || !a.length) return; setList(ARCH.concat(a)); draw(); nextTile(); });
+    /* обложки по направлениям — из каталога (раздел «Мастер-классы — обложки»); без каталога — из COV */
+    if (P.mkCovers) P.mkCovers(function (c) { if (!c) return; for (var k in c) COV[k] = [(COV[k] || ['', ''])[0], c[k][0][1]]; draw(); nextTile(); });
   }

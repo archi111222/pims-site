@@ -222,6 +222,8 @@ GAL.volint=GAL.vol;GAL.ind=GAL.vol;GAL.indm=GAL.inmode;GAL.gt=GAL.thr;
     var edit = all && all.getAttribute('data-tilda-mode') === 'edit';   /* в редакторе окно по адресу не открываем */
     if (!edit) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fromHash); else fromHash(); }
     /* каталог: новые даты — в окно; ссылка мастер-класса из каталога открывается, как только он пришёл */
+    /* фото окна по направлениям — из каталога (раздел «Мастер-классы — обложки»); без каталога — из GAL */
+    if (P.mkCovers) P.mkCovers(function (c) { if (!c) return; for (var k in c) GAL[k] = c[k].map(function (g) { return ['', g[0], g[1]]; }); GAL.volint = GAL.vol; GAL.ind = GAL.vol; GAL.indm = GAL.inmode; GAL.gt = GAL.thr; });
     if (P.mkData) P.mkData(function (a) {
       if (!a || !a.length) return;
       setList(ARCH.concat(a.map(function (x) { return Object.assign({}, x, { m: NM[x.m], sp: [x.sp] }); })));

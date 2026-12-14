@@ -1,4 +1,4 @@
-<section class="pims-b-mk-schedule" id="pims-b-mk-schedule" data-section-name="Расписание мастер-классов" data-vibeblock-unique-section="yes" data-pims-ver="mk-schedule@20261214-748147db">
+<section class="pims-b-mk-schedule" id="pims-b-mk-schedule" data-section-name="Расписание мастер-классов" data-vibeblock-unique-section="yes" data-pims-ver="mk-schedule@20261214-0837537c">
 <section class="pims-mk-schedule" id="schedule" data-pims-float-hide="">
 <div class="pims-mk-schedule__panel">
 <div class="pims-wrap pims-mk-schedule__in">
@@ -82,6 +82,26 @@ fetch(MKD_URL + Date.now()).then(function (r) { return r.json(); }).then(functio
 if (ok) return; ok = true; clearTimeout(tm);
 mkdDone((j && j.products || []).map(mkdItem).filter(Boolean));
 }).catch(function () { if (!ok) { ok = true; clearTimeout(tm); mkdDone(null); } });
+};
+var MKC_URL = 'https://store.tildaapi.com/api/getproductslist/?storepartuid=603869004743&getparts=false&getoptions=false&slice=1&size=50&c=';
+var MKC_KEY = { 'inmode': 'inmode', 'volnewmer': 'vol', 'smas-лифтинг': 'smas', 'smas': 'smas', 'нити': 'thr', 'препараты': 'inj', 'постановка руки': 'hand' };
+var mkcQ = [], mkcRes, mkcBusy = false;
+var mkcDone = function (r) { mkcRes = r; var q = mkcQ; mkcQ = []; q.forEach(function (cb) { try { cb(r); } catch (e) { if (window.console) console.error(e); } }); };
+P.mkCovers = function (cb) {
+if (mkcRes !== undefined) { cb(mkcRes); return; }
+mkcQ.push(cb); if (mkcBusy) return; mkcBusy = true;
+var ok = false, tm = setTimeout(function () { if (!ok) { ok = true; mkcDone(null); } }, 6000);
+fetch(MKC_URL + Date.now()).then(function (r) { return r.json(); }).then(function (j) {
+if (ok) return; ok = true; clearTimeout(tm);
+var r = {}, n = 0;
+(j && j.products || []).forEach(function (o) {
+var k = MKC_KEY[mkdNorm(o.title)], g = []; if (!k) return;
+try { g = JSON.parse(o.gallery || '[]'); } catch (e) {}
+g = g.filter(function (x) { return x && x.img; }).map(function (x) { return [String(x.alt || o.title).trim(), x.img]; });
+if (g.length) { r[k] = g; n++; }
+});
+mkcDone(n ? r : null);
+}).catch(function () { if (!ok) { ok = true; clearTimeout(tm); mkcDone(null); } });
 };
 }
 var $ = function (s, r) { return (r || root).querySelector(s); };
@@ -207,6 +227,7 @@ c.setAttribute('data-d', nx.d); c.setAttribute('data-m', nx.m); c.setAttribute('
 };
 nextTile();
 if (P.mkData) P.mkData(function (a) { if (!a || !a.length) return; setList(ARCH.concat(a)); draw(); nextTile(); });
+if (P.mkCovers) P.mkCovers(function (c) { if (!c) return; for (var k in c) COV[k] = [(COV[k] || ['', ''])[0], c[k][0][1]]; draw(); nextTile(); });
 }
 P.run(root);
 })();

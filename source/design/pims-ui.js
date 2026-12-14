@@ -350,6 +350,28 @@
         mkdDone((j && j.products || []).map(mkdItem).filter(Boolean));
       }).catch(function () { if (!ok) { ok = true; clearTimeout(tm); mkdDone(null); } });
     };
+    /* обложки и фото окна по направлениям — раздел «Мастер-классы — обложки»: pimsUI.mkCovers(cb) → cb({inmode: [[подпись, картинка], …], …}) или cb(null).
+       Название товара — направление (InMode, Volnewmer, SMAS-лифтинг, Нити, Препараты, Постановка руки); первая картинка — обложка карточки, все — фото окна (подпись = alt). */
+    var MKC_URL = 'https://store.tildaapi.com/api/getproductslist/?storepartuid=603869004743&getparts=false&getoptions=false&slice=1&size=50&c=';
+    var MKC_KEY = { 'inmode': 'inmode', 'volnewmer': 'vol', 'smas-лифтинг': 'smas', 'smas': 'smas', 'нити': 'thr', 'препараты': 'inj', 'постановка руки': 'hand' };
+    var mkcQ = [], mkcRes, mkcBusy = false;
+    var mkcDone = function (r) { mkcRes = r; var q = mkcQ; mkcQ = []; q.forEach(function (cb) { try { cb(r); } catch (e) { if (window.console) console.error(e); } }); };
+    P.mkCovers = function (cb) {
+      if (mkcRes !== undefined) { cb(mkcRes); return; }
+      mkcQ.push(cb); if (mkcBusy) return; mkcBusy = true;
+      var ok = false, tm = setTimeout(function () { if (!ok) { ok = true; mkcDone(null); } }, 6000);
+      fetch(MKC_URL + Date.now()).then(function (r) { return r.json(); }).then(function (j) {
+        if (ok) return; ok = true; clearTimeout(tm);
+        var r = {}, n = 0;
+        (j && j.products || []).forEach(function (o) {
+          var k = MKC_KEY[mkdNorm(o.title)], g = []; if (!k) return;
+          try { g = JSON.parse(o.gallery || '[]'); } catch (e) {}
+          g = g.filter(function (x) { return x && x.img; }).map(function (x) { return [String(x.alt || o.title).trim(), x.img]; });
+          if (g.length) { r[k] = g; n++; }
+        });
+        mkcDone(n ? r : null);
+      }).catch(function () { if (!ok) { ok = true; clearTimeout(tm); mkcDone(null); } });
+    };
   }
   /* @end */
 

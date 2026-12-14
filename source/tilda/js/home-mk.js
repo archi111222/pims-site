@@ -14,7 +14,7 @@
   }
   /* даты из каталога Тильды (модуль mkdata, раздел «Мастер-классы»): три ближайших — карточками вместо «Новые даты скоро» и вместо вшитых при сборке.
      Каталог недоступен или ближайших нет — остаётся то, что в разметке. Разметка карточек — через el(): каждый класс отдельной строкой, чтобы сборщик взял его стили */
-  if (mkp && P.mkData) P.mkData(function (a) {
+  if (mkp && P.mkData) P.mkData(function (a) { P.mkCovers(function (cov) {
     var today = new Date(); today.setHours(0, 0, 0, 0);
     var up = (a || []).filter(function (x) { return new Date(x.y, x.m - 1, x.d) >= today; }).sort(function (x, y) { return new Date(x.y, x.m - 1, x.d) - new Date(y.y, y.m - 1, y.d); }).slice(0, 3);
     if (!up.length) return;
@@ -28,6 +28,7 @@
     var SPN = {ponomareva: ['Екатерина Пономарёва', 'Косметолог, дерматовенеролог'], kolke: ['Алёна Кольке', 'Пластический хирург, косметолог'], kuzovleva: ['Анна Кузовлева', 'Пластический хирург'], anganova: ['Оюна Анганова', 'Приглашённый спикер'], abaev: ['Заза Абаев', 'Приглашённый спикер'], svyatogor: ['Алексей Святогор', 'Приглашённый спикер'], kodyakov: ['Алексей Кодяков', 'Приглашённый спикер']};
     var AV = {kolke: 'media/av-kolke.jpg', ponomareva: 'media/av-pono2.jpg'};
     var CV = {inmode: 'media/mkc2-inmode.jpg', vol: 'media/mkc2-vol.jpg', smas: 'media/mkc2-smas.jpg', inj: 'media/mkc2-inj.jpg', thr: 'media/mkc2-thr.jpg', hand: 'media/mkc2-hand.jpg'};
+    if (cov) for (var ck in cov) CV[ck] = cov[ck][0][1];   /* обложки по направлениям — из каталога */
     var MG = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
     var two = function (n) { return n < 10 ? '0' + n : '' + n; };
     var tg = function (t) { return 'https://t.me/marina_pims?text=' + encodeURIComponent(t); };
@@ -48,7 +49,7 @@
     mkp.querySelectorAll('[data-mk-date], [data-mk-soon]').forEach(function (it) { (it.closest('.pims-ribbon__item') || it).remove(); });
     mkp.insertAdjacentHTML('afterbegin', up.map(card).join(''));
     var rb = root.querySelector('[data-pims-ribbon]'); if (rb) rb.dispatchEvent(new Event('pims-ribbon-change'));
-  });
+  }); });
   root.addEventListener('click', function (e) {
     var c = e.target.closest('.pims-mk-card');
     if (!c || e.target.closest('a, button')) return;
