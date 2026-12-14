@@ -72,3 +72,12 @@
 - Программа мастер-класса → направление: InMode → InMode; Volnewmer, Интенсив Volnewmer → Volnewmer; SMAS-лифтинг; Нити, Нити Gruzdev Trend → Нити; Препараты; Постановка руки InMode/Volnewmer → Постановка руки.
 - Своя картинка у товара в разделе «Мастер-классы» главнее обложки направления.
 - Код: P.mkCovers в модуле mkdata (своя проверка if (!P.mkCovers)); запасные обложки mkc2-* — в mk-schedule.js, home-mk.js, mk-win-mk.js (в окне — только обложки, блок у границы 80 КБ).
+
+## Вставка блока самим агентом — через встроенный браузер (14 декабря)
+- Артур вошёл в Тильду во встроенном браузере Claude. Блок больше не копирует Артур: агент сохраняет код сам.
+- Порядок: собрать блок → push → дождаться Pages → во вкладке tilda.ru (редактор страницы проекта 66893609) выполнить JS:
+  код = fetch('https://archi111222.github.io/pims-site/tilda/blocks/<id>.html').text().trim();
+  POST '/page/submit/' (credentials: include) — comm=saverecord, recordid, pageid, code → ответ «OK».
+  Проверка: POST '/page/get/' comm=getrecordhtml, with_code=yes → .t1370__textarea совпадает с кодом, data-pims-ver нужный.
+- Номер записи: get_page_records (MCP) или getrecordhtml по записям страницы и data-pims-ver. Потом publish_page и проверка на живом сайте.
+- Только проект 66893609. Общие блоки — в оригинал на «Общие блоки» (461855609), потом публикация всех страниц с ним.
