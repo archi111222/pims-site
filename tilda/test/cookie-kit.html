@@ -1,0 +1,50 @@
+<link rel="stylesheet" href="https://archi111222.github.io/pims-site/tilda/kit/pims-kit.min.css?v=9ce3688d">
+<section class="pims-b-cookie" id="pims-b-cookie" data-section-name="Плашка cookie" data-vibeblock-unique-section="yes" data-pims-ver="cookie@20261214-6e9bf941">
+<div class="pims-cookie pims-cookie_fixed" id="pimsCookie" role="region" aria-label="Cookie" data-pims-cookie="" data-pims-float-hide="" hidden="">
+<p class="pims-cookie__text pims-text-card">Мы&nbsp;используем cookie, чтобы сайт работал и&nbsp;мы&nbsp;понимали, как&nbsp;им пользуются. Подробнее&nbsp;— в&nbsp;<a class="pims-link pims-link_underline" href="#" onclick="return false">политике конфиденциальности</a>.</p>
+<button class="pims-btn pims-btn_size_md pims-btn_color_dark" type="button" data-pims-cookie-ok="">Понятно</button>
+</div>
+</section>
+<style>
+.pims-b-cookie{overflow-x:clip}*:where(.pims-b-cookie,.pims-b-cookie *){box-sizing:border-box;}.pims-b-cookie{margin:0px;background:var(--bg);color:var(--ink);font:400 var(--fs-body)/1.5 var(--text);-webkit-font-smoothing:antialiased}a:where(.pims-b-cookie,.pims-b-cookie *){color:inherit;text-decoration:none;}button:where(.pims-b-cookie,.pims-b-cookie *){font:inherit;color:inherit;background:none;border:0px;padding:0px;cursor:pointer;}p:where(.pims-b-cookie,.pims-b-cookie *){margin:0px;}p:where(.pims-b-cookie,.pims-b-cookie *){text-wrap:pretty;}p:where(.pims-b-cookie,.pims-b-cookie *){text-wrap:balance;}@media (prefers-reduced-motion:reduce){*:where(.pims-b-cookie,.pims-b-cookie *){transition-duration:0.01ms !important;}}
+</style>
+<script>
+(function () {
+var root = document.querySelector('.pims-b-cookie');
+if (!root) return;
+var P = window.pimsUI = window.pimsUI || {};
+if (!P.run) {
+P.reg = [];
+P.use = function (sel, fn) { P.reg.push([sel, fn]); };
+P.run = function (scope) {
+scope = scope || document;
+P.reg.forEach(function (r) {
+var els = Array.prototype.slice.call(scope.querySelectorAll(r[0]));
+if (scope.matches && scope.matches(r[0])) els.unshift(scope);
+els.forEach(function (el) { var on = el.pimsOn || (el.pimsOn = {}); if (on[r[0]]) return; on[r[0]] = 1; r[1](el); });
+});
+};
+}
+if (!P.cookie) {
+P.cookie = function initCookie(c) {
+var key = 'pims-cookie-ok', seen = false;
+try { seen = window.localStorage.getItem(key) === '1'; } catch (e) {}
+if (seen) return;
+var ok = c.querySelector('[data-pims-cookie-ok]');
+if (ok) ok.addEventListener('click', function () {
+try { window.localStorage.setItem(key, '1'); } catch (e) {}
+c.hidden = true;
+window.dispatchEvent(new Event('scroll'));
+});
+c.hidden = false;
+window.dispatchEvent(new Event('scroll'));
+};
+P.use('[data-pims-cookie]', P.cookie);
+}
+var all = document.getElementById('allrecords'), edit = !!all && all.getAttribute('data-tilda-mode') === 'edit';
+var ck = root.querySelector('[data-pims-cookie]');
+if (ck && edit) { ck.removeAttribute('data-pims-cookie'); ck.classList.remove('pims-cookie_fixed'); ck.hidden = false; }
+else if (ck) document.body.appendChild(root);
+P.run(root);
+})();
+</script>
