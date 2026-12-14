@@ -49,19 +49,21 @@ def main():
         css += re.sub(r'/\*.*?\*/', '', open(os.path.join(ROOT, 'source', 'design', f), encoding='utf-8').read(), flags=re.S) + '\n'
     kit = emit(parse(mini_css(css))[0]).strip()
     # базовый слой: только внутри наших блоков (у каждого есть data-pims-ver), стили Тильды не задевает; нулевой вес — компоненты перекрывают
+    # базовый слой: только внутри наших блоков (у каждого есть data-pims-ver), стили Тильды не задевает.
+    # Вес как у прежних копий в блоках: тег (0,0,1), корень блока (0,1,0) — иначе стили Тильды для a, p, h… перебивают
     B = ':where([data-pims-ver])'
-    base = [B + '{margin:0;background:var(--bg);color:var(--ink);font:400 var(--fs-body)/1.5 var(--text);-webkit-font-smoothing:antialiased;overflow-x:clip}',
+    base = ['[data-pims-ver]{margin:0;background:var(--bg);color:var(--ink);font:400 var(--fs-body)/1.5 var(--text);-webkit-font-smoothing:antialiased;overflow-x:clip}',
             ':where([data-pims-ver],[data-pims-ver] *){box-sizing:border-box}',
-            B + ' :where([hidden]){display:none!important}',
-            B + ' :where(img,video){display:block;max-width:100%}',
-            B + ' :where(a){color:inherit;text-decoration:none}',
-            B + ' :where(button){font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}',
-            B + ' :where(h1,h2,h3,h4,p){margin:0}',
-            B + ' :where(h1,h2,h3,h4){text-wrap:balance}',
-            B + ' :where(p,li){text-wrap:balance}',
-            B + ' :where(blockquote){text-wrap:pretty}',
-            B + ' :where(ul){margin:0;padding:0;list-style:none}',
-            B + ' :where(.nw){white-space:nowrap}']
+            B + ' [hidden]{display:none!important}',
+            B + ' img,' + B + ' video{display:block;max-width:100%}',
+            B + ' a{color:inherit;text-decoration:none}',
+            B + ' button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}',
+            ','.join(B + ' ' + t for t in ('h1', 'h2', 'h3', 'h4', 'p')) + '{margin:0}',
+            ','.join(B + ' ' + t for t in ('h1', 'h2', 'h3', 'h4')) + '{text-wrap:balance}',
+            B + ' p,' + B + ' li{text-wrap:balance}',
+            B + ' blockquote{text-wrap:pretty}',
+            B + ' ul{margin:0;padding:0;list-style:none}',
+            B + ' .nw{white-space:nowrap}']
     kit = '\n'.join(base) + '\n' + kit
     for a, z in TILDA_FONTS.items(): kit = kit.replace(a, z)
     for n, v in RUNTIME_TOKENS.items(): kit = re.sub(r'var\(\s*' + re.escape(n) + r'\s*\)', 'var(' + n + ',' + v + ')', kit)
