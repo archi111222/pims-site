@@ -157,8 +157,10 @@ JS = r'''async ([b, pages]) => {
   const out = [];            // {sel, body, media, ord}
   const kfs = new Set(); const used = new Set();
   const scope = ':where(.' + R + ', .' + R + ' *)';
+  const kitSet = new Set(b.kitKeys || []);
   for (const r of rules) {
     if (r.kf) continue;
+    if (kitSet.size && kitSet.has(norm(r.sel) + '|' + norm(r.media))) continue;   // режим кита: правило уже есть в общем ките
     const parts = topSplit(r.sel); const keep = []; let rootSubj = false, rootSpec = null;
     for (const p0 of parts) {
       if (/\.proto-|\bproto-h\b|#proto/.test(p0)) continue;
@@ -334,7 +336,41 @@ def modules(names):
     return '\n'.join(out)
 
 
+def kit_keys():
+    """PIMS_KIT=путь к сжатому киту: правила кита (селектор|@media) в блок не кладутся — их даёт общий файл по ссылке."""
+    p = os.environ.get('PIMS_KIT')
+    if not p: return []
+    s = open(p, encoding='utf-8').read()
+    norm = lambda x: re.sub(r'(\[[^\]=]+=)"([^"]*)"\]', r'\1\2]', re.sub(r'\s+', '', x or ''))
+    keys = []
+    def walk(t, media):
+        i = 0
+        while i < len(t):
+            o = t.find('{', i)
+            if o < 0: break
+            head = t[i:o].strip(); d, j, q = 1, o + 1, ''
+            while d:
+                c = t[j]
+                if q:
+                    if c == q: q = ''
+                elif c in '"\'': q = c
+                elif c == '{': d += 1
+                elif c == '}': d -= 1
+                j += 1
+            body = t[o + 1:j - 1]
+            if head.startswith('@media'): walk(body, (media + ' and ' if media else '') + head[6:].strip())
+            elif not head.startswith('@'): keys.append(norm(head) + '|' + norm(media))
+            i = j
+    walk(s, '')
+    return keys
+
+
+KIT_KEYS = []
+
+
 def main():
+    global KIT_KEYS
+    KIT_KEYS = kit_keys()
     if os.environ.get('PIMS_TILDA_CFG'):
         cfg = json.load(open(CFG, encoding='utf-8'))
     else:   # все описания: source/tilda/blocks*.json (у каждой группы блоков свой файл), id не повторяются
@@ -360,6 +396,7 @@ def main():
             if b.get('forms'): own = open(os.path.join(JSDIR, '_form-gate.js'), encoding='utf-8').read() + '\n' + own
             mods = modules(b.get('mods', [])) if (b.get('mods') or own) else ''
             b['jsText'] = mods + '\n' + own
+            if KIT_KEYS: b['kitKeys'] = KIT_KEYS
             if cur != b['page']:
                 page.goto(BASE + b['page'] + '.html', wait_until='networkidle'); page.wait_for_timeout(800); cur = b['page']
             res = page.evaluate(JS, [b, list(PAGES)])
