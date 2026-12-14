@@ -1,7 +1,7 @@
 /* ===== Мастер-классы: расписание ===== */
 (function(){
-var SPX={ponomareva:["Екатерина Пономарёва","Косметолог, дерматовенеролог"],kolke:["Алёна Кольке","Пластический хирург, косметолог"],kuzovleva:["Анна Кузовлева","Пластический хирург"],anganova:["Оюна Анганова","Приглашённый спикер"],abaev:["Заза Абаев","Приглашённый спикер"],svyatogor:["Алексей Святогор","Приглашённый спикер"],kodyakov:["Алексей Кодяков","Приглашённый спикер"]};
-var AV={kolke:"sp-kolke",ponomareva:"sp-pono"};
+var SPX={ponomareva:["Екатерина Пономарёва","Косметолог, дерматовенеролог"],kolke:["Алёна Кольке","Пластический хирург, косметолог"],kuzovleva:["Анна Кузовлева","Пластический хирург"],anganova:["Оюна Анганова","Приглашённый спикер"],abaev:["Заза Абаев","Приглашённый спикер"],svyatogor:["Алексей Святогор","Дерматовенеролог, косметолог"],kodyakov:["Алексей Кодяков","Косметолог, хирург"]};
+var AV={kolke:"av2-kolke",ponomareva:"av2-pono",kodyakov:"av2-kodyakov",svyatogor:"av2-svyatogor"};
 var COV={inmode:["RF-лифтинг и IPL","mkc2-inmode"],vol:["Монополярный RF","mkc2-vol"],smas:["SMAS-лифтинг","mkc2-smas"],inj:["Препараты","mkc2-inj"],thr:["Нити","mkc2-thr"],hand:["Постановка руки","mkc2-hand"]};
 var CAT=[["all","Все"],["inmode","InMode"],["smas","SMAS-лифтинг"],["vol","Volnewmer"],["inj","Инъекции и нити"]];
 var WD={"пн":"понедельник","вт":"вторник","ср":"среда","чт":"четверг","пт":"пятница","сб":"суббота","вс":"воскресенье"};
@@ -119,8 +119,8 @@ var SP={
   filatova:{exp:"27 лет",n:"Анна Филатова",s:"Косметолог",role:"Косметолог",rg:["27 лет практики"],c:["Ultraformer"]},
   anganova:{n:"Оюна Анганова",s:"Приглашённый спикер"},
   abaev:{n:"Заза Абаев",s:"Приглашённый спикер"},
-  svyatogor:{n:"Алексей Святогор",s:"Приглашённый спикер"},
-  kodyakov:{n:"Алексей Кодяков",s:"Приглашённый спикер"}
+  svyatogor:{n:"Алексей Святогор",s:"Дерматовенеролог, косметолог"},
+  kodyakov:{n:"Алексей Кодяков",s:"Косметолог, хирург"}
 };
 var INV=[["Алексей Святогор","Juvelook и Lenisna"],["Алексей Кодяков и Заза Абаев","нити Gruzdev Trend"],["Оюна Анганова","полимолочная кислота, пилинги"]];
 function ini(n){return n.split(" ").map(function(x){return x[0]}).join("").slice(0,2)}
@@ -182,7 +182,7 @@ function remText(x){return TG+"?text="+encodeURIComponent("Здравствуй�
 
 function tags(x){var h='<span class="pims-chip pims-chip_color_dark">'+x.f+'</span>';if(x.tag)h+='<span class="pims-chip pims-chip_color_lime">'+x.tag+'</span>';return h}
 
-var SPIMG={ponomareva:"sp-pono",kolke:"sp-kolke",kuzovleva:"sp-kuz2",bendlin:"sp-bend",filatova:"sp-filat"};
+var SPIMG={ponomareva:"sp-pono",kolke:"sp-kolke",kodyakov:"sp-kod",svyatogor:"sp-svyat"};
 var GAL={inmode:[["","Практика на Morpheus8","mkc2-inmode.jpg"],["","Теория со спикером","bt-theory.jpg"],["","Группа врачей","gl-group2.jpg"]],
  vol:[["","Практика на Volnewmer","mkc2-vol.jpg"],["","Теория со спикером","bt-theory.jpg"],["","Практика на модели","bt-practice2.jpg"],["","Практика на модели","st-learn.jpg"]],
  smas:[["","SMAS-лифтинг","mkc2-smas.jpg"],["","Теория со спикером","bt-theory.jpg"]],
