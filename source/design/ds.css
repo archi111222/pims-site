@@ -1131,9 +1131,8 @@
   --pims-home-preps-ill-height:auto;
   --pims-home-preps-ill-min:300px;
   --pims-home-preps-ill-align:stretch;
-  --pims-home-preps-ill-inset:auto 4% 0px 4%;
-  --pims-home-preps-ill-width:92%;
-  --pims-home-preps-ill-art-height:88%;
+  --pims-home-preps-ill-ratio:auto;                   /* на телефоне и планшете — 16:10, чтобы товары на фото не обрезались по бокам */
+  --pims-home-preps-photo-position:center 60%;       /* фото «весь уход»: товары по центру, низ не режется */
   /* «Возьмите аппарат в собственность» */
   --pims-home-buy-gap:var(--pims-space-md);          /* плашка — «Как можно купить» */
   --pims-home-buy-bleed:0px;                         /* на телефоне плашка шире — до края 8 */
@@ -1976,9 +1975,10 @@
     --pims-home-preps-pad:var(--pims-space-md);
     --pims-home-preps-text-pad:24px 16px 16px;
     --pims-home-preps-text-justify:center;
-    --pims-home-preps-ill-height:240px;
+    --pims-home-preps-ill-height:auto;
     --pims-home-preps-ill-min:0px;
     --pims-home-preps-ill-align:center;
+    --pims-home-preps-ill-ratio:16 / 10;
     --pims-way-pad:var(--pims-space-2xl) 0px;
     --pims-way-stack-gap:var(--pims-space-md);
     --pims-way-card-position:relative;
@@ -2443,6 +2443,8 @@
     --pims-home-preps-pad:var(--pims-space-xs);
     --pims-home-preps-text-pad:16px 8px 8px;
     --pims-home-preps-text-justify:flex-start;
+    --pims-home-preps-ill-min:0px;
+    --pims-home-preps-ill-ratio:16 / 10;
     --pims-way-pad:var(--pims-space-2xl) 0px;
     --pims-way-stack-gap:var(--pims-space-md);
     --pims-way-card-position:relative;
