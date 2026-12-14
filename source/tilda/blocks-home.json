@@ -31,7 +31,8 @@
     ],
     "mods": [
       "scrollbar",
-      "ribbon"
+      "ribbon",
+      "devdata"
     ],
     "prerender": [
       "#hmRent"

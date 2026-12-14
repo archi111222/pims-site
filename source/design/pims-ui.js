@@ -353,6 +353,81 @@
   }
   /* @end */
 
+  /* @mod devdata */
+  /* ---------- аппараты в аренду из каталога Тильды: pimsUI.devData(cb) → cb(список) или cb(null), если каталог недоступен или пуст ----------
+     Каталог — раздел «Аренда аппаратов» магазина Тильды (проект 66893609). Один товар — одна карточка; порядок товаров = порядок на сайте; «Скрыть товар» — убрать с сайта.
+     Поля товара: Название — как на карточке (InMode); Короткое описание — строка под названием; Метка — «Новинка» и т. п.; картинка товара — фото 4:3.
+     Характеристики: Окно — какой аппарат открывать по «Подробнее» (название из окна аппарата: Morpheus8, Ultraformer III …; по умолчанию — Название);
+       Почасово / Почасово, за; Посуточно / Посуточно, за; В вашей клинике / В вашей клинике, за (аренда на срок, считается посуточной);
+       Манипулы — через запятую (Morpheus8, Lumecca): переключатель на карточке, каждая манипула — свой аппарат окна.
+     Элемент: {n, t, tag, img, win, hps: [имя], f: {hour: [цена, за], day: [цена, за], clinic: [цена, за]}, uid}. Загрузка одна на страницу. */
+  if (!P.devData) {
+    var DVD_URL = 'https://store.tildaapi.com/api/getproductslist/?storepartuid=480617664643&getparts=false&getoptions=false&slice=1&size=100&c=';
+    var dvdNorm = function (s) { return String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ').trim(); };
+    var dvdTxt = function (s) { return String(s || '').replace(/#nbsp;|&nbsp;/g, ' ').replace(/<[^>]*>/g, '').trim(); };
+    var dvdItem = function (o) {
+      if (!o || !o.title) return null;
+      var ch = {}; (o.characteristics || []).forEach(function (c) { ch[dvdNorm(c.title)] = dvdTxt(c.value); });
+      var f = {}, img = '';
+      [['hour', 'почасово'], ['day', 'посуточно'], ['clinic', 'в вашей клинике']].forEach(function (x) { if (ch[x[1]]) f[x[0]] = [ch[x[1]], ch[x[1] + ', за'] || '']; });
+      try { img = (JSON.parse(o.gallery || '[]')[0] || {}).img || ''; } catch (e) {}
+      return { n: dvdTxt(o.title), t: dvdTxt(o.descr), tag: dvdTxt(o.mark), img: img, win: ch['окно'] || dvdTxt(o.title),
+        hps: (ch['манипулы'] || '').split(',').map(function (h) { return h.trim(); }).filter(Boolean), f: f, uid: o.uid };
+    };
+    var dvdQ = [], dvdRes, dvdBusy = false;
+    var dvdDone = function (r) { dvdRes = r; var q = dvdQ; dvdQ = []; q.forEach(function (cb) { try { cb(r); } catch (e) { if (window.console) console.error(e); } }); };
+    P.devData = function (cb) {
+      if (dvdRes !== undefined) { cb(dvdRes); return; }
+      dvdQ.push(cb); if (dvdBusy) return; dvdBusy = true;
+      var ok = false, tm = setTimeout(function () { if (!ok) { ok = true; dvdDone(null); } }, 6000);
+      fetch(DVD_URL + Date.now()).then(function (r) { return r.json(); }).then(function (j) {
+        if (ok) return; ok = true; clearTimeout(tm);
+        var a = (j && j.products || []).map(dvdItem).filter(Boolean); dvdDone(a.length ? a : null);
+      }).catch(function () { if (!ok) { ok = true; clearTimeout(tm); dvdDone(null); } });
+    };
+    /* номер аппарата в окне по названию (окна загружаются после блоков: до этого — -1) */
+    P.devIdx = function (name) {
+      var D = window.pimsDev, L = D && D.list; if (!L) return -1;
+      for (var i = 0; i < L.length; i++) if (dvdNorm(L[i].n) === dvdNorm(name)) return i;
+      return -1;
+    };
+    /* карточка аппарата pims-device-card из элемента каталога; tgBase — адрес Telegram менеджера (без ?text) */
+    var DVD_HPI = { 'morpheus8': 'media/hp-m8.webp', 'lumecca': 'media/hp-lum.webp' };
+    var DVD_FL = { hour: 'Почасово', day: 'Посуточно', clinic: 'В вашей клинике' };
+    var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
+    P.devCard = function (x, tgBase) {
+      var win = x.hps.length ? x.hps[0] : x.win, k = P.devIdx(win);
+      var tg = function (n) { return tgBase + '?text=' + encodeURIComponent('Здравствуйте! Хочу арендовать ' + n + '. Подскажите условия.'); };
+      var media = '<div class="pims-device-card__media">' + (x.img ? '<img class="pims-device-card__photo" src="' + esc(x.img) + '" alt="' + esc('Аппарат ' + x.n) + '" loading="lazy">' : '') +
+        (x.hps.length ? '<div class="pims-device-card__hps" role="group" aria-label="Манипула">' + x.hps.map(function (h, i) {
+          var im = DVD_HPI[dvdNorm(h)];
+          return '<button class="pims-device-card__hp' + (i ? '' : ' pims-device-card__hp_selected') + '" type="button" data-msw="' + P.devIdx(h) + '" data-dev-n="' + esc(h) + '" aria-pressed="' + !i + '">' +
+            (im ? '<img class="pims-device-card__hp-img" src="' + im + '" alt="" loading="lazy">' : '') + '<span>' + esc(h) + '</span></button>';
+        }).join('') + '</div>' : '') +
+        (x.tag ? '<span class="pims-device-card__tags"><span class="pims-chip pims-chip_color_lime">' + esc(x.tag) + '</span></span>' : '') + '</div>';
+      var rows = ['hour', 'day', 'clinic'].filter(function (f) { return x.f[f]; }).map(function (f) {
+        var p = x.f[f], u = !p[1] || /^в (сутки|час)$/.test(p[1]) ? '' : ' <small class="pims-kv__note">(' + esc(p[1]).replace(/ /g, ' ') + ')</small>';
+        return '<div class="pims-kv"><span class="pims-kv__label">' + DVD_FL[f] + u + '</span><b class="pims-kv__value">' + esc(p[0]) + '</b></div>';
+      }).join('');
+      return '<article class="pims-device-card" data-dev="' + k + '" data-dev-n="' + esc(win) + '" tabindex="0">' + media +
+        '<div class="pims-device-card__body"><h3 class="pims-device-card__title pims-text-h3">' + esc(x.n) + '</h3><p class="pims-device-card__text pims-text-card">' + esc(x.t).replace(/(\S+-\S+)/g, '<span class="nw">$1</span>') + '</p>' +
+        '<div class="pims-device-card__prices">' + rows + '</div></div>' +
+        '<div class="pims-device-card__actions"><a class="pims-btn pims-btn_size_md pims-btn_color_red" href="' + esc(tg(win)) + '" target="_blank" rel="noopener" data-rent>Арендовать</a>' +
+        '<button class="pims-btn pims-btn_size_md pims-btn_color_outline" type="button" data-dev="' + k + '" data-dev-n="' + esc(win) + '">Подробнее</button></div></article>';
+    };
+    /* перед окном аппарата: номер [data-dev] по названию (data-dev-n) — окна могли загрузиться позже карточек */
+    P.devFix = function (root) {
+      var fix = function (e) {
+        var c = e.target.closest && e.target.closest('[data-dev-n]'); if (!c || !root.contains(c)) return;
+        c = c.closest('.pims-device-card') || c;
+        c.querySelectorAll('[data-dev-n]').forEach(function (b) { var i = P.devIdx(b.getAttribute('data-dev-n')); if (i >= 0) b.setAttribute(b.hasAttribute('data-msw') ? 'data-msw' : 'data-dev', i); });
+        var i = P.devIdx(c.getAttribute('data-dev-n')); if (i >= 0) c.setAttribute('data-dev', i);
+      };
+      root.addEventListener('click', fix, true); root.addEventListener('keydown', fix, true);
+    };
+  }
+  /* @end */
+
   /* @mod header */
   /* ---------- шапка: светлая после прокрутки, прячется при прокрутке вниз ---------- */
   if (!P.header) {

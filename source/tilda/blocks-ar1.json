@@ -18,6 +18,9 @@
     ],
     "prerender": [
       "#hmRent"
+    ],
+    "mods": [
+      "devdata"
     ]
   },
   "ar-quiz": {
