@@ -322,7 +322,7 @@
     var MKD_URL = 'https://store.tildaapi.com/api/getproductslist/?storepartuid=488331524033&getparts=false&getoptions=false&slice=1&size=200&c=';
     /* программа → тексты окна (type), тема фильтра (cat), обложка (cv) */
     var MKD_PROG = { 'inmode': ['inmode', 'inmode', 'inmode'], 'volnewmer': ['vol', 'vol', 'vol'], 'интенсив volnewmer': ['volint', 'vol', 'vol'],
-      'постановка руки volnewmer': ['ind', 'vol', 'vol'], 'постановка руки inmode': ['indm', 'inmode', 'inmode'], 'smas-лифтинг': ['smas', 'smas', 'smas'], 'smas': ['smas', 'smas', 'smas'],
+      'постановка руки volnewmer': ['ind', 'vol', 'hand'], 'постановка руки inmode': ['indm', 'inmode', 'hand'], 'smas-лифтинг': ['smas', 'smas', 'smas'], 'smas': ['smas', 'smas', 'smas'],
       'препараты': ['inj', 'inj', 'inj'], 'нити': ['thr', 'inj', 'thr'], 'нити gruzdev trend': ['gt', 'inj', 'thr'] };
     var MKD_SP = { 'екатерина пономарева': 'ponomareva', 'алена кольке': 'kolke', 'анна кузовлева': 'kuzovleva', 'оюна анганова': 'anganova', 'заза абаев': 'abaev', 'алексей святогор': 'svyatogor', 'алексей кодяков': 'kodyakov' };
     var MKD_WD = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];

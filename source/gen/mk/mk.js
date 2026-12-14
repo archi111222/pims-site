@@ -2,7 +2,7 @@
 (function(){
 var SPX={ponomareva:["Екатерина Пономарёва","Косметолог, дерматовенеролог"],kolke:["Алёна Кольке","Пластический хирург, косметолог"],kuzovleva:["Анна Кузовлева","Пластический хирург"],anganova:["Оюна Анганова","Приглашённый спикер"],abaev:["Заза Абаев","Приглашённый спикер"],svyatogor:["Алексей Святогор","Приглашённый спикер"],kodyakov:["Алексей Кодяков","Приглашённый спикер"]};
 var AV={kolke:"sp-kolke",ponomareva:"sp-pono"};
-var COV={inmode:["RF-лифтинг и IPL","mkc-inmode3"],vol:["Монополярный RF","mkc-vol3"],smas:["SMAS-лифтинг","mkc-smas"],inj:["Препараты","mkc-prep2"],thr:["Нити","mkc-prep2"]};
+var COV={inmode:["RF-лифтинг и IPL","mkc2-inmode"],vol:["Монополярный RF","mkc2-vol"],smas:["SMAS-лифтинг","mkc2-smas"],inj:["Препараты","mkc2-inj"],thr:["Нити","mkc2-thr"],hand:["Постановка руки","mkc2-hand"]};
 var CAT=[["all","Все"],["inmode","InMode"],["smas","SMAS-лифтинг"],["vol","Volnewmer"],["inj","Инъекции и нити"]];
 var WD={"пн":"понедельник","вт":"вторник","ср":"среда","чт":"четверг","пт":"пятница","сб":"суббота","вс":"воскресенье"};
 var MG={10:"октября",11:"ноября",12:"декабря"};
@@ -183,10 +183,12 @@ function remText(x){return TG+"?text="+encodeURIComponent("Здравствуй�
 function tags(x){var h='<span class="pims-chip pims-chip_color_dark">'+x.f+'</span>';if(x.tag)h+='<span class="pims-chip pims-chip_color_lime">'+x.tag+'</span>';return h}
 
 var SPIMG={ponomareva:"sp-pono",kolke:"sp-kolke",kuzovleva:"sp-kuz2",bendlin:"sp-bend",filatova:"sp-filat"};
-var GAL={inmode:[["","Практика на Morpheus8","mkc-inmode3.jpg"],["","Теория со спикером","bt-theory.jpg"],["","Практика на модели","bt-practice2.jpg"],["","Группа врачей","gl-group2.jpg"]],
- vol:[["","Volnewmer","mkc-vol3.jpg"],["","Теория со спикером","bt-theory.jpg"],["","Практика на модели","st-learn.jpg"]],
- smas:[["","SMAS-лифтинг","mkc-smas.jpg"],["","Теория со спикером","bt-theory.jpg"]],
- inj:[["","Препараты","mkc-prep2.jpg"],["","Теория со спикером","bt-theory.jpg"]]};
+var GAL={inmode:[["","Практика на Morpheus8","mkc2-inmode.jpg"],["","Теория со спикером","bt-theory.jpg"],["","Группа врачей","gl-group2.jpg"]],
+ vol:[["","Практика на Volnewmer","mkc2-vol.jpg"],["","Теория со спикером","bt-theory.jpg"],["","Практика на модели","bt-practice2.jpg"],["","Практика на модели","st-learn.jpg"]],
+ smas:[["","SMAS-лифтинг","mkc2-smas.jpg"],["","Теория со спикером","bt-theory.jpg"]],
+ inj:[["","Препараты","mkc2-inj.jpg"],["","Теория со спикером","bt-theory.jpg"]],
+ thr:[["","Нитевой лифтинг","mkc2-thr.jpg"],["","Теория со спикером","bt-theory.jpg"]],
+ hand:[["","Постановка руки","mkc2-hand.jpg"],["","Практика на модели","mk-model.jpg"]]};
 GAL.volint=GAL.vol;GAL.ind=GAL.vol;GAL.indm=GAL.inmode;GAL.thr=GAL.inj;GAL.gt=GAL.inj;
 var MEDIA=GAL.inmode,mI=0;
 function mediaGo(i){mI=(i+MEDIA.length)%MEDIA.length;var m=MEDIA[mI];var g=$("#mkL");$(".pims-item-window__photo",g).src="media/"+m[2];$(".pims-item-window__photo",g).alt=m[1];$(".pims-item-window__caption",g).textContent=m[1];$(".pims-item-window__count",g).textContent=(mI+1)+" / "+MEDIA.length;$$(".pims-item-window__thumb",g).forEach(function(b,k){var on=k===mI;b.classList.toggle("pims-item-window__thumb_on",on);b.setAttribute("aria-pressed",on)})}
@@ -201,7 +203,7 @@ function li(t){return '<li class="pims-item-window__item">'+t+'</li>'}
 function kvrow(name,price,text,extra){return '<div class="pims-item-window__price"><div class="pims-kv"><span class="pims-kv__label pims-item-window__price-name">'+name+'</span><b class="pims-kv__value">'+price+'</b></div>'+(text?'<p class="pims-item-window__text pims-text-card">'+text+'</p>':'')+(extra||'')+'</div>'}
 function openMK(i){
   var x=MK[i],T=TYPES[x.type];
-  MEDIA=(GAL[x.type]||GAL.inmode);
+  MEDIA=(GAL[x.cv]||GAL[x.type]||GAL.inmode);
   $("#mkL").innerHTML='<div class="pims-item-window__main"><img class="pims-item-window__photo" alt="" data-pims-gallery-photo><span class="pims-chip pims-item-window__caption"></span>'+
     '<div class="pims-item-window__nav"'+(MEDIA.length<2?' hidden':'')+'><span class="pims-chip pims-item-window__count"></span><button class="pims-btn pims-btn_shape_round pims-btn_color_soft" type="button" data-m="-1" data-pims-gallery-step="-1" aria-label="Предыдущее фото"><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-chev-l"/></svg></button><button class="pims-btn pims-btn_shape_round pims-btn_color_soft" type="button" data-m="1" data-pims-gallery-step="1" aria-label="Следующее фото"><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-chev-r"/></svg></button></div>'+
     '<div class="pims-item-window__thumbs"'+(MEDIA.length<2?' hidden':'')+'>'+MEDIA.map(function(m,k){return '<button class="pims-item-window__thumb" type="button" data-mi="'+k+'" data-pims-gallery-thumb aria-label="'+m[1]+'"><img class="pims-item-window__thumb-img" src="media/'+m[2]+'" alt=""></button>'}).join("")+'</div></div>';

@@ -23,7 +23,7 @@
     /* данные — как на сайте */
     var SPX = {ponomareva: ['Екатерина Пономарёва', 'Косметолог, дерматовенеролог'], kolke: ['Алёна Кольке', 'Пластический хирург, косметолог'], kuzovleva: ['Анна Кузовлева', 'Пластический хирург'], anganova: ['Оюна Анганова', 'Приглашённый спикер'], abaev: ['Заза Абаев', 'Приглашённый спикер'], svyatogor: ['Алексей Святогор', 'Приглашённый спикер'], kodyakov: ['Алексей Кодяков', 'Приглашённый спикер']};
     var AV = {kolke: 'media/sp-kolke.jpg', ponomareva: 'media/sp-pono.jpg'};
-    var COV = {inmode: ['RF-лифтинг и IPL', 'media/mkc-inmode3.jpg'], vol: ['Монополярный RF', 'media/mkc-vol3.jpg'], smas: ['SMAS-лифтинг', 'media/mkc-smas.jpg'], inj: ['Препараты', 'media/mkc-prep2.jpg'], thr: ['Нити', 'media/mkc-prep2.jpg']};
+    var COV = {inmode: ['RF-лифтинг и IPL', 'media/mkc2-inmode.jpg'], vol: ['Монополярный RF', 'media/mkc2-vol.jpg'], smas: ['SMAS-лифтинг', 'media/mkc2-smas.jpg'], inj: ['Препараты', 'media/mkc2-inj.jpg'], thr: ['Нити', 'media/mkc2-thr.jpg'], hand: ['Постановка руки', 'media/mkc2-hand.jpg']};
     /* плитка «Ближайший» на обложке: аппарат без фона */
     var CUT = {inmode: 'media/dv-inmode3.webp', vol: 'media/dv-vol2.webp', smas: 'media/dv-uf3.webp'};
     var CAT = [['all', 'Все'], ['inmode', 'InMode'], ['smas', 'SMAS-лифтинг'], ['vol', 'Volnewmer'], ['inj', 'Инъекции и нити']];
@@ -34,10 +34,10 @@
       {d: 12, m: 11, w: 'чт', t: 'Полимолочная кислота и пилинг Exo-Clarity', p: 'Коллагеностимуляция и пилинг с ПДРН и экзосомами', f: 'Под закупку препарата', sp: 'anganova', cat: 'inj', cv: 'inj'},
       {d: 13, m: 11, w: 'пт', t: 'Ultraformer III и BeeLift', p: 'SMAS-лифтинг лица и тела', f: 'Теория и практика', sp: 'ponomareva', cat: 'smas', cv: 'smas'},
       {d: 17, m: 11, w: 'вт', t: 'Нитевой лифтинг', p: 'Нити Gruzdev Trend и методика Triple face lift', f: 'Под закупку нитей', sp: 'abaev', cat: 'inj', cv: 'thr'},
-      {d: 19, m: 11, w: 'чт', t: 'Постановка руки на Volnewmer', p: 'Индивидуально со спикером, в своём темпе', f: 'Постановка руки', tag: 'Новинка', sp: 'kolke', cat: 'vol', cv: 'vol'},
+      {d: 19, m: 11, w: 'чт', t: 'Постановка руки на Volnewmer', p: 'Индивидуально со спикером, в своём темпе', f: 'Постановка руки', tag: 'Новинка', sp: 'kolke', cat: 'vol', cv: 'hand'},
       {d: 23, m: 11, w: 'пн', t: 'Morpheus8 + Lumecca', p: 'Игольчатый RF-лифтинг и фотоомоложение', f: 'Теория и практика', sp: 'ponomareva', cat: 'inmode', cv: 'inmode'},
       {d: 30, m: 11, w: 'пн', t: 'Интенсив по Volnewmer', p: 'Протоколы, практика на моделях и экономика процедуры', f: 'Интенсив', tag: 'Новинка', sp: 'kolke', cat: 'vol', cv: 'vol'},
-      {d: 4, m: 10, w: 'вс', t: 'Постановка руки на Morpheus8 + Lumecca', p: 'Индивидуально со спикером, в своём темпе', f: 'Постановка руки', sp: 'kuzovleva', cat: 'inmode', cv: 'inmode'},
+      {d: 4, m: 10, w: 'вс', t: 'Постановка руки на Morpheus8 + Lumecca', p: 'Индивидуально со спикером, в своём темпе', f: 'Постановка руки', sp: 'kuzovleva', cat: 'inmode', cv: 'hand'},
       {d: 6, m: 10, w: 'вт', t: 'Morpheus8 + Lumecca', p: 'Игольчатый RF-лифтинг и фотоомоложение', f: 'Теория и практика', sp: 'kolke', cat: 'inmode', cv: 'inmode'},
       {d: 8, m: 10, w: 'чт', t: 'Volnewmer', p: 'Монополярный RF-лифтинг лица и тела', f: 'Теория и практика', sp: 'ponomareva', cat: 'vol', cv: 'vol'},
       {d: 12, m: 10, w: 'пн', t: 'Juvelook и Lenisna', p: 'Инъекционные коллагеностимуляторы', f: 'Под закупку препарата', sp: 'svyatogor', cat: 'inj', cv: 'inj'},

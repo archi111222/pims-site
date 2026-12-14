@@ -7554,10 +7554,10 @@ var MKL=[
  {d:12,m:11,w:"чт",t:"Полимолочная кислота и пилинг Exo-Clarity",p:"Коллагеностимуляция и пилинг с ПДРН и экзосомами",f:"Под закупку препарата",sp:"anganova",cat:"inj",cv:"inj"},
  {d:13,m:11,w:"пт",t:"Ultraformer III и BeeLift",p:"SMAS-лифтинг лица и тела",f:"Теория и практика",sp:"ponomareva",cat:"smas",cv:"smas"},
  {d:17,m:11,w:"вт",t:"Нитевой лифтинг",p:"Нити Gruzdev Trend и методика Triple face lift",f:"Под закупку нитей",sp:"abaev",cat:"inj",cv:"thr"},
- {d:19,m:11,w:"чт",t:"Постановка руки на Volnewmer",p:"Индивидуально со спикером, в своём темпе",f:"Постановка руки",tag:"Новинка",sp:"kolke",cat:"vol",cv:"vol"},
+ {d:19,m:11,w:"чт",t:"Постановка руки на Volnewmer",p:"Индивидуально со спикером, в своём темпе",f:"Постановка руки",tag:"Новинка",sp:"kolke",cat:"vol",cv:"hand"},
  {d:23,m:11,w:"пн",t:"Morpheus8 + Lumecca",p:"Игольчатый RF-лифтинг и фотоомоложение",f:"Теория и практика",sp:"ponomareva",cat:"inmode",cv:"inmode"},
  {d:30,m:11,w:"пн",t:"Интенсив по Volnewmer",p:"Протоколы, практика на моделях и экономика процедуры",f:"Интенсив",tag:"Новинка",sp:"kolke",cat:"vol",cv:"vol"},
- {d:4,m:10,w:"вс",t:"Постановка руки на Morpheus8 + Lumecca",p:"Индивидуально со спикером, в своём темпе",f:"Постановка руки",sp:"kuzovleva",cat:"inmode",cv:"inmode"},
+ {d:4,m:10,w:"вс",t:"Постановка руки на Morpheus8 + Lumecca",p:"Индивидуально со спикером, в своём темпе",f:"Постановка руки",sp:"kuzovleva",cat:"inmode",cv:"hand"},
  {d:6,m:10,w:"вт",t:"Morpheus8 + Lumecca",p:"Игольчатый RF-лифтинг и фотоомоложение",f:"Теория и практика",sp:"kolke",cat:"inmode",cv:"inmode"},
  {d:8,m:10,w:"чт",t:"Volnewmer",p:"Монополярный RF-лифтинг лица и тела",f:"Теория и практика",sp:"ponomareva",cat:"vol",cv:"vol"},
  {d:12,m:10,w:"пн",t:"Juvelook и Lenisna",p:"Инъекционные коллагеностимуляторы",f:"Под закупку препарата",sp:"svyatogor",cat:"inj",cv:"inj"},
@@ -7575,7 +7575,7 @@ function mkHrefs(root){var P=window.pimsUI;if(!(P&&P.mkslug))return;$$("[data-mk
 document.addEventListener("DOMContentLoaded",function(){mkHrefs()});
 document.addEventListener("click",function(e){var c=e.target.closest(".pims-mk-card");if(!c||e.target.closest("a,button"))return;var a=c.querySelector("[data-mk-more],[data-mkd]");if(a)a.click()});
 function nwh(t){return t.replace(/(\S+-\S+)/g,'<span class="nw">$1</span>')}
-var MKCV={inmode:"mkc-inmode3",vol:"mkc-vol3",smas:"mkc-smas",inj:"mkc-prep2",thr:"mkc-prep2"};
+var MKCV={inmode:"mkc2-inmode",vol:"mkc2-vol",smas:"mkc2-smas",inj:"mkc2-inj",thr:"mkc2-thr",hand:"mkc2-hand"};
 /* три ближайших мастер-класса (прошедшие ушли сами); ближайших нет — карточка «Новые даты скоро» (шаблон #mkpSoon в разметке блока).
    «Подробнее» — ссылка мастер-класса: «Мастер-классы», где его окно открывается сразу. data-mk-date — для блока в Тильде: там прошедшие убирает скрипт блока */
 $("#mkp").innerHTML=(MKUP.length?MKUP.slice(0,3).map(function(m){var url="master-klassy.html#schedule",sp=SPN[m.sp],av=AVIMG[m.sp];return '<div class="pims-ribbon__item" data-mk-date="'+m.dt.getFullYear()+'-'+m.m+'-'+m.d+'"><article class="pims-mk-card">'+
@@ -7674,7 +7674,7 @@ var flT;window.addEventListener("resize",function(){clearTimeout(flT);flT=setTim
 (function(){
 var SPX={ponomareva:["Екатерина Пономарёва","Косметолог, дерматовенеролог"],kolke:["Алёна Кольке","Пластический хирург, косметолог"],kuzovleva:["Анна Кузовлева","Пластический хирург"],anganova:["Оюна Анганова","Приглашённый спикер"],abaev:["Заза Абаев","Приглашённый спикер"],svyatogor:["Алексей Святогор","Приглашённый спикер"],kodyakov:["Алексей Кодяков","Приглашённый спикер"]};
 var AV={kolke:"sp-kolke",ponomareva:"sp-pono"};
-var COV={inmode:["RF-лифтинг и IPL","mkc-inmode3"],vol:["Монополярный RF","mkc-vol3"],smas:["SMAS-лифтинг","mkc-smas"],inj:["Препараты","mkc-prep2"],thr:["Нити","mkc-prep2"]};
+var COV={inmode:["RF-лифтинг и IPL","mkc2-inmode"],vol:["Монополярный RF","mkc2-vol"],smas:["SMAS-лифтинг","mkc2-smas"],inj:["Препараты","mkc2-inj"],thr:["Нити","mkc2-thr"],hand:["Постановка руки","mkc2-hand"]};
 var CAT=[["all","Все"],["inmode","InMode"],["smas","SMAS-лифтинг"],["vol","Volnewmer"],["inj","Инъекции и нити"]];
 var WD={"пн":"понедельник","вт":"вторник","ср":"среда","чт":"четверг","пт":"пятница","сб":"суббота","вс":"воскресенье"};
 var MG={10:"октября",11:"ноября",12:"декабря"};
@@ -7855,10 +7855,12 @@ function remText(x){return TG+"?text="+encodeURIComponent("Здравствуй�
 function tags(x){var h='<span class="pims-chip pims-chip_color_dark">'+x.f+'</span>';if(x.tag)h+='<span class="pims-chip pims-chip_color_lime">'+x.tag+'</span>';return h}
 
 var SPIMG={ponomareva:"sp-pono",kolke:"sp-kolke",kuzovleva:"sp-kuz2",bendlin:"sp-bend",filatova:"sp-filat"};
-var GAL={inmode:[["","Практика на Morpheus8","mkc-inmode3.jpg"],["","Теория со спикером","bt-theory.jpg"],["","Практика на модели","bt-practice2.jpg"],["","Группа врачей","gl-group2.jpg"]],
- vol:[["","Volnewmer","mkc-vol3.jpg"],["","Теория со спикером","bt-theory.jpg"],["","Практика на модели","st-learn.jpg"]],
- smas:[["","SMAS-лифтинг","mkc-smas.jpg"],["","Теория со спикером","bt-theory.jpg"]],
- inj:[["","Препараты","mkc-prep2.jpg"],["","Теория со спикером","bt-theory.jpg"]]};
+var GAL={inmode:[["","Практика на Morpheus8","mkc2-inmode.jpg"],["","Теория со спикером","bt-theory.jpg"],["","Группа врачей","gl-group2.jpg"]],
+ vol:[["","Практика на Volnewmer","mkc2-vol.jpg"],["","Теория со спикером","bt-theory.jpg"],["","Практика на модели","bt-practice2.jpg"],["","Практика на модели","st-learn.jpg"]],
+ smas:[["","SMAS-лифтинг","mkc2-smas.jpg"],["","Теория со спикером","bt-theory.jpg"]],
+ inj:[["","Препараты","mkc2-inj.jpg"],["","Теория со спикером","bt-theory.jpg"]],
+ thr:[["","Нитевой лифтинг","mkc2-thr.jpg"],["","Теория со спикером","bt-theory.jpg"]],
+ hand:[["","Постановка руки","mkc2-hand.jpg"],["","Практика на модели","mk-model.jpg"]]};
 GAL.volint=GAL.vol;GAL.ind=GAL.vol;GAL.indm=GAL.inmode;GAL.thr=GAL.inj;GAL.gt=GAL.inj;
 var MEDIA=GAL.inmode,mI=0;
 function mediaGo(i){mI=(i+MEDIA.length)%MEDIA.length;var m=MEDIA[mI];var g=$("#mkL");$(".pims-item-window__photo",g).src="media/"+m[2];$(".pims-item-window__photo",g).alt=m[1];$(".pims-item-window__caption",g).textContent=m[1];$(".pims-item-window__count",g).textContent=(mI+1)+" / "+MEDIA.length;$$(".pims-item-window__thumb",g).forEach(function(b,k){var on=k===mI;b.classList.toggle("pims-item-window__thumb_on",on);b.setAttribute("aria-pressed",on)})}
@@ -7873,7 +7875,7 @@ function li(t){return '<li class="pims-item-window__item">'+t+'</li>'}
 function kvrow(name,price,text,extra){return '<div class="pims-item-window__price"><div class="pims-kv"><span class="pims-kv__label pims-item-window__price-name">'+name+'</span><b class="pims-kv__value">'+price+'</b></div>'+(text?'<p class="pims-item-window__text pims-text-card">'+text+'</p>':'')+(extra||'')+'</div>'}
 function openMK(i){
   var x=MK[i],T=TYPES[x.type];
-  MEDIA=(GAL[x.type]||GAL.inmode);
+  MEDIA=(GAL[x.cv]||GAL[x.type]||GAL.inmode);
   $("#mkL").innerHTML='<div class="pims-item-window__main"><img class="pims-item-window__photo" alt="" data-pims-gallery-photo><span class="pims-chip pims-item-window__caption"></span>'+
     '<div class="pims-item-window__nav"'+(MEDIA.length<2?' hidden':'')+'><span class="pims-chip pims-item-window__count"></span><button class="pims-btn pims-btn_shape_round pims-btn_color_soft" type="button" data-m="-1" data-pims-gallery-step="-1" aria-label="Предыдущее фото"><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-chev-l"/></svg></button><button class="pims-btn pims-btn_shape_round pims-btn_color_soft" type="button" data-m="1" data-pims-gallery-step="1" aria-label="Следующее фото"><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-chev-r"/></svg></button></div>'+
     '<div class="pims-item-window__thumbs"'+(MEDIA.length<2?' hidden':'')+'>'+MEDIA.map(function(m,k){return '<button class="pims-item-window__thumb" type="button" data-mi="'+k+'" data-pims-gallery-thumb aria-label="'+m[1]+'"><img class="pims-item-window__thumb-img" src="media/'+m[2]+'" alt=""></button>'}).join("")+'</div></div>';
@@ -8325,7 +8327,7 @@ mark();var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(mar
     var MKD_URL = 'https://store.tildaapi.com/api/getproductslist/?storepartuid=488331524033&getparts=false&getoptions=false&slice=1&size=200&c=';
     /* программа → тексты окна (type), тема фильтра (cat), обложка (cv) */
     var MKD_PROG = { 'inmode': ['inmode', 'inmode', 'inmode'], 'volnewmer': ['vol', 'vol', 'vol'], 'интенсив volnewmer': ['volint', 'vol', 'vol'],
-      'постановка руки volnewmer': ['ind', 'vol', 'vol'], 'постановка руки inmode': ['indm', 'inmode', 'inmode'], 'smas-лифтинг': ['smas', 'smas', 'smas'], 'smas': ['smas', 'smas', 'smas'],
+      'постановка руки volnewmer': ['ind', 'vol', 'hand'], 'постановка руки inmode': ['indm', 'inmode', 'hand'], 'smas-лифтинг': ['smas', 'smas', 'smas'], 'smas': ['smas', 'smas', 'smas'],
       'препараты': ['inj', 'inj', 'inj'], 'нити': ['thr', 'inj', 'thr'], 'нити gruzdev trend': ['gt', 'inj', 'thr'] };
     var MKD_SP = { 'екатерина пономарева': 'ponomareva', 'алена кольке': 'kolke', 'анна кузовлева': 'kuzovleva', 'оюна анганова': 'anganova', 'заза абаев': 'abaev', 'алексей святогор': 'svyatogor', 'алексей кодяков': 'kodyakov' };
     var MKD_WD = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
@@ -8352,6 +8354,81 @@ mark();var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(mar
         if (ok) return; ok = true; clearTimeout(tm);
         mkdDone((j && j.products || []).map(mkdItem).filter(Boolean));
       }).catch(function () { if (!ok) { ok = true; clearTimeout(tm); mkdDone(null); } });
+    };
+  }
+  /* @end */
+
+  /* @mod devdata */
+  /* ---------- аппараты в аренду из каталога Тильды: pimsUI.devData(cb) → cb(список) или cb(null), если каталог недоступен или пуст ----------
+     Каталог — раздел «Аренда аппаратов» магазина Тильды (проект 66893609). Один товар — одна карточка; порядок товаров = порядок на сайте; «Скрыть товар» — убрать с сайта.
+     Поля товара: Название — как на карточке (InMode); Короткое описание — строка под названием; Метка — «Новинка» и т. п.; картинка товара — фото 4:3.
+     Характеристики: Окно — какой аппарат открывать по «Подробнее» (название из окна аппарата: Morpheus8, Ultraformer III …; по умолчанию — Название);
+       Почасово / Почасово, за; Посуточно / Посуточно, за; В вашей клинике / В вашей клинике, за (аренда на срок, считается посуточной);
+       Манипулы — через запятую (Morpheus8, Lumecca): переключатель на карточке, каждая манипула — свой аппарат окна.
+     Элемент: {n, t, tag, img, win, hps: [имя], f: {hour: [цена, за], day: [цена, за], clinic: [цена, за]}, uid}. Загрузка одна на страницу. */
+  if (!P.devData) {
+    var DVD_URL = 'https://store.tildaapi.com/api/getproductslist/?storepartuid=480617664643&getparts=false&getoptions=false&slice=1&size=100&c=';
+    var dvdNorm = function (s) { return String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ').trim(); };
+    var dvdTxt = function (s) { return String(s || '').replace(/#nbsp;|&nbsp;/g, ' ').replace(/<[^>]*>/g, '').trim(); };
+    var dvdItem = function (o) {
+      if (!o || !o.title) return null;
+      var ch = {}; (o.characteristics || []).forEach(function (c) { ch[dvdNorm(c.title)] = dvdTxt(c.value); });
+      var f = {}, img = '';
+      [['hour', 'почасово'], ['day', 'посуточно'], ['clinic', 'в вашей клинике']].forEach(function (x) { if (ch[x[1]]) f[x[0]] = [ch[x[1]], ch[x[1] + ', за'] || '']; });
+      try { img = (JSON.parse(o.gallery || '[]')[0] || {}).img || ''; } catch (e) {}
+      return { n: dvdTxt(o.title), t: dvdTxt(o.descr), tag: dvdTxt(o.mark), img: img, win: ch['окно'] || dvdTxt(o.title),
+        hps: (ch['манипулы'] || '').split(',').map(function (h) { return h.trim(); }).filter(Boolean), f: f, uid: o.uid };
+    };
+    var dvdQ = [], dvdRes, dvdBusy = false;
+    var dvdDone = function (r) { dvdRes = r; var q = dvdQ; dvdQ = []; q.forEach(function (cb) { try { cb(r); } catch (e) { if (window.console) console.error(e); } }); };
+    P.devData = function (cb) {
+      if (dvdRes !== undefined) { cb(dvdRes); return; }
+      dvdQ.push(cb); if (dvdBusy) return; dvdBusy = true;
+      var ok = false, tm = setTimeout(function () { if (!ok) { ok = true; dvdDone(null); } }, 6000);
+      fetch(DVD_URL + Date.now()).then(function (r) { return r.json(); }).then(function (j) {
+        if (ok) return; ok = true; clearTimeout(tm);
+        var a = (j && j.products || []).map(dvdItem).filter(Boolean); dvdDone(a.length ? a : null);
+      }).catch(function () { if (!ok) { ok = true; clearTimeout(tm); dvdDone(null); } });
+    };
+    /* номер аппарата в окне по названию (окна загружаются после блоков: до этого — -1) */
+    P.devIdx = function (name) {
+      var D = window.pimsDev, L = D && D.list; if (!L) return -1;
+      for (var i = 0; i < L.length; i++) if (dvdNorm(L[i].n) === dvdNorm(name)) return i;
+      return -1;
+    };
+    /* карточка аппарата pims-device-card из элемента каталога; tgBase — адрес Telegram менеджера (без ?text) */
+    var DVD_HPI = { 'morpheus8': 'media/hp-m8.webp', 'lumecca': 'media/hp-lum.webp' };
+    var DVD_FL = { hour: 'Почасово', day: 'Посуточно', clinic: 'В вашей клинике' };
+    var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
+    P.devCard = function (x, tgBase) {
+      var win = x.hps.length ? x.hps[0] : x.win, k = P.devIdx(win);
+      var tg = function (n) { return tgBase + '?text=' + encodeURIComponent('Здравствуйте! Хочу арендовать ' + n + '. Подскажите условия.'); };
+      var media = '<div class="pims-device-card__media">' + (x.img ? '<img class="pims-device-card__photo" src="' + esc(x.img) + '" alt="' + esc('Аппарат ' + x.n) + '" loading="lazy">' : '') +
+        (x.hps.length ? '<div class="pims-device-card__hps" role="group" aria-label="Манипула">' + x.hps.map(function (h, i) {
+          var im = DVD_HPI[dvdNorm(h)];
+          return '<button class="pims-device-card__hp' + (i ? '' : ' pims-device-card__hp_selected') + '" type="button" data-msw="' + P.devIdx(h) + '" data-dev-n="' + esc(h) + '" aria-pressed="' + !i + '">' +
+            (im ? '<img class="pims-device-card__hp-img" src="' + im + '" alt="" loading="lazy">' : '') + '<span>' + esc(h) + '</span></button>';
+        }).join('') + '</div>' : '') +
+        (x.tag ? '<span class="pims-device-card__tags"><span class="pims-chip pims-chip_color_lime">' + esc(x.tag) + '</span></span>' : '') + '</div>';
+      var rows = ['hour', 'day', 'clinic'].filter(function (f) { return x.f[f]; }).map(function (f) {
+        var p = x.f[f], u = !p[1] || /^в (сутки|час)$/.test(p[1]) ? '' : ' <small class="pims-kv__note">(' + esc(p[1]).replace(/ /g, ' ') + ')</small>';
+        return '<div class="pims-kv"><span class="pims-kv__label">' + DVD_FL[f] + u + '</span><b class="pims-kv__value">' + esc(p[0]) + '</b></div>';
+      }).join('');
+      return '<article class="pims-device-card" data-dev="' + k + '" data-dev-n="' + esc(win) + '" tabindex="0">' + media +
+        '<div class="pims-device-card__body"><h3 class="pims-device-card__title pims-text-h3">' + esc(x.n) + '</h3><p class="pims-device-card__text pims-text-card">' + esc(x.t).replace(/(\S+-\S+)/g, '<span class="nw">$1</span>') + '</p>' +
+        '<div class="pims-device-card__prices">' + rows + '</div></div>' +
+        '<div class="pims-device-card__actions"><a class="pims-btn pims-btn_size_md pims-btn_color_red" href="' + esc(tg(win)) + '" target="_blank" rel="noopener" data-rent>Арендовать</a>' +
+        '<button class="pims-btn pims-btn_size_md pims-btn_color_outline" type="button" data-dev="' + k + '" data-dev-n="' + esc(win) + '">Подробнее</button></div></article>';
+    };
+    /* перед окном аппарата: номер [data-dev] по названию (data-dev-n) — окна могли загрузиться позже карточек */
+    P.devFix = function (root) {
+      var fix = function (e) {
+        var c = e.target.closest && e.target.closest('[data-dev-n]'); if (!c || !root.contains(c)) return;
+        c = c.closest('.pims-device-card') || c;
+        c.querySelectorAll('[data-dev-n]').forEach(function (b) { var i = P.devIdx(b.getAttribute('data-dev-n')); if (i >= 0) b.setAttribute(b.hasAttribute('data-msw') ? 'data-msw' : 'data-dev', i); });
+        var i = P.devIdx(c.getAttribute('data-dev-n')); if (i >= 0) c.setAttribute('data-dev', i);
+      };
+      root.addEventListener('click', fix, true); root.addEventListener('keydown', fix, true);
     };
   }
   /* @end */

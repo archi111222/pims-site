@@ -27,7 +27,7 @@
     var nwh = function (t) { return attr(t).replace(/(\S+-\S+)/g, function (m) { return el('span', 'nw', {}, m); }); };
     var SPN = {ponomareva: ['Екатерина Пономарёва', 'Косметолог, дерматовенеролог'], kolke: ['Алёна Кольке', 'Пластический хирург, косметолог'], kuzovleva: ['Анна Кузовлева', 'Пластический хирург'], anganova: ['Оюна Анганова', 'Приглашённый спикер'], abaev: ['Заза Абаев', 'Приглашённый спикер'], svyatogor: ['Алексей Святогор', 'Приглашённый спикер'], kodyakov: ['Алексей Кодяков', 'Приглашённый спикер']};
     var AV = {kolke: 'media/av-kolke.jpg', ponomareva: 'media/av-pono2.jpg'};
-    var CV = {inmode: 'media/mkc-inmode3.jpg', vol: 'media/mkc-vol3.jpg', smas: 'media/mkc-smas.jpg', inj: 'media/mkc-prep2.jpg', thr: 'media/mkc-prep2.jpg'};
+    var CV = {inmode: 'media/mkc2-inmode.jpg', vol: 'media/mkc2-vol.jpg', smas: 'media/mkc2-smas.jpg', inj: 'media/mkc2-inj.jpg', thr: 'media/mkc2-thr.jpg', hand: 'media/mkc2-hand.jpg'};
     var MG = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
     var two = function (n) { return n < 10 ? '0' + n : '' + n; };
     var tg = function (t) { return 'https://t.me/marina_pims?text=' + encodeURIComponent(t); };

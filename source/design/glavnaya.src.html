@@ -1712,10 +1712,10 @@ var MKL=[
  {d:12,m:11,w:"чт",t:"Полимолочная кислота и пилинг Exo-Clarity",p:"Коллагеностимуляция и пилинг с ПДРН и экзосомами",f:"Под закупку препарата",sp:"anganova",cat:"inj",cv:"inj"},
  {d:13,m:11,w:"пт",t:"Ultraformer III и BeeLift",p:"SMAS-лифтинг лица и тела",f:"Теория и практика",sp:"ponomareva",cat:"smas",cv:"smas"},
  {d:17,m:11,w:"вт",t:"Нитевой лифтинг",p:"Нити Gruzdev Trend и методика Triple face lift",f:"Под закупку нитей",sp:"abaev",cat:"inj",cv:"thr"},
- {d:19,m:11,w:"чт",t:"Постановка руки на Volnewmer",p:"Индивидуально со спикером, в своём темпе",f:"Постановка руки",tag:"Новинка",sp:"kolke",cat:"vol",cv:"vol"},
+ {d:19,m:11,w:"чт",t:"Постановка руки на Volnewmer",p:"Индивидуально со спикером, в своём темпе",f:"Постановка руки",tag:"Новинка",sp:"kolke",cat:"vol",cv:"hand"},
  {d:23,m:11,w:"пн",t:"Morpheus8 + Lumecca",p:"Игольчатый RF-лифтинг и фотоомоложение",f:"Теория и практика",sp:"ponomareva",cat:"inmode",cv:"inmode"},
  {d:30,m:11,w:"пн",t:"Интенсив по Volnewmer",p:"Протоколы, практика на моделях и экономика процедуры",f:"Интенсив",tag:"Новинка",sp:"kolke",cat:"vol",cv:"vol"},
- {d:4,m:10,w:"вс",t:"Постановка руки на Morpheus8 + Lumecca",p:"Индивидуально со спикером, в своём темпе",f:"Постановка руки",sp:"kuzovleva",cat:"inmode",cv:"inmode"},
+ {d:4,m:10,w:"вс",t:"Постановка руки на Morpheus8 + Lumecca",p:"Индивидуально со спикером, в своём темпе",f:"Постановка руки",sp:"kuzovleva",cat:"inmode",cv:"hand"},
  {d:6,m:10,w:"вт",t:"Morpheus8 + Lumecca",p:"Игольчатый RF-лифтинг и фотоомоложение",f:"Теория и практика",sp:"kolke",cat:"inmode",cv:"inmode"},
  {d:8,m:10,w:"чт",t:"Volnewmer",p:"Монополярный RF-лифтинг лица и тела",f:"Теория и практика",sp:"ponomareva",cat:"vol",cv:"vol"},
  {d:12,m:10,w:"пн",t:"Juvelook и Lenisna",p:"Инъекционные коллагеностимуляторы",f:"Под закупку препарата",sp:"svyatogor",cat:"inj",cv:"inj"},
@@ -1733,7 +1733,7 @@ function mkHrefs(root){var P=window.pimsUI;if(!(P&&P.mkslug))return;$$("[data-mk
 document.addEventListener("DOMContentLoaded",function(){mkHrefs()});
 document.addEventListener("click",function(e){var c=e.target.closest(".pims-mk-card");if(!c||e.target.closest("a,button"))return;var a=c.querySelector("[data-mk-more],[data-mkd]");if(a)a.click()});
 function nwh(t){return t.replace(/(\S+-\S+)/g,'<span class="nw">$1</span>')}
-var MKCV={inmode:"mkc-inmode3",vol:"mkc-vol3",smas:"mkc-smas",inj:"mkc-prep2",thr:"mkc-prep2"};
+var MKCV={inmode:"mkc2-inmode",vol:"mkc2-vol",smas:"mkc2-smas",inj:"mkc2-inj",thr:"mkc2-thr",hand:"mkc2-hand"};
 /* три ближайших мастер-класса (прошедшие ушли сами); ближайших нет — карточка «Новые даты скоро» (шаблон #mkpSoon в разметке блока).
    «Подробнее» — ссылка мастер-класса: «Мастер-классы», где его окно открывается сразу. data-mk-date — для блока в Тильде: там прошедшие убирает скрипт блока */
 $("#mkp").innerHTML=(MKUP.length?MKUP.slice(0,3).map(function(m){var url="https://claude.ai/artifact/MgEtoEobnKeekMLqn8AYn1#schedule",sp=SPN[m.sp],av=AVIMG[m.sp];return '<div class="pims-ribbon__item" data-mk-date="'+m.dt.getFullYear()+'-'+m.m+'-'+m.d+'"><article class="pims-mk-card">'+
