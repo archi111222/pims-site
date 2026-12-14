@@ -1,4 +1,4 @@
-<section class="pims-b-home-mk" id="pims-b-home-mk" data-section-name="Ближайшие мастер-классы" data-vibeblock-unique-section="yes" data-pims-ver="home-mk@20261214-18344f08">
+<section class="pims-b-home-mk" id="pims-b-home-mk" data-section-name="Ближайшие мастер-классы" data-vibeblock-unique-section="yes" data-pims-ver="home-mk@20261214-504cdc26">
 <section class="pims-home-mk" id="mk" data-pims-stack="" data-pims-float-hide="">
 <div class="pims-home-mk__panel">
 <div class="pims-wrap pims-home-mk__in">
@@ -170,6 +170,8 @@ if (ok) return; ok = true; clearTimeout(tm);
 mkdDone((j && j.products || []).map(mkdItem).filter(Boolean));
 }).catch(function () { if (!ok) { ok = true; clearTimeout(tm); mkdDone(null); } });
 };
+}
+if (!P.mkCovers) {
 var MKC_URL = 'https://store.tildaapi.com/api/getproductslist/?storepartuid=603869004743&getparts=false&getoptions=false&slice=1&size=50&c=';
 var MKC_KEY = { 'inmode': 'inmode', 'volnewmer': 'vol', 'smas-лифтинг': 'smas', 'smas': 'smas', 'нити': 'thr', 'препараты': 'inj', 'постановка руки': 'hand' };
 var mkcQ = [], mkcRes, mkcBusy = false;
@@ -182,7 +184,7 @@ fetch(MKC_URL + Date.now()).then(function (r) { return r.json(); }).then(functio
 if (ok) return; ok = true; clearTimeout(tm);
 var r = {}, n = 0;
 (j && j.products || []).forEach(function (o) {
-var k = MKC_KEY[mkdNorm(o.title)], g = []; if (!k) return;
+var k = MKC_KEY[String(o.title || '').toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ').trim()], g = []; if (!k) return;
 try { g = JSON.parse(o.gallery || '[]'); } catch (e) {}
 g = g.filter(function (x) { return x && x.img; }).map(function (x) { return [String(x.alt || o.title).trim(), x.img]; });
 if (g.length) { r[k] = g; n++; }

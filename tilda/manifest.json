@@ -130,9 +130,9 @@
  "home-mk": {
   "name": "Ближайшие мастер-классы",
   "page": "index",
-  "size": 66699,
-  "hash": "18344f08",
-  "ver": "home-mk@20261214-18344f08",
+  "size": 66788,
+  "hash": "504cdc26",
+  "ver": "home-mk@20261214-504cdc26",
   "icons": 2
  },
  "home-rent": {
@@ -306,9 +306,9 @@
  "mk-win-mk": {
   "name": "Окно: мастер-класс",
   "page": "master-klassy",
-  "size": 81468,
-  "hash": "48e39712",
-  "ver": "mk-win-mk@20261214-48e39712",
+  "size": 81557,
+  "hash": "c74f0457",
+  "ver": "mk-win-mk@20261214-c74f0457",
   "icons": 1
  },
  "mk-hero": {
@@ -322,9 +322,9 @@
  "mk-schedule": {
   "name": "Расписание мастер-классов",
   "page": "master-klassy",
-  "size": 61784,
-  "hash": "0837537c",
-  "ver": "mk-schedule@20261214-0837537c",
+  "size": 61873,
+  "hash": "59b24174",
+  "ver": "mk-schedule@20261214-59b24174",
   "icons": 1
  },
  "mk-price": {
