@@ -10,9 +10,9 @@
  "home-hero": {
   "name": "Обложка главной",
   "page": "index",
-  "size": 47204,
-  "hash": "a0111d79",
-  "ver": "home-hero@20261214-a0111d79",
+  "size": 39802,
+  "hash": "9ce7fbc3",
+  "ver": "home-hero@20261214-9ce7fbc3",
   "icons": 1
  },
  "start": {
