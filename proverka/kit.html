@@ -787,6 +787,8 @@
   --pims-item-window-tag-long:inline;                    /* «… в вашей клинике» в метке формата; на телефоне — короткие «Почасово», «Посуточно» в одну строку */
   --pims-item-window-video-more:inline;                  /* «Видео: экономика Volnewmer — Алёна Кольке»; на телефоне без имени */
   /* окно каталога препаратов pims-cat-window */
+  --pims-cat-window-pic-ratio:4 / 3;                    /* фото упаковки над названием */
+  --pims-cat-window-pic-bg:#c3c3c3;                      /* фон предметки ПИМС — пока фото грузится */
   --pims-cat-window-cols:repeat(3,minmax(0,1fr));         /* карточки; планшет 2, телефон 1 */
   --pims-cat-window-gap:var(--pims-space-sm);
   --pims-cat-window-pad:var(--pims-space-md);             /* поле карточки */
@@ -4550,6 +4552,8 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-cat-window__text{color:var(--pims-color-text-secondary)}
 .pims-cat-window__grid{display:grid;grid-template-columns:var(--pims-cat-window-cols);gap:var(--pims-cat-window-gap)}
 .pims-cat-window__card{display:flex;flex-direction:column;overflow:hidden;border-radius:var(--pims-radius-card);background-color:var(--pims-color-surface)}
+.pims-cat-window__pic{aspect-ratio:var(--pims-cat-window-pic-ratio);overflow:hidden;background-color:var(--pims-cat-window-pic-bg)}
+.pims-cat-window__img{display:block;width:100%;height:100%;object-fit:cover}
 .pims-cat-window__info{display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:var(--pims-chip-gap);padding:var(--pims-cat-window-pad)}
 .pims-cat-window__name,.pims-cat-window__desc{margin:0}
 .pims-cat-window__desc{flex:1;color:var(--pims-color-text-secondary)}
