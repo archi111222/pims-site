@@ -88,7 +88,7 @@ var GAL={inmode:[["","Практика на Morpheus8","media/mkc2-inmode.jpg"],
  inj:[["","Препараты","media/mkc2-inj.jpg"],["","Теория со спикером","media/bt-theory.jpg"]],
  thr:[["","Нитевой лифтинг","media/mkc2-thr.jpg"],["","Теория со спикером","media/bt-theory.jpg"]],
  hand:[["","Постановка руки","media/mkc2-hand.jpg"],["","Практика на модели","media/mk-model.jpg"]]};
-GAL.volint=GAL.vol;GAL.ind=GAL.vol;GAL.indm=GAL.inmode;GAL.thr=GAL.inj;GAL.gt=GAL.inj;
+GAL.volint=GAL.vol;GAL.ind=GAL.vol;GAL.indm=GAL.inmode;GAL.gt=GAL.thr;
     var WDS = { 'пн': 'пн', 'вт': 'вт', 'ср': 'ср', 'чт': 'чт', 'пт': 'пт', 'сб': 'сб', 'вс': 'вс' };
     var NM = { 1: 'янв', 2: 'фев', 3: 'мар', 4: 'апр', 5: 'май', 6: 'июн', 7: 'июл', 8: 'авг', 9: 'сен', 10: 'окт', 11: 'ноя', 12: 'дек' };
     var tgText = function (x) { return TG + '?text=' + encodeURIComponent('Здравствуйте! Хочу записаться на мастер-класс «' + (x.n || x.t) + '» ' + x.d + ' ' + MF[x.m] + '.'); };

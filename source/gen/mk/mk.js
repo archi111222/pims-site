@@ -189,7 +189,7 @@ var GAL={inmode:[["","Практика на Morpheus8","mkc2-inmode.jpg"],["","�
  inj:[["","Препараты","mkc2-inj.jpg"],["","Теория со спикером","bt-theory.jpg"]],
  thr:[["","Нитевой лифтинг","mkc2-thr.jpg"],["","Теория со спикером","bt-theory.jpg"]],
  hand:[["","Постановка руки","mkc2-hand.jpg"],["","Практика на модели","mk-model.jpg"]]};
-GAL.volint=GAL.vol;GAL.ind=GAL.vol;GAL.indm=GAL.inmode;GAL.thr=GAL.inj;GAL.gt=GAL.inj;
+GAL.volint=GAL.vol;GAL.ind=GAL.vol;GAL.indm=GAL.inmode;GAL.gt=GAL.thr;
 var MEDIA=GAL.inmode,mI=0;
 function mediaGo(i){mI=(i+MEDIA.length)%MEDIA.length;var m=MEDIA[mI];var g=$("#mkL");$(".pims-item-window__photo",g).src="media/"+m[2];$(".pims-item-window__photo",g).alt=m[1];$(".pims-item-window__caption",g).textContent=m[1];$(".pims-item-window__count",g).textContent=(mI+1)+" / "+MEDIA.length;$$(".pims-item-window__thumb",g).forEach(function(b,k){var on=k===mI;b.classList.toggle("pims-item-window__thumb_on",on);b.setAttribute("aria-pressed",on)})}
 var WDF=WD,WDS={"пн":"пн","вт":"вт","ср":"ср","чт":"чт","пт":"пт","сб":"сб","вс":"вс"};

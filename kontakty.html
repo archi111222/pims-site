@@ -7907,7 +7907,7 @@ mark();var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(mar
       var d = +dt[1], m = +dt[2], y = +dt[3], day = new Date(y, m - 1, d); if (day.getMonth() !== m - 1) return null;
       var pr = MKD_PROG[mkdNorm(ch['программа'])] || mkdGuess(o.title), spn = ch['спикер'] || '', img = '';
       try { img = (JSON.parse(o.gallery || '[]')[0] || {}).img || ''; } catch (e) {}
-      var unesc = function (s) { return String(s || '').replace(/#nbsp;/g, ' ').replace(/&nbsp;/g, ' ').trim(); };
+      var unesc = function (s) { return String(s || '').replace(new RegExp('#' + 'nbsp;', 'g'), ' ').replace(/&nbsp;/g, ' ').trim(); };   /* «#»+«nbsp;» раздельно: Тильда меняет такую строку в коде блока на &nbsp; */
       return { d: d, m: m, y: y, w: MKD_WD[day.getDay()], t: unesc(o.title), p: unesc(o.descr).replace(/<[^>]*>/g, ''), f: ch['формат'] || 'Теория и практика', tag: unesc(o.mark),
         sp: MKD_SP[mkdNorm(spn)] || spn, spn: spn, type: pr[0], cat: pr[1], cv: pr[2], n: ch['название в окне'] || '', ps: ch['подзаголовок в окне'] || '', time: ch['время'] || '', img: img, uid: o.uid };
     };
@@ -7936,7 +7936,7 @@ mark();var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(mar
   if (!P.devData) {
     var DVD_URL = 'https://store.tildaapi.com/api/getproductslist/?storepartuid=480617664643&getparts=false&getoptions=false&slice=1&size=100&c=';
     var dvdNorm = function (s) { return String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ').trim(); };
-    var dvdTxt = function (s) { return String(s || '').replace(/#nbsp;|&nbsp;/g, ' ').replace(/<[^>]*>/g, '').trim(); };
+    var dvdTxt = function (s) { return String(s || '').replace(new RegExp('#' + 'nbsp;', 'g'), ' ').replace(/&nbsp;/g, ' ').replace(/<[^>]*>/g, '').trim(); };
     var dvdItem = function (o) {
       if (!o || !o.title) return null;
       var ch = {}; (o.characteristics || []).forEach(function (c) { ch[dvdNorm(c.title)] = dvdTxt(c.value); });

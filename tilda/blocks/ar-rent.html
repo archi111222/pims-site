@@ -1,4 +1,4 @@
-<section class="pims-b-ar-rent" id="pims-b-ar-rent" data-section-name="Аренда: каталог аппаратов" data-vibeblock-unique-section="yes" data-pims-ver="ar-rent@20261214-b3b518e9">
+<section class="pims-b-ar-rent" id="pims-b-ar-rent" data-section-name="Аренда: каталог аппаратов" data-vibeblock-unique-section="yes" data-pims-ver="ar-rent@20261214-07741924">
 <section class="pims-home-rent" id="rent" data-pims-float-hide="">
 <div class="pims-home-rent__panel">
 <div class="pims-wrap pims-home-rent__in">
@@ -38,7 +38,7 @@ els.forEach(function (el) { var on = el.pimsOn || (el.pimsOn = {}); if (on[r[0]]
 if (!P.devData) {
 var DVD_URL = 'https://store.tildaapi.com/api/getproductslist/?storepartuid=480617664643&getparts=false&getoptions=false&slice=1&size=100&c=';
 var dvdNorm = function (s) { return String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ').trim(); };
-var dvdTxt = function (s) { return String(s || '').replace(/#nbsp;|&nbsp;/g, ' ').replace(/<[^>]*>/g, '').trim(); };
+var dvdTxt = function (s) { return String(s || '').replace(new RegExp('#' + 'nbsp;', 'g'), ' ').replace(/&nbsp;/g, ' ').replace(/<[^>]*>/g, '').trim(); };
 var dvdItem = function (o) {
 if (!o || !o.title) return null;
 var ch = {}; (o.characteristics || []).forEach(function (c) { ch[dvdNorm(c.title)] = dvdTxt(c.value); });

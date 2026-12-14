@@ -1,4 +1,4 @@
-<section class="pims-b-mk-win-mk" id="pims-b-mk-win-mk" data-section-name="Окно: мастер-класс" data-vibeblock-unique-section="yes" data-pims-ver="mk-win-mk@20261214-a614e872">
+<section class="pims-b-mk-win-mk" id="pims-b-mk-win-mk" data-section-name="Окно: мастер-класс" data-vibeblock-unique-section="yes" data-pims-ver="mk-win-mk@20261214-9048b30c">
 <div class="pims-modal pims-modal_size_lg pims-item-window" id="mkModal" data-pims-modal="" hidden="">
 <div class="pims-modal__dialog pims-modal__dialog_actions_2 pims-item-window__dialog" role="dialog" aria-modal="true" aria-labelledby="mkTitle"><div class="pims-modal__actions"><span class="pims-chip pims-chip_color_dark" role="status" data-mk-share-done="" hidden="">Ссылка скопирована</span><button class="pims-btn pims-btn_shape_round pims-btn_color_dark" type="button" data-mk-share="" aria-label="Поделиться" title="Поделиться"><svg class="pims-icon pims-btn__icon" aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14V3.5M8 7.5l4-4 4 4"></path><path d="M8.5 10.5h-2A1.5 1.5 0 0 0 5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7a1.5 1.5 0 0 0-1.5-1.5h-2"></path></g></svg></button><button class="pims-modal__close pims-btn pims-btn_shape_round pims-btn_color_dark" type="button" data-pims-modal-close="" aria-label="Закрыть"><svg class="pims-icon pims-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="pims-modal__body pims-modal__body_fade pims-item-window__body"><div class="pims-item-window__gallery" id="mkL" data-pims-gallery=""></div><div class="pims-item-window__content"><div class="pims-item-window__head" id="mkHd"></div><div class="pims-item-window__tabs" id="mkBd"></div></div></div><div class="pims-item-window__bar pims-inverse" id="mkAct"></div></div>
 </div>
@@ -152,7 +152,7 @@ P.use('[data-pims-gallery]', P.gallery);
 if (!P.mkData) {
 var MKD_URL = 'https://store.tildaapi.com/api/getproductslist/?storepartuid=488331524033&getparts=false&getoptions=false&slice=1&size=200&c=';
 var MKD_PROG = { 'inmode': ['inmode', 'inmode', 'inmode'], 'volnewmer': ['vol', 'vol', 'vol'], 'интенсив volnewmer': ['volint', 'vol', 'vol'],
-'постановка руки volnewmer': ['ind', 'vol', 'vol'], 'постановка руки inmode': ['indm', 'inmode', 'inmode'], 'smas-лифтинг': ['smas', 'smas', 'smas'], 'smas': ['smas', 'smas', 'smas'],
+'постановка руки volnewmer': ['ind', 'vol', 'hand'], 'постановка руки inmode': ['indm', 'inmode', 'hand'], 'smas-лифтинг': ['smas', 'smas', 'smas'], 'smas': ['smas', 'smas', 'smas'],
 'препараты': ['inj', 'inj', 'inj'], 'нити': ['thr', 'inj', 'thr'], 'нити gruzdev trend': ['gt', 'inj', 'thr'] };
 var MKD_SP = { 'екатерина пономарева': 'ponomareva', 'алена кольке': 'kolke', 'анна кузовлева': 'kuzovleva', 'оюна анганова': 'anganova', 'заза абаев': 'abaev', 'алексей святогор': 'svyatogor', 'алексей кодяков': 'kodyakov' };
 var MKD_WD = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
@@ -164,7 +164,7 @@ var dt = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(ch['дата'] || ''); if (!dt |
 var d = +dt[1], m = +dt[2], y = +dt[3], day = new Date(y, m - 1, d); if (day.getMonth() !== m - 1) return null;
 var pr = MKD_PROG[mkdNorm(ch['программа'])] || mkdGuess(o.title), spn = ch['спикер'] || '', img = '';
 try { img = (JSON.parse(o.gallery || '[]')[0] || {}).img || ''; } catch (e) {}
-var unesc = function (s) { return String(s || '').replace(/#nbsp;/g, ' ').replace(/&nbsp;/g, ' ').trim(); };
+var unesc = function (s) { return String(s || '').replace(new RegExp('#' + 'nbsp;', 'g'), ' ').replace(/&nbsp;/g, ' ').trim(); };
 return { d: d, m: m, y: y, w: MKD_WD[day.getDay()], t: unesc(o.title), p: unesc(o.descr).replace(/<[^>]*>/g, ''), f: ch['формат'] || 'Теория и практика', tag: unesc(o.mark),
 sp: MKD_SP[mkdNorm(spn)] || spn, spn: spn, type: pr[0], cat: pr[1], cv: pr[2], n: ch['название в окне'] || '', ps: ch['подзаголовок в окне'] || '', time: ch['время'] || '', img: img, uid: o.uid };
 };
@@ -250,11 +250,13 @@ var setList=function(a){MK=a;MK.forEach(function(x,i){x.i=i;x.dt=new Date(x.y||2
 UP=MK.filter(function(x){return !x.past}).sort(function(a,b){return a.dt-b.dt});
 PAST=MK.filter(function(x){return x.past}).sort(function(a,b){return b.dt-a.dt})};
 setList(ARCH.slice());
-var GAL={inmode:[["","Практика на Morpheus8","https://static.tildacdn.com/tila3462-3536-4333-b437-326463613964/mkc-inmode3.jpg"],["","Теория со спикером","https://static.tildacdn.com/tila3833-3436-4037-a132-353234336135/bt-theory.jpg"],["","Практика на модели","https://static.tildacdn.com/tila3166-6364-4464-a633-353936323366/bt-practice2.jpg"],["","Группа врачей","https://static.tildacdn.com/tila3635-6262-4537-a565-376535303533/gl-group2.jpg"]],
-vol:[["","Volnewmer","https://static.tildacdn.com/tila3833-6463-4132-b464-363139323631/mkc-vol3.jpg"],["","Теория со спикером","https://static.tildacdn.com/tila3833-3436-4037-a132-353234336135/bt-theory.jpg"],["","Практика на модели","https://static.tildacdn.com/tila3031-3333-4738-b539-613666336338/st-learn.jpg"]],
-smas:[["","SMAS-лифтинг","https://static.tildacdn.com/tila3536-3936-4363-b735-386561393964/mkc-smas.jpg"],["","Теория со спикером","https://static.tildacdn.com/tila3833-3436-4037-a132-353234336135/bt-theory.jpg"]],
-inj:[["","Препараты","https://static.tildacdn.com/tila6233-6661-4930-b061-356566303433/mkc-prep2.jpg"],["","Теория со спикером","https://static.tildacdn.com/tila3833-3436-4037-a132-353234336135/bt-theory.jpg"]]};
-GAL.volint=GAL.vol;GAL.ind=GAL.vol;GAL.indm=GAL.inmode;GAL.thr=GAL.inj;GAL.gt=GAL.inj;
+var GAL={inmode:[["","Практика на Morpheus8","https://static.tildacdn.com/tila3030-3038-4737-b832-323965323839/mkc2-inmode.jpg"],["","Теория со спикером","https://static.tildacdn.com/tila3833-3436-4037-a132-353234336135/bt-theory.jpg"],["","Группа врачей","https://static.tildacdn.com/tila3635-6262-4537-a565-376535303533/gl-group2.jpg"]],
+vol:[["","Практика на Volnewmer","https://static.tildacdn.com/tila6662-6462-4135-b034-393034323261/mkc2-vol.jpg"],["","Теория со спикером","https://static.tildacdn.com/tila3833-3436-4037-a132-353234336135/bt-theory.jpg"],["","Практика на модели","https://static.tildacdn.com/tila3166-6364-4464-a633-353936323366/bt-practice2.jpg"],["","Практика на модели","https://static.tildacdn.com/tila3031-3333-4738-b539-613666336338/st-learn.jpg"]],
+smas:[["","SMAS-лифтинг","https://static.tildacdn.com/tila3939-3132-4436-b664-636635663263/mkc2-smas.jpg"],["","Теория со спикером","https://static.tildacdn.com/tila3833-3436-4037-a132-353234336135/bt-theory.jpg"]],
+inj:[["","Препараты","https://static.tildacdn.com/tila3262-3131-4161-a531-316331633235/mkc2-inj.jpg"],["","Теория со спикером","https://static.tildacdn.com/tila3833-3436-4037-a132-353234336135/bt-theory.jpg"]],
+thr:[["","Нитевой лифтинг","https://static.tildacdn.com/tila6438-6531-4130-b539-626439333638/mkc2-thr.jpg"],["","Теория со спикером","https://static.tildacdn.com/tila3833-3436-4037-a132-353234336135/bt-theory.jpg"]],
+hand:[["","Постановка руки","https://static.tildacdn.com/tila3331-3232-4135-b936-373564366433/mkc2-hand.jpg"],["","Практика на модели","https://static.tildacdn.com/tila6434-6336-4634-a432-653430336330/mk-model.jpg"]]};
+GAL.volint=GAL.vol;GAL.ind=GAL.vol;GAL.indm=GAL.inmode;GAL.gt=GAL.thr;
 var WDS = { 'пн': 'пн', 'вт': 'вт', 'ср': 'ср', 'чт': 'чт', 'пт': 'пт', 'сб': 'сб', 'вс': 'вс' };
 var NM = { 1: 'янв', 2: 'фев', 3: 'мар', 4: 'апр', 5: 'май', 6: 'июн', 7: 'июл', 8: 'авг', 9: 'сен', 10: 'окт', 11: 'ноя', 12: 'дек' };
 var tgText = function (x) { return TG + '?text=' + encodeURIComponent('Здравствуйте! Хочу записаться на мастер-класс «' + (x.n || x.t) + '» ' + x.d + ' ' + MF[x.m] + '.'); };
@@ -288,7 +290,8 @@ var x = MK[i]; if (!x) return;
 if (last[0] === i && !M.hidden && Date.now() - last[1] < 400) return;
 last = [i, Date.now()];
 var T = TYPES[x.type] || TYPES.inmode;
-MEDIA = x.img ? [['', x.n || x.t, x.img]].concat(GAL[x.type] || GAL.inmode) : (GAL[x.type] || GAL.inmode);
+var gl = GAL[x.cv] || GAL[x.type] || GAL.inmode;
+MEDIA = x.img ? [['', x.n || x.t, x.img]].concat(gl) : gl;
 var one = MEDIA.length < 2 ? { hidden: true } : {};
 gal.innerHTML = el('div', 'pims-item-window__main', {}, el('img', 'pims-item-window__photo', { alt: null, 'data-pims-gallery-photo': true }) + el('span', 'pims-chip pims-item-window__caption') +
 el('div', 'pims-item-window__nav', one, el('span', 'pims-chip pims-item-window__count') + arrow(-1) + arrow(1)) +
