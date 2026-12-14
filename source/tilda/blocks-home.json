@@ -15,7 +15,9 @@
     ],
     "mods": [
       "scrollbar",
-      "ribbon"
+      "ribbon",
+      "mkslug",
+      "mkdata"
     ],
     "prerender": [
       "#mkp"

@@ -21,7 +21,8 @@
       "#schedule"
     ],
     "mods": [
-      "mkslug"
+      "mkslug",
+      "mkdata"
     ],
     "prerender": [
       ".pims-mk-schedule__body"

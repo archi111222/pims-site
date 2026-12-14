@@ -45,10 +45,17 @@
       {d: 22, m: 10, w: 'чт', t: 'Volnewmer', p: 'Монополярный RF-лифтинг лица и тела', f: 'Теория и практика', sp: 'kolke', cat: 'vol', cv: 'vol'},
       {d: 27, m: 10, w: 'вт', t: 'Morpheus8 + Lumecca', p: 'Игольчатый RF-лифтинг и фотоомоложение', f: 'Теория и практика', sp: 'ponomareva', cat: 'inmode', cv: 'inmode'}
     ];
-    /* прошедшие — по настоящей дате (начало сегодняшнего дня); y — год, если не 2026 (данные — как MKL на сайте) */
-    var TODAY = new Date(); TODAY.setHours(0, 0, 0, 0);
-    L.forEach(function (x) { x.dt = new Date(x.y || 2026, x.m - 1, x.d); x.past = x.dt < TODAY; });
-    var UP = L.filter(function (x) { return !x.past; }).sort(function (a, b) { return a.dt - b.dt; });
+    /* L выше — архив до декабря 2026 (в коде). Всё новое — из каталога Тильды (модуль mkdata): раздел «Мастер-классы», один товар — одна дата.
+       Пришёл каталог — архив + каталог, расписание и плитка «Ближайший» перерисовываются; каталог недоступен — только архив («Новые даты скоро»).
+       Прошедшие — по настоящей дате (начало сегодняшнего дня); y — год, если не 2026 */
+    var ARCH = L, UP = [], TODAY = new Date(); TODAY.setHours(0, 0, 0, 0);
+    var setList = function (a) {
+      L = a; L.forEach(function (x) { x.dt = new Date(x.y || 2026, x.m - 1, x.d); x.past = x.dt < TODAY; });
+      UP = L.filter(function (x) { return !x.past; }).sort(function (a, b) { return a.dt - b.dt; });
+    };
+    setList(ARCH.slice());
+    var two = function (n) { return n < 10 ? '0' + n : '' + n; };
+    var spk = function (x) { return SPX[x.sp] || [x.spn || x.sp || 'Спикер ПИМС', 'Приглашённый спикер']; };
     var slug = function (x) { return P.mkslug ? P.mkslug(x.t, x.d, x.m) : 'schedule'; };
     var soon = $('#schSoon');
 
@@ -57,16 +64,16 @@
     var list = function () { return L.filter(function (x) { return (st.s === 'past') === x.past && (st.c === 'all' || x.cat === st.c); }).sort(function (a, b) { return st.s === 'past' ? b.dt - a.dt : a.dt - b.dt; }); };
     var ini = function (n) { return n.split(' ').map(function (w) { return w[0]; }).join('').slice(0, 2); };
     var card = function (x) {
-      var cv = COV[x.cv], s = SPX[x.sp], av = AV[x.sp], dm = x.d + ' ' + MG[x.m];
+      var cv = COV[x.cv] || COV.inmode, s = spk(x), av = AV[x.sp], dm = x.d + ' ' + MG[x.m];
       var tags = x.tag ? el('span', 'pims-chip', {}, x.tag) : (/^Под закупку/.test(x.f) ? el('span', 'pims-chip', { title: 'Участие без оплаты — при закупке у ПИМС, условия в карточке' }, x.f) : '');
       var ac = x.past ? el('a', 'pims-btn pims-btn_size_md pims-btn_color_dark', { href: tg('Здравствуйте! Хочу на следующий мастер-класс «' + x.t + '». Напишите, когда будет дата.'), target: '_blank', rel: 'noopener' }, 'Напомнить о&nbsp;дате')
         : el('a', 'pims-btn pims-btn_size_md pims-btn_color_red', { href: tg('Здравствуйте! Хочу записаться на мастер-класс «' + x.t + '» ' + dm + '.'), target: '_blank', rel: 'noopener' }, 'Записаться') +
           el('a', 'pims-btn pims-btn_size_md pims-btn_color_outline', { href: '#' + slug(x), 'data-mkd': x.d, 'data-mkmo': x.m }, 'Подробнее');
       /* прошедший — вместо даты «Прошёл» */
       var date = x.past ? el('span', 'pims-mk-card__date' + ' ' + 'pims-mk-card__date_past', {}, el('span', 'pims-mk-card__weekday', {}, 'Прошёл'))
-        : el('span', 'pims-mk-card__date', {}, el('b', 'pims-mk-card__day', {}, x.d + '.' + x.m) + el('span', 'pims-mk-card__weekday', {}, x.w));
+        : el('span', 'pims-mk-card__date', {}, el('b', 'pims-mk-card__day', {}, x.d + '.' + two(x.m)) + el('span', 'pims-mk-card__weekday', {}, x.w));
       return el('article', 'pims-mk-card', {},
-        el('div', 'pims-mk-card__media', {}, el('img', 'pims-mk-card__photo', { src: cv[1], alt: x.t, loading: 'lazy' }) + (tags ? el('span', 'pims-mk-card__tags', {}, tags) : '') + date) +
+        el('div', 'pims-mk-card__media', {}, el('img', 'pims-mk-card__photo', { src: x.img || cv[1], alt: x.t, loading: 'lazy' }) + (tags ? el('span', 'pims-mk-card__tags', {}, tags) : '') + date) +
         el('div', 'pims-mk-card__body', {}, el('h3', 'pims-mk-card__title pims-text-h3', {}, nwh(x.t)) + el('p', 'pims-mk-card__text pims-text-card', {}, nwh(x.p)) +
           el('div', 'pims-mk-card__speaker pims-person pims-person_size_sm', {}, el('span', 'pims-person__avatar', {}, av ? el('img', 'pims-person__photo', { src: av, alt: s[0], loading: 'lazy' }) : el('span', 'pims-person__initials', {}, ini(s[0]))) +
             el('span', 'pims-person__text', {}, el('b', 'pims-person__name', {}, s[0]) + el('span', 'pims-person__role', {}, s[1]))) +
@@ -116,6 +123,7 @@
     });
     /* обложка: плитка «Ближайший» (компьютер, планшеты) и плашка на видео (телефон) — первый предстоящий мастер-класс: дата, название, картинка;
        data-d и data-m — для окна мастер-класса (его кнопки ловит само окно) */
+    var nextTile = function () {
     var nx = UP[0];
     document.querySelectorAll('[data-mk-next]').forEach(function (c) {
       var d = c.querySelector('[data-mk-next-date]'), t = c.querySelector('[data-mk-next-title]'), im = c.querySelector('[data-mk-next-img]');
@@ -128,7 +136,10 @@
       }
       if (d) d.textContent = nx.d + ' ' + MG[nx.m];
       if (t) t.textContent = nx.t;
-      if (im) im.src = CUT[nx.cv] || COV[nx.cv][1];
+      if (im) im.src = CUT[nx.cv] || (COV[nx.cv] || COV.inmode)[1];
       c.setAttribute('data-d', nx.d); c.setAttribute('data-m', nx.m); c.setAttribute('href', '#' + slug(nx));
     });
+    };
+    nextTile();
+    if (P.mkData) P.mkData(function (a) { if (!a || !a.length) return; setList(ARCH.concat(a)); draw(); nextTile(); });
   }

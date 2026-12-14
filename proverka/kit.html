@@ -6726,6 +6726,49 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
   }
   /* @end */
 
+  /* @mod mkdata */
+  /* ---------- расписание мастер-классов из каталога Тильды: pimsUI.mkData(cb) → cb(список) или cb(null), если каталог недоступен ----------
+     Каталог — раздел «Мастер-классы» магазина Тильды (проект 66893609). Один товар — одна дата. Поля товара:
+       Название — коротко, как на карточке (Morpheus8 + Lumecca); Короткое описание — строка под названием; Метка — «Новинка» и т. п.;
+       картинка товара (необязательно) — обложка карточки вместо картинки по программе; «Скрыть товар» — убрать с сайта.
+     Характеристики: Дата (ДД.ММ.ГГГГ, обязательно), Спикер (имя и фамилия), Программа (из списка MKD_PROG — от неё тексты окна, тема фильтра и обложка),
+       Формат (Теория и практика / Под закупку нитей / Постановка руки / Интенсив …), Время (по умолчанию 10:00), Название в окне, Подзаголовок в окне — по желанию.
+     Элемент списка: {d, m (1–12), y, w, t, p, f, tag, sp (ключ спикера или имя), spn (имя), type, cat, cv, n, ps, time, img, uid}. Загрузка одна на страницу, ответ раздаётся всем блокам. */
+  if (!P.mkData) {
+    var MKD_URL = 'https://store.tildaapi.com/api/getproductslist/?storepartuid=488331524033&getparts=false&getoptions=false&slice=1&size=200&c=';
+    /* программа → тексты окна (type), тема фильтра (cat), обложка (cv) */
+    var MKD_PROG = { 'inmode': ['inmode', 'inmode', 'inmode'], 'volnewmer': ['vol', 'vol', 'vol'], 'интенсив volnewmer': ['volint', 'vol', 'vol'],
+      'постановка руки volnewmer': ['ind', 'vol', 'vol'], 'постановка руки inmode': ['indm', 'inmode', 'inmode'], 'smas-лифтинг': ['smas', 'smas', 'smas'], 'smas': ['smas', 'smas', 'smas'],
+      'препараты': ['inj', 'inj', 'inj'], 'нити': ['thr', 'inj', 'thr'], 'нити gruzdev trend': ['gt', 'inj', 'thr'] };
+    var MKD_SP = { 'екатерина пономарева': 'ponomareva', 'алена кольке': 'kolke', 'анна кузовлева': 'kuzovleva', 'оюна анганова': 'anganova', 'заза абаев': 'abaev', 'алексей святогор': 'svyatogor', 'алексей кодяков': 'kodyakov' };
+    var MKD_WD = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
+    var mkdNorm = function (s) { return String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ').trim(); };
+    /* программа не указана или с опечаткой — угадываем по названию */
+    var mkdGuess = function (t) { t = mkdNorm(t); return /volnewmer/.test(t) ? MKD_PROG.volnewmer : /ultraformer|beelift|smas/.test(t) ? MKD_PROG.smas : /нит|triple|трипл/.test(t) ? MKD_PROG['нити'] : /morpheus|lumecca|inmode/.test(t) ? MKD_PROG.inmode : MKD_PROG['препараты']; };
+    var mkdItem = function (o) {
+      var ch = {}; (o.characteristics || []).forEach(function (c) { ch[mkdNorm(c.title)] = String(c.value || '').trim(); });
+      var dt = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(ch['дата'] || ''); if (!dt || !o.title) return null;
+      var d = +dt[1], m = +dt[2], y = +dt[3], day = new Date(y, m - 1, d); if (day.getMonth() !== m - 1) return null;
+      var pr = MKD_PROG[mkdNorm(ch['программа'])] || mkdGuess(o.title), spn = ch['спикер'] || '', img = '';
+      try { img = (JSON.parse(o.gallery || '[]')[0] || {}).img || ''; } catch (e) {}
+      var unesc = function (s) { return String(s || '').replace(/#nbsp;/g, ' ').replace(/&nbsp;/g, ' ').trim(); };
+      return { d: d, m: m, y: y, w: MKD_WD[day.getDay()], t: unesc(o.title), p: unesc(o.descr).replace(/<[^>]*>/g, ''), f: ch['формат'] || 'Теория и практика', tag: unesc(o.mark),
+        sp: MKD_SP[mkdNorm(spn)] || spn, spn: spn, type: pr[0], cat: pr[1], cv: pr[2], n: ch['название в окне'] || '', ps: ch['подзаголовок в окне'] || '', time: ch['время'] || '', img: img, uid: o.uid };
+    };
+    var mkdQ = [], mkdRes, mkdBusy = false;
+    var mkdDone = function (r) { mkdRes = r; var q = mkdQ; mkdQ = []; q.forEach(function (cb) { try { cb(r); } catch (e) { if (window.console) console.error(e); } }); };
+    P.mkData = function (cb) {
+      if (mkdRes !== undefined) { cb(mkdRes); return; }
+      mkdQ.push(cb); if (mkdBusy) return; mkdBusy = true;
+      var ok = false, tm = setTimeout(function () { if (!ok) { ok = true; mkdDone(null); } }, 6000);
+      fetch(MKD_URL + Date.now()).then(function (r) { return r.json(); }).then(function (j) {
+        if (ok) return; ok = true; clearTimeout(tm);
+        mkdDone((j && j.products || []).map(mkdItem).filter(Boolean));
+      }).catch(function () { if (!ok) { ok = true; clearTimeout(tm); mkdDone(null); } });
+    };
+  }
+  /* @end */
+
   /* @mod header */
   /* ---------- шапка: светлая после прокрутки, прячется при прокрутке вниз ---------- */
   if (!P.header) {

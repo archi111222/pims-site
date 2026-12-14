@@ -9,7 +9,8 @@
       "modal",
       "mkslug",
       "tabs",
-      "gallery"
+      "gallery",
+      "mkdata"
     ],
     "bg": "transparent"
   },

@@ -69,15 +69,18 @@ var MK=[
   {d:22,m:"окт",w:"чт",t:"Volnewmer",p:"Монополярный RF-лифтинг лица и тела",f:"Теория и практика",sp:["kolke"],type:"vol",cat:"vol"},
   {d:27,m:"окт",w:"вт",t:"Morpheus8 + Lumecca",p:"Игольчатый RF-лифтинг и фотоомоложение",f:"Теория и практика",sp:["ponomareva"],type:"inmode",cat:"inmode"}
 ];
-var MN={"окт":"10","ноя":"11"},WD={"пн":"понедельник","вт":"вторник","ср":"среда","чт":"четверг","пт":"пятница","сб":"суббота","вс":"воскресенье"};
-var MF={"окт":"октября","ноя":"ноября"};
+var MN={"янв":"1","фев":"2","мар":"3","апр":"4","май":"5","июн":"6","июл":"7","авг":"8","сен":"9","окт":"10","ноя":"11","дек":"12"},WD={"пн":"понедельник","вт":"вторник","ср":"среда","чт":"четверг","пт":"пятница","сб":"суббота","вс":"воскресенье"};
+var MF={"янв":"января","фев":"февраля","мар":"марта","апр":"апреля","май":"мая","июн":"июня","июл":"июля","авг":"августа","сен":"сентября","окт":"октября","ноя":"ноября","дек":"декабря"};
 TYPES.indm=Object.assign({},TYPES.ind,{grp:"InMode",solo:"по запросу"});
 TYPES.gt=Object.assign({},TYPES.thr,{forw:"Экспертный курс по нитям Gruzdev Trend. Проходит под закупку.",rows:null});
 /* прошедшие — по настоящей дате (начало сегодняшнего дня), как в расписании (mk-schedule) и на сайте */
 var TODAY=new Date();TODAY.setHours(0,0,0,0);
-MK.forEach(function(x,i){x.i=i;x.dt=new Date(2026,+MN[x.m]-1,x.d);x.past=x.dt<TODAY});
-var UP=MK.filter(function(x){return !x.past}).sort(function(a,b){return a.dt-b.dt});
-var PAST=MK.filter(function(x){return x.past}).sort(function(a,b){return b.dt-a.dt});
+/* MK выше — архив до декабря 2026 (в коде); всё новое — из каталога Тильды (модуль mkdata, раздел «Мастер-классы»): пришёл каталог — архив + каталог */
+var ARCH=MK,UP=[],PAST=[];
+var setList=function(a){MK=a;MK.forEach(function(x,i){x.i=i;x.dt=new Date(x.y||2026,+MN[x.m]-1,x.d);x.past=x.dt<TODAY});
+  UP=MK.filter(function(x){return !x.past}).sort(function(a,b){return a.dt-b.dt});
+  PAST=MK.filter(function(x){return x.past}).sort(function(a,b){return b.dt-a.dt})};
+setList(ARCH.slice());
     /* фото окна по типу мастер-класса: [—, подпись, файл] */
 var GAL={inmode:[["","Практика на Morpheus8","media/mkc-inmode3.jpg"],["","Теория со спикером","media/bt-theory.jpg"],["","Практика на модели","media/bt-practice2.jpg"],["","Группа врачей","media/gl-group2.jpg"]],
  vol:[["","Volnewmer","media/mkc-vol3.jpg"],["","Теория со спикером","media/bt-theory.jpg"],["","Практика на модели","media/st-learn.jpg"]],
@@ -85,7 +88,7 @@ var GAL={inmode:[["","Практика на Morpheus8","media/mkc-inmode3.jpg"],
  inj:[["","Препараты","media/mkc-prep2.jpg"],["","Теория со спикером","media/bt-theory.jpg"]]};
 GAL.volint=GAL.vol;GAL.ind=GAL.vol;GAL.indm=GAL.inmode;GAL.thr=GAL.inj;GAL.gt=GAL.inj;
     var WDS = { 'пн': 'пн', 'вт': 'вт', 'ср': 'ср', 'чт': 'чт', 'пт': 'пт', 'сб': 'сб', 'вс': 'вс' };
-    var NM = { 10: 'окт', 11: 'ноя' };
+    var NM = { 1: 'янв', 2: 'фев', 3: 'мар', 4: 'апр', 5: 'май', 6: 'июн', 7: 'июл', 8: 'авг', 9: 'сен', 10: 'окт', 11: 'ноя', 12: 'дек' };
     var tgText = function (x) { return TG + '?text=' + encodeURIComponent('Здравствуйте! Хочу записаться на мастер-класс «' + (x.n || x.t) + '» ' + x.d + ' ' + MF[x.m] + '.'); };
     var remText = function (x) { return TG + '?text=' + encodeURIComponent('Здравствуйте! Хочу на следующий мастер-класс «' + (x.n || x.t) + '». Напишите, пожалуйста, когда будет дата.'); };
 
@@ -121,8 +124,8 @@ GAL.volint=GAL.vol;GAL.ind=GAL.vol;GAL.indm=GAL.inmode;GAL.thr=GAL.inj;GAL.gt=GA
       var x = MK[i]; if (!x) return;
       if (last[0] === i && !M.hidden && Date.now() - last[1] < 400) return;   /* одно нажатие — одно открытие (если карточку «нажал» и другой скрипт) */
       last = [i, Date.now()];
-      var T = TYPES[x.type];
-      MEDIA = GAL[x.type] || GAL.inmode;
+      var T = TYPES[x.type] || TYPES.inmode;
+      MEDIA = x.img ? [['', x.n || x.t, x.img]].concat(GAL[x.type] || GAL.inmode) : (GAL[x.type] || GAL.inmode);
       var one = MEDIA.length < 2 ? { hidden: true } : {};
       gal.innerHTML = el('div', 'pims-item-window__main', {}, el('img', 'pims-item-window__photo', { alt: null, 'data-pims-gallery-photo': true }) + el('span', 'pims-chip pims-item-window__caption') +
         el('div', 'pims-item-window__nav', one, el('span', 'pims-chip pims-item-window__count') + arrow(-1) + arrow(1)) +
@@ -133,7 +136,7 @@ GAL.volint=GAL.vol;GAL.ind=GAL.vol;GAL.indm=GAL.inmode;GAL.thr=GAL.inj;GAL.gt=GA
       $('#mkHd', M).innerHTML = el('div', 'pims-item-window__tags', {}, (x.past ? chip('pims-chip pims-chip_color_grey', 'Прошёл') : '') + tags(x)) +
         el('h2', 'pims-item-window__title pims-text-h3-lg', { id: 'mkTitle' }, esc(x.n || x.t)) +
         el('p', 'pims-item-window__lead pims-text-body', {}, x.lead || (T.pre ? x.p + '. ' + T.forw : T.forw)) +
-        el('p', 'pims-item-window__date', {}, x.d + '&nbsp;' + MF[x.m] + ', ' + WDS[x.w] + ' · 10:00');
+        el('p', 'pims-item-window__date', {}, x.d + '&nbsp;' + MF[x.m] + ', ' + WDS[x.w] + ' · ' + esc(x.time || '10:00'));
       var pr;
       if (T.model) pr = kvrow('С&nbsp;вашей моделью', '0&nbsp;₽', 'Модель платит только за&nbsp;свою процедуру:', el('div', 'pims-item-window__subprices', {}, T.model.map(kv).join(''))) +
         kvrow('Без модели', T.nomodel, 'Слушаете теорию и&nbsp;смотрите, как коллеги работают со&nbsp;своими моделями.');
@@ -212,8 +215,14 @@ GAL.volint=GAL.vol;GAL.ind=GAL.vol;GAL.indm=GAL.inmode;GAL.thr=GAL.inj;GAL.gt=GA
       var c = e.target.closest('.pims-mk-card');
       if (c && !e.target.closest('a, button')) { var k = c.querySelector('[data-mkd]'); if (k) openDate(+k.dataset.mkd, +k.dataset.mkmo); }
     }, true);
-    window.pimsMK = { list: MK, up: UP, past: PAST, open: openMK, openDate: openDate, tg: tgText, remind: remText };
-    if (!(all && all.getAttribute('data-tilda-mode') === 'edit')) {   /* в редакторе окно по адресу не открываем */
-      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fromHash); else fromHash();
-    }
+    var api = window.pimsMK = { list: MK, up: UP, past: PAST, open: openMK, openDate: openDate, tg: tgText, remind: remText };
+    var edit = all && all.getAttribute('data-tilda-mode') === 'edit';   /* в редакторе окно по адресу не открываем */
+    if (!edit) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fromHash); else fromHash(); }
+    /* каталог: новые даты — в окно; ссылка мастер-класса из каталога открывается, как только он пришёл */
+    if (P.mkData) P.mkData(function (a) {
+      if (!a || !a.length) return;
+      setList(ARCH.concat(a.map(function (x) { return Object.assign({}, x, { m: NM[x.m], sp: [x.sp] }); })));
+      api.list = MK; api.up = UP; api.past = PAST;
+      if (!edit && M.hidden) fromHash();
+    });
   }

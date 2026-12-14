@@ -1,4 +1,4 @@
-<section class="pims-b-mk-win-mk" id="pims-b-mk-win-mk" data-section-name="Окно: мастер-класс" data-vibeblock-unique-section="yes" data-pims-ver="mk-win-mk@20261214-79ff4f78">
+<section class="pims-b-mk-win-mk" id="pims-b-mk-win-mk" data-section-name="Окно: мастер-класс" data-vibeblock-unique-section="yes" data-pims-ver="mk-win-mk@20261214-a614e872">
 <div class="pims-modal pims-modal_size_lg pims-item-window" id="mkModal" data-pims-modal="" hidden="">
 <div class="pims-modal__dialog pims-modal__dialog_actions_2 pims-item-window__dialog" role="dialog" aria-modal="true" aria-labelledby="mkTitle"><div class="pims-modal__actions"><span class="pims-chip pims-chip_color_dark" role="status" data-mk-share-done="" hidden="">Ссылка скопирована</span><button class="pims-btn pims-btn_shape_round pims-btn_color_dark" type="button" data-mk-share="" aria-label="Поделиться" title="Поделиться"><svg class="pims-icon pims-btn__icon" aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14V3.5M8 7.5l4-4 4 4"></path><path d="M8.5 10.5h-2A1.5 1.5 0 0 0 5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7a1.5 1.5 0 0 0-1.5-1.5h-2"></path></g></svg></button><button class="pims-modal__close pims-btn pims-btn_shape_round pims-btn_color_dark" type="button" data-pims-modal-close="" aria-label="Закрыть"><svg class="pims-icon pims-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="pims-modal__body pims-modal__body_fade pims-item-window__body"><div class="pims-item-window__gallery" id="mkL" data-pims-gallery=""></div><div class="pims-item-window__content"><div class="pims-item-window__head" id="mkHd"></div><div class="pims-item-window__tabs" id="mkBd"></div></div></div><div class="pims-item-window__bar pims-inverse" id="mkAct"></div></div>
 </div>
@@ -149,6 +149,37 @@ if (b && !b.closest('[hidden]')) b.click();
 };
 P.use('[data-pims-gallery]', P.gallery);
 }
+if (!P.mkData) {
+var MKD_URL = 'https://store.tildaapi.com/api/getproductslist/?storepartuid=488331524033&getparts=false&getoptions=false&slice=1&size=200&c=';
+var MKD_PROG = { 'inmode': ['inmode', 'inmode', 'inmode'], 'volnewmer': ['vol', 'vol', 'vol'], 'интенсив volnewmer': ['volint', 'vol', 'vol'],
+'постановка руки volnewmer': ['ind', 'vol', 'vol'], 'постановка руки inmode': ['indm', 'inmode', 'inmode'], 'smas-лифтинг': ['smas', 'smas', 'smas'], 'smas': ['smas', 'smas', 'smas'],
+'препараты': ['inj', 'inj', 'inj'], 'нити': ['thr', 'inj', 'thr'], 'нити gruzdev trend': ['gt', 'inj', 'thr'] };
+var MKD_SP = { 'екатерина пономарева': 'ponomareva', 'алена кольке': 'kolke', 'анна кузовлева': 'kuzovleva', 'оюна анганова': 'anganova', 'заза абаев': 'abaev', 'алексей святогор': 'svyatogor', 'алексей кодяков': 'kodyakov' };
+var MKD_WD = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
+var mkdNorm = function (s) { return String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ').trim(); };
+var mkdGuess = function (t) { t = mkdNorm(t); return /volnewmer/.test(t) ? MKD_PROG.volnewmer : /ultraformer|beelift|smas/.test(t) ? MKD_PROG.smas : /нит|triple|трипл/.test(t) ? MKD_PROG['нити'] : /morpheus|lumecca|inmode/.test(t) ? MKD_PROG.inmode : MKD_PROG['препараты']; };
+var mkdItem = function (o) {
+var ch = {}; (o.characteristics || []).forEach(function (c) { ch[mkdNorm(c.title)] = String(c.value || '').trim(); });
+var dt = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(ch['дата'] || ''); if (!dt || !o.title) return null;
+var d = +dt[1], m = +dt[2], y = +dt[3], day = new Date(y, m - 1, d); if (day.getMonth() !== m - 1) return null;
+var pr = MKD_PROG[mkdNorm(ch['программа'])] || mkdGuess(o.title), spn = ch['спикер'] || '', img = '';
+try { img = (JSON.parse(o.gallery || '[]')[0] || {}).img || ''; } catch (e) {}
+var unesc = function (s) { return String(s || '').replace(/#nbsp;/g, ' ').replace(/&nbsp;/g, ' ').trim(); };
+return { d: d, m: m, y: y, w: MKD_WD[day.getDay()], t: unesc(o.title), p: unesc(o.descr).replace(/<[^>]*>/g, ''), f: ch['формат'] || 'Теория и практика', tag: unesc(o.mark),
+sp: MKD_SP[mkdNorm(spn)] || spn, spn: spn, type: pr[0], cat: pr[1], cv: pr[2], n: ch['название в окне'] || '', ps: ch['подзаголовок в окне'] || '', time: ch['время'] || '', img: img, uid: o.uid };
+};
+var mkdQ = [], mkdRes, mkdBusy = false;
+var mkdDone = function (r) { mkdRes = r; var q = mkdQ; mkdQ = []; q.forEach(function (cb) { try { cb(r); } catch (e) { if (window.console) console.error(e); } }); };
+P.mkData = function (cb) {
+if (mkdRes !== undefined) { cb(mkdRes); return; }
+mkdQ.push(cb); if (mkdBusy) return; mkdBusy = true;
+var ok = false, tm = setTimeout(function () { if (!ok) { ok = true; mkdDone(null); } }, 6000);
+fetch(MKD_URL + Date.now()).then(function (r) { return r.json(); }).then(function (j) {
+if (ok) return; ok = true; clearTimeout(tm);
+mkdDone((j && j.products || []).map(mkdItem).filter(Boolean));
+}).catch(function () { if (!ok) { ok = true; clearTimeout(tm); mkdDone(null); } });
+};
+}
 var M = root.querySelector('#mkModal');
 if (M && !window.pimsMK) {
 var all = document.getElementById('allrecords');
@@ -209,21 +240,23 @@ var MK=[
 {d:22,m:"окт",w:"чт",t:"Volnewmer",p:"Монополярный RF-лифтинг лица и тела",f:"Теория и практика",sp:["kolke"],type:"vol",cat:"vol"},
 {d:27,m:"окт",w:"вт",t:"Morpheus8 + Lumecca",p:"Игольчатый RF-лифтинг и фотоомоложение",f:"Теория и практика",sp:["ponomareva"],type:"inmode",cat:"inmode"}
 ];
-var MN={"окт":"10","ноя":"11"},WD={"пн":"понедельник","вт":"вторник","ср":"среда","чт":"четверг","пт":"пятница","сб":"суббота","вс":"воскресенье"};
-var MF={"окт":"октября","ноя":"ноября"};
+var MN={"янв":"1","фев":"2","мар":"3","апр":"4","май":"5","июн":"6","июл":"7","авг":"8","сен":"9","окт":"10","ноя":"11","дек":"12"},WD={"пн":"понедельник","вт":"вторник","ср":"среда","чт":"четверг","пт":"пятница","сб":"суббота","вс":"воскресенье"};
+var MF={"янв":"января","фев":"февраля","мар":"марта","апр":"апреля","май":"мая","июн":"июня","июл":"июля","авг":"августа","сен":"сентября","окт":"октября","ноя":"ноября","дек":"декабря"};
 TYPES.indm=Object.assign({},TYPES.ind,{grp:"InMode",solo:"по запросу"});
 TYPES.gt=Object.assign({},TYPES.thr,{forw:"Экспертный курс по нитям Gruzdev Trend. Проходит под закупку.",rows:null});
 var TODAY=new Date();TODAY.setHours(0,0,0,0);
-MK.forEach(function(x,i){x.i=i;x.dt=new Date(2026,+MN[x.m]-1,x.d);x.past=x.dt<TODAY});
-var UP=MK.filter(function(x){return !x.past}).sort(function(a,b){return a.dt-b.dt});
-var PAST=MK.filter(function(x){return x.past}).sort(function(a,b){return b.dt-a.dt});
+var ARCH=MK,UP=[],PAST=[];
+var setList=function(a){MK=a;MK.forEach(function(x,i){x.i=i;x.dt=new Date(x.y||2026,+MN[x.m]-1,x.d);x.past=x.dt<TODAY});
+UP=MK.filter(function(x){return !x.past}).sort(function(a,b){return a.dt-b.dt});
+PAST=MK.filter(function(x){return x.past}).sort(function(a,b){return b.dt-a.dt})};
+setList(ARCH.slice());
 var GAL={inmode:[["","Практика на Morpheus8","https://static.tildacdn.com/tila3462-3536-4333-b437-326463613964/mkc-inmode3.jpg"],["","Теория со спикером","https://static.tildacdn.com/tila3833-3436-4037-a132-353234336135/bt-theory.jpg"],["","Практика на модели","https://static.tildacdn.com/tila3166-6364-4464-a633-353936323366/bt-practice2.jpg"],["","Группа врачей","https://static.tildacdn.com/tila3635-6262-4537-a565-376535303533/gl-group2.jpg"]],
 vol:[["","Volnewmer","https://static.tildacdn.com/tila3833-6463-4132-b464-363139323631/mkc-vol3.jpg"],["","Теория со спикером","https://static.tildacdn.com/tila3833-3436-4037-a132-353234336135/bt-theory.jpg"],["","Практика на модели","https://static.tildacdn.com/tila3031-3333-4738-b539-613666336338/st-learn.jpg"]],
 smas:[["","SMAS-лифтинг","https://static.tildacdn.com/tila3536-3936-4363-b735-386561393964/mkc-smas.jpg"],["","Теория со спикером","https://static.tildacdn.com/tila3833-3436-4037-a132-353234336135/bt-theory.jpg"]],
 inj:[["","Препараты","https://static.tildacdn.com/tila6233-6661-4930-b061-356566303433/mkc-prep2.jpg"],["","Теория со спикером","https://static.tildacdn.com/tila3833-3436-4037-a132-353234336135/bt-theory.jpg"]]};
 GAL.volint=GAL.vol;GAL.ind=GAL.vol;GAL.indm=GAL.inmode;GAL.thr=GAL.inj;GAL.gt=GAL.inj;
 var WDS = { 'пн': 'пн', 'вт': 'вт', 'ср': 'ср', 'чт': 'чт', 'пт': 'пт', 'сб': 'сб', 'вс': 'вс' };
-var NM = { 10: 'окт', 11: 'ноя' };
+var NM = { 1: 'янв', 2: 'фев', 3: 'мар', 4: 'апр', 5: 'май', 6: 'июн', 7: 'июл', 8: 'авг', 9: 'сен', 10: 'окт', 11: 'ноя', 12: 'дек' };
 var tgText = function (x) { return TG + '?text=' + encodeURIComponent('Здравствуйте! Хочу записаться на мастер-класс «' + (x.n || x.t) + '» ' + x.d + ' ' + MF[x.m] + '.'); };
 var remText = function (x) { return TG + '?text=' + encodeURIComponent('Здравствуйте! Хочу на следующий мастер-класс «' + (x.n || x.t) + '». Напишите, пожалуйста, когда будет дата.'); };
 var MEDIA = GAL.inmode, mI = 0, gal = $('#mkL', M);
@@ -254,8 +287,8 @@ var openMK = function (i) {
 var x = MK[i]; if (!x) return;
 if (last[0] === i && !M.hidden && Date.now() - last[1] < 400) return;
 last = [i, Date.now()];
-var T = TYPES[x.type];
-MEDIA = GAL[x.type] || GAL.inmode;
+var T = TYPES[x.type] || TYPES.inmode;
+MEDIA = x.img ? [['', x.n || x.t, x.img]].concat(GAL[x.type] || GAL.inmode) : (GAL[x.type] || GAL.inmode);
 var one = MEDIA.length < 2 ? { hidden: true } : {};
 gal.innerHTML = el('div', 'pims-item-window__main', {}, el('img', 'pims-item-window__photo', { alt: null, 'data-pims-gallery-photo': true }) + el('span', 'pims-chip pims-item-window__caption') +
 el('div', 'pims-item-window__nav', one, el('span', 'pims-chip pims-item-window__count') + arrow(-1) + arrow(1)) +
@@ -266,7 +299,7 @@ mediaGo(0);
 $('#mkHd', M).innerHTML = el('div', 'pims-item-window__tags', {}, (x.past ? chip('pims-chip pims-chip_color_grey', 'Прошёл') : '') + tags(x)) +
 el('h2', 'pims-item-window__title pims-text-h3-lg', { id: 'mkTitle' }, esc(x.n || x.t)) +
 el('p', 'pims-item-window__lead pims-text-body', {}, x.lead || (T.pre ? x.p + '. ' + T.forw : T.forw)) +
-el('p', 'pims-item-window__date', {}, x.d + '&nbsp;' + MF[x.m] + ', ' + WDS[x.w] + ' · 10:00');
+el('p', 'pims-item-window__date', {}, x.d + '&nbsp;' + MF[x.m] + ', ' + WDS[x.w] + ' · ' + esc(x.time || '10:00'));
 var pr;
 if (T.model) pr = kvrow('С&nbsp;вашей моделью', '0&nbsp;₽', 'Модель платит только за&nbsp;свою процедуру:', el('div', 'pims-item-window__subprices', {}, T.model.map(kv).join(''))) +
 kvrow('Без модели', T.nomodel, 'Слушаете теорию и&nbsp;смотрите, как коллеги работают со&nbsp;своими моделями.');
@@ -339,10 +372,15 @@ return;
 var c = e.target.closest('.pims-mk-card');
 if (c && !e.target.closest('a, button')) { var k = c.querySelector('[data-mkd]'); if (k) openDate(+k.dataset.mkd, +k.dataset.mkmo); }
 }, true);
-window.pimsMK = { list: MK, up: UP, past: PAST, open: openMK, openDate: openDate, tg: tgText, remind: remText };
-if (!(all && all.getAttribute('data-tilda-mode') === 'edit')) {
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fromHash); else fromHash();
-}
+var api = window.pimsMK = { list: MK, up: UP, past: PAST, open: openMK, openDate: openDate, tg: tgText, remind: remText };
+var edit = all && all.getAttribute('data-tilda-mode') === 'edit';
+if (!edit) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fromHash); else fromHash(); }
+if (P.mkData) P.mkData(function (a) {
+if (!a || !a.length) return;
+setList(ARCH.concat(a.map(function (x) { return Object.assign({}, x, { m: NM[x.m], sp: [x.sp] }); })));
+api.list = MK; api.up = UP; api.past = PAST;
+if (!edit && M.hidden) fromHash();
+});
 }
 P.run(root);
 })();
