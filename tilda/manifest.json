@@ -258,9 +258,9 @@
  "ar-rent": {
   "name": "Аренда: каталог аппаратов",
   "page": "arenda",
-  "size": 53759,
-  "hash": "4dd89c7f",
-  "ver": "ar-rent@20261214-4dd89c7f",
+  "size": 53839,
+  "hash": "b3b518e9",
+  "ver": "ar-rent@20261214-b3b518e9",
   "icons": 4
  },
  "ar-quiz": {

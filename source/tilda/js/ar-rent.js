@@ -23,7 +23,7 @@
       root.querySelectorAll('[data-rc-lead]').forEach(function (p) { p.hidden = p.getAttribute('data-rc-lead') !== f; });
       root.querySelectorAll('#rcF [data-f]').forEach(function (b) { var on = b.getAttribute('data-f') === f; b.classList.toggle('pims-tabs__tab_selected', on); b.setAttribute('aria-selected', on); });
     };
-    var setCards = function (list) { cards = list; cards.forEach(function (c, i) { c.pimsId = i; if (!info[i]) info[i] = fmts(c); }); render(); };
+    var setCards = function (list) { cards.forEach(function (c) { if (c.parentNode) c.parentNode.removeChild(c); }); cards = list; cards.forEach(function (c, i) { c.pimsId = i; if (!info[i]) info[i] = fmts(c); }); render(); };
     setCards(cards);
     root.addEventListener('click', function (e) {
       var b = e.target.closest('#rcF [data-f]');
