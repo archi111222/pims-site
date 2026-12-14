@@ -330,10 +330,10 @@
  "mk-price": {
   "name": "Стоимость: с моделью, без модели, абонемент",
   "page": "master-klassy",
-  "size": 41189,
-  "hash": "c29feeb9",
-  "ver": "mk-price@20261214-c29feeb9",
-  "icons": 2
+  "size": 38308,
+  "hash": "5bb7155d",
+  "ver": "mk-price@20261214-5bb7155d",
+  "icons": 1
  },
  "mk-formats": {
   "name": "Обучение индивидуально или в клинике",
