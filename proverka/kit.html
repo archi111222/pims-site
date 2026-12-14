@@ -788,7 +788,8 @@
   --pims-item-window-video-more:inline;                  /* «Видео: экономика Volnewmer — Алёна Кольке»; на телефоне без имени */
   /* окно каталога препаратов pims-cat-window */
   --pims-cat-window-pic-ratio:4 / 3;                    /* фото упаковки над названием */
-  --pims-cat-window-pic-bg:#c3c3c3;                      /* фон предметки ПИМС — пока фото грузится */
+  --pims-cat-window-pic-bg:var(--pims-color-surface);   /* упаковки на белом (Артур, 14 дек.) */
+  --pims-cat-window-head-cols:minmax(0,1fr) auto;          /* заголовок слева, кнопка заказа справа; на телефоне — под заголовком */
   --pims-cat-window-cols:repeat(3,minmax(0,1fr));         /* карточки; планшет 2, телефон 1 */
   --pims-cat-window-gap:var(--pims-space-sm);
   --pims-cat-window-pad:var(--pims-space-md);             /* поле карточки */
@@ -2768,6 +2769,7 @@
     --pims-dawei-demo-short:inline;
     --pims-dawei-main-flex:1 1 auto;
     --pims-cat-window-cols:minmax(0,1fr);
+    --pims-cat-window-head-cols:minmax(0,1fr);
     --pims-video-window-vert:100%;
     --pims-dawei-value:17px;
     --pims-home-rent-feature-cols:minmax(0,1fr) var(--pims-home-rent-icon);
@@ -4546,11 +4548,13 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 /* ---------- Блок окна: каталог препаратов pims-cat-window ----------
    Где: все страницы — «Смотреть препараты» и «Препараты» на «Контактах» (data-cat). Каркас pims-modal _size_lg; __head (__title, __text), сетка __grid → карточка __card:
    __info (__name, __desc, кнопка __order); заглушки фото «Фото препарата …» убраны до фото от ПИМС (приёмка 14 дек., п. 1.7). Карточки — в разметке. Сетка 3 / 3 / 2 / 1. */
-.pims-cat-window__body{display:flex;flex-direction:column;gap:var(--pims-cat-window-gap);padding:var(--pims-modal-body-pad)}
-.pims-cat-window__head{display:grid;gap:var(--pims-chip-gap);padding-inline-end:var(--pims-modal-actions-room)}
+.pims-cat-window__body{display:flex;flex-direction:column;gap:var(--pims-cat-window-gap);min-height:0;padding:var(--pims-modal-body-pad) var(--pims-modal-body-pad) 0}   /* шапка стоит, прокручивается только сетка — полоса прокрутки не уходит под крестик */
+.pims-cat-window__head{display:grid;grid-template-columns:var(--pims-cat-window-head-cols);align-items:end;gap:var(--pims-cat-window-gap);padding-inline-end:var(--pims-modal-actions-room)}
+.pims-cat-window__copy{display:grid;gap:var(--pims-chip-gap)}
+.pims-cat-window__order{justify-self:start}
 .pims-cat-window__title,.pims-cat-window__text{margin:0}
 .pims-cat-window__text{color:var(--pims-color-text-secondary)}
-.pims-cat-window__grid{display:grid;grid-template-columns:var(--pims-cat-window-cols);gap:var(--pims-cat-window-gap)}
+.pims-cat-window__grid{display:grid;flex:1;grid-template-columns:var(--pims-cat-window-cols);grid-auto-rows:max-content;align-content:start;gap:var(--pims-cat-window-gap);min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-block-end:var(--pims-modal-body-pad)}
 .pims-cat-window__card{display:flex;flex-direction:column;overflow:hidden;border-radius:var(--pims-radius-card);background-color:var(--pims-color-surface)}
 .pims-cat-window__pic{aspect-ratio:var(--pims-cat-window-pic-ratio);overflow:hidden;background-color:var(--pims-cat-window-pic-bg)}
 .pims-cat-window__img{display:block;width:100%;height:100%;object-fit:cover}
