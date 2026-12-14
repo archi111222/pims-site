@@ -773,6 +773,8 @@
   --pims-item-window-tag-long:inline;                    /* «… в вашей клинике» в метке формата; на телефоне — короткие «Почасово», «Посуточно» в одну строку */
   --pims-item-window-video-more:inline;                  /* «Видео: экономика Volnewmer — Алёна Кольке»; на телефоне без имени */
   /* окно каталога препаратов pims-cat-window */
+  --pims-cat-window-pic-ratio:4 / 3;                    /* фото упаковки над названием */
+  --pims-cat-window-pic-bg:#c3c3c3;                      /* фон предметки ПИМС — пока фото грузится */
   --pims-cat-window-cols:repeat(3,minmax(0,1fr));         /* карточки; планшет 2, телефон 1 */
   --pims-cat-window-gap:var(--pims-space-sm);
   --pims-cat-window-pad:var(--pims-space-md);             /* поле карточки */
