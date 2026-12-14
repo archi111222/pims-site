@@ -138,9 +138,9 @@
  "home-rent": {
   "name": "Аренда аппаратов",
   "page": "index",
-  "size": 64440,
-  "hash": "d28d4b55",
-  "ver": "home-rent@20261214-d28d4b55",
+  "size": 63551,
+  "hash": "9d9bd780",
+  "ver": "home-rent@20261214-9d9bd780",
   "icons": 5
  },
  "home-buy": {
@@ -258,9 +258,9 @@
  "ar-rent": {
   "name": "Аренда: каталог аппаратов",
   "page": "arenda",
-  "size": 51078,
-  "hash": "3059245e",
-  "ver": "ar-rent@20261211-3059245e",
+  "size": 50718,
+  "hash": "060143f6",
+  "ver": "ar-rent@20261214-060143f6",
   "icons": 4
  },
  "ar-quiz": {
