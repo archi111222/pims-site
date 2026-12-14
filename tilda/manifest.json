@@ -130,9 +130,9 @@
  "home-mk": {
   "name": "Ближайшие мастер-классы",
   "page": "index",
-  "size": 66788,
-  "hash": "504cdc26",
-  "ver": "home-mk@20261214-504cdc26",
+  "size": 66995,
+  "hash": "6cdfb679",
+  "ver": "home-mk@20261214-6cdfb679",
   "icons": 2
  },
  "home-rent": {
@@ -154,9 +154,9 @@
  "mk-speakers": {
   "name": "Мастер-классы ведут практикующие врачи",
   "page": "master-klassy",
-  "size": 47056,
-  "hash": "806095ac",
-  "ver": "mk-speakers@20261214-806095ac",
+  "size": 42862,
+  "hash": "64cda0b8",
+  "ver": "mk-speakers@20261214-64cda0b8",
   "icons": 2
  },
  "mk-after": {
@@ -322,9 +322,9 @@
  "mk-schedule": {
   "name": "Расписание мастер-классов",
   "page": "master-klassy",
-  "size": 61873,
-  "hash": "59b24174",
-  "ver": "mk-schedule@20261214-59b24174",
+  "size": 62081,
+  "hash": "4b257837",
+  "ver": "mk-schedule@20261214-4b257837",
   "icons": 1
  },
  "mk-price": {
