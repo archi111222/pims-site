@@ -97,7 +97,6 @@
 </div>
 </section>
 <style>
-.t-rec:has(.pims-b-header){z-index:60}
 [data-tilda-mode="edit"] .pims-b-header .pims-header{position:relative}
 </style>
 <script>
@@ -219,4 +218,8 @@ hh(); window.addEventListener('resize', hh);
 root.addEventListener('click', function (e) { if (e.target.closest('[data-wa],[data-max]')) e.preventDefault(); });
 P.run(root);
 })();
+</script>
+<script>
+/* только для тестовой страницы: шапка здесь — обычный блок, а Тильда ставит записям style="z-index:1" (анимация появления), и следующие блоки перекрывают шапку. На сайте шапка живёт в «Шапке (общей)», там этого нет */
+(function(){var s=document.querySelector('.pims-b-header'),r=s&&s.closest('.t-rec');if(!r)return;var f=function(){if(r.style.zIndex!=='60')r.style.zIndex='60'};f();new MutationObserver(f).observe(r,{attributes:true,attributeFilter:['style']});})();
 </script>
