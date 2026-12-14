@@ -10,9 +10,10 @@
     var prev = box.querySelector('[data-d="-1"]'), next = box.querySelector('[data-d="1"]');
     if (!tr || !nm || !ds) return;
     var show = function () {
-      var d = dev(ids[cur]), im = tr.children[cur] && tr.children[cur].querySelector('img');
-      nm.textContent = d ? d.n : (im ? im.alt : '');
-      ds.textContent = d ? d.t : '';
+      var d = dev(ids[cur]), sl = tr.children[cur], im = sl && sl.querySelector('img');
+      /* у слайда может быть своё имя (InMode — платформа целиком, окно — Morpheus8) */
+      nm.textContent = (sl && sl.getAttribute('data-name')) || (d ? d.n : (im ? im.alt : ''));
+      ds.textContent = (sl && sl.getAttribute('data-desc')) || (d ? d.t : '');
       if (prev) prev.disabled = cur === 0;
       if (next) next.disabled = cur === n - 1;
     };
