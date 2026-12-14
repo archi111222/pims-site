@@ -550,7 +550,6 @@
   --pims-about-video-min:0px;
   --pims-about-video-align:stretch;                 /* по высоте текста, но не ниже квадрата */
   --pims-about-video-radius:var(--pims-radius-xl);
-  --pims-way-video-scale:1;                          /* видео «Учитесь»: при наведении крупнее, как видео «Пространства» */
   --pims-about-video-zoom:1.04;                     /* видео и кнопка при наведении */
   --pims-about-video-time:.6s;
   --pims-about-play-inset:var(--pims-space-xl);     /* «Экскурсия по ПИМС» от края видео */

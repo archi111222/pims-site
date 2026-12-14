@@ -1,11 +1,5 @@
   /* «Мастер-классы и аренда в одном пространстве» */
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  /* видео в карточке «Учитесь» идёт без звука по кругу, как на сайте (VISV); при «уменьшить движение» — стоит; по нажатию — окно видео ([data-video]) */
-  root.querySelectorAll('video[data-pims-video]').forEach(function (v) {
-    if (still) { v.removeAttribute('autoplay'); v.pause(); return; }
-    v.muted = true;
-    var p = v.play(); if (p && p.catch) p.catch(function () {});
-  });
   /* слайдер аппаратов в карточке «Арендуйте»: слайды — готовой разметкой; имя и описание аппарата при листании — из окна аппарата
      (window.pimsDev, берётся в момент листания: окна загружаются позже блоков); нажатие на слайд или «Подробнее» — окно аппарата */
   var dev = function (k) { var D = window.pimsDev; return D && D.list ? D.list[k] : null; };

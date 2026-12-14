@@ -564,7 +564,6 @@
   --pims-about-video-min:0px;
   --pims-about-video-align:stretch;                 /* по высоте текста, но не ниже квадрата */
   --pims-about-video-radius:var(--pims-radius-xl);
-  --pims-way-video-scale:1;                          /* видео «Учитесь»: при наведении крупнее, как видео «Пространства» */
   --pims-about-video-zoom:1.04;                     /* видео и кнопка при наведении */
   --pims-about-video-time:.6s;
   --pims-about-play-inset:var(--pims-space-xl);     /* «Экскурсия по ПИМС» от края видео */
@@ -4717,10 +4716,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-way__more:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
 .pims-way__more-row{padding-block-start:var(--pims-way-more-top)}
 .pims-way__media{position:relative;order:var(--pims-way-media-order);min-height:0;aspect-ratio:var(--pims-way-media-ratio);overflow:hidden;border-radius:var(--pims-way-media-radius);background-color:var(--pims-color-surface-dark-2)}
-.pims-way__media_video{display:block;width:100%;margin:0;padding:0;border:0;font:inherit;cursor:pointer;touch-action:manipulation}
-.pims-way__media_video:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
-.pims-way__media-img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;scale:var(--pims-way-video-scale);transition:scale var(--pims-duration-hover) var(--pims-easing-hover)}
-.pims-way__media_video:active{transform:translateY(var(--pims-btn-press))}
+.pims-way__media-img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
 .pims-way__slider{position:relative;order:var(--pims-way-media-order);min-height:0;aspect-ratio:var(--pims-way-slider-ratio);overflow:hidden;border-radius:var(--pims-way-media-radius);background-color:var(--pims-color-row-accent)}
 .pims-way__slides{position:absolute;inset:0;display:flex;overflow:auto hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
 .pims-way__slides::-webkit-scrollbar{display:none}
@@ -4955,7 +4951,6 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-about__chip-num{font-family:var(--pims-text-family-head);font-weight:var(--pims-text-head-weight);font-size:var(--pims-about-chip-num);line-height:var(--pims-leading-tight);letter-spacing:var(--pims-about-chip-tracking)}
 @media (hover:hover){
   .pims-about__video:hover{--pims-about-zoom:var(--pims-about-video-zoom);--pims-play-bg:var(--pims-color-accent-hover)}
-  .pims-way__media_video:hover{--pims-way-video-scale:var(--pims-about-video-zoom)}
 }
 .pims-about__video:active{--pims-about-zoom:1}   /* после наведения: при нажатии видео возвращается на место */
 
