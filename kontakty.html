@@ -4512,18 +4512,18 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 
 /* ---------- Организм: карточка аппарата pims-device-card ----------
    Где: главная — лента аренды; «Аренда» — каталог.
-   Элементы: __media (4:3) с __photo и __hps — переключатель манипул: __hp (_selected) с __hp-img и __hp-label;
+   Элементы: __media (4:3) с __photo (на всю площадь; у InMode аппарат в кадре смещён влево) и __hps поверх справа — переключатель манипул: __hp (_selected) с __hp-img и __hp-label;
    Без манипул: __media_cutout — вырезанный аппарат __cutout на светлом фоне (высота и верх — --pims-device-cut-h, --pims-device-cut-top в разметке); метки __tags.
    __body: __title, __text, __prices (строки pims-kv); __actions. Состояния манипулы — наведение, нажатие, фокус, выбранная.
    Вся карточка открывает окно аппарата: наведение — подъём и тень (аппарат чуть поднимается), фокус. */
 .pims-device-card{display:flex;flex-direction:column;min-width:0;padding:var(--pims-device-card-pad);border-radius:var(--pims-radius-card);background-color:var(--pims-color-surface);box-shadow:var(--pims-shadow-card);color:var(--pims-color-text);cursor:pointer;transition:translate var(--pims-duration-hover) var(--pims-easing-hover),box-shadow var(--pims-duration-hover) var(--pims-easing-hover)}
 .pims-device-card:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
 .pims-device-card__media{position:relative;display:flex;aspect-ratio:var(--pims-device-media-ratio);overflow:hidden;border-radius:var(--pims-device-media-radius);background-color:var(--pims-device-media-bg)}
-.pims-device-card__photo{display:block;flex:1;min-width:0;height:100%;object-fit:cover}
+.pims-device-card__photo{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}   /* фото — на всю площадь; колонка манипул лежит поверх справа */
 .pims-device-card__media_cutout{background-color:var(--pims-device-cutout-bg)}
 .pims-device-card__cutout{position:absolute;top:var(--pims-device-cut-top);left:50%;width:auto;max-width:none;height:var(--pims-device-cut-h);filter:var(--pims-shadow-cutout);translate:-50% var(--pims-device-cut-lift);transition:translate var(--pims-device-cut-time) var(--pims-easing)}
 .pims-device-card__tags{position:absolute;top:var(--pims-media-inset);left:var(--pims-media-inset);z-index:var(--pims-z-raised);display:flex;gap:var(--pims-chip-gap)}
-.pims-device-card__hps{display:grid;flex:none;grid-auto-rows:minmax(0,1fr);width:var(--pims-device-hp-width);gap:var(--pims-device-hp-gap);padding:var(--pims-device-hp-inset);padding-inline-start:0}
+.pims-device-card__hps{position:relative;z-index:var(--pims-z-raised);display:grid;flex:none;margin-inline-start:auto;grid-auto-rows:minmax(0,1fr);width:var(--pims-device-hp-width);gap:var(--pims-device-hp-gap);padding:var(--pims-device-hp-inset);padding-inline-start:0}
 .pims-device-card__hp{touch-action:manipulation;box-sizing:border-box;display:grid;justify-items:center;align-content:center;gap:var(--pims-device-hp-label-gap);min-height:0;margin:0;padding:var(--pims-device-hp-pad);border:0;border-radius:var(--pims-device-hp-radius);background-color:var(--pims-device-hp-bg);box-shadow:inset 0 0 0 1px var(--pims-device-hp-line);color:var(--pims-color-text-secondary);font-family:var(--pims-text-family-body);font-weight:var(--pims-text-weight-medium);font-size:var(--pims-device-hp-text);line-height:var(--pims-leading-tight);cursor:pointer;transition:background-color var(--pims-duration-fast),transform var(--pims-duration-fast)}
 .pims-device-card__hp:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
 .pims-device-card__hp:active{transform:translateY(var(--pims-btn-press))}
@@ -7364,7 +7364,7 @@ var RENT="arenda.html";
 var VTAG='<em class="ctg ctg-v"><b>Временно</b>· из Telegram</em>';
 var RCIMG=["dv-inmode","dv-inmode","dv-uf3","dv-vol","dv-bee","dv-heleo"];
 /* фото аппаратов для карточек каталога — студийные, на розовом фоне, 4:3; у кого нет — вырезанный аппарат RCIMG */
-var CATIMG=["cat-inm","","cat-uf3","cat-vol","cat-bee","cat-heleo"];
+var CATIMG=["cat-inm2","","cat-uf3","cat-vol","cat-bee","cat-heleo"];
 var HPIMG={"Morpheus8":"rc-m8","Lumecca":"rc-lum","Forma V":"rc-formav"},DVIMG=["rc-m8","rc-lum","rc-uf3","rc-vol","rc-bee","dv-heleo"],DVSIMG=["dv-inmode","dv-inmode","dv-uf3","dv-vol","dv-bee","dv-heleo"],SLIMG=["sl3-inm","sl-lum","sl3-uf3","sl3-vol","sl3-bee","sl3-heleo"],AVIMG={kolke:"av-kolke",ponomareva:"av-pono2"};
 function vc(n){return n?" has-v":""}
 function vm(n,alt,tag){return n?'<img class="vimg" src="media/'+n+'.jpg" alt="'+(alt||"")+'" loading="lazy">'+(tag===false?"":VTAG):""}
@@ -7412,7 +7412,7 @@ mkHrefs($("#mkp"));
 var FLH={day:"Посуточно",hour:"Почасово"};
 var DVZ=[[172,7],[172,7],[178,6],[162,5],[176,7],[138,5]];
 var RCF=function(k){var d=DEVS[k],fs=["hour","day"].filter(function(x){return d.m[x]}),im=k===0;
-  return '<div class="pims-ribbon__item"><article class="pims-device-card" data-dev="'+k+'" tabindex="0">'+(im?'<div class="pims-device-card__media"><img class="pims-device-card__photo" src="media/cat-inm.jpg" alt="Аппарат InMode" loading="lazy"><div class="pims-device-card__hps" role="group" aria-label="Манипула"><button class="pims-device-card__hp pims-device-card__hp_selected" type="button" data-msw="0" aria-pressed="true"><img class="pims-device-card__hp-img" src="media/hp-m8.webp" alt="" loading="lazy"><span>Morpheus8</span></button><button class="pims-device-card__hp" type="button" data-msw="1" aria-pressed="false"><img class="pims-device-card__hp-img" src="media/hp-lum.webp" alt="" loading="lazy"><span>Lumecca</span></button></div>':'<div class="pims-device-card__media'+(CATIMG[k]?'"><img class="pims-device-card__photo" src="media/'+CATIMG[k]+'.jpg" alt="'+d.n+'" loading="lazy">':' pims-device-card__media_cutout"><img class="pims-device-card__cutout" src="media/'+RCIMG[k]+'.webp" alt="'+d.n+'" loading="lazy" style="--pims-device-cut-h:'+DVZ[k][0]+'%;--pims-device-cut-top:'+DVZ[k][1]+'%">'))+
+  return '<div class="pims-ribbon__item"><article class="pims-device-card" data-dev="'+k+'" tabindex="0">'+(im?'<div class="pims-device-card__media"><img class="pims-device-card__photo" src="media/cat-inm2.jpg" alt="Аппарат InMode" loading="lazy"><div class="pims-device-card__hps" role="group" aria-label="Манипула"><button class="pims-device-card__hp pims-device-card__hp_selected" type="button" data-msw="0" aria-pressed="true"><img class="pims-device-card__hp-img" src="media/hp-m8.webp" alt="" loading="lazy"><span>Morpheus8</span></button><button class="pims-device-card__hp" type="button" data-msw="1" aria-pressed="false"><img class="pims-device-card__hp-img" src="media/hp-lum.webp" alt="" loading="lazy"><span>Lumecca</span></button></div>':'<div class="pims-device-card__media'+(CATIMG[k]?'"><img class="pims-device-card__photo" src="media/'+CATIMG[k]+'.jpg" alt="'+d.n+'" loading="lazy">':' pims-device-card__media_cutout"><img class="pims-device-card__cutout" src="media/'+RCIMG[k]+'.webp" alt="'+d.n+'" loading="lazy" style="--pims-device-cut-h:'+DVZ[k][0]+'%;--pims-device-cut-top:'+DVZ[k][1]+'%">'))+
     (d.badge?'<span class="pims-device-card__tags"><span class="pims-chip pims-chip_color_lime">'+d.badge+'</span></span>':'')+'</div>'+
     '<div class="pims-device-card__body"><h3 class="pims-device-card__title pims-text-h3">'+(im?'InMode':d.n)+'</h3><p class="pims-device-card__text pims-text-card">'+d.t.replace(/(\S+-\S+)/g,'<span class="nw">$1</span>')+'</p>'+
     '<div class="pims-device-card__prices">'+fs.map(function(x){var p=d.m[x],u=/^в (сутки|час)$/.test(p[1])?"":' <small class="pims-kv__note">('+p[1].replace(/ /g," ")+')</small>';return '<div class="pims-kv"><span class="pims-kv__label">'+(x==="day"&&d.long?"В вашей клинике":FLH[x])+u+'</span><b class="pims-kv__value">'+p[0]+'</b></div>'}).join("")+'</div></div>'+

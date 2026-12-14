@@ -5,7 +5,7 @@ if(!DEVS.some(function(d){return d.n==="Ultraformer MPT"})){DEVS.push({n:"Ultraf
   rows:[["По линиям",[["До 2 000 линий","40 ₽ за линию"],["От 2 000 линий","35 ₽ за линию"]],"Чем больше линий, тем дешевле линия."]]});
   RCIMG.push("dv-ufmpt");DVZ.push([178,6])}
 var MPT=DEVS.length-1;
-var ORDER=[0,2,MPT,3,4,5];
+var ORDER=[0,2,3,4,5];   /* Ultraformer MPT в каталоге не показываем (Артур, 14 декабря: нет в парке) */
 function nm(k){return k===0?"InMode":DEVS[k].n}
 var rcF="all",rcAll=false,rcPhone=window.matchMedia("(max-width:760px)");
 function ks(f){return ORDER.filter(function(k){return f==="all"||DEVS[k].m[f]})}
