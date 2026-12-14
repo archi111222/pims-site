@@ -1,0 +1,149 @@
+{
+ "kit-status": {
+  "page": "proverka/kit",
+  "name": "UI-кит: состав",
+  "roots": [
+   "#status"
+  ],
+  "mods": [
+   "scrollbar",
+   "ribbon",
+   "faq",
+   "tabs",
+   "modal",
+   "gallery",
+   "header",
+   "menu",
+   "fab",
+   "float",
+   "form",
+   "hint"
+  ]
+ },
+ "kit-tokens": {
+  "page": "proverka/kit",
+  "name": "UI-кит: токены",
+  "roots": [
+   "#tokens"
+  ],
+  "mods": [
+   "scrollbar",
+   "ribbon",
+   "faq",
+   "tabs",
+   "modal",
+   "gallery",
+   "header",
+   "menu",
+   "fab",
+   "float",
+   "form",
+   "hint"
+  ]
+ },
+ "kit-atoms": {
+  "page": "proverka/kit",
+  "name": "UI-кит: атомы",
+  "roots": [
+   "#atoms"
+  ],
+  "mods": [
+   "scrollbar",
+   "ribbon",
+   "faq",
+   "tabs",
+   "modal",
+   "gallery",
+   "header",
+   "menu",
+   "fab",
+   "float",
+   "form",
+   "hint"
+  ]
+ },
+ "kit-molecules": {
+  "page": "proverka/kit",
+  "name": "UI-кит: молекулы",
+  "roots": [
+   "#molecules"
+  ],
+  "mods": [
+   "scrollbar",
+   "ribbon",
+   "faq",
+   "tabs",
+   "modal",
+   "gallery",
+   "header",
+   "menu",
+   "fab",
+   "float",
+   "form",
+   "hint"
+  ]
+ },
+ "kit-organisms": {
+  "page": "proverka/kit",
+  "name": "UI-кит: компоненты",
+  "roots": [
+   "#organisms"
+  ],
+  "mods": [
+   "scrollbar",
+   "ribbon",
+   "faq",
+   "tabs",
+   "modal",
+   "gallery",
+   "header",
+   "menu",
+   "fab",
+   "float",
+   "form",
+   "hint"
+  ]
+ },
+ "kit-frame": {
+  "page": "proverka/kit",
+  "name": "UI-кит: шапка, меню, подвал",
+  "roots": [
+   "#frame"
+  ],
+  "mods": [
+   "scrollbar",
+   "ribbon",
+   "faq",
+   "tabs",
+   "modal",
+   "gallery",
+   "header",
+   "menu",
+   "fab",
+   "float",
+   "form",
+   "hint"
+  ]
+ },
+ "kit-layouts": {
+  "page": "proverka/kit",
+  "name": "UI-кит: раскладки",
+  "roots": [
+   "#layouts"
+  ],
+  "mods": [
+   "scrollbar",
+   "ribbon",
+   "faq",
+   "tabs",
+   "modal",
+   "gallery",
+   "header",
+   "menu",
+   "fab",
+   "float",
+   "form",
+   "hint"
+  ]
+ }
+}
