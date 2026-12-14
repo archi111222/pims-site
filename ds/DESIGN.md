@@ -19,7 +19,10 @@
 8. Адаптив делает кит сам: телефон до 760, планшет 761–1000, ноутбук 1001–1439, десктоп от 1440. Медиазапросы пиши только для своей раскладки.
 
 9. Делай Vibe-блок (код с предпросмотром), не блок «HTML-код»: в редакторе HTML-код показывается заглушкой, а Vibe-блок — как на сайте.
-10. Заголовок с подзаголовком — компонентом `pims-section-head` (ниже), а не своими классами.
+10. Заголовок с подзаголовком на всю ширину — компонентом `pims-section-head`. Внутри колонки (рядом с картинкой, формой) `pims-section-head` НЕ используй: он раскладывается в 3 колонки и ломается. В колонке — просто `<h2 class="pims-text-h2">` и `<p class="pims-text-lead">` в своей обёртке `pims-b-ИМЯ__text` с `display:grid; gap: var(--pims-space-md)`. Между заголовком и формой/кнопками — отступ `var(--pims-space-2xl)`.
+11. Никаких переменных Тильды (`var(--t-text-font)`, `var(--t-headline-font)`) и классов Тильды для вида (`t-btnflex`, `t-btnflex__text`, `t-input-phonemask`): они перебивают кит. Размеры только токенами кита — не `28rem`, не `3.5rem`, не `16px`.
+12. Фото — только фото ПИМС из списка ниже. Никаких стоков (Unsplash, Pexels и т.п.) и людей не из ПИМС.
+13. Формы — только по образцу из раздела «Форма» ниже: поля `pims-field`, обычное поле телефона без маски Тильды, обязательная галочка согласия, кнопка `pims-btn pims-btn_color_red t-submit` с текстом прямо в кнопке.
 
 ## Токены (переменные кита)
 
@@ -122,6 +125,25 @@
   </details>
 </div>
 ```
+
+### Форма (заявка, звонок)
+```html
+<form class="pims-b-ИМЯ__form t-form js-form-proccess" role="form" action="" method="POST" data-vibeblock-form="true" data-formactiontype="2" data-inputbox=".pims-field" novalidate>
+  <label class="pims-field"><span class="pims-field__label">Имя</span><input class="pims-field__input" name="Имя" autocomplete="name" required></label>
+  <label class="pims-field"><span class="pims-field__label">Телефон</span><input class="pims-field__input" name="Телефон" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7" required></label>
+  <label class="pims-field pims-field_type_check"><input class="pims-field__check" type="checkbox" name="Согласие" required><span class="pims-field__text">Соглашаюсь с&nbsp;политикой конфиденциальности и&nbsp;даю согласие на&nbsp;обработку персональных&nbsp;данных</span></label>
+  <button class="pims-btn pims-btn_color_red t-submit" type="submit">Жду звонка</button>
+</form>
+```
+Обёртке формы задай `display:grid; gap: var(--pims-space-md)`. Свои стили полям не пиши: `pims-field` уже оформлен.
+
+## Фото ПИМС (только эти)
+- Мастер-классы, процесс: https://static.tildacdn.com/tila3030-3038-4737-b832-323965323839/mkc2-inmode.jpg · https://static.tildacdn.com/tila6662-6462-4135-b034-393034323261/mkc2-vol.jpg · https://static.tildacdn.com/tila3939-3132-4436-b664-636635663263/mkc2-smas.jpg · https://static.tildacdn.com/tila3262-3131-4161-a531-316331633235/mkc2-inj.jpg · https://static.tildacdn.com/tila6438-6531-4130-b539-626439333638/mkc2-thr.jpg · https://static.tildacdn.com/tila3331-3232-4135-b936-373564366433/mkc2-hand.jpg
+- Лекция, группа: https://static.tildacdn.com/tila3832-3038-4337-b632-656333356265/way-learn.jpg · https://static.tildacdn.com/tila3635-6262-4537-a565-376535303533/gl-group2.jpg · https://static.tildacdn.com/tila3833-3436-4037-a132-353234336135/bt-theory.jpg · https://static.tildacdn.com/tila3166-6364-4464-a633-353936323366/bt-practice2.jpg
+- Процедура: https://static.tildacdn.com/tila3338-6634-4364-b937-613331663437/way-earn.jpg · https://static.tildacdn.com/tila6434-6336-4634-a432-653430336330/mk-model.jpg
+- Аппараты (студия, 4:3): InMode https://static.tildacdn.com/tila6539-3731-4539-b030-633934633063/cat-inm2.jpg · Ultraformer III https://static.tildacdn.com/tila3435-6439-4566-b230-656665353532/cat-uf3.jpg · Volnewmer https://static.tildacdn.com/tila6536-3731-4361-b930-393637316631/cat-vol.jpg · BeeLift https://static.tildacdn.com/tila3430-6531-4765-b331-346639313032/cat-bee.jpg · Heleo 4 https://static.tildacdn.com/tila6432-6163-4931-b135-613537306232/cat-heleo.jpg
+
+Фото в блоке: `<img>` с `object-fit: cover` и скруглением `var(--pims-radius-xl)`; высоту задаёт раскладка (`aspect-ratio: 4 / 3` или растяжение на высоту колонки), не фиксированные rem.
 
 ## Контакты для кнопок
 - Telegram менеджера: https://t.me/marina_pims
