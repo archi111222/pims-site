@@ -25,8 +25,8 @@
       return h + '>' + (t === 'img' ? '' : (inner || '') + '</' + t + '>');
     };
     var nwh = function (t) { return attr(t).replace(/(\S+-\S+)/g, function (m) { return el('span', 'nw', {}, m); }); };
-    var SPN = {ponomareva: ['Екатерина Пономарёва', 'Косметолог, дерматовенеролог'], kolke: ['Алёна Кольке', 'Пластический хирург, косметолог'], kuzovleva: ['Анна Кузовлева', 'Пластический хирург'], anganova: ['Оюна Анганова', 'Приглашённый спикер'], abaev: ['Заза Абаев', 'Приглашённый спикер'], svyatogor: ['Алексей Святогор', 'Дерматовенеролог, косметолог'], kodyakov: ['Алексей Кодяков', 'Косметолог, хирург']};
-    var AV = {kolke: 'media/av2-kolke.jpg', ponomareva: 'media/av2-pono.jpg', kodyakov: 'media/av2-kodyakov.jpg', svyatogor: 'media/av2-svyatogor.jpg'};
+    var SPN = {ponomareva: ['Екатерина Пономарёва', 'Косметолог, дерматовенеролог'], kolke: ['Алёна Кольке', 'Пластический хирург, косметолог'], kuzovleva: ['Анна Кузовлева', 'Пластический хирург'], anganova: ['Оюна Анганова', 'Приглашённый спикер'], abaev: ['Заза Абаев', 'Приглашённый спикер'], svyatogor: ['Алексей Святогор', 'Дерматовенеролог, косметолог'], kodyakov: ['Алексей Кодяков', 'Косметолог, хирург'], boyko: ['Наталья Бойко', 'Дерматовенеролог, косметолог']};
+    var AV = {kolke: 'media/av2-kolke.jpg', ponomareva: 'media/av2-pono.jpg', kodyakov: 'media/av2-kodyakov.jpg', svyatogor: 'media/av2-svyatogor.jpg', boyko: 'media/av2-boyko.jpg'};
     var CV = {inmode: 'media/mkc2-inmode.jpg', vol: 'media/mkc2-vol.jpg', smas: 'media/mkc2-smas.jpg', inj: 'media/mkc2-inj.jpg', thr: 'media/mkc2-thr.jpg', hand: 'media/mkc2-hand.jpg'};
     if (cov) for (var ck in cov) CV[ck] = cov[ck][0][1];   /* обложки по направлениям — из каталога */
     var MG = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
