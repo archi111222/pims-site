@@ -82,12 +82,9 @@ var setList=function(a){MK=a;MK.forEach(function(x,i){x.i=i;x.dt=new Date(x.y||2
   PAST=MK.filter(function(x){return x.past}).sort(function(a,b){return b.dt-a.dt})};
 setList(ARCH.slice());
     /* фото окна по типу мастер-класса: [—, подпись, файл] */
-var GAL={inmode:[["","Практика на Morpheus8","media/mkc2-inmode.jpg"],["","Теория со спикером","media/bt-theory.jpg"],["","Группа врачей","media/gl-group2.jpg"]],
- vol:[["","Практика на Volnewmer","media/mkc2-vol.jpg"],["","Теория со спикером","media/bt-theory.jpg"],["","Практика на модели","media/bt-practice2.jpg"],["","Практика на модели","media/st-learn.jpg"]],
- smas:[["","SMAS-лифтинг","media/mkc2-smas.jpg"],["","Теория со спикером","media/bt-theory.jpg"]],
- inj:[["","Препараты","media/mkc2-inj.jpg"],["","Теория со спикером","media/bt-theory.jpg"]],
- thr:[["","Нитевой лифтинг","media/mkc2-thr.jpg"],["","Теория со спикером","media/bt-theory.jpg"]],
- hand:[["","Постановка руки","media/mkc2-hand.jpg"],["","Практика на модели","media/mk-model.jpg"]]};
+/* запасные фото окна — только обложка направления; полный набор фото по направлениям — в каталоге (раздел «Мастер-классы — обложки») */
+var GAL={inmode:[["","Практика на Morpheus8","media/mkc2-inmode.jpg"]],vol:[["","Практика на Volnewmer","media/mkc2-vol.jpg"]],smas:[["","SMAS-лифтинг","media/mkc2-smas.jpg"]],
+ inj:[["","Препараты","media/mkc2-inj.jpg"]],thr:[["","Нитевой лифтинг","media/mkc2-thr.jpg"]],hand:[["","Постановка руки","media/mkc2-hand.jpg"]]};
 GAL.volint=GAL.vol;GAL.ind=GAL.vol;GAL.indm=GAL.inmode;GAL.gt=GAL.thr;
     var WDS = { 'пн': 'пн', 'вт': 'вт', 'ср': 'ср', 'чт': 'чт', 'пт': 'пт', 'сб': 'сб', 'вс': 'вс' };
     var NM = { 1: 'янв', 2: 'фев', 3: 'мар', 4: 'апр', 5: 'май', 6: 'июн', 7: 'июл', 8: 'авг', 9: 'сен', 10: 'окт', 11: 'ноя', 12: 'дек' };
