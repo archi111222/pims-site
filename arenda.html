@@ -634,6 +634,8 @@
   --pims-page-hero-fact-icon-size:18px;
   --pims-page-hero-fact-gap:12px;
   --pims-page-hero-pin:40px;                         /* «Контакты»: значок адреса в плитке */
+  --pims-page-hero-map-route-w:3;                     /* пунктир пути к дому на мини-карте, в долях её 100×100 */
+  --pims-page-hero-map-route-dash:1 6;
   --pims-page-hero-after:var(--pims-space-section-end);   /* _gap: отступ под обложкой — как между секциями («Контакты», «Мастер-классы») */
   --pims-page-hero-shade:var(--pims-color-hero-shade);   /* мягкая подсветка под текстом, как на обложке главной: фон одинаковый на всех внутренних страницах (Артур, 14 дек.) */
   --pims-page-hero-lead-full:inline;                    /* подводка: длинная; на телефоне — короткая («Аренда») */
@@ -760,6 +762,7 @@
   --pims-ar-quiz-note-size:var(--pims-text-caption-size); /* подпись варианта; на телефоне мельче — вариантам свободнее */
   --pims-ar-quiz-bubble-w:88%;                            /* пузырь с сообщением менеджеру на последнем шаге */
   --pims-ar-quiz-bubble-pad:var(--pims-space-sm) var(--pims-space-md);
+  --pims-ar-quiz-bubble-tail:4px;                         /* «хвостик» пузыря у значка чата */
   --pims-ar-quiz-shift:-6px;                              /* шаг уходит чуть вверх */
   --pims-ar-quiz-opt-cols-2:repeat(2,minmax(0,1fr));    /* «Когда» и «Какой аппарат» — в две колонки; на телефоне в одну */
   /* окно-карточка pims-item-window (мастер-класс, аппарат) */
@@ -1042,11 +1045,12 @@
   --pims-home-start-mk-text:50%;
   --pims-home-start-mk-title:9.5em;   /* «Ближайшие / мастер‑классы» в две строки, как «Аренда / аппаратов»; на вертикальном планшете не заходит на фото */
   --pims-home-start-mk-chips:row;                    /* метки в строку; на планшете и телефоне — столбиком */
-  --pims-home-start-mk-pic-w:60%;
-  --pims-home-start-mk-pic-h:84%;
-  --pims-home-start-mk-fit:contain;
-  --pims-home-start-mk-pos:right bottom;
-  --pims-home-start-mk-fade:linear-gradient(90deg,transparent 0%,#000 24%);   /* левый край фото уходит в фон — без среза кресла снизу слева, на всех ширинах (приёмка 14 дек., п. 2.3) */
+  --pims-home-start-mk-pic-w:48%;
+  --pims-home-start-mk-pic-h:auto;
+  --pims-home-start-mk-pic-inset:46% var(--pims-space-sm) var(--pims-space-sm) auto;   /* фото ближайшего мастер-класса — плашкой справа, без растушёвки (Артур, 15 дек.) */
+  --pims-home-start-mk-pic-radius:var(--pims-radius-inner);
+  --pims-home-start-mk-fit:cover;
+  --pims-home-start-mk-pos:60% 45%;
   /* светлая «Аренда аппаратов»: два аппарата справа; уже десктопа — один */
   --pims-home-start-rent-title:7.5em;                /* «Аренда / аппаратов» в две строки */
   --pims-home-start-rent-text:46%;
@@ -2036,10 +2040,10 @@
     --pims-home-start-lift:0px;
     --pims-home-start-zoom:1;
     --pims-home-start-dev-lift:0px;
-    --pims-home-start-mk-text:58%;
+    --pims-home-start-mk-text:48%;
     --pims-home-start-mk-chips:column;
     --pims-home-start-mk-pic-w:54%;
-    --pims-home-start-mk-pic-h:220px;
+    --pims-home-start-mk-pic-h:auto;
     --pims-home-start-chips-max:100%;
     --pims-home-start-mk-fit:cover;
     --pims-home-start-mk-pos:30% 30%;
@@ -2514,7 +2518,7 @@
     --pims-home-start-mk-text:max(58%,180px);          /* на 320 текст в две строки, как было */
     --pims-home-start-mk-chips:column;
     --pims-home-start-mk-pic-w:54%;
-    --pims-home-start-mk-pic-h:220px;
+    --pims-home-start-mk-pic-h:auto;
     --pims-home-start-chips-max:100%;
     --pims-home-start-mk-fit:cover;
     --pims-home-start-mk-pos:30% 30%;
@@ -4689,6 +4693,9 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-hero-nav__go{transform:translateX(var(--pims-chevron-shift));transition:transform var(--pims-duration-fast);--pims-icon-size:var(--pims-hero-nav-go)}
 @media (hover:hover){
   .pims-hero-nav__item:hover{background-color:var(--pims-color-glass-hover);--pims-chevron-shift:var(--pims-chevron-shift-hover)}
+.pims-hero-nav__item_next{border-color:var(--pims-color-highlight)}   /* ближайший мастер-класс: лаймовая рамка и кнопка — видно, что нажимается */
+.pims-hero-nav__btn{pointer-events:none}
+.pims-hero-nav__item_next:hover .pims-hero-nav__btn{background-color:var(--pims-color-highlight)}
 }
 
 /* ---------- Организм: лид-магнит pims-lead ----------
@@ -5410,7 +5417,12 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-page-hero__fact-link{border-radius:var(--pims-radius-small);color:inherit;text-decoration:none;transition:color var(--pims-duration-hover) var(--pims-easing-hover)}
 .pims-page-hero__fact-link:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
 .pims-page-hero__fact-link:active{color:var(--pims-color-text-inverse-soft)}
-.pims-page-hero__pin{color:var(--pims-color-accent);--pims-icon-size:var(--pims-page-hero-pin)}
+.pims-page-hero__pin{position:relative;color:var(--pims-color-accent);--pims-icon-size:var(--pims-page-hero-pin)}
+.pims-page-hero__map{position:absolute;inset:0;display:block;width:100%;height:100%}   /* мини-карта на всю плитку адреса: кварталы, улицы, дом ПИМС с булавкой */
+.pims-page-hero__map-bg{fill:var(--pims-color-surface)}
+.pims-page-hero__map-block{fill:var(--pims-color-surface-soft)}
+.pims-page-hero__map-home{fill:var(--pims-color-accent-soft)}
+.pims-page-hero__map-route{fill:none;stroke:var(--pims-color-accent);stroke-width:var(--pims-page-hero-map-route-w);stroke-linecap:round;stroke-dasharray:var(--pims-page-hero-map-route-dash)}
 .pims-page-hero__fact-value{font-family:var(--pims-text-family-head);font-weight:var(--pims-text-weight-medium);font-size:var(--pims-text-card-size);line-height:var(--pims-leading-tight);text-align:end;white-space:var(--pims-page-hero-fact-wrap)}
 
 /* ---------- Блок: страница 404 «Такой страницы нет» pims-notfound ----------
@@ -5502,9 +5514,9 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-ar-quiz__opt-title{font-family:var(--pims-text-family-body);font-weight:var(--pims-text-weight-semibold);font-size:var(--pims-text-body-size);line-height:var(--pims-leading-tight)}
 .pims-ar-quiz__opt-note{font-family:var(--pims-text-family-body);font-size:var(--pims-ar-quiz-note-size);line-height:var(--pims-text-caption-leading);color:var(--pims-color-text-inverse-muted)}
 .pims-ar-quiz__option_selected .pims-ar-quiz__opt-note{color:var(--pims-ar-quiz-selected-note)}
-.pims-ar-quiz__chat{display:grid;flex:1 1 auto;align-content:start;justify-items:end;gap:var(--pims-ar-quiz-tight)}
-.pims-ar-quiz__chat-head{justify-self:stretch;padding-block-end:var(--pims-ar-quiz-tight);border-bottom:1px solid var(--pims-color-line)}
-.pims-ar-quiz__bubble{max-width:var(--pims-ar-quiz-bubble-w);margin:0;padding:var(--pims-ar-quiz-bubble-pad);border-radius:var(--pims-radius-small);background-color:var(--pims-color-highlight);color:var(--pims-ar-quiz-selected-fg);white-space:pre-line}   /* как сообщение в превью чата __phone-msg, крупнее */
+.pims-ar-quiz__chat{display:grid;flex:1 1 auto;align-content:start;justify-items:start;gap:var(--pims-ar-quiz-tight)}
+.pims-ar-quiz__msg{display:flex;align-items:flex-end;gap:var(--pims-ar-quiz-tight)}   /* значок чата и пузырь сообщения */
+.pims-ar-quiz__bubble{max-width:var(--pims-ar-quiz-bubble-w);margin:0;padding:var(--pims-ar-quiz-bubble-pad);border-radius:var(--pims-radius-small);border-end-start-radius:var(--pims-ar-quiz-bubble-tail);background-color:var(--pims-color-highlight);color:var(--pims-ar-quiz-selected-fg);white-space:pre-line}   /* как сообщение в превью чата __phone-msg, крупнее */
 .pims-ar-quiz__actions>.pims-btn{flex:1 1 auto}   /* три кнопки заполняют ряд; не помещаются (ноутбук) — «Отправить заявку» второй строкой во всю ширину */
 .pims-ar-quiz__hint{margin:0;color:var(--pims-color-text-muted)}
 @media (prefers-reduced-motion:reduce){
@@ -5745,7 +5757,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-home-start__line{display:block}
 .pims-home-start__chips{position:relative;z-index:var(--pims-z-raised);display:flex;flex-direction:var(--pims-home-start-chips);flex-wrap:wrap;align-items:flex-start;max-width:var(--pims-home-start-chips-max);gap:var(--pims-home-start-chips-gap);padding-block-start:var(--pims-home-start-chips-top)}
 .pims-home-start__pic{position:absolute;overflow:hidden}
-.pims-home-start__pic_photo{inset:auto 0px 0px auto;width:var(--pims-home-start-mk-pic-w);height:var(--pims-home-start-mk-pic-h);-webkit-mask-image:var(--pims-home-start-mk-fade);mask-image:var(--pims-home-start-mk-fade)}
+.pims-home-start__pic_photo{inset:var(--pims-home-start-mk-pic-inset);width:var(--pims-home-start-mk-pic-w);height:var(--pims-home-start-mk-pic-h);border-radius:var(--pims-home-start-mk-pic-radius)}
 .pims-home-start__pic_devices{inset:var(--pims-home-start-rent-pic-inset);width:var(--pims-home-start-rent-pic-w);height:var(--pims-home-start-rent-pic-h)}
 .pims-home-start__photo{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:var(--pims-home-start-mk-fit);object-position:var(--pims-home-start-mk-pos);scale:var(--pims-home-start-scale);transition:scale var(--pims-home-start-pic-time) var(--pims-easing)}
 .pims-home-start__device{position:absolute;inset:var(--pims-home-start-dev-inset);display:block;width:var(--pims-home-start-dev-w);height:var(--pims-home-start-dev-h);max-width:none;object-fit:var(--pims-home-start-dev-fit);object-position:var(--pims-home-start-dev-pos);translate:var(--pims-home-start-dev-x) var(--pims-home-start-dev-y);transition:translate var(--pims-home-start-pic-time) var(--pims-easing)}
@@ -6748,7 +6760,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
         <template data-qz="1" data-f="hour"><div class="pims-ar-quiz__head"><span class="pims-ar-quiz__count pims-text-caption">Шаг 2 из&nbsp;3</span><span class="pims-ar-quiz__bar" aria-hidden="true"><i class="pims-ar-quiz__seg pims-ar-quiz__seg_on"></i><i class="pims-ar-quiz__seg pims-ar-quiz__seg_on"></i><i class="pims-ar-quiz__seg"></i></span><button type="button" class="pims-btn pims-btn_shape_round pims-btn_color_ghost pims-ar-quiz__back" data-qb aria-label="Назад"><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-chev-l"/></svg></button></div><h3 class="pims-ar-quiz__q">Когда удобно прийти?</h3><div class="pims-ar-quiz__options pims-ar-quiz__options_cols_2"><button type="button" class="pims-ar-quiz__option" data-qa="1" data-qv="0"><span class="pims-ar-quiz__ic" aria-hidden="true"><svg class="pims-icon"><use href="#i-today"/></svg></span><span class="pims-ar-quiz__opt-text"><b class="pims-ar-quiz__opt-title">Сегодня</b></span><svg class="pims-chevron pims-chevron_size_sm" aria-hidden="true"><use href="#i-chev-r"/></svg></button><button type="button" class="pims-ar-quiz__option" data-qa="1" data-qv="1"><span class="pims-ar-quiz__ic" aria-hidden="true"><svg class="pims-icon"><use href="#i-tomorrow"/></svg></span><span class="pims-ar-quiz__opt-text"><b class="pims-ar-quiz__opt-title">Завтра</b></span><svg class="pims-chevron pims-chevron_size_sm" aria-hidden="true"><use href="#i-chev-r"/></svg></button><button type="button" class="pims-ar-quiz__option" data-qa="1" data-qv="2"><span class="pims-ar-quiz__ic" aria-hidden="true"><svg class="pims-icon"><use href="#i-week"/></svg></span><span class="pims-ar-quiz__opt-text"><b class="pims-ar-quiz__opt-title">На этой неделе</b></span><svg class="pims-chevron pims-chevron_size_sm" aria-hidden="true"><use href="#i-chev-r"/></svg></button><button type="button" class="pims-ar-quiz__option" data-qa="1" data-qv="3"><span class="pims-ar-quiz__ic" aria-hidden="true"><svg class="pims-icon"><use href="#i-week-next"/></svg></span><span class="pims-ar-quiz__opt-text"><b class="pims-ar-quiz__opt-title">На следующей неделе</b></span><svg class="pims-chevron pims-chevron_size_sm" aria-hidden="true"><use href="#i-chev-r"/></svg></button><button type="button" class="pims-ar-quiz__option" data-qa="1" data-qv="4"><span class="pims-ar-quiz__ic" aria-hidden="true"><svg class="pims-icon"><use href="#i-ask"/></svg></span><span class="pims-ar-quiz__opt-text"><b class="pims-ar-quiz__opt-title" data-qz-msg="в другой день">Другой&nbsp;день</b></span><svg class="pims-chevron pims-chevron_size_sm" aria-hidden="true"><use href="#i-chev-r"/></svg></button></div></template>
         <template data-qz="1" data-f="any"><div class="pims-ar-quiz__head"><span class="pims-ar-quiz__count pims-text-caption">Шаг 2 из&nbsp;3</span><span class="pims-ar-quiz__bar" aria-hidden="true"><i class="pims-ar-quiz__seg pims-ar-quiz__seg_on"></i><i class="pims-ar-quiz__seg pims-ar-quiz__seg_on"></i><i class="pims-ar-quiz__seg"></i></span><button type="button" class="pims-btn pims-btn_shape_round pims-btn_color_ghost pims-ar-quiz__back" data-qb aria-label="Назад"><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-chev-l"/></svg></button></div><h3 class="pims-ar-quiz__q">Когда хотите начать?</h3><div class="pims-ar-quiz__options pims-ar-quiz__options_cols_2"><button type="button" class="pims-ar-quiz__option" data-qa="1" data-qv="0"><span class="pims-ar-quiz__ic" aria-hidden="true"><svg class="pims-icon"><use href="#i-today"/></svg></span><span class="pims-ar-quiz__opt-text"><b class="pims-ar-quiz__opt-title">Сегодня</b></span><svg class="pims-chevron pims-chevron_size_sm" aria-hidden="true"><use href="#i-chev-r"/></svg></button><button type="button" class="pims-ar-quiz__option" data-qa="1" data-qv="1"><span class="pims-ar-quiz__ic" aria-hidden="true"><svg class="pims-icon"><use href="#i-week"/></svg></span><span class="pims-ar-quiz__opt-text"><b class="pims-ar-quiz__opt-title">На этой неделе</b></span><svg class="pims-chevron pims-chevron_size_sm" aria-hidden="true"><use href="#i-chev-r"/></svg></button><button type="button" class="pims-ar-quiz__option" data-qa="1" data-qv="2"><span class="pims-ar-quiz__ic" aria-hidden="true"><svg class="pims-icon"><use href="#i-week-next"/></svg></span><span class="pims-ar-quiz__opt-text"><b class="pims-ar-quiz__opt-title">На следующей неделе</b></span><svg class="pims-chevron pims-chevron_size_sm" aria-hidden="true"><use href="#i-chev-r"/></svg></button><button type="button" class="pims-ar-quiz__option" data-qa="1" data-qv="3"><span class="pims-ar-quiz__ic" aria-hidden="true"><svg class="pims-icon"><use href="#i-ask"/></svg></span><span class="pims-ar-quiz__opt-text"><b class="pims-ar-quiz__opt-title" data-qz-msg="в другой день">Другой&nbsp;день</b></span><svg class="pims-chevron pims-chevron_size_sm" aria-hidden="true"><use href="#i-chev-r"/></svg></button></div></template>
         <template data-qz="2"><div class="pims-ar-quiz__head"><span class="pims-ar-quiz__count pims-text-caption">Шаг 3 из&nbsp;3</span><span class="pims-ar-quiz__bar" aria-hidden="true"><i class="pims-ar-quiz__seg pims-ar-quiz__seg_on"></i><i class="pims-ar-quiz__seg pims-ar-quiz__seg_on"></i><i class="pims-ar-quiz__seg pims-ar-quiz__seg_on"></i></span><button type="button" class="pims-btn pims-btn_shape_round pims-btn_color_ghost pims-ar-quiz__back" data-qb aria-label="Назад"><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-chev-l"/></svg></button></div><h3 class="pims-ar-quiz__q">Какой аппарат?</h3><div class="pims-ar-quiz__options pims-ar-quiz__options_cols_2" data-qz-devs><button type="button" class="pims-ar-quiz__option" data-qa="2" data-qv="pick"><span class="pims-ar-quiz__ic" aria-hidden="true"><svg class="pims-icon"><use href="#i-ask"/></svg></span><span class="pims-ar-quiz__opt-text"><b class="pims-ar-quiz__opt-title">Подберите мне</b></span><svg class="pims-chevron pims-chevron_size_sm" aria-hidden="true"><use href="#i-chev-r"/></svg></button></div></template>
-        <template data-qz="3"><div class="pims-ar-quiz__head"><span class="pims-ar-quiz__count pims-text-caption">Готово</span><span class="pims-ar-quiz__bar" aria-hidden="true"><i class="pims-ar-quiz__seg pims-ar-quiz__seg_on"></i><i class="pims-ar-quiz__seg pims-ar-quiz__seg_on"></i><i class="pims-ar-quiz__seg pims-ar-quiz__seg_on"></i></span><button type="button" class="pims-btn pims-btn_shape_round pims-btn_color_ghost pims-ar-quiz__back" data-qb aria-label="Назад"><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-chev-l"/></svg></button></div><h3 class="pims-ar-quiz__q">Отправьте менеджеру</h3><div class="pims-ar-quiz__chat"><div class="pims-person pims-ar-quiz__chat-head"><span class="pims-person__avatar"><img class="pims-person__photo" src="media/av-marina.jpg" alt=""></span><span class="pims-person__text"><b class="pims-person__name">Марина, ПИМС</b><span class="pims-person__role">менеджер по&nbsp;аренде</span></span></div><p class="pims-ar-quiz__bubble pims-text-body" data-qz-msg></p><p class="pims-ar-quiz__hint pims-text-caption">Так сообщение уйдёт менеджеру</p></div><div class="pims-actions pims-ar-quiz__actions"><a class="pims-btn pims-btn_color_red" href="https://t.me/marina_pims" target="_blank" rel="noopener" data-qz-send><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-tg"/></svg>Telegram</a><a class="pims-btn pims-btn_color_ghost" href="#" data-wa><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a><button class="pims-btn pims-btn_color_ghost" type="button" data-call data-qz-call><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-phone"/></svg>Отправить заявку</button></div></template>
+        <template data-qz="3"><div class="pims-ar-quiz__head"><span class="pims-ar-quiz__count pims-text-caption">Готово</span><span class="pims-ar-quiz__bar" aria-hidden="true"><i class="pims-ar-quiz__seg pims-ar-quiz__seg_on"></i><i class="pims-ar-quiz__seg pims-ar-quiz__seg_on"></i><i class="pims-ar-quiz__seg pims-ar-quiz__seg_on"></i></span><button type="button" class="pims-btn pims-btn_shape_round pims-btn_color_ghost pims-ar-quiz__back" data-qb aria-label="Назад"><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-chev-l"/></svg></button></div><h3 class="pims-ar-quiz__q">Отправьте менеджеру</h3><div class="pims-ar-quiz__chat"><div class="pims-ar-quiz__msg"><span class="pims-ar-quiz__ic" aria-hidden="true"><svg class="pims-icon"><use href="#i-chat"/></svg></span><p class="pims-ar-quiz__bubble pims-text-body" data-qz-msg></p></div><p class="pims-ar-quiz__hint pims-text-caption">Так сообщение уйдёт менеджеру</p></div><div class="pims-actions pims-ar-quiz__actions"><a class="pims-btn pims-btn_color_red" href="https://t.me/marina_pims" target="_blank" rel="noopener" data-qz-send><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-tg"/></svg>Telegram</a><a class="pims-btn pims-btn_color_ghost" href="#" data-wa><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a><button class="pims-btn pims-btn_color_ghost" type="button" data-call data-qz-call><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-phone"/></svg>Отправить заявку</button></div></template>
       </div>
     </div>
   </div>
@@ -7088,7 +7100,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
   <div class="pims-wrap pims-home-start__in">
     <p class="pims-home-start__kicker pims-text-eyebrow">С чего начать</p>
     <nav class="pims-home-start__grid" aria-label="Мастер-классы и аренда">
-      <a class="pims-link-card pims-link-card_accent pims-link-card_size_lg pims-home-start__card pims-home-start__card_mk" href="master-klassy.html#schedule"><span class="pims-home-start__pic pims-home-start__pic_photo"><img class="pims-home-start__photo" src="media/ec-uzi3.webp" alt="" loading="lazy"></span><span class="pims-link-card__body pims-home-start__body"><span class="pims-link-card__title pims-home-start__title">Ближайшие мастер‑классы&#8288;<svg class="pims-chevron" aria-hidden="true"><use href="#i-chev-r"/></svg></span><span class="pims-link-card__text pims-text-card pims-home-start__text">Расписание на&nbsp;месяц&nbsp;— запишитесь у&nbsp;менеджера</span></span><span class="pims-home-start__chips"><span class="pims-chip pims-chip_color_lime">С&nbsp;моделью&nbsp;— 0&nbsp;₽</span><span class="pims-chip">Каждую неделю</span></span></a>
+      <a class="pims-link-card pims-link-card_accent pims-link-card_size_lg pims-home-start__card pims-home-start__card_mk" href="master-klassy.html#schedule"><span class="pims-home-start__pic pims-home-start__pic_photo"><img class="pims-home-start__photo" src="media/mkc2-inmode.jpg" alt="Мастер-класс по InMode в ПИМС" loading="lazy"></span><span class="pims-link-card__body pims-home-start__body"><span class="pims-link-card__title pims-home-start__title">Ближайшие мастер‑классы&#8288;<svg class="pims-chevron" aria-hidden="true"><use href="#i-chev-r"/></svg></span><span class="pims-link-card__text pims-text-card pims-home-start__text">Расписание на&nbsp;месяц&nbsp;— запишитесь у&nbsp;менеджера</span></span><span class="pims-home-start__chips"><span class="pims-chip pims-chip_color_lime">С&nbsp;моделью&nbsp;— 0&nbsp;₽</span><span class="pims-chip">Каждую неделю</span></span></a>
       <a class="pims-link-card pims-link-card_size_lg pims-home-start__card pims-home-start__card_rent" href="arenda.html"><span class="pims-home-start__pic pims-home-start__pic_devices"><img class="pims-home-start__device pims-home-start__device_back" src="media/dv-vol2.webp" alt="" loading="lazy"><img class="pims-home-start__device pims-home-start__device_front" src="media/dv-inmode2.webp" alt="" loading="lazy"></span><span class="pims-link-card__body pims-home-start__body"><span class="pims-link-card__title pims-home-start__title">Аренда аппаратов&#8288;<svg class="pims-chevron" aria-hidden="true"><use href="#i-chev-r"/></svg></span><span class="pims-link-card__text pims-text-card pims-home-start__text"><span class="pims-home-start__line">Почасово у&nbsp;нас</span> <span class="pims-home-start__line">или посуточно в&nbsp;вашей клинике&nbsp;—</span> <span class="pims-home-start__line">без&nbsp;покупки своего аппарата</span></span></span><span class="pims-home-start__chips"><span class="pims-chip pims-chip_color_lime">Тест-драйв перед покупкой</span><span class="pims-chip">Morpheus8&nbsp;— 7&nbsp;500&nbsp;₽ в&nbsp;час</span></span></a>
     </nav>
   </div>

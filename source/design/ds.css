@@ -617,6 +617,8 @@
   --pims-page-hero-fact-icon-size:18px;
   --pims-page-hero-fact-gap:12px;
   --pims-page-hero-pin:40px;                         /* «Контакты»: значок адреса в плитке */
+  --pims-page-hero-map-route-w:3;                     /* пунктир пути к дому на мини-карте, в долях её 100×100 */
+  --pims-page-hero-map-route-dash:1 6;
   --pims-page-hero-after:var(--pims-space-section-end);   /* _gap: отступ под обложкой — как между секциями («Контакты», «Мастер-классы») */
   --pims-page-hero-shade:var(--pims-color-hero-shade);   /* мягкая подсветка под текстом, как на обложке главной: фон одинаковый на всех внутренних страницах (Артур, 14 дек.) */
   --pims-page-hero-lead-full:inline;                    /* подводка: длинная; на телефоне — короткая («Аренда») */
@@ -743,6 +745,7 @@
   --pims-ar-quiz-note-size:var(--pims-text-caption-size); /* подпись варианта; на телефоне мельче — вариантам свободнее */
   --pims-ar-quiz-bubble-w:88%;                            /* пузырь с сообщением менеджеру на последнем шаге */
   --pims-ar-quiz-bubble-pad:var(--pims-space-sm) var(--pims-space-md);
+  --pims-ar-quiz-bubble-tail:4px;                         /* «хвостик» пузыря у значка чата */
   --pims-ar-quiz-shift:-6px;                              /* шаг уходит чуть вверх */
   --pims-ar-quiz-opt-cols-2:repeat(2,minmax(0,1fr));    /* «Когда» и «Какой аппарат» — в две колонки; на телефоне в одну */
   /* окно-карточка pims-item-window (мастер-класс, аппарат) */
@@ -1025,11 +1028,12 @@
   --pims-home-start-mk-text:50%;
   --pims-home-start-mk-title:9.5em;   /* «Ближайшие / мастер‑классы» в две строки, как «Аренда / аппаратов»; на вертикальном планшете не заходит на фото */
   --pims-home-start-mk-chips:row;                    /* метки в строку; на планшете и телефоне — столбиком */
-  --pims-home-start-mk-pic-w:60%;
-  --pims-home-start-mk-pic-h:84%;
-  --pims-home-start-mk-fit:contain;
-  --pims-home-start-mk-pos:right bottom;
-  --pims-home-start-mk-fade:linear-gradient(90deg,transparent 0%,#000 24%);   /* левый край фото уходит в фон — без среза кресла снизу слева, на всех ширинах (приёмка 14 дек., п. 2.3) */
+  --pims-home-start-mk-pic-w:48%;
+  --pims-home-start-mk-pic-h:auto;
+  --pims-home-start-mk-pic-inset:46% var(--pims-space-sm) var(--pims-space-sm) auto;   /* фото ближайшего мастер-класса — плашкой справа, без растушёвки (Артур, 15 дек.) */
+  --pims-home-start-mk-pic-radius:var(--pims-radius-inner);
+  --pims-home-start-mk-fit:cover;
+  --pims-home-start-mk-pos:60% 45%;
   /* светлая «Аренда аппаратов»: два аппарата справа; уже десктопа — один */
   --pims-home-start-rent-title:7.5em;                /* «Аренда / аппаратов» в две строки */
   --pims-home-start-rent-text:46%;
@@ -2019,10 +2023,10 @@
     --pims-home-start-lift:0px;
     --pims-home-start-zoom:1;
     --pims-home-start-dev-lift:0px;
-    --pims-home-start-mk-text:58%;
+    --pims-home-start-mk-text:48%;
     --pims-home-start-mk-chips:column;
     --pims-home-start-mk-pic-w:54%;
-    --pims-home-start-mk-pic-h:220px;
+    --pims-home-start-mk-pic-h:auto;
     --pims-home-start-chips-max:100%;
     --pims-home-start-mk-fit:cover;
     --pims-home-start-mk-pos:30% 30%;
@@ -2497,7 +2501,7 @@
     --pims-home-start-mk-text:max(58%,180px);          /* на 320 текст в две строки, как было */
     --pims-home-start-mk-chips:column;
     --pims-home-start-mk-pic-w:54%;
-    --pims-home-start-mk-pic-h:220px;
+    --pims-home-start-mk-pic-h:auto;
     --pims-home-start-chips-max:100%;
     --pims-home-start-mk-fit:cover;
     --pims-home-start-mk-pos:30% 30%;
