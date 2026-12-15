@@ -18,9 +18,9 @@
  "start": {
   "name": "С чего начать",
   "page": "index",
-  "size": 21951,
-  "hash": "ea4c46c9",
-  "ver": "start@20261214-ea4c46c9",
+  "size": 22151,
+  "hash": "ed041993",
+  "ver": "start@20261215-ed041993",
   "icons": 1
  },
  "footer": {
@@ -186,9 +186,9 @@
  "ct-hero": {
   "name": "Обложка «Контакты»",
   "page": "kontakty",
-  "size": 46535,
-  "hash": "a9aa8f60",
-  "ver": "ct-hero@20261215-a9aa8f60",
+  "size": 48228,
+  "hash": "81a545c7",
+  "ver": "ct-hero@20261215-81a545c7",
   "icons": 9
  },
  "ct-contacts": {
@@ -250,9 +250,9 @@
  "ar-hero": {
   "name": "Обложка «Аренды»",
   "page": "arenda",
-  "size": 52645,
-  "hash": "c8ef704e",
-  "ver": "ar-hero@20261214-c8ef704e",
+  "size": 52653,
+  "hash": "799a4f88",
+  "ver": "ar-hero@20261215-799a4f88",
   "icons": 9
  },
  "ar-rent": {
@@ -266,9 +266,9 @@
  "ar-quiz": {
   "name": "Аренда: забронируйте аппарат (квиз)",
   "page": "arenda",
-  "size": 54145,
-  "hash": "58624ba3",
-  "ver": "ar-quiz@20261215-58624ba3",
+  "size": 54132,
+  "hash": "96cc791e",
+  "ver": "ar-quiz@20261215-96cc791e",
   "icons": 4
  },
  "ar-earn": {
@@ -314,9 +314,9 @@
  "mk-hero": {
   "name": "Обложка «Мастер-классов»",
   "page": "master-klassy",
-  "size": 55075,
-  "hash": "3d38f5df",
-  "ver": "mk-hero@20261214-3d38f5df",
+  "size": 55891,
+  "hash": "50fdf134",
+  "ver": "mk-hero@20261215-50fdf134",
   "icons": 6
  },
  "mk-schedule": {
@@ -330,9 +330,9 @@
  "mk-price": {
   "name": "Стоимость: с моделью, без модели, абонемент",
   "page": "master-klassy",
-  "size": 38308,
-  "hash": "5bb7155d",
-  "ver": "mk-price@20261214-5bb7155d",
+  "size": 38309,
+  "hash": "c4be0737",
+  "ver": "mk-price@20261215-c4be0737",
   "icons": 1
  },
  "mk-formats": {
