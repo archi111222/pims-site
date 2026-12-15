@@ -163,8 +163,8 @@
   "name": "Поддержка и практика после мастер-класса",
   "page": "master-klassy",
   "size": 32054,
-  "hash": "b03e8572",
-  "ver": "mk-after@20261215-b03e8572",
+  "hash": "28a638c1",
+  "ver": "mk-after@20261215-28a638c1",
   "icons": 2
  },
  "mk-faq": {
@@ -314,9 +314,9 @@
  "mk-hero": {
   "name": "Обложка «Мастер-классов»",
   "page": "master-klassy",
-  "size": 48037,
-  "hash": "9c3b7824",
-  "ver": "mk-hero@20261215-9c3b7824",
+  "size": 49784,
+  "hash": "1cd3ca56",
+  "ver": "mk-hero@20261215-1cd3ca56",
   "icons": 6
  },
  "mk-schedule": {

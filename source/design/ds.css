@@ -879,6 +879,13 @@
   --pims-mk-speakers-dot:var(--pims-lead-dot);
   --pims-mk-speakers-dot-top:var(--pims-lead-dot-top);
   --pims-mk-speakers-pic-ratio:4 / 5;
+  --pims-hero-nav-square:14px;                         /* квадратики «Обучение для клиник» на обложке «Мастер-классов» */
+  --pims-hero-nav-squares-cols:repeat(3,var(--pims-hero-nav-square));
+  --pims-hero-nav-square-index:0;                       /* номер квадратика задаёт разметка — для задержки вспышки */
+  --pims-hero-nav-square-gap:5px;
+  --pims-hero-nav-square-radius:4px;
+  --pims-hero-nav-square-time:3.6s;
+  --pims-hero-nav-square-step:.18s;
   --pims-mk-speakers-next-date:56px;                   /* плашка с датой в карточке «Ближайший мастер-класс» окна спикера */
   --pims-mk-speakers-next-gap:var(--pims-space-sm);
   --pims-mk-speakers-next-pad:var(--pims-space-xs);
