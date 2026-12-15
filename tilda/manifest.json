@@ -42,9 +42,9 @@
  "atm": {
   "name": "Как проходят мастер-классы",
   "page": "index",
-  "size": 12127,
-  "hash": "add4e130",
-  "ver": "atm@20261211-add4e130",
+  "size": 11924,
+  "hash": "d34f9784",
+  "ver": "atm@20261215-d34f9784",
   "icons": 0
  },
  "preps-b": {
@@ -130,9 +130,9 @@
  "home-mk": {
   "name": "Ближайшие мастер-классы",
   "page": "index",
-  "size": 67218,
-  "hash": "e06cd242",
-  "ver": "home-mk@20261214-e06cd242",
+  "size": 67277,
+  "hash": "d19e8d3a",
+  "ver": "home-mk@20261215-d19e8d3a",
   "icons": 2
  },
  "home-rent": {
@@ -154,9 +154,9 @@
  "mk-speakers": {
   "name": "Мастер-классы ведут практикующие врачи",
   "page": "master-klassy",
-  "size": 42022,
-  "hash": "a494cc1d",
-  "ver": "mk-speakers@20261214-a494cc1d",
+  "size": 42134,
+  "hash": "017372b3",
+  "ver": "mk-speakers@20261215-017372b3",
   "icons": 2
  },
  "mk-after": {
@@ -298,17 +298,17 @@
  "mk-win-sp": {
   "name": "Окно: спикер",
   "page": "master-klassy",
-  "size": 22125,
-  "hash": "8a01b517",
-  "ver": "mk-win-sp@20261214-8a01b517",
+  "size": 29210,
+  "hash": "57dff242",
+  "ver": "mk-win-sp@20261215-57dff242",
   "icons": 0
  },
  "mk-win-mk": {
   "name": "Окно: мастер-класс",
   "page": "master-klassy",
-  "size": 81595,
-  "hash": "fc37406b",
-  "ver": "mk-win-mk@20261214-fc37406b",
+  "size": 81812,
+  "hash": "30ea73ab",
+  "ver": "mk-win-mk@20261215-30ea73ab",
   "icons": 1
  },
  "mk-hero": {
@@ -322,9 +322,9 @@
  "mk-schedule": {
   "name": "Расписание мастер-классов",
   "page": "master-klassy",
-  "size": 62304,
-  "hash": "a8399b42",
-  "ver": "mk-schedule@20261214-a8399b42",
+  "size": 62294,
+  "hash": "7429809b",
+  "ver": "mk-schedule@20261215-7429809b",
   "icons": 1
  },
  "mk-price": {

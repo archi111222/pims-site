@@ -1,7 +1,7 @@
 /* ===== Мастер-классы: расписание ===== */
 (function(){
-var SPX={ponomareva:["Екатерина Пономарёва","Косметолог, дерматовенеролог"],kolke:["Алёна Кольке","Пластический хирург, косметолог"],kuzovleva:["Анна Кузовлева","Пластический хирург"],anganova:["Оюна Анганова","Приглашённый спикер"],abaev:["Заза Абаев","Приглашённый спикер"],svyatogor:["Алексей Святогор","Дерматовенеролог, косметолог"],kodyakov:["Алексей Кодяков","Косметолог, хирург"],boyko:["Наталья Бойко","Дерматовенеролог, косметолог"]};
-var AV={kolke:"av2-kolke",ponomareva:"av2-pono",kodyakov:"av2-kodyakov",svyatogor:"av2-svyatogor",boyko:"av2-boyko"};
+var SPX={ponomareva:["Екатерина Пономарёва","Косметолог, дерматовенеролог"],kolke:["Алёна Кольке","Пластический хирург, косметолог"],kuzovleva:["Анна Кузовлева","Пластический хирург"],anganova:["Оюна Анганова","Приглашённый спикер"],abaev:["Заза Абаев","Косметолог, челюстно-лицевой хирург"],svyatogor:["Алексей Святогор","Дерматовенеролог, косметолог"],kodyakov:["Алексей Кодяков","Косметолог, хирург"],boyko:["Наталья Бойко","Дерматовенеролог, косметолог"]};
+var AV={kolke:"av2-kolke",ponomareva:"av2-pono",kodyakov:"av2-kodyakov",svyatogor:"av2-svyatogor",boyko:"av2-boyko",abaev:"av2-abaev"};
 var COV={inmode:["RF-лифтинг и IPL","mkc2-inmode"],vol:["Монополярный RF","mkc2-vol"],smas:["SMAS-лифтинг","mkc2-smas"],inj:["Препараты","mkc2-inj"],thr:["Нити","mkc2-thr"],hand:["Постановка руки","mkc2-hand"]};
 var CAT=[["all","Все"],["inmode","InMode"],["smas","SMAS-лифтинг"],["vol","Volnewmer"],["inj","Инъекции и нити"]];
 var WD={"пн":"понедельник","вт":"вторник","ср":"среда","чт":"четверг","пт":"пятница","сб":"суббота","вс":"воскресенье"};
@@ -118,7 +118,7 @@ var SP={
   bendlin:{exp:"16 лет",edu:"кандидат медицинских наук",n:"Илья Бендлин",s:"К. м. н., косметолог",role:"Косметолог, дерматовенеролог, автор техники BendLift",rg:["16 лет практики","Автор запатентованной техники BendLift","Курс по SMAS на трёх аппаратах"],c:["Ultraformer III","Ultraformer MPT","BeeLift"]},
   filatova:{exp:"27 лет",n:"Анна Филатова",s:"Косметолог",role:"Косметолог",rg:["27 лет практики"],c:["Ultraformer"]},
   anganova:{n:"Оюна Анганова",s:"Приглашённый спикер"},
-  abaev:{n:"Заза Абаев",s:"Приглашённый спикер"},
+  abaev:{n:"Заза Абаев",s:"Косметолог, челюстно-лицевой хирург"},
   svyatogor:{n:"Алексей Святогор",s:"Дерматовенеролог, косметолог"},
   kodyakov:{n:"Алексей Кодяков",s:"Косметолог, хирург"},
   boyko:{n:"Наталья Бойко",s:"Дерматовенеролог, косметолог"}
@@ -151,18 +151,18 @@ var TYPES={
 };
 var MK=[
   {d:3,m:"ноя",w:"вт",t:"Morpheus8 + Lumecca",p:"Игольчатый RF-лифтинг и фотоомоложение",f:"Теория и практика",sp:["kolke"],type:"inmode",cat:"inmode"},
-  {d:6,m:"ноя",w:"пт",t:"Volnewmer",p:"Монополярный RF-лифтинг лица и тела",f:"Теория и практика",tag:"Новинка",sp:["ponomareva"],type:"vol",cat:"vol"},
+  {d:6,m:"ноя",w:"пт",t:"Volnewmer",p:"Монополярный RF-лифтинг лица и тела",f:"Теория и практика",sp:["ponomareva"],type:"vol",cat:"vol"},
   {d:12,m:"ноя",w:"чт",t:"Полимолочная кислота и пилинг Exo-Clarity",p:"Коллагеностимуляция и пилинг с ПДРН и экзосомами",f:"Под закупку препарата",n:"Полимолочная кислота и пилинг Exo-Clarity System",sp:["anganova"],type:"inj",cat:"inj"},
   {d:13,m:"ноя",w:"пт",t:"Ultraformer III и BeeLift",p:"SMAS-лифтинг лица и тела",f:"Теория и практика",n:"SMAS-лифтинг: Ultraformer III и BeeLift",sp:["ponomareva"],type:"smas",cat:"smas"},
-  {d:17,m:"ноя",w:"вт",t:"Нитевой лифтинг",p:"Нити Gruzdev Trend и методика Triple face lift",f:"Под закупку нитей",n:"Нитевой лифтинг: нити Gruzdev Trend и Triple face lift",sp:["abaev"],type:"thr",cat:"inj"},
-  {d:19,m:"ноя",w:"чт",t:"Постановка руки на Volnewmer",p:"Индивидуальная постановка руки со спикером",f:"Постановка руки",tag:"Новинка",n:"Индивидуальная постановка руки: Volnewmer",ps:"Монополярный RF-лифтинг — один на один со спикером",sp:["kolke"],type:"ind",cat:"vol"},
+  {d:17,m:"ноя",w:"вт",t:"Нитевой лифтинг",p:"Нити Gruzdev Trend и методика Triple face lift",f:"Теория и практика",n:"Нитевой лифтинг: нити Gruzdev Trend и Triple face lift",sp:["abaev"],type:"thr",cat:"inj"},
+  {d:19,m:"ноя",w:"чт",t:"Постановка руки на Volnewmer",p:"Индивидуальная постановка руки со спикером",f:"Постановка руки",n:"Индивидуальная постановка руки: Volnewmer",ps:"Монополярный RF-лифтинг — один на один со спикером",sp:["kolke"],type:"ind",cat:"vol"},
   {d:23,m:"ноя",w:"пн",t:"Morpheus8 + Lumecca",p:"Игольчатый RF-лифтинг и фотоомоложение",f:"Теория и практика",sp:["ponomareva"],type:"inmode",cat:"inmode"},
-  {d:30,m:"ноя",w:"пн",t:"Интенсив по Volnewmer",p:"Интенсив: протоколы, практика и экономика процедуры",f:"Интенсив",tag:"Новинка",n:"Интенсив по Volnewmer",ps:"Протоколы, практика на моделях и экономика процедуры",sp:["kolke"],type:"volint",cat:"vol"},
+  {d:30,m:"ноя",w:"пн",t:"Интенсив по Volnewmer",p:"Интенсив: протоколы, практика и экономика процедуры",f:"Интенсив",n:"Интенсив по Volnewmer",ps:"Протоколы, практика на моделях и экономика процедуры",sp:["kolke"],type:"volint",cat:"vol"},
   {d:4,m:"окт",w:"вс",t:"Постановка руки на Morpheus8 + Lumecca",p:"Индивидуальная постановка руки со спикером",f:"Постановка руки",n:"Индивидуальная постановка руки: Morpheus8 + Lumecca",ps:"Игольчатый RF-лифтинг и фотоомоложение — один на один со спикером",sp:["kuzovleva"],type:"indm",cat:"inmode"},
   {d:6,m:"окт",w:"вт",t:"Morpheus8 + Lumecca",p:"Игольчатый RF-лифтинг и фотоомоложение",f:"Теория и практика",sp:["kolke"],type:"inmode",cat:"inmode"},
   {d:8,m:"окт",w:"чт",t:"Volnewmer",p:"Монополярный RF-лифтинг лица и тела",f:"Теория и практика",sp:["ponomareva"],type:"vol",cat:"vol"},
   {d:12,m:"окт",w:"пн",t:"Juvelook и Lenisna",p:"Инъекционные коллагеностимуляторы",q:"описание уточнить",f:"Под закупку препарата",sp:["svyatogor"],type:"inj",cat:"inj"},
-  {d:15,m:"окт",w:"чт",t:"Нити Gruzdev Trend",p:"Экспертный курс по нитевому лифтингу",f:"Под закупку нитей",n:"Экспертный курс по нитям Gruzdev Trend",sp:["kodyakov"],type:"gt",cat:"inj"},
+  {d:15,m:"окт",w:"чт",t:"Нити Gruzdev Trend",p:"Экспертный курс по нитевому лифтингу",f:"Теория и практика",n:"Экспертный курс по нитям Gruzdev Trend",sp:["kodyakov"],type:"gt",cat:"inj"},
   {d:22,m:"окт",w:"чт",t:"Volnewmer",p:"Монополярный RF-лифтинг лица и тела",f:"Теория и практика",sp:["kolke"],type:"vol",cat:"vol"},
   {d:27,m:"окт",w:"вт",t:"Morpheus8 + Lumecca",p:"Игольчатый RF-лифтинг и фотоомоложение",f:"Теория и практика",sp:["ponomareva"],type:"inmode",cat:"inmode"}
 ];
@@ -196,7 +196,7 @@ function mediaGo(i){mI=(i+MEDIA.length)%MEDIA.length;var m=MEDIA[mI];var g=$("#m
 var WDF=WD,WDS={"пн":"пн","вт":"вт","ср":"ср","чт":"чт","пт":"пт","сб":"сб","вс":"вс"};
 /* окно мастер-класса: каркас pims-modal, содержимое — блок pims-item-window; данные — MK, TYPES, GAL */
 var M=document.createElement("div");M.className="pims-modal pims-modal_size_lg pims-item-window";M.id="mkModal";M.hidden=true;M.setAttribute("data-pims-modal","");
-M.innerHTML='<div class="pims-modal__dialog pims-modal__dialog_actions_2 pims-item-window__dialog" role="dialog" aria-modal="true" aria-labelledby="mkTitle"><div class="pims-modal__actions"><span class="pims-chip pims-chip_color_dark" role="status" data-mk-share-done hidden>Ссылка скопирована</span><button class="pims-btn pims-btn_shape_round pims-btn_color_dark" type="button" data-mk-share aria-label="Поделиться" title="Поделиться"><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-share"/></svg></button><button class="pims-modal__close pims-btn pims-btn_shape_round pims-btn_color_dark" type="button" data-pims-modal-close aria-label="Закрыть"><svg class="pims-icon pims-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>'+
+M.innerHTML='<div class="pims-modal__dialog pims-modal__dialog_actions_2 pims-item-window__dialog" role="dialog" aria-modal="true" aria-labelledby="mkTitle"><div class="pims-modal__actions"><span class="pims-chip pims-chip_color_dark" role="status" data-mk-share-done hidden>Ссылка скопирована</span><button class="pims-btn pims-btn_shape_round pims-btn_color_soft" type="button" data-mk-share aria-label="Поделиться" title="Поделиться"><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-share"/></svg></button><button class="pims-modal__close pims-btn pims-btn_shape_round pims-btn_color_dark" type="button" data-pims-modal-close aria-label="Закрыть"><svg class="pims-icon pims-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>'+
  '<div class="pims-modal__body pims-modal__body_fade pims-item-window__body"><div class="pims-item-window__gallery" id="mkL" data-pims-gallery></div><div class="pims-item-window__content"><div class="pims-item-window__head" id="mkHd"></div><div class="pims-item-window__tabs" id="mkBd"></div></div></div>'+
  '<div class="pims-item-window__bar pims-inverse" id="mkAct"></div></div>';
 document.body.appendChild(M);

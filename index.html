@@ -4840,6 +4840,9 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-item-window__title,.pims-item-window__lead,.pims-item-window__date,.pims-item-window__text,.pims-item-window__note{margin:0}
 .pims-item-window__lead,.pims-item-window__note{color:var(--pims-color-text-secondary)}
 .pims-item-window__date{font-weight:var(--pims-text-weight-semibold)}
+.pims-item-window__speaker{margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer}
+.pims-item-window__speaker:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
+.pims-item-window__speaker-chev{color:var(--pims-color-text-muted)}
 .pims-item-window__tabs{display:flex;flex-direction:column;gap:var(--pims-item-window-stack)}
 .pims-item-window__pane{display:flex;flex-direction:column;gap:var(--pims-item-window-tight)}
 .pims-item-window__pane[hidden]{display:none}
@@ -4988,6 +4991,8 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-mk-speakers__bio[hidden]{display:none}
 .pims-mk-speakers__value{text-align:end}
 .pims-mk-speakers__bio-title{margin:0;padding-block-start:var(--pims-chip-pad-md);color:var(--pims-color-text-muted)}
+.pims-mk-speakers__next{display:grid;gap:var(--pims-chip-gap)}
+.pims-mk-speakers__next-link{justify-self:start;text-align:start}
 .pims-mk-speakers__facts{display:grid;gap:var(--pims-chip-gap);margin:0;padding:0;list-style:none;color:var(--pims-color-text-secondary)}
 .pims-mk-speakers__fact{position:relative;padding-inline-start:var(--pims-mk-speakers-bullet)}
 .pims-mk-speakers__fact::before{content:"";position:absolute;top:var(--pims-mk-speakers-dot-top);left:0;width:var(--pims-mk-speakers-dot);height:var(--pims-mk-speakers-dot);border-radius:var(--pims-radius-pill);background-color:var(--pims-color-highlight)}
@@ -6585,12 +6590,12 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
       <p class="pims-section-head__lead pims-text-lead">Теория в зале, практика на моделях в кабинете, аппараты — рядом. Всё в одном месте на Кременчугской, 11.</p>
     </div>
     <div class="pims-atm__grid">
-      <div class="pims-atm__tile pims-atm__tile_a"><img class="pims-atm__media" src="media/gl-group2.jpg" alt="Врачи после мастер-класса в ПИМС" loading="lazy" style="--pims-atm-pos:50% 0%"></div>
-      <div class="pims-atm__tile pims-atm__tile_b"><img class="pims-atm__media" src="media/bt-theory.jpg" alt="Теория в зале ПИМС" loading="lazy" style="--pims-atm-pos:50% 40%"></div>
+      <div class="pims-atm__tile pims-atm__tile_a"><img class="pims-atm__media" src="media/atm-group.jpg" alt="Врачи после мастер-класса в ПИМС" loading="lazy" style="--pims-atm-pos:50% 15%"></div>
+      <div class="pims-atm__tile pims-atm__tile_b"><img class="pims-atm__media" src="media/atm-theory.jpg" alt="Теория в зале ПИМС" loading="lazy" style="--pims-atm-pos:50% 45%"></div>
       <div class="pims-atm__tile pims-atm__tile_c"><video class="pims-atm__media" data-pims-video src="media/practice.mp4" poster="media/gl-vert.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
       <div class="pims-atm__tile pims-atm__tile_d"><video class="pims-atm__media" data-pims-video src="media/st-learn.mp4" poster="media/st-learn.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
-      <div class="pims-atm__tile pims-atm__tile_e"><img class="pims-atm__media" src="media/bt-practice1.jpg" alt="Практика на модели со спикером" loading="lazy" style="--pims-atm-pos:50% 45%"></div>
-      <div class="pims-atm__tile pims-atm__tile_f"><img class="pims-atm__media" src="media/bt-practice2.jpg" alt="Спикер показывает технику на модели" loading="lazy" style="--pims-atm-pos:60% 40%"></div>
+      <div class="pims-atm__tile pims-atm__tile_e"><img class="pims-atm__media" src="media/atm-practice.jpg" alt="Практика на модели со спикером" loading="lazy" style="--pims-atm-pos:60% 30%"></div>
+      <div class="pims-atm__tile pims-atm__tile_f"><img class="pims-atm__media" src="media/atm-phone.jpg" alt="Спикер размечает лицо модели, врачи снимают на телефон" loading="lazy" style="--pims-atm-pos:50% 35%"></div>
     </div>
   </div>
 </section>
@@ -7146,10 +7151,10 @@ var VTAG='<em class="ctg ctg-v"><b>Временно</b>· из Telegram</em>';
 var RCIMG=["dv-inmode","dv-inmode","dv-uf3","dv-vol","dv-bee","dv-heleo"];
 /* фото аппаратов для карточек каталога — студийные, на розовом фоне, 4:3; у кого нет — вырезанный аппарат RCIMG */
 var CATIMG=["cat-inm2","","cat-uf3","cat-vol","cat-bee","cat-heleo"];
-var HPIMG={"Morpheus8":"rc-m8","Lumecca":"rc-lum","Forma V":"rc-formav"},DVIMG=["rc-m8","rc-lum","rc-uf3","rc-vol","rc-bee","dv-heleo"],DVSIMG=["dv-inmode","dv-inmode","dv-uf3","dv-vol","dv-bee","dv-heleo"],SLIMG=["sl3-inm","sl-lum","sl3-uf3","sl3-vol","sl3-bee","sl3-heleo"],AVIMG={kolke:"av2-kolke",ponomareva:"av2-pono",kodyakov:"av2-kodyakov",svyatogor:"av2-svyatogor",boyko:"av2-boyko"};
+var HPIMG={"Morpheus8":"rc-m8","Lumecca":"rc-lum","Forma V":"rc-formav"},DVIMG=["rc-m8","rc-lum","rc-uf3","rc-vol","rc-bee","dv-heleo"],DVSIMG=["dv-inmode","dv-inmode","dv-uf3","dv-vol","dv-bee","dv-heleo"],SLIMG=["sl3-inm","sl-lum","sl3-uf3","sl3-vol","sl3-bee","sl3-heleo"],AVIMG={kolke:"av2-kolke",ponomareva:"av2-pono",kodyakov:"av2-kodyakov",svyatogor:"av2-svyatogor",boyko:"av2-boyko",abaev:"av2-abaev"};
 function vc(n){return n?" has-v":""}
 function vm(n,alt,tag){return n?'<img class="vimg" src="media/'+n+'.jpg" alt="'+(alt||"")+'" loading="lazy">'+(tag===false?"":VTAG):""}
-var SPN={ponomareva:["Екатерина Пономарёва","Косметолог, дерматовенеролог"],kolke:["Алёна Кольке","Пластический хирург, косметолог"],kuzovleva:["Анна Кузовлева","Пластический хирург"],anganova:["Оюна Анганова","Приглашённый спикер"],abaev:["Заза Абаев","Приглашённый спикер"],svyatogor:["Алексей Святогор","Дерматовенеролог, косметолог"],kodyakov:["Алексей Кодяков","Косметолог, хирург"],boyko:["Наталья Бойко","Дерматовенеролог, косметолог"]};
+var SPN={ponomareva:["Екатерина Пономарёва","Косметолог, дерматовенеролог"],kolke:["Алёна Кольке","Пластический хирург, косметолог"],kuzovleva:["Анна Кузовлева","Пластический хирург"],anganova:["Оюна Анганова","Приглашённый спикер"],abaev:["Заза Абаев","Косметолог, челюстно-лицевой хирург"],svyatogor:["Алексей Святогор","Дерматовенеролог, косметолог"],kodyakov:["Алексей Кодяков","Косметолог, хирург"],boyko:["Наталья Бойко","Дерматовенеролог, косметолог"]};
 /* расписание мастер-классов — одно на сайт: «Ближайшие мастер-классы» на главной и расписание «Мастер-классов» (mk.js берёт его отсюда; окно мастер-класса — свои данные в mk.js).
    d — день, m — номер месяца, y — год (если не 2026), w — день недели; cat — тема фильтра, cv — обложка. Прошедшие и ближайшие — по настоящей дате: прошедший уходит из «Ближайших» сам */
 var MKL=[
