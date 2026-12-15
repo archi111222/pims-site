@@ -627,13 +627,6 @@
   /* _video — плашка «Ближайший» на видео на телефоне («Мастер-классы») */
   --pims-page-hero-video-height:var(--pims-page-hero-media-height);   /* _video: как у всех; на телефоне — крупнее */
   --pims-page-hero-video-tiles:block;                    /* плитки «Ближайший» и «0 ₽»; на телефоне — плашка на видео */
-  --pims-page-hero-next:none;
-  --pims-page-hero-next-inset:var(--pims-space-md);      /* белая плашка «Ближайший» от края видео */
-  --pims-page-hero-next-pad:var(--pims-space-md) calc(var(--pims-arrow-size) + 2 * var(--pims-space-md)) var(--pims-space-md) var(--pims-space-lg);   /* справа — место под круглую стрелку */
-  --pims-page-hero-next-go-end:var(--pims-space-md);
-  --pims-page-hero-next-gap:6px;
-  --pims-page-hero-next-title:20px;
-  --pims-page-hero-next-lines:2;                         /* название — не длиннее 2 строк */
   /* «Контакты»: форма обратного звонка и реквизиты */
   --pims-ct-form-gap:var(--pims-space-md);               /* между частями формы обратного звонка */
   --pims-ct-form-tight:var(--pims-space-2xs);             /* заголовок формы → текст */
@@ -746,6 +739,9 @@
   --pims-ar-quiz-bubble-w:88%;                            /* пузырь с сообщением менеджеру на последнем шаге */
   --pims-ar-quiz-bubble-pad:var(--pims-space-sm) var(--pims-space-md);
   --pims-ar-quiz-bubble-tail:4px;                         /* «хвостик» пузыря у значка чата */
+  --pims-ar-quiz-chat-top:var(--pims-space-md);          /* чат последнего шага — чуть ниже заголовка */
+  --pims-ar-quiz-chat-ic:44px;
+  --pims-ar-quiz-chat-ic-icon:22px;
   --pims-ar-quiz-shift:-6px;                              /* шаг уходит чуть вверх */
   --pims-ar-quiz-opt-cols-2:repeat(2,minmax(0,1fr));    /* «Когда» и «Какой аппарат» — в две колонки; на телефоне в одну */
   /* окно-карточка pims-item-window (мастер-класс, аппарат) */
@@ -882,7 +878,13 @@
   --pims-mk-speakers-bullet:var(--pims-lead-bullet);     /* пункты «О спикере» — с точкой, как в лид-магните */
   --pims-mk-speakers-dot:var(--pims-lead-dot);
   --pims-mk-speakers-dot-top:var(--pims-lead-dot-top);
-  --pims-mk-speakers-pic-ratio:4 / 5;                    /* окно спикера: высота по фото — у всех спикеров одна; на планшете и телефоне — фото полосой */
+  --pims-mk-speakers-pic-ratio:4 / 5;
+  --pims-mk-speakers-next-date:56px;                   /* плашка с датой в карточке «Ближайший мастер-класс» окна спикера */
+  --pims-mk-speakers-next-gap:var(--pims-space-sm);
+  --pims-mk-speakers-next-pad:var(--pims-space-xs);
+  --pims-mk-speakers-next-day:var(--pims-font-size-xl);
+  --pims-mk-speakers-next-month:var(--pims-font-size-4xs);
+  --pims-mk-speakers-next-title:var(--pims-font-size-lg);                    /* окно спикера: высота по фото — у всех спикеров одна; на планшете и телефоне — фото полосой */
   --pims-mk-speakers-modal-pics:auto;
   --pims-mk-speakers-modal-pics-min:0px;
   --pims-mk-speakers-modal-text-min:0px;                 /* на компьютере высоту задаёт фото */
@@ -1028,12 +1030,11 @@
   --pims-home-start-mk-text:50%;
   --pims-home-start-mk-title:9.5em;   /* «Ближайшие / мастер‑классы» в две строки, как «Аренда / аппаратов»; на вертикальном планшете не заходит на фото */
   --pims-home-start-mk-chips:row;                    /* метки в строку; на планшете и телефоне — столбиком */
-  --pims-home-start-mk-pic-w:48%;
-  --pims-home-start-mk-pic-h:auto;
-  --pims-home-start-mk-pic-inset:46% var(--pims-space-sm) var(--pims-space-sm) auto;   /* фото ближайшего мастер-класса — плашкой справа, без растушёвки (Артур, 15 дек.) */
-  --pims-home-start-mk-pic-radius:var(--pims-radius-inner);
-  --pims-home-start-mk-fit:cover;
-  --pims-home-start-mk-pos:60% 45%;
+  --pims-home-start-mk-pic-w:60%;
+  --pims-home-start-mk-pic-h:84%;
+  --pims-home-start-mk-fit:contain;
+  --pims-home-start-mk-pos:right bottom;
+  --pims-home-start-mk-fade:linear-gradient(90deg,transparent 0%,#000 24%);   /* левый край фото уходит в фон — без среза кресла снизу слева, на всех ширинах (приёмка 14 дек., п. 2.3) */
   /* светлая «Аренда аппаратов»: два аппарата справа; уже десктопа — один */
   --pims-home-start-rent-title:7.5em;                /* «Аренда / аппаратов» в две строки */
   --pims-home-start-rent-text:46%;
@@ -2023,10 +2024,10 @@
     --pims-home-start-lift:0px;
     --pims-home-start-zoom:1;
     --pims-home-start-dev-lift:0px;
-    --pims-home-start-mk-text:48%;
+    --pims-home-start-mk-text:58%;
     --pims-home-start-mk-chips:column;
     --pims-home-start-mk-pic-w:54%;
-    --pims-home-start-mk-pic-h:auto;
+    --pims-home-start-mk-pic-h:220px;
     --pims-home-start-chips-max:100%;
     --pims-home-start-mk-fit:cover;
     --pims-home-start-mk-pos:30% 30%;
@@ -2501,7 +2502,7 @@
     --pims-home-start-mk-text:max(58%,180px);          /* на 320 текст в две строки, как было */
     --pims-home-start-mk-chips:column;
     --pims-home-start-mk-pic-w:54%;
-    --pims-home-start-mk-pic-h:auto;
+    --pims-home-start-mk-pic-h:220px;
     --pims-home-start-chips-max:100%;
     --pims-home-start-mk-fit:cover;
     --pims-home-start-mk-pos:30% 30%;
@@ -2550,15 +2551,10 @@
     --pims-page-hero-gap:var(--pims-space-xs);
     --pims-page-hero-media-height:360px;
     --pims-page-hero-video-height:120vw;               /* видео крупно */
-    --pims-page-hero-next:block;                       /* «Мастер-классы»: плашка «Ближайший» на видео — только на телефоне */
     --pims-page-hero-video-tiles:none;
     --pims-page-hero-lead-full:none;                   /* «Аренда»: на телефоне короткая подводка */
     --pims-page-hero-lead-short:inline;
     --pims-page-hero-facts-wide:none;
-    --pims-page-hero-next-inset:var(--pims-space-sm);
-    --pims-page-hero-next-pad:var(--pims-space-sm) calc(var(--pims-arrow-size) + 2 * var(--pims-space-sm)) var(--pims-space-sm) var(--pims-space-md);
-    --pims-page-hero-next-go-end:var(--pims-space-sm);
-    --pims-page-hero-next-title:18px;
     --pims-page-hero-pad:10px var(--pims-layout-gutter) var(--pims-space-md);
     --pims-page-hero-flow:40px;
     --pims-notfound-shift:0px;

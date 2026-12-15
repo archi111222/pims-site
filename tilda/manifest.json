@@ -18,9 +18,9 @@
  "start": {
   "name": "С чего начать",
   "page": "index",
-  "size": 22151,
-  "hash": "ed041993",
-  "ver": "start@20261215-ed041993",
+  "size": 21951,
+  "hash": "ea4c46c9",
+  "ver": "start@20261215-ea4c46c9",
   "icons": 1
  },
  "footer": {
@@ -186,9 +186,9 @@
  "ct-hero": {
   "name": "Обложка «Контакты»",
   "page": "kontakty",
-  "size": 48228,
-  "hash": "81a545c7",
-  "ver": "ct-hero@20261215-81a545c7",
+  "size": 48936,
+  "hash": "81796d7f",
+  "ver": "ct-hero@20261215-81796d7f",
   "icons": 9
  },
  "ct-contacts": {
@@ -250,9 +250,9 @@
  "ar-hero": {
   "name": "Обложка «Аренды»",
   "page": "arenda",
-  "size": 52653,
-  "hash": "799a4f88",
-  "ver": "ar-hero@20261215-799a4f88",
+  "size": 52722,
+  "hash": "83f96958",
+  "ver": "ar-hero@20261215-83f96958",
   "icons": 9
  },
  "ar-rent": {
@@ -266,9 +266,9 @@
  "ar-quiz": {
   "name": "Аренда: забронируйте аппарат (квиз)",
   "page": "arenda",
-  "size": 54132,
-  "hash": "96cc791e",
-  "ver": "ar-quiz@20261215-96cc791e",
+  "size": 55028,
+  "hash": "88b1c6cd",
+  "ver": "ar-quiz@20261215-88b1c6cd",
   "icons": 4
  },
  "ar-earn": {
@@ -298,9 +298,9 @@
  "mk-win-sp": {
   "name": "Окно: спикер",
   "page": "master-klassy",
-  "size": 29118,
-  "hash": "7752ab58",
-  "ver": "mk-win-sp@20261215-7752ab58",
+  "size": 31079,
+  "hash": "a882442d",
+  "ver": "mk-win-sp@20261215-a882442d",
   "icons": 0
  },
  "mk-win-mk": {

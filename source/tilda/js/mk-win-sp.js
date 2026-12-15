@@ -9,7 +9,7 @@
     /* классы того, что окно копирует из карточки: по этим строкам сборщик кладёт их стили в блок окна */
     var COPIED = ['pims-photo-modal__img pims-photo-modal__img_face', 'pims-mk-speakers__initials', 'pims-mk-speakers__bio', 'pims-mk-speakers__bio-title',
       'pims-mk-speakers__facts', 'pims-mk-speakers__fact', 'pims-mk-speakers__value', 'pims-kv', 'pims-kv__label', 'pims-kv__value', 'pims-text-eyebrow', 'pims-text-body',
-      'pims-mk-speakers__next', 'pims-link pims-link_strong pims-mk-speakers__next-link'];
+      'pims-mk-speakers__next', 'pims-mk-speakers__next-date', 'pims-mk-speakers__next-day', 'pims-mk-speakers__next-month', 'pims-mk-speakers__next-text', 'pims-mk-speakers__next-label', 'pims-mk-speakers__next-title', 'pims-mk-speakers__next-go'];
     var pic = M.querySelector('#spPic'), bio = M.querySelector('#spBio');
     var openSp = function (c) {
       if (typeof c === 'object' && !c.querySelector('.pims-speaker-card__name')) c = c.dataset.sp;   /* строка спикера в окне мастер-класса — берём его карточку из ленты */
@@ -24,8 +24,10 @@
       bio.innerHTML = b ? b.outerHTML : ''; if (bio.firstChild) bio.firstChild.hidden = false;
       /* «Ближайший мастер-класс» этого спикера — из списка окна мастер-класса (window.pimsMK); нажатие открывает его окно */
       var k = c.getAttribute('data-sp-key'), mk = window.pimsMK, nx = k && mk ? mk.up.filter(function (x) { return (x.sp || []).indexOf(k) > -1; })[0] : null;
-      if (nx && bio.firstChild) bio.firstChild.insertAdjacentHTML('beforeend', '<div class="pims-mk-speakers__next"><h4 class="pims-mk-speakers__bio-title pims-text-eyebrow">Ближайший мастер-класс</h4>' +
-        '<button class="pims-link pims-link_strong pims-mk-speakers__next-link" type="button" data-sp-mk="' + nx.i + '">' + nx.d + ' ' + (MF[nx.m] || nx.m) + ' · ' + esc(nx.t) + '</button></div>');
+      if (nx && bio.firstChild) bio.firstChild.insertAdjacentHTML('beforeend', '<button class="pims-mk-speakers__next" type="button" data-sp-mk="' + nx.i + '">' +
+        '<span class="pims-mk-speakers__next-date"><b class="pims-mk-speakers__next-day">' + nx.d + '</b><span class="pims-mk-speakers__next-month">' + (MF[nx.m] || nx.m) + '</span></span>' +
+        '<span class="pims-mk-speakers__next-text"><span class="pims-mk-speakers__next-label pims-text-eyebrow">Ближайший мастер-класс</span><b class="pims-mk-speakers__next-title">' + esc(nx.t) + '</b></span>' +
+        '<svg class="pims-icon pims-mk-speakers__next-go" aria-hidden="true" viewBox="8.6 5.1 7.8 13.8"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m9.5 6 6 6-6 6"/></svg></button>');
       document.querySelectorAll('[data-pims-modal]').forEach(function (m) { if (m !== M && !m.hidden) P.modal.close(m); });
       P.modal.open(M);
     };
