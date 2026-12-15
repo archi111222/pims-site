@@ -692,7 +692,7 @@
   --pims-ar-earn-row-pad:14px 20px 14px 14px;
   --pims-ar-earn-list-gap:var(--pims-space-xs);
   --pims-ar-earn-thumb:72px;
-  --pims-ar-earn-thumb-img:165%;                       /* верх аппарата крупно, без колёс */
+  --pims-ar-earn-thumb-img:80%;                        /* аппарат целиком, с воздухом вокруг */
   --pims-ar-earn-value:20px;
   --pims-ar-earn-net-pad:6px 12px;
   --pims-ar-earn-go-display:block;                      /* круглая стрелка; на телефоне — красный шеврон у названия */
@@ -741,17 +741,6 @@
   --pims-ar-quiz-pick:340ms;                              /* выбранный вариант виден, прежде чем шаг сменится */
   --pims-ar-quiz-bleed:0px;                               /* на телефоне — во всю ширину экрана (Артур, 9 дек.) */
   --pims-ar-quiz-note-size:var(--pims-text-caption-size); /* подпись варианта; на телефоне мельче — вариантам свободнее */
-  --pims-ar-quiz-foot:none;                              /* Марина отдельной строкой — на планшете и телефоне (на компьютере она в шапке превью) */
-  --pims-ar-quiz-preview:block;                           /* мини-превью чата — компьютер и ноутбук; на планшете и телефоне нет */
-  --pims-ar-quiz-preview-bleed:calc(-1 * var(--pims-space-3xl));   /* превью выходит на нижнее поле плашки (= её отступ) */
-  --pims-ar-quiz-phone-w:190px;                           /* телефон постоянного размера; если места по высоте мало — низ уходит за край, как у брошюры гайда */
-  --pims-ar-quiz-phone-h:280px;
-  --pims-ar-quiz-phone-pad:var(--pims-space-sm);
-  --pims-ar-quiz-phone-radius:var(--pims-radius-xl);
-  --pims-ar-quiz-phone-text:var(--pims-font-size-4xs);
-  --pims-ar-quiz-phone-ava:20px;
-  --pims-ar-quiz-phone-msg:92%;
-  --pims-ar-quiz-phone-msg-pad:var(--pims-space-xs) var(--pims-space-sm);
   --pims-ar-quiz-bubble-w:88%;                            /* пузырь с сообщением менеджеру на последнем шаге */
   --pims-ar-quiz-bubble-pad:var(--pims-space-sm) var(--pims-space-md);
   --pims-ar-quiz-shift:-6px;                              /* шаг уходит чуть вверх */
@@ -880,6 +869,8 @@
   --pims-mk-after-leading:.92;
   --pims-mk-after-card-pad:var(--pims-space-xs);
   --pims-mk-after-device-end:var(--pims-space-md);
+  --pims-mk-after-device-height:118%;                  /* аппарат крупнее; колёса уходят за нижний край */
+  --pims-mk-after-device-drop:-20%;
   --pims-mk-after-body-pad:var(--pims-space-md) var(--pims-space-md) var(--pims-space-sm);
   --pims-mk-after-dot-index:0;
   /* «Мастер-классы ведут практикующие врачи» — спикеры на «Мастер-классах» */
@@ -1587,7 +1578,7 @@
   --pims-footer-title-size:12px;
   --pims-footer-title-tracking:.06em;
   --pims-footer-small:13px;                          /* описание, реквизиты, нижняя строка */
-  --pims-footer-legal-cols:minmax(0,1fr) minmax(0,2.3fr);
+  --pims-footer-legal-cols:var(--pims-footer-cols);   /* «Важно» — по колонкам подвала: заголовок под логотипом, абзацы под меню */
   --pims-footer-section-pad:24px;
   --pims-footer-warn-size:16px;
   --pims-footer-warn-tracking:.06em;
@@ -1601,7 +1592,7 @@
   --pims-footer-social-row-gap:8px;
   --pims-footer-col-inner-gap:16px;
   --pims-footer-contact-gap:10px;
-  --pims-footer-legal-gap:20px 32px;
+  --pims-footer-legal-gap:20px var(--pims-footer-col-gap);
   --pims-footer-legal-block-gap:8px;
   --pims-footer-warn-pad:16px;
   --pims-footer-bottom-gap:12px 32px;
@@ -1769,7 +1760,6 @@
     --pims-page-hero-bottom-cols:minmax(0,1fr);
     --pims-quiz-title-size:var(--pims-font-size-4xl);
     --pims-ar-quiz-pad:var(--pims-space-2xl);
-    --pims-ar-quiz-preview-bleed:calc(-1 * var(--pims-space-2xl));
     --pims-ar-quiz-box-pad:var(--pims-space-lg);
     --pims-ar-earn-thumb:60px;
     --pims-ar-earn-cell-pad:0 var(--pims-space-xs) 0 var(--pims-space-md);
@@ -1856,6 +1846,7 @@
     --pims-footer-cols:repeat(3,minmax(0,1fr)) minmax(0,1.3fr);
     --pims-footer-about-span:1 / -1;
     --pims-footer-col-gap:20px;
+    --pims-footer-legal-cols:minmax(0,1fr);
     --pims-link-card-body-gap:4px;
     --pims-home-hero-radius:0 0 var(--pims-radius-xl) var(--pims-radius-xl);
     --pims-home-hero-pad-bottom:var(--pims-space-md);
@@ -2120,8 +2111,6 @@
     --pims-page-hero-bottom-cols:minmax(0,1fr);
     --pims-quiz-title-size:var(--pims-text-h2-size);
     --pims-ar-quiz-cols:minmax(0,1fr);
-    --pims-ar-quiz-preview:none;
-    --pims-ar-quiz-foot:flex;
     --pims-ar-quiz-pad:var(--pims-space-2xl);
     --pims-ar-quiz-box-pad:var(--pims-space-lg);
     --pims-ar-earn-cols:minmax(0,1fr) auto;
@@ -2683,8 +2672,6 @@
     --pims-tab-rich-label:14px;
     --pims-quiz-title-size:var(--pims-text-h2-size);
     --pims-ar-quiz-cols:minmax(0,1fr);
-    --pims-ar-quiz-preview:none;
-    --pims-ar-quiz-foot:flex;
     --pims-ar-quiz-bleed:calc(-1 * var(--pims-layout-gutter));
     --pims-ar-quiz-note-size:var(--pims-font-size-3xs);
     --pims-ar-quiz-pad:var(--pims-space-lg) var(--pims-space-md);
