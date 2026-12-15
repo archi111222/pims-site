@@ -42,9 +42,9 @@
  "atm": {
   "name": "Как проходят мастер-классы",
   "page": "index",
-  "size": 11924,
-  "hash": "d34f9784",
-  "ver": "atm@20261215-d34f9784",
+  "size": 12160,
+  "hash": "f955ec0d",
+  "ver": "atm@20261215-f955ec0d",
   "icons": 0
  },
  "preps-b": {
@@ -130,9 +130,9 @@
  "home-mk": {
   "name": "Ближайшие мастер-классы",
   "page": "index",
-  "size": 67277,
-  "hash": "d19e8d3a",
-  "ver": "home-mk@20261215-d19e8d3a",
+  "size": 67336,
+  "hash": "6c656282",
+  "ver": "home-mk@20261215-6c656282",
   "icons": 2
  },
  "home-rent": {
@@ -298,17 +298,17 @@
  "mk-win-sp": {
   "name": "Окно: спикер",
   "page": "master-klassy",
-  "size": 29210,
-  "hash": "57dff242",
-  "ver": "mk-win-sp@20261215-57dff242",
+  "size": 29012,
+  "hash": "c5110c96",
+  "ver": "mk-win-sp@20261215-c5110c96",
   "icons": 0
  },
  "mk-win-mk": {
   "name": "Окно: мастер-класс",
   "page": "master-klassy",
-  "size": 81812,
-  "hash": "30ea73ab",
-  "ver": "mk-win-mk@20261215-30ea73ab",
+  "size": 81614,
+  "hash": "098e9642",
+  "ver": "mk-win-mk@20261215-098e9642",
   "icons": 1
  },
  "mk-hero": {
@@ -322,9 +322,9 @@
  "mk-schedule": {
   "name": "Расписание мастер-классов",
   "page": "master-klassy",
-  "size": 62294,
-  "hash": "7429809b",
-  "ver": "mk-schedule@20261215-7429809b",
+  "size": 62353,
+  "hash": "1033db38",
+  "ver": "mk-schedule@20261215-1033db38",
   "icons": 1
  },
  "mk-price": {
