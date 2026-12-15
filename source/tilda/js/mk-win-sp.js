@@ -12,7 +12,8 @@
       'pims-mk-speakers__next', 'pims-link pims-link_strong pims-mk-speakers__next-link'];
     var pic = M.querySelector('#spPic'), bio = M.querySelector('#spBio');
     var openSp = function (c) {
-      if (typeof c !== 'object') c = document.querySelector('[data-sp="' + c + '"]');
+      if (typeof c === 'object' && !c.querySelector('.pims-speaker-card__name')) c = c.dataset.sp;   /* строка спикера в окне мастер-класса — берём его карточку из ленты */
+      if (typeof c !== 'object') c = document.querySelector('[data-sp-key][data-sp="' + c + '"]');
       if (!c) return;
       var ph = c.querySelector('.pims-speaker-card__photo, .pims-mk-speakers__initials'), b = c.querySelector('.pims-mk-speakers__bio');
       pic.innerHTML = '';
