@@ -2,9 +2,9 @@
  "header": {
   "name": "Шапка и меню",
   "page": "index",
-  "size": 49607,
-  "hash": "c2699598",
-  "ver": "header@20261215-c2699598",
+  "size": 49629,
+  "hash": "5cca42f8",
+  "ver": "header@20261215-5cca42f8",
   "icons": 5
  },
  "home-hero": {
@@ -26,17 +26,17 @@
  "footer": {
   "name": "Подвал",
   "page": "index",
-  "size": 39576,
-  "hash": "9f5fcdd6",
-  "ver": "footer@20261214-9f5fcdd6",
+  "size": 39721,
+  "hash": "8027647e",
+  "ver": "footer@20261215-8027647e",
   "icons": 7
  },
  "win-call": {
   "name": "Окно: заказать звонок",
   "page": "index",
-  "size": 30739,
-  "hash": "0bd715d0",
-  "ver": "win-call@20261214-0bd715d0",
+  "size": 30648,
+  "hash": "c991c608",
+  "ver": "win-call@20261215-c991c608",
   "icons": 1
  },
  "atm": {
@@ -162,9 +162,9 @@
  "mk-after": {
   "name": "Поддержка и практика после мастер-класса",
   "page": "master-klassy",
-  "size": 31926,
-  "hash": "42cbad95",
-  "ver": "mk-after@20261211-42cbad95",
+  "size": 32054,
+  "hash": "b03e8572",
+  "ver": "mk-after@20261215-b03e8572",
   "icons": 2
  },
  "mk-faq": {
@@ -266,17 +266,17 @@
  "ar-quiz": {
   "name": "Аренда: забронируйте аппарат (квиз)",
   "page": "arenda",
-  "size": 56457,
-  "hash": "0072f56b",
-  "ver": "ar-quiz@20261214-0072f56b",
+  "size": 54145,
+  "hash": "58624ba3",
+  "ver": "ar-quiz@20261215-58624ba3",
   "icons": 4
  },
  "ar-earn": {
   "name": "Аренда: заработок на аппарате",
   "page": "arenda",
-  "size": 49683,
-  "hash": "f3e487b6",
-  "ver": "ar-earn@20261214-f3e487b6",
+  "size": 49678,
+  "hash": "b02782df",
+  "ver": "ar-earn@20261215-b02782df",
   "icons": 2
  },
  "ar-reviews": {
