@@ -1088,7 +1088,6 @@
   --pims-home-start-mk-pic-h:84%;
   --pims-home-start-mk-fit:contain;
   --pims-home-start-mk-pos:right bottom;
-  --pims-home-start-mk-fade:linear-gradient(90deg,transparent 0%,#000 24%);   /* левый край фото уходит в фон — без среза кресла снизу слева, на всех ширинах (приёмка 14 дек., п. 2.3) */
   /* светлая «Аренда аппаратов»: два аппарата справа; уже десктопа — один */
   --pims-home-start-rent-title:7.5em;                /* «Аренда / аппаратов» в две строки */
   --pims-home-start-rent-text:46%;
