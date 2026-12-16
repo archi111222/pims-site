@@ -6,7 +6,8 @@ import os, re, shutil, sys
 D=os.path.dirname(os.path.abspath(__file__))+'/'
 args=[a for a in sys.argv[1:] if not a.startswith('--')]
 O=os.path.abspath(args[0] if args else os.path.join(D,'..','..'))+'/'
-PAGES={'glavnaya':'index.html','mk':'master-klassy.html','arenda':'arenda.html','kontakty':'kontakty.html'}
+PAGES={'glavnaya':'index.html','mk':'master-klassy.html','arenda':'arenda.html','kontakty':'kontakty.html',
+       'oferta':'oferta.html','oplata':'oplata.html','politika':'politika.html','soglasie':'soglasie.html'}   # документы — 16 дек., source/gen/doc
 IDS={'BTTAFfknzxJcR5ME3dqsDj':'index.html','MgEtoEobnKeekMLqn8AYn1':'master-klassy.html','URE4EdpPvRcacf6s7UaLmV':'arenda.html'}
 os.makedirs(O+'media',exist_ok=True)
 need=set()

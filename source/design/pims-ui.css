@@ -798,6 +798,9 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-footer__legal-block{display:grid;grid-column:var(--pims-grid-full);grid-template-columns:subgrid;align-items:start;row-gap:var(--pims-footer-legal-block-gap)}
 .pims-footer__legal-title{color:var(--pims-color-text-inverse-ghost)}
 .pims-footer__legal-text{margin:0}
+.pims-footer__pay{display:grid;align-content:start;row-gap:var(--pims-footer-legal-block-gap)}   /* «Принимаем к оплате» — в строке «Важно», в колонке «Контакты» (16 дек.) */
+.pims-footer__pay-row{display:flex;flex-wrap:wrap;gap:var(--pims-footer-pay-gap)}
+.pims-footer__pay-logo{display:block;width:var(--pims-footer-pay-width);height:var(--pims-footer-pay-height);color:var(--pims-color-text-inverse-muted)}
 .pims-footer__warning{margin:0;padding-block:var(--pims-footer-warn-pad);border-top:1px solid var(--pims-color-line-inverse);border-bottom:1px solid var(--pims-color-line-inverse);font-size:var(--pims-footer-warn-size);font-weight:var(--pims-text-weight-semibold);line-height:var(--pims-text-eyebrow-leading);letter-spacing:var(--pims-footer-warn-tracking);text-align:var(--pims-footer-warn-align);text-transform:uppercase;color:var(--pims-color-text-inverse-ghost)}
 .pims-footer__bottom{display:grid;grid-template-columns:var(--pims-footer-bottom-cols);grid-template-areas:var(--pims-footer-bottom-areas);align-items:center;gap:var(--pims-footer-bottom-gap);padding-block-start:var(--pims-footer-section-pad);font-size:var(--pims-footer-small);line-height:var(--pims-text-card-leading);color:var(--pims-color-text-inverse-faint)}
 .pims-footer__copy{grid-area:copy;white-space:nowrap}
@@ -1372,6 +1375,29 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-notfound{--pims-page-hero-cols:var(--pims-notfound-cols);--pims-page-hero-panel-col:var(--pims-notfound-panel-col)}
 .pims-notfound__spacer{flex:none;height:var(--pims-header-btn-size)}
 .pims-notfound__main{box-sizing:border-box;align-self:center;width:100%;max-width:var(--pims-layout-max);padding-inline-start:var(--pims-notfound-shift)}   /* текст — по линии логотипа шапки сайта */
+
+/* ---------- Блок: страница документа pims-doc (16 дек.) ----------
+   Где: «Договор-оферта», «Оплата и возврат», «Политика конфиденциальности», «Согласие на обработку данных». Тексты — source/gen/doc/*.md, страницы собирает source/gen/doc/make_doc.py.
+   Обложка — pims-page-hero без фото (pims-doc-hero: плашка во всю ширину), под ней __in: слева __nav — список документов (__link, текущий _current), справа __body с текстом:
+   __h (+ pims-text-h3; первый — _first без отступа сверху), __p и __list (+ pims-text-body), __item; ссылки в тексте — pims-link _underline. Планшет и телефон — список строкой над текстом. */
+.pims-doc-hero{--pims-page-hero-cols:var(--pims-doc-hero-cols);--pims-page-hero-panel-col:var(--pims-doc-hero-panel-col)}
+.pims-doc{padding-block-end:var(--pims-space-section)}
+.pims-doc__in{display:grid;grid-template-columns:var(--pims-doc-cols);align-items:start;column-gap:var(--pims-doc-col-gap);row-gap:var(--pims-doc-row-gap)}
+.pims-doc__nav{position:var(--pims-doc-nav-pos);top:var(--pims-doc-nav-top);display:flex;flex-direction:var(--pims-doc-nav-dir);flex-wrap:wrap;align-items:flex-start;gap:var(--pims-doc-nav-gap)}
+.pims-doc__link{display:flex;align-items:center;min-height:var(--pims-header-link-height);padding:0 var(--pims-header-link-pad);border-radius:var(--pims-radius-pill);color:var(--pims-color-text-secondary);font-family:var(--pims-text-family-body);font-weight:var(--pims-text-weight-medium);font-size:var(--pims-tab-text);line-height:var(--pims-leading-tight);text-decoration:none;transition:background-color var(--pims-duration-fast),color var(--pims-duration-fast)}
+.pims-doc__link:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
+.pims-doc__link:active{background-color:var(--pims-color-surface)}
+.pims-doc__link_current{background-color:var(--pims-color-surface);color:var(--pims-color-text)}
+.pims-doc__body{display:flex;flex-direction:column;gap:var(--pims-doc-flow);min-width:0;color:var(--pims-color-text)}   /* абзацы, списки и заголовки — через gap; перед заголовком раздела — больше (__h) */
+.pims-doc__h{margin:0;padding-block-start:calc(var(--pims-doc-head-gap) - var(--pims-doc-flow))}
+.pims-doc__h_first{padding-block-start:0}
+.pims-doc__p{margin:0;text-wrap:pretty}   /* длинные абзацы — обычный перенос, не выравнивание строк по длине */
+.pims-doc__list{display:grid;gap:var(--pims-doc-item-gap);margin:0;padding-inline-start:var(--pims-doc-list-indent)}
+.pims-doc__item{text-wrap:pretty}
+.pims-doc__item::marker{color:var(--pims-color-accent)}
+@media (hover:hover){
+  .pims-doc__link:hover{background-color:var(--pims-color-surface);color:var(--pims-color-text)}
+}
 
 /* ---------- Блок: форма обратного звонка pims-ct-form ----------
    Где: «Контакты» — в блоке контактов вместо карты. Белая карточка с тенью, как карточка Марины рядом, и по её высоте; форма __form (как окно «Заказать звонок»): __head (__title, __text) сверху, __fields (имя и телефон — pims-field), согласие pims-field_type_check и кнопка — к низу карточки (приёмка 14 дек., п. 5.3).

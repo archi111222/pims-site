@@ -7,6 +7,10 @@ source/design/ui-kit.html
 source/design/mk.html
 source/design/arenda.html
 source/design/kontakty.html
+source/design/oferta.html
+source/design/oplata.html
+source/design/politika.html
+source/design/soglasie.html
 # локальный сервер Артура
 serve.ps1
 запустить.bat

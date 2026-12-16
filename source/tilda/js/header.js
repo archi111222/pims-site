@@ -3,7 +3,11 @@
   var all = document.getElementById('allrecords');
   var edit = !!all && all.getAttribute('data-tilda-mode') === 'edit';
   var al = (all && all.getAttribute('data-tilda-page-alias')) || location.pathname.replace(/^\/+/, '').split('/')[0];
-  var pg = /^master-klassy/.test(al) ? 'master-klassy' : /^arenda/.test(al) ? 'arenda' : /^kontakty/.test(al) ? 'kontakty' : 'index';
+  var doc = /^(oferta|oplata|politika|soglasie)/.test(al);   /* страницы документов (16 дек.): один вариант шапки — список документов, текущий по адресу */
+  var pg = doc ? 'oferta' : /^master-klassy/.test(al) ? 'master-klassy' : /^arenda/.test(al) ? 'arenda' : /^kontakty/.test(al) ? 'kontakty' : 'index';
+  if (doc) root.querySelectorAll('[data-pims-page="oferta"] .pims-header__link').forEach(function (a) {
+    a.classList.toggle('pims-header__link_current', a.getAttribute('href') === '/' + al.split(/[?#]/)[0]);
+  });
   root.querySelectorAll('[data-pims-page]').forEach(function (n) { n.hidden = n.getAttribute('data-pims-page') !== pg; });
   var here = pg === 'index' ? '/' : '/' + pg;
   root.querySelectorAll('.pims-menu__item').forEach(function (a) {

@@ -4,7 +4,7 @@ import os, re, shutil
 D = os.path.dirname(os.path.abspath(__file__))
 ds = open(os.path.join(D, 'ds.css'), encoding='utf-8').read()
 INTER = '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">'
-for name in ('glavnaya', 'ui-kit', 'mk', 'arenda', 'kontakty'):
+for name in ('glavnaya', 'ui-kit', 'mk', 'arenda', 'kontakty', 'oferta', 'oplata', 'politika', 'soglasie'):
     src = os.path.join(D, name + '.src.html')
     if not os.path.exists(src):
         continue

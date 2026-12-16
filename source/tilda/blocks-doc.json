@@ -1,0 +1,38 @@
+{
+  "doc-oferta": {
+    "page": "oferta",
+    "name": "Документ: Договор-оферта",
+    "roots": [
+      "#dochero",
+      "#doc"
+    ],
+    "js": "doc-page"
+  },
+  "doc-oplata": {
+    "page": "oplata",
+    "name": "Документ: Оплата и возврат",
+    "roots": [
+      "#dochero",
+      "#doc"
+    ],
+    "js": "doc-page"
+  },
+  "doc-politika": {
+    "page": "politika",
+    "name": "Документ: Политика конфиденциальности",
+    "roots": [
+      "#dochero",
+      "#doc"
+    ],
+    "js": "doc-page"
+  },
+  "doc-soglasie": {
+    "page": "soglasie",
+    "name": "Документ: Согласие на обработку данных",
+    "roots": [
+      "#dochero",
+      "#doc"
+    ],
+    "js": "doc-page"
+  }
+}

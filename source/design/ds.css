@@ -645,7 +645,7 @@
   --pims-ct-form-gap:var(--pims-space-md);               /* между частями формы обратного звонка */
   --pims-ct-form-tight:var(--pims-space-2xs);             /* заголовок формы → текст */
   --pims-ct-form-cols:repeat(2,minmax(0,1fr));         /* имя и телефон рядом; на планшете и телефоне друг под другом */
-  --pims-ct-req-cols:repeat(5,minmax(0,1fr));          /* реквизиты в строку; ноутбук 3, планшет 2, телефон 1 */
+  --pims-ct-req-cols:repeat(3,minmax(0,1fr));          /* шесть строк реквизитов (с почтой, 16 дек.) — по три; планшет 2, телефон 1 */
   --pims-ct-req-item-pad:var(--pims-space-md);             /* ячейка реквизита; на столько же уже поле карточки — текст на линии карточек выше */
   --pims-ct-req-gap:var(--pims-space-md);                  /* шапка реквизитов → список */
   --pims-ct-req-copy-more:inline;                         /* «Скопировать реквизиты»; на телефоне — «Скопировать» */
@@ -1708,6 +1708,24 @@
   --pims-cookie-gap:var(--pims-space-md);
   --pims-cookie-pad:var(--pims-space-md) var(--pims-space-md) var(--pims-space-md) var(--pims-space-lg);
   --pims-cookie-radius:var(--pims-fab-pop-radius);   /* как окошко «Менеджер на связи» */
+  /* страницы документов: оферта, оплата и возврат, политика, согласие (16 дек.) */
+  --pims-doc-hero-cols:minmax(0,1fr);                /* обложка без фото: плашка во всю ширину */
+  --pims-doc-hero-panel-col:1 / -1;
+  --pims-doc-cols:minmax(0,280px) minmax(0,760px);   /* слева — список документов, справа — текст удобной ширины */
+  --pims-doc-col-gap:var(--pims-space-6xl);
+  --pims-doc-row-gap:var(--pims-space-2xl);
+  --pims-doc-nav-pos:sticky;                         /* список документов едет рядом с текстом; планшет и телефон — над текстом */
+  --pims-doc-nav-top:var(--pims-space-xl);
+  --pims-doc-nav-dir:column;
+  --pims-doc-nav-gap:var(--pims-space-2xs);
+  --pims-doc-flow:var(--pims-space-md);              /* между абзацами */
+  --pims-doc-head-gap:var(--pims-space-4xl);         /* перед заголовком раздела */
+  --pims-doc-item-gap:var(--pims-space-xs);          /* между пунктами списка */
+  --pims-doc-list-indent:var(--pims-space-xl);
+  /* подвал: логотипы платёжных систем */
+  --pims-footer-pay-height:28px;
+  --pims-footer-pay-width:44px;                      /* пропорции значков 780 × 500 */
+  --pims-footer-pay-gap:var(--pims-space-xs);
   /* страница 404 (только Тильда) */
   --pims-notfound-cols:minmax(0,1fr);                /* обложка без видео: плашка во всю ширину на всех диапазонах */
   --pims-notfound-panel-col:1 / -1;
@@ -1749,6 +1767,8 @@
     --pims-home-start-mk-pic-end:-2%;              /* на ноутбуке чуть меньше — прибор Dawei целиком */
     --pims-hero-nav-flush-size:136px;
     --pims-space-section:var(--pims-space-8xl);
+    --pims-doc-cols:minmax(0,240px) minmax(0,1fr);
+    --pims-doc-col-gap:var(--pims-space-5xl);
     --pims-space-section-head:var(--pims-space-4xl);
     --pims-space-panel-pad:var(--pims-space-3xl);
     --pims-text-h1-size:60px;
@@ -1862,6 +1882,10 @@
     --pims-layout-gutter:var(--pims-space-2xl);
     --pims-layout-edge:var(--pims-space-2xl);
     --pims-space-section:var(--pims-space-7xl);
+    --pims-doc-cols:minmax(0,1fr);                     /* список документов — строкой над текстом */
+    --pims-doc-nav-pos:static;
+    --pims-doc-nav-dir:row;
+    --pims-doc-head-gap:var(--pims-space-2xl);
     --pims-space-section-head:var(--pims-space-xl);
     --pims-space-card-gap:var(--pims-space-md);
     --pims-space-card-pad:var(--pims-space-md);
@@ -2284,6 +2308,10 @@
     --pims-layout-gutter:var(--pims-space-md);
     --pims-layout-edge:var(--pims-space-xs);
     --pims-space-section:var(--pims-space-6xl);
+    --pims-doc-cols:minmax(0,1fr);                     /* список документов — строкой над текстом */
+    --pims-doc-nav-pos:static;
+    --pims-doc-nav-dir:row;
+    --pims-doc-head-gap:var(--pims-space-2xl);
     --pims-space-section-head:var(--pims-space-xl);
     --pims-space-card-gap:var(--pims-space-xs);
     --pims-space-card-pad:var(--pims-space-md);

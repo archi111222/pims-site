@@ -9,6 +9,7 @@
 - `gen/mk/make_mk.py` → `mk.src.html` («Мастер-классы»): берёт главную, скрывает лишние блоки, добавляет `hero.html`, `blocks.html`, `mk.css`, `mk.js`.
 - `gen/ar/make_ar.py` → `arenda.src.html` («Аренда»): так же, плюс `ar.css`, `ar.js`; использует и `mk.css`.
 - `gen/ct/make_ct.py` → `kontakty.src.html` («Контакты»): `hero.html`, `form.html`, `blocks.html`, `ct.css`, `ct.js`; CSS = mk + ar + ct.
+- `gen/doc/make_doc.py` → `oferta`, `oplata`, `politika`, `soglasie` (.src.html) — страницы документов (16 дек.): тексты в `gen/doc/*.md`, обложка pims-page-hero без фото + блок pims-doc.
 - `design/build.py` вставляет ds.css и pims-ui.css → `*.html`.
 - `design/build_site.py` собирает папку сайта: переименовывает страницы, ссылки claude.ai/artifact → относительные, логотип на внутренних страницах → index.html, копирует нужные media и fonts, добавляет meta viewport (мобильная версия — `pims-mob.css` и `pims-mob.js`, их подключает `build.py`). `site-stub.html` больше не используется.
 
@@ -20,6 +21,7 @@
 python3 source/gen/mk/make_mk.py
 python3 source/gen/ar/make_ar.py
 python3 source/gen/ct/make_ct.py
+python3 source/gen/doc/make_doc.py
 python3 source/design/build.py
 python3 source/design/build_site.py
 ```

@@ -2,9 +2,9 @@
  "header": {
   "name": "Шапка и меню",
   "page": "index",
-  "size": 53227,
-  "hash": "0d3eed4b",
-  "ver": "header@20261216-0d3eed4b",
+  "size": 54506,
+  "hash": "d7c4edfd",
+  "ver": "header@20261216-d7c4edfd",
   "icons": 5
  },
  "home-hero": {
@@ -26,17 +26,17 @@
  "footer": {
   "name": "Подвал",
   "page": "index",
-  "size": 40545,
-  "hash": "57da228d",
-  "ver": "footer@20261216-57da228d",
-  "icons": 7
+  "size": 48750,
+  "hash": "1e5e5457",
+  "ver": "footer@20261216-1e5e5457",
+  "icons": 10
  },
  "win-call": {
   "name": "Окно: заказать звонок",
   "page": "index",
-  "size": 33437,
-  "hash": "c09c1880",
-  "ver": "win-call@20261216-c09c1880",
+  "size": 33469,
+  "hash": "c8436dc5",
+  "ver": "win-call@20261216-c8436dc5",
   "icons": 1
  },
  "atm": {
@@ -194,17 +194,17 @@
  "ct-contacts": {
   "name": "Контакты: Марина и форма звонка",
   "page": "kontakty",
-  "size": 36694,
-  "hash": "3e786800",
-  "ver": "ct-contacts@20261216-3e786800",
+  "size": 36726,
+  "hash": "0c1e0ab2",
+  "ver": "ct-contacts@20261216-0c1e0ab2",
   "icons": 4
  },
  "ct-requisites": {
   "name": "Реквизиты",
   "page": "kontakty",
-  "size": 17240,
-  "hash": "441a6c14",
-  "ver": "ct-requisites@20261216-441a6c14",
+  "size": 17448,
+  "hash": "cec087ab",
+  "ver": "ct-requisites@20261216-cec087ab",
   "icons": 1
  },
  "ar-how": {
@@ -346,9 +346,9 @@
  "cookie": {
   "name": "Плашка cookie",
   "page": "index",
-  "size": 10602,
-  "hash": "2a0fa656",
-  "ver": "cookie@20261216-2a0fa656",
+  "size": 10587,
+  "hash": "217b24f9",
+  "ver": "cookie@20261216-217b24f9",
   "icons": 0
  },
  "notfound": {
@@ -365,6 +365,38 @@
   "size": 24367,
   "hash": "cd08d68e",
   "ver": "fab@20261216-cd08d68e",
+  "icons": 4
+ },
+ "doc-oferta": {
+  "name": "Документ: Договор-оферта",
+  "page": "oferta",
+  "size": 46034,
+  "hash": "1264af4b",
+  "ver": "doc-oferta@20261216-1264af4b",
+  "icons": 4
+ },
+ "doc-oplata": {
+  "name": "Документ: Оплата и возврат",
+  "page": "oplata",
+  "size": 42256,
+  "hash": "1a89d84c",
+  "ver": "doc-oplata@20261216-1a89d84c",
+  "icons": 4
+ },
+ "doc-politika": {
+  "name": "Документ: Политика конфиденциальности",
+  "page": "politika",
+  "size": 47118,
+  "hash": "5b83b08f",
+  "ver": "doc-politika@20261216-5b83b08f",
+  "icons": 4
+ },
+ "doc-soglasie": {
+  "name": "Документ: Согласие на обработку данных",
+  "page": "soglasie",
+  "size": 41331,
+  "hash": "8fb0d8bf",
+  "ver": "doc-soglasie@20261216-8fb0d8bf",
   "icons": 4
  }
 }

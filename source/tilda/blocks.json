@@ -18,13 +18,15 @@
         "index",
         "master-klassy",
         "arenda",
-        "kontakty"
+        "kontakty",
+        "oferta"
       ],
       ".pims-header__nav": [
         "index",
         "master-klassy",
         "arenda",
-        "kontakty"
+        "kontakty",
+        "oferta"
       ]
     },
     "css": "[data-tilda-mode=\"edit\"] .pims-b-header .pims-header{position:relative}",

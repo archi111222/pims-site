@@ -1,4 +1,4 @@
-<section class="pims-b-header" id="pims-b-header" data-section-name="Шапка и меню" data-vibeblock-unique-section="yes" data-pims-ver="header@20261216-0d3eed4b">
+<section class="pims-b-header" id="pims-b-header" data-section-name="Шапка и меню" data-vibeblock-unique-section="yes" data-pims-ver="header@20261216-d7c4edfd">
 <header class="pims-header pims-header_fixed" id="hdr" data-pims-header="hide">
 <div class="pims-header__bar">
 <div class="pims-header__in pims-wrap">
@@ -32,6 +32,11 @@
 <a class="pims-header__link" href="/kontakty">Адрес</a>
 <a class="pims-header__link" href="#contacts">Связаться</a>
 <a class="pims-header__link" href="#requisites">Реквизиты</a>
+</nav><nav class="pims-header__sections" id="pnav-oferta" aria-label="Документы" data-pims-page="oferta" hidden="">
+<a class="pims-header__link pims-header__link_current" href="/oferta">Договор-оферта</a>
+<a class="pims-header__link" href="/oplata">Оплата и&nbsp;возврат</a>
+<a class="pims-header__link" href="/politika">Политика конфиденциальности</a>
+<a class="pims-header__link" href="/soglasie">Согласие на&nbsp;обработку данных</a>
 </nav>
 <nav class="pims-header__nav" aria-label="Разделы сайта" data-pims-page="index">
 <a class="pims-header__link pims-header__link_current" href="/" aria-current="page">Главная</a>
@@ -52,6 +57,12 @@
 <a class="pims-header__link" href="#" data-buy="">Покупка аппаратов</a>
 <a class="pims-header__link" href="#preps-b">Препараты</a>
 </nav><nav class="pims-header__nav" aria-label="Разделы сайта" data-pims-page="kontakty" hidden="">
+<a class="pims-header__link" href="/">Главная</a>
+<a class="pims-header__link" href="/master-klassy">Мастер‑классы</a>
+<a class="pims-header__link" href="/arenda">Аренда</a>
+<a class="pims-header__link" href="#" data-buy="">Покупка аппаратов</a>
+<a class="pims-header__link" href="#" data-cat="">Препараты</a>
+</nav><nav class="pims-header__nav" aria-label="Разделы сайта" data-pims-page="oferta" hidden="">
 <a class="pims-header__link" href="/">Главная</a>
 <a class="pims-header__link" href="/master-klassy">Мастер‑классы</a>
 <a class="pims-header__link" href="/arenda">Аренда</a>
@@ -233,7 +244,11 @@ P.use('[data-pims-menu]', P.menu);
 var all = document.getElementById('allrecords');
 var edit = !!all && all.getAttribute('data-tilda-mode') === 'edit';
 var al = (all && all.getAttribute('data-tilda-page-alias')) || location.pathname.replace(/^\/+/, '').split('/')[0];
-var pg = /^master-klassy/.test(al) ? 'master-klassy' : /^arenda/.test(al) ? 'arenda' : /^kontakty/.test(al) ? 'kontakty' : 'index';
+var doc = /^(oferta|oplata|politika|soglasie)/.test(al);
+var pg = doc ? 'oferta' : /^master-klassy/.test(al) ? 'master-klassy' : /^arenda/.test(al) ? 'arenda' : /^kontakty/.test(al) ? 'kontakty' : 'index';
+if (doc) root.querySelectorAll('[data-pims-page="oferta"] .pims-header__link').forEach(function (a) {
+a.classList.toggle('pims-header__link_current', a.getAttribute('href') === '/' + al.split(/[?#]/)[0]);
+});
 root.querySelectorAll('[data-pims-page]').forEach(function (n) { n.hidden = n.getAttribute('data-pims-page') !== pg; });
 var here = pg === 'index' ? '/' : '/' + pg;
 root.querySelectorAll('.pims-menu__item').forEach(function (a) {

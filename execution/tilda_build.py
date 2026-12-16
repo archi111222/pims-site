@@ -20,7 +20,8 @@ JSDIR = os.path.join(ROOT, 'source', 'tilda', 'js')
 OUT = os.environ.get('PIMS_TILDA_OUT') or os.path.join(ROOT, 'tilda', 'blocks')
 GH = 'https://archi111222.github.io/pims-site/'
 LIMIT = 80 * 1024
-PAGES = {'index': '/', 'master-klassy': '/master-klassy', 'arenda': '/arenda', 'kontakty': '/kontakty'}
+PAGES = {'index': '/', 'master-klassy': '/master-klassy', 'arenda': '/arenda', 'kontakty': '/kontakty',
+         'oferta': '/oferta', 'oplata': '/oplata', 'politika': '/politika', 'soglasie': '/soglasie'}   # документы — 16 дек.
 RUNTIME_TOKENS = {'--pims-scrollbar-w': '0px', '--pims-header-live': '64px'}   # ставит скрипт на <html>: на корне блока не объявлять
 # свои шрифты проекта Тильды: Тильда хранит «Vela Sans» под именем без пробела — блоки ищут оба имени
 TILDA_FONTS = {'"Vela Sans"': '"VelaSans","Vela Sans"'}
@@ -412,7 +413,7 @@ def main():
         cur = None
         for bid in ids:
             b = dict(cfg[bid]); b['id'] = bid
-            jsf = os.path.join(JSDIR, bid + '.js')
+            jsf = os.path.join(JSDIR, b.get('js', bid) + '.js')   # "js": общий скрипт нескольких блоков (страницы документов — doc-page)
             own = open(jsf, encoding='utf-8').read() if os.path.exists(jsf) else ''
             if b.get('forms'): own = open(os.path.join(JSDIR, '_form-gate.js'), encoding='utf-8').read() + '\n' + own
             mods = modules(b.get('mods', [])) if (b.get('mods') or own) else ''
