@@ -617,6 +617,7 @@
   --pims-page-hero-fact-icon-size:18px;
   --pims-page-hero-fact-gap:12px;
   --pims-page-hero-pin:40px;                         /* «Контакты»: значок адреса в плитке */
+  --pims-page-hero-map-thumb:var(--pims-hero-nav-flush-size);   /* мини-карта адреса на «Контактах»; на телефоне уже — адрес влезает в строку */
   --pims-page-hero-map-route-w:3;                     /* пунктир пути к дому на мини-карте, в долях её 100×100 */
   --pims-page-hero-map-route-dash:1 6;
   --pims-page-hero-after:var(--pims-space-section-end);   /* _gap: отступ под обложкой — как между секциями («Контакты», «Мастер-классы») */
@@ -2256,6 +2257,7 @@
     --pims-hero-nav-item:84%;
     --pims-hero-nav-overflow:auto;
     --pims-hero-nav-thumb:80px;                       /* на телефоне миниатюра меньше — тексту плитки шире */
+    --pims-page-hero-map-thumb:64px;
     --pims-hero-nav-thumb-h:74px;
     --pims-hero-nav-title-size:17px;
     --pims-hero-nav-value-size:32px;

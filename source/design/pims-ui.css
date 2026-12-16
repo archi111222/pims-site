@@ -1324,7 +1324,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
    Где: «Аренда» (#arhero: плитка «До 140 000 ₽ в день»), «Контакты» (#cthero: плитка адреса, значок __pin). Низ __bottom: плитка pims-hero-nav (__tile-nav) и карточка фактов __facts
    (строки __fact: белый квадрат со значком __fact-icon, подпись __fact-label, значение __fact-value; _wide — только на компьютере, на планшете и телефоне убраны: «Аренда»). На ноутбуке и телефоне плитка и факты друг под другом. */
 .pims-page-hero__bottom{display:grid;grid-template-columns:var(--pims-page-hero-bottom-cols);gap:var(--pims-hero-nav-gap)}
-.pims-page-hero__tile-nav{--pims-hero-nav-item:minmax(0,1fr);--pims-hero-nav-overflow:visible}
+.pims-page-hero__tile-nav{--pims-hero-nav-item:minmax(0,1fr);--pims-hero-nav-overflow:visible;--pims-hero-nav-flush-size:var(--pims-page-hero-map-thumb)}
 .pims-page-hero__facts{box-sizing:border-box;display:grid;align-content:center;gap:var(--pims-page-hero-facts-gap);margin:0;padding:var(--pims-page-hero-facts-pad);list-style:none;border:1px solid var(--pims-color-glass-line);border-radius:var(--pims-hero-nav-radius);background-color:var(--pims-color-glass)}
 .pims-page-hero__facts_wide{display:var(--pims-page-hero-facts-wide)}
 .pims-page-hero__fact{display:grid;grid-template-columns:auto minmax(min-content,1fr) auto;align-items:center;gap:var(--pims-page-hero-fact-gap);padding:var(--pims-page-hero-fact-pad);border-radius:var(--pims-page-hero-fact-radius);background-color:var(--pims-color-glass)}
