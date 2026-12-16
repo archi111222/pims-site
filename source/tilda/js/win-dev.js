@@ -55,7 +55,7 @@ var DEVS=[
     rows:[["В вашей клинике",[["2 недели","35 000 ₽"],["Месяц","60 000 ₽"]]]]}
 ];
     /* фото окна: файл, подпись, вид (c — аппарат целиком на цвете фото, b — «до и после» целиком на белом), цвет фона */
-var DMED={"Morpheus8":[["media/dm-m8-1.jpg","","c","#f4cccf"],["media/dm-m8-2.jpg"],["media/dm-m8-3.jpg","","c","#ffffff"],["media/dm-m8-4.jpg","","c","#f8cbce"],["media/dm-m8-5.jpg","","c","#f4c9cc"],["media/rc-m8.jpg"],["media/dm-m8-6.jpg","","b",""],["media/dm-m8-7.jpg","","b",""],["media/dm-m8-8.jpg","","b",""],["media/dm-m8-9.jpg","","b",""]],"Lumecca":[["media/dm-lum-1.jpg","","c","#f1c6c8"],["media/dm-lum-2.jpg","","c","#f3c9cc"],["media/dm-lum-3.jpg","","c","#f1c6c9"],["media/rc-lum.jpg"],["media/dm-lum-4.jpg","","b",""],["media/dm-lum-5.jpg","","b",""],["media/dm-lum-6.jpg","","b",""],["media/dm-lum-7.jpg","","b",""]],"Ultraformer III":[["media/sl-uf3.jpg","","c","#efc9cb"],["media/mkc-smas.jpg"],["media/rc-uf3.jpg"],["media/dm-uf3-1.jpg","","b",""],["media/dm-uf3-2.jpg","","b",""],["media/dm-uf3-3.jpg","","b",""],["media/dm-uf3-4.jpg","","b",""],["media/dm-uf3-5.jpg","","b",""]],"Volnewmer":[["media/dm-vol-1.jpg","","c","#f4dada"],["media/dm-vol-2.jpg"],["media/dm-vol-3.jpg"],["media/dm-vol-4.jpg"],["media/dm-vol-5.jpg"]],"BeeLift":[["media/dm-bee-1.jpg","","c","#edcfd1"],["media/dm-bee-2.jpg"],["media/dm-bee-3.jpg"],["media/dm-bee-4.jpg","","c","#e9d0d2"],["media/dm-bee-5.jpg"],["media/dm-bee-6.jpg"]],"Heleo 4":[["media/sl-heleo.jpg","","c","#f0c9cc"],["media/dv-heleo.jpg","","c","#e9e9e9"],["media/dm-hel-1.jpg"],["media/dm-hel-2.jpg"]],"Ultraformer MPT":[["media/dv-ufmpt.jpg","","c","#f3f3f3"],["media/dm-mpt-1.jpg","","c","#f2dfe1"]]};
+var DMED={"Morpheus8":[["media/dm-m8-1.jpg","","c","#f4cccf"],["media/dm-m8-2.jpg"],["media/dm-m8-3.jpg","","c","#ffffff"],["media/dm-m8-4.jpg","","c","#f8cbce"],["media/dm-m8-5.jpg","","c","#f4c9cc"],["media/rc-m8.jpg"],["media/dm-m8-6.jpg","","b"],["media/dm-m8-7.jpg","","b"],["media/dm-m8-8.jpg","","b"],["media/dm-m8-9.jpg","","b"]],"Lumecca":[["media/dm-lum-1.jpg","","c","#f1c6c8"],["media/dm-lum-2.jpg","","c","#f3c9cc"],["media/dm-lum-3.jpg","","c","#f1c6c9"],["media/rc-lum.jpg"],["media/dm-lum-4.jpg","","b"],["media/dm-lum-5.jpg","","b"],["media/dm-lum-6.jpg","","b"],["media/dm-lum-7.jpg","","b"]],"Ultraformer III":[["media/sl-uf3.jpg","","c","#efc9cb"],["media/mkc-smas.jpg"],["media/rc-uf3.jpg"],["media/dm-uf3-1.jpg","","b"],["media/dm-uf3-2.jpg","","b"],["media/dm-uf3-3.jpg","","b"],["media/dm-uf3-4.jpg","","b"],["media/dm-uf3-5.jpg","","b"]],"Volnewmer":[["media/dm-vol-1.jpg","","c","#f4dada"],["media/dm-vol-2.jpg"],["media/dm-vol-3.jpg"],["media/dm-vol-4.jpg"],["media/dm-vol-5.jpg"]],"BeeLift":[["media/dm-bee-1.jpg","","c","#edcfd1"],["media/dm-bee-2.jpg"],["media/dm-bee-3.jpg"],["media/dm-bee-4.jpg","","c","#e9d0d2"],["media/dm-bee-5.jpg"],["media/dm-bee-6.jpg"]],"Heleo 4":[["media/sl-heleo.jpg","","c","#f0c9cc"],["media/dv-heleo.jpg","","c","#e9e9e9"],["media/dm-hel-1.jpg"],["media/dm-hel-2.jpg"]],"Ultraformer MPT":[["media/dv-ufmpt.jpg","","c","#f3f3f3"],["media/dm-mpt-1.jpg","","c","#f2dfe1"]]};
     /* описания аппаратов — черновик 17 ноября (посты ПИМС и сайты производителей) */
 var DDESC={
  "Morpheus8":"Платформа InMode с несколькими манипулами — одна аренда закрывает несколько процедур. Morpheus8 — игольчатый RF-лифтинг: микроиглы с радиочастотой уплотняют кожу, подтягивают овал, шею и тело.",
@@ -161,19 +161,24 @@ var CALC={
     };
     /* «Поделиться» (Артур, 16 дек.): ссылка — страница + #имя-аппарата; по ней окно открывается сразу; открытое окно ставит её в адрес, закрытое — убирает.
        На телефоне — системное меню «Отправить», на компьютере — ссылка в буфер и «Ссылка скопирована» (как в окне мастер-класса) */
-    var cur = -1, slug = function (k) { return DEVS[k].n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'a' + k; };
-    var byHash = function () { for (var k = 0; k < DEVS.length; k++) if (DEVS[k] && '#' + slug(k) === location.hash) return k; return -1; };
-    var setUrl = function (h) { history.replaceState(history.state, '', location.pathname + location.search + (h ? '#' + h : '')); };
-    new MutationObserver(function () { if (M.hidden && byHash() >= 0) setUrl(''); }).observe(M, { attributes: true });
-    M.addEventListener('click', function (e) {
-      if (!e.target.closest('[data-dv-share]')) return;
-      var u = location.href.split('#')[0] + '#' + slug(cur), s = $('[data-dv-share-done]', M);
-      if (navigator.share && matchMedia('(pointer:coarse)').matches) return navigator.share({ title: DEVS[cur].n, url: u }).catch(function () {});
-      navigator.clipboard.writeText(u).then(function () { s.hidden = false; setTimeout(function () { s.hidden = true; }, 2000); });
+    /* «Поделиться» (Артур, 16 дек.): ссылка — страница + #имя-аппарата; по ней окно открывается сразу; открытое окно ставит её в адрес, закрытое — убирает.
+       На телефоне — системное меню «Отправить», на компьютере — ссылка в буфер и «Ссылка скопирована» (как в окне мастер-класса) */
+    var cur=-1,slug=function(k){return DEVS[k].n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'a'+k};
+    var byHash=function(){for(var k=0;k<DEVS.length;k++)if(DEVS[k]&&'#'+slug(k)===location.hash)return k;return -1};
+    var setUrl=function(h){history.replaceState(history.state,'',location.pathname+location.search+(h?'#'+h:''))};
+    new MutationObserver(function(){if(M.hidden&&byHash()>=0)setUrl('')}).observe(M,{attributes:true});
+    /* «Ссылка скопирована» — только если ссылка правда в буфере; буфер не дали — запасной способ, как в окне мастер-класса (проверка 16 дек.) */
+    M.addEventListener('click',function(e){
+      if(!e.target.closest('[data-dv-share]'))return;
+      var u=location.href.split('#')[0]+'#'+slug(cur),s=$('[data-dv-share-done]',M);
+      if(navigator.share&&matchMedia('(pointer:coarse)').matches)return navigator.share({title:DEVS[cur].n,url:u}).catch(function(){});
+      var ok=function(){s.hidden=false;setTimeout(function(){s.hidden=true},2000)};
+      var fb=function(){var a=document.createElement('textarea');a.value=u;M.appendChild(a);a.select();try{if(document.execCommand('copy'))ok()}catch(x){}a.remove()};
+      if(navigator.clipboard)navigator.clipboard.writeText(u).then(ok,fb);else fb();
     });
-    var fromHash = function () { var k = byHash(); if (k >= 0 && M.hidden) openDev(k); };
-    window.addEventListener('hashchange', fromHash);
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fromHash); else fromHash();
+    var fromHash=function(){var k=byHash();if(k>=0&&M.hidden)openDev(k)};
+    window.addEventListener('hashchange',fromHash);
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fromHash);else fromHash();
     $('#dvBd', M).addEventListener('click', function (e) { var b = e.target.closest('[data-dv-tabs] [data-t]'); if (b) tab(b.dataset.t); });
     gal.addEventListener('click', function (e) { var b = e.target.closest('[data-m]'); if (b) { go(mi + +b.dataset.m); return; } var t = e.target.closest('[data-mi]'); if (t) go(+t.dataset.mi); });
     /* кнопки аппарата в любом блоке; ссылки внутри карточки («Арендовать»), переключатель манипул и слайдер «В одном пространстве» — не открывают */

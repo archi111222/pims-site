@@ -424,6 +424,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-mk-card__text{flex:1;margin:0;color:var(--pims-color-text-secondary)}
 .pims-mk-card__speaker{padding-block-start:var(--pims-mk-card-block-gap)}
 .pims-mk-card__actions{display:grid;grid-template-columns:var(--pims-mk-card-actions-cols);gap:var(--pims-card-actions-gap);padding-block-start:var(--pims-mk-card-block-gap)}
+.pims-mk-card__actions_stack{grid-template-columns:var(--pims-mk-card-actions-stack-cols)}   /* «Новые даты скоро»: «Заказать звонок» и «Telegram» друг под другом — в ряд на узкой карточке не помещаются (проверка 16 дек.) */
 @media (hover:hover){
   .pims-mk-card:hover{translate:0 var(--pims-mk-card-lift);box-shadow:var(--pims-shadow-card-lift)}
 }
@@ -1161,9 +1162,9 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-mk-formats__card{display:flex;flex-direction:column;gap:var(--pims-mk-formats-flow);min-width:0;padding:var(--pims-mk-formats-pad);border-radius:var(--pims-radius-panel);background-color:var(--pims-color-surface)}
 .pims-mk-formats__tabs{padding:var(--pims-mk-formats-tabs-pad);border-radius:var(--pims-radius-pill);background-color:var(--pims-mk-formats-tabs-bg);--pims-tabs-fill-gap:var(--pims-mk-formats-tabs-gap);--pims-tab-fill-pad:var(--pims-mk-formats-tab-pad);--pims-tabs-fill-cols:var(--pims-mk-formats-tabs-cols);--pims-tab-bg:var(--pims-mk-formats-tab-bg);--pims-tab-text:var(--pims-mk-formats-tab-text);--pims-tab-fill-height:var(--pims-mk-formats-tab-height);--pims-tab-wrap:var(--pims-mk-formats-tab-wrap)}
 .pims-mk-formats__tab-icon{display:var(--pims-mk-formats-tab-icon)}
-.pims-mk-formats__panes{display:grid;flex:1;grid-template-areas:"pane"}
+.pims-mk-formats__panes{position:relative;display:grid;flex:1;grid-template-areas:"pane"}
 .pims-mk-formats__pane{grid-area:pane;display:flex;flex-direction:column;gap:var(--pims-mk-formats-inner);min-width:0;transition:opacity var(--pims-mk-formats-photo-time) var(--pims-easing),visibility 0s}   /* вкладки форматов сменяются плавно, как фото (Артур, 16 дек.) */
-.pims-mk-formats__pane_off{display:var(--pims-mk-formats-pane-hidden);visibility:hidden;opacity:0;transition:opacity var(--pims-mk-formats-photo-time) var(--pims-easing),visibility 0s var(--pims-mk-formats-photo-time)}
+.pims-mk-formats__pane_off{position:var(--pims-mk-formats-pane-off-pos);inset:0 0 auto;visibility:hidden;opacity:0;transition:opacity var(--pims-mk-formats-photo-time) var(--pims-easing),visibility 0s var(--pims-mk-formats-photo-time)}
 .pims-mk-formats__title{margin:0;--pims-text-h3-lg-size:var(--pims-mk-formats-title)}
 .pims-mk-formats__text{margin:0;color:var(--pims-color-text-secondary);--pims-text-body-leading:var(--pims-mk-formats-leading)}
 .pims-mk-formats__prices{flex:1;margin:0;padding:var(--pims-mk-formats-well-pad);border-radius:var(--pims-radius-card);background-color:var(--pims-color-accent-soft);--pims-kv-value-wrap:normal;--pims-kv-value-shrink:1;--pims-kv-label-min:min-content;--pims-kv-value-size:var(--pims-mk-formats-value);--pims-kv-dir:var(--pims-mk-formats-row-dir);--pims-kv-align:var(--pims-mk-formats-row-align);--pims-kv-gap:var(--pims-mk-formats-row-gap);--pims-hint-anchor:var(--pims-mk-formats-hint-anchor);--pims-hint-left:var(--pims-mk-formats-hint-left);--pims-hint-width:var(--pims-mk-formats-hint-width);--pims-hint-max:var(--pims-mk-formats-hint-max)}

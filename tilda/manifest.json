@@ -82,9 +82,9 @@
  "win-dev": {
   "name": "Окно: аппарат",
   "page": "index",
-  "size": 81835,
-  "hash": "a9162b1a",
-  "ver": "win-dev@20261216-a9162b1a",
+  "size": 81865,
+  "hash": "9615d34b",
+  "ver": "win-dev@20261216-9615d34b",
   "icons": 5
  },
  "win-video": {
@@ -130,9 +130,9 @@
  "home-mk": {
   "name": "Ближайшие мастер-классы",
   "page": "index",
-  "size": 68434,
-  "hash": "2f6792af",
-  "ver": "home-mk@20261216-2f6792af",
+  "size": 68698,
+  "hash": "48b0f2b5",
+  "ver": "home-mk@20261216-48b0f2b5",
   "icons": 2
  },
  "home-rent": {
@@ -322,9 +322,9 @@
  "mk-schedule": {
   "name": "Расписание мастер-классов",
   "page": "master-klassy",
-  "size": 63680,
-  "hash": "90d9d42c",
-  "ver": "mk-schedule@20261216-90d9d42c",
+  "size": 63924,
+  "hash": "3021b027",
+  "ver": "mk-schedule@20261216-3021b027",
   "icons": 1
  },
  "mk-price": {
@@ -338,9 +338,9 @@
  "mk-formats": {
   "name": "Обучение индивидуально или в клинике",
   "page": "master-klassy",
-  "size": 46271,
-  "hash": "2782c16a",
-  "ver": "mk-formats@20261216-2782c16a",
+  "size": 46318,
+  "hash": "c16a539d",
+  "ver": "mk-formats@20261216-c16a539d",
   "icons": 0
  },
  "cookie": {

@@ -437,6 +437,7 @@
   /* кнопки внутри карточек мастер-класса и аппарата */
   --pims-card-actions-cols:minmax(0,1.12fr) minmax(0,1fr);   /* две кнопки в строку; на телефоне и планшете — столбиком */
   --pims-mk-card-actions-cols:var(--pims-card-actions-cols);   /* на планшете и телефоне — тоже в ряд, как «Арендовать / Подробнее» у аппаратов (Артур, 16 дек.) */
+  --pims-mk-card-actions-stack-cols:minmax(0,1fr);   /* пустая карточка «Новые даты скоро»: кнопки столбиком на всех ширинах */
   --pims-card-actions-gap:var(--pims-space-xs);
   /* лента */
   --pims-ribbon-item:calc((100% - 2.5 * var(--pims-ribbon-gap)) / 3.5); /* ширина карточки: 3,5 в окне */
@@ -957,7 +958,7 @@
   --pims-mk-formats-head-cols:calc((100% - 2 * var(--pims-about-bleed) - var(--pims-mk-price-gap)) * 1.6 / 2.6 + var(--pims-mk-price-gap) + var(--pims-about-bleed) - var(--pims-section-head-gap-x)) minmax(0,1fr);   /* подводка — по левому краю чёрной карточки абонемента выше (сетка «С моделью / Без модели», 1.6fr 1fr; Артур, 16 дек.) */
   --pims-mk-formats-br:none;                              /* «Обучение индивидуально / или в вашей клинике» — перенос только на вертикальном планшете */
   --pims-mk-formats-photos:block;                         /* фото; на ноутбуке нет (Артур, 9 дек.) */
-  --pims-mk-formats-pane-hidden:flex;                     /* скрытое описание держит высоту карточки; на телефоне — убирается */
+  --pims-mk-formats-pane-off-pos:static;                  /* скрытое описание держит высоту карточки; на телефоне — лежит поверх и высоту не держит, смена всё равно плавная (проверка 16 дек.) */
   --pims-mk-formats-title:var(--pims-text-h3-lg-size);    /* заголовок вкладки; на телефоне — H3 */
   --pims-mk-formats-leading:1.4;                          /* описание и «Кому подходит» — плотнее основного 1,55 (Артур, 9 дек.) */
   --pims-mk-formats-tabs-gap:var(--pims-tabs-fill-gap);
@@ -2688,7 +2689,7 @@
     --pims-mk-price-more-flex:1 1 100%;
     --pims-mk-formats-cols:minmax(0,1fr);
     --pims-mk-formats-head-cols:minmax(0,1fr);
-    --pims-mk-formats-pane-hidden:none;
+    --pims-mk-formats-pane-off-pos:absolute;
     --pims-mk-formats-title:var(--pims-text-h3-size);
     --pims-mk-formats-tab-icon:none;
     --pims-mk-formats-tabs-gap:0px;
