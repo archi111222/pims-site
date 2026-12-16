@@ -1096,16 +1096,13 @@
   --pims-home-start-dev-y:0px;
   --pims-home-start-pic-time:.8s;
   /* красная «Ближайшие мастер-классы»: вырезанное фото справа снизу */
+  --pims-home-start-mk-text:50%;
+  --pims-home-start-mk-title:9.5em;   /* «Ближайшие / мастер‑классы» в две строки, как «Аренда / аппаратов»; на вертикальном планшете не заходит на фото */
   --pims-home-start-mk-chips:row;                    /* метки в строку; на планшете и телефоне — столбиком */
-  --pims-home-start-mk-pic-w:min(34%,max(25%,calc(100% - 345px)));   /* узкая карточка (1024) — фото уже, чтобы «мастер‑классы ›» влезло в строку;                    /* фото справа на всю высоту карточки, текст — в колонке слева; на телефоне фото сверху во всю ширину */
-  --pims-home-start-mk-pic-position:absolute;
-  --pims-home-start-mk-pic-place:auto var(--pims-home-start-mk-pic-inset) var(--pims-home-start-mk-pic-inset) auto;
-  --pims-home-start-mk-pic-h:calc(100% - 2 * var(--pims-home-start-mk-pic-inset));
-  --pims-home-start-mk-col:calc(100% - var(--pims-home-start-mk-pic-w) - var(--pims-home-start-mk-pic-inset) - var(--pims-space-md));
-  --pims-home-start-mk-fit:cover;
-  --pims-home-start-mk-pos:40% 40%;
-  --pims-home-start-mk-pic-inset:var(--pims-space-sm);   /* фото в рамке внутри карточки */
-  --pims-home-start-mk-pic-radius:var(--pims-radius-small);
+  --pims-home-start-mk-pic-w:60%;
+  --pims-home-start-mk-pic-h:84%;
+  --pims-home-start-mk-fit:contain;
+  --pims-home-start-mk-pos:right bottom;
   /* светлая «Аренда аппаратов»: два аппарата справа; уже десктопа — один */
   --pims-home-start-rent-title:7.5em;                /* «Аренда / аппаратов» в две строки */
   --pims-home-start-rent-text:46%;
@@ -1808,6 +1805,7 @@
     --pims-home-preps-actions:inline-grid;
     --pims-home-preps-actions-flow:row;
 
+    --pims-home-start-mk-text:62%;
     --pims-home-start-rent-text:62%;
     --pims-home-start-rent-pic-inset:46% -2% auto auto;
     --pims-home-start-rent-pic-w:38%;
@@ -2111,8 +2109,10 @@
     --pims-home-start-lift:0px;
     --pims-home-start-zoom:1;
     --pims-home-start-dev-lift:0px;
+    --pims-home-start-mk-text:58%;
     --pims-home-start-mk-chips:column;
-    --pims-home-start-mk-pic-w:44%;
+    --pims-home-start-mk-pic-w:54%;
+    --pims-home-start-mk-pic-h:220px;
     --pims-home-start-chips-max:100%;
     --pims-home-start-mk-fit:cover;
     --pims-home-start-mk-pos:30% 30%;
@@ -2260,9 +2260,12 @@
     --pims-home-contacts-tg-pre:none;
     --pims-home-start-cols:minmax(0,1fr);   /* друг под другом: текст слева, картинка справа (Артур, 9 дек.) */
     --pims-home-start-min:300px;
+    --pims-home-start-mk-text:52%;
+    --pims-home-start-mk-title:52%;
     --pims-home-start-rent-text:52%;
     --pims-home-start-chips-max:52%;
     --pims-home-start-mk-pic-w:46%;
+    --pims-home-start-mk-pic-h:100%;
     --pims-home-start-rent-pic-inset:auto 0px 0px auto;
     --pims-home-start-rent-pic-w:44%;
     --pims-home-start-rent-pic-h:100%;
@@ -2597,12 +2600,10 @@
     --pims-home-start-lift:0px;
     --pims-home-start-zoom:1;
     --pims-home-start-dev-lift:0px;
+    --pims-home-start-mk-text:max(58%,180px);          /* на 320 текст в две строки, как было */
     --pims-home-start-mk-chips:column;
-    --pims-home-start-mk-pic-w:100%;
-    --pims-home-start-mk-pic-h:190px;                  /* фото полосой сверху карточки */
-    --pims-home-start-mk-pic-position:relative;
-    --pims-home-start-mk-pic-place:auto;
-    --pims-home-start-mk-col:100%;
+    --pims-home-start-mk-pic-w:54%;
+    --pims-home-start-mk-pic-h:220px;
     --pims-home-start-chips-max:100%;
     --pims-home-start-mk-fit:cover;
     --pims-home-start-mk-pos:30% 30%;
@@ -4839,7 +4840,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-home-start__kicker{margin:0;color:var(--pims-color-text-secondary)}
 .pims-home-start__grid{display:grid;grid-template-columns:var(--pims-home-start-cols);gap:var(--pims-home-start-gap);margin-inline:var(--pims-about-bleed)}
 .pims-home-start__card{justify-content:space-between;min-height:var(--pims-home-start-min);--pims-link-card-pad:var(--pims-home-start-pad);--pims-link-card-radius:var(--pims-radius-panel);--pims-link-card-body-pad:0px;--pims-link-card-body-gap:var(--pims-home-start-body-gap)}
-.pims-home-start__card_mk{--pims-home-start-title:var(--pims-home-start-mk-col);--pims-home-start-text:var(--pims-home-start-mk-col);--pims-home-start-chips-max:var(--pims-home-start-mk-col);--pims-home-start-chips:var(--pims-home-start-mk-chips)}   /* текст — в колонке слева от фото */
+.pims-home-start__card_mk{--pims-home-start-title:var(--pims-home-start-mk-title);--pims-home-start-text:var(--pims-home-start-mk-text);--pims-home-start-chips:var(--pims-home-start-mk-chips)}
 .pims-home-start__card_rent{box-shadow:var(--pims-shadow-card);--pims-link-card-bg:var(--pims-color-haze);--pims-home-start-title:var(--pims-home-start-rent-title);--pims-home-start-text:var(--pims-home-start-rent-text);--pims-home-start-chips:column}
 .pims-home-start__body{position:relative;z-index:var(--pims-z-raised)}
 .pims-home-start__title{max-width:var(--pims-home-start-title)}
@@ -4847,7 +4848,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-home-start__line{display:block}
 .pims-home-start__chips{position:relative;z-index:var(--pims-z-raised);display:flex;flex-direction:var(--pims-home-start-chips);flex-wrap:wrap;align-items:flex-start;max-width:var(--pims-home-start-chips-max);gap:var(--pims-home-start-chips-gap);padding-block-start:var(--pims-home-start-chips-top)}
 .pims-home-start__pic{position:absolute;overflow:hidden}
-.pims-home-start__pic_photo{position:var(--pims-home-start-mk-pic-position);inset:var(--pims-home-start-mk-pic-place);flex:none;width:var(--pims-home-start-mk-pic-w);height:var(--pims-home-start-mk-pic-h);border-radius:var(--pims-home-start-mk-pic-radius)}   /* фото девушки с Dawei в рамке, без растушёвки в красный (Артур, 16 дек.: «грязный градиент») */
+.pims-home-start__pic_photo{inset:auto 0px 0px auto;width:var(--pims-home-start-mk-pic-w);height:var(--pims-home-start-mk-pic-h)}   /* девушка с Dawei вырезана из фона — без растушёвки в красный (Артур, 16 дек.) */
 .pims-home-start__pic_devices{inset:var(--pims-home-start-rent-pic-inset);width:var(--pims-home-start-rent-pic-w);height:var(--pims-home-start-rent-pic-h)}
 .pims-home-start__photo{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:var(--pims-home-start-mk-fit);object-position:var(--pims-home-start-mk-pos);scale:var(--pims-home-start-scale);transition:scale var(--pims-home-start-pic-time) var(--pims-easing)}
 .pims-home-start__device{position:absolute;inset:var(--pims-home-start-dev-inset);display:block;width:var(--pims-home-start-dev-w);height:var(--pims-home-start-dev-h);max-width:none;object-fit:var(--pims-home-start-dev-fit);object-position:var(--pims-home-start-dev-pos);translate:var(--pims-home-start-dev-x) var(--pims-home-start-dev-y);transition:translate var(--pims-home-start-pic-time) var(--pims-easing)}
