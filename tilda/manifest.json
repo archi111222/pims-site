@@ -154,33 +154,33 @@
  "mk-speakers": {
   "name": "Мастер-классы ведут практикующие врачи",
   "page": "master-klassy",
-  "size": 42145,
-  "hash": "50162469",
-  "ver": "mk-speakers@20261216-50162469",
+  "size": 44709,
+  "hash": "b70838c0",
+  "ver": "mk-speakers@20261216-b70838c0",
   "icons": 2
  },
  "mk-after": {
   "name": "Поддержка и практика после мастер-класса",
   "page": "master-klassy",
-  "size": 32054,
-  "hash": "28a638c1",
-  "ver": "mk-after@20261215-28a638c1",
+  "size": 32210,
+  "hash": "b51b54a3",
+  "ver": "mk-after@20261216-b51b54a3",
   "icons": 2
  },
  "mk-faq": {
   "name": "Частые вопросы перед записью",
   "page": "master-klassy",
-  "size": 23864,
-  "hash": "7d43ebe1",
-  "ver": "mk-faq@20261211-7d43ebe1",
+  "size": 28199,
+  "hash": "0bbd9309",
+  "ver": "mk-faq@20261216-0bbd9309",
   "icons": 2
  },
  "mk-lead": {
   "name": "Шпаргалка: рабочие параметры спикеров",
   "page": "master-klassy",
-  "size": 24075,
-  "hash": "2bb0c604",
-  "ver": "mk-lead@20261211-2bb0c604",
+  "size": 24983,
+  "hash": "d51c72cb",
+  "ver": "mk-lead@20261216-d51c72cb",
   "icons": 3
  },
  "ct-hero": {
@@ -290,17 +290,17 @@
  "mk-win-abn": {
   "name": "Окно: абонемент",
   "page": "master-klassy",
-  "size": 30018,
-  "hash": "5d396aaf",
-  "ver": "mk-win-abn@20261216-5d396aaf",
+  "size": 28214,
+  "hash": "74647bab",
+  "ver": "mk-win-abn@20261216-74647bab",
   "icons": 1
  },
  "mk-win-sp": {
   "name": "Окно: спикер",
   "page": "master-klassy",
-  "size": 33209,
-  "hash": "8c595af4",
-  "ver": "mk-win-sp@20261216-8c595af4",
+  "size": 35536,
+  "hash": "7b5ebe40",
+  "ver": "mk-win-sp@20261216-7b5ebe40",
   "icons": 0
  },
  "mk-win-mk": {
@@ -314,33 +314,33 @@
  "mk-hero": {
   "name": "Обложка «Мастер-классов»",
   "page": "master-klassy",
-  "size": 49784,
-  "hash": "1cd3ca56",
-  "ver": "mk-hero@20261215-1cd3ca56",
+  "size": 51109,
+  "hash": "bf0c7836",
+  "ver": "mk-hero@20261216-bf0c7836",
   "icons": 6
  },
  "mk-schedule": {
   "name": "Расписание мастер-классов",
   "page": "master-klassy",
-  "size": 62656,
-  "hash": "869764e2",
-  "ver": "mk-schedule@20261216-869764e2",
+  "size": 63680,
+  "hash": "90d9d42c",
+  "ver": "mk-schedule@20261216-90d9d42c",
   "icons": 1
  },
  "mk-price": {
   "name": "Стоимость: с моделью, без модели, абонемент",
   "page": "master-klassy",
-  "size": 38410,
-  "hash": "4805d743",
-  "ver": "mk-price@20261216-4805d743",
+  "size": 37321,
+  "hash": "7ae7cd2a",
+  "ver": "mk-price@20261216-7ae7cd2a",
   "icons": 1
  },
  "mk-formats": {
   "name": "Обучение индивидуально или в клинике",
   "page": "master-klassy",
-  "size": 46192,
-  "hash": "a42c71f2",
-  "ver": "mk-formats@20261214-a42c71f2",
+  "size": 46055,
+  "hash": "71dafdad",
+  "ver": "mk-formats@20261216-71dafdad",
   "icons": 0
  },
  "cookie": {
