@@ -824,7 +824,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
    Скрипт: data-pims-fab (открыть, закрыть, Esc, щелчок мимо; после выбора способа связи окошко закрывается); data-pims-fab="auto" — виден только после обложки,
    спрятан, пока на экране блок со своими кнопками (data-pims-float-hide), и с подвала (data-pims-float-stop) до конца страницы — так же, как pims-page-stick. Состояния кнопки — наведение, нажатие, фокус. */
 .pims-fab{position:relative;z-index:var(--pims-z-fab);display:inline-grid;justify-items:end;transition:opacity var(--pims-duration-slow),transform var(--pims-duration-slow) var(--pims-easing)}
-.pims-fab_fixed{position:fixed;right:var(--pims-fab-inset);bottom:var(--pims-fab-bottom)}
+.pims-fab_fixed{position:fixed;right:var(--pims-fab-inset);bottom:calc(var(--pims-fab-bottom) + var(--pims-fab-raise));transition:opacity var(--pims-duration-slow),transform var(--pims-duration-slow) var(--pims-easing),bottom var(--pims-duration-slow) var(--pims-easing)}
 .pims-fab_hidden{opacity:0;pointer-events:none;transform:translateY(var(--pims-fab-hide-shift))}
 .pims-fab__toggle{display:flex;align-items:center;gap:var(--pims-fab-gap);margin:0;padding:0;border:0;border-radius:var(--pims-radius-pill);background:none;color:var(--pims-color-text);font:inherit;cursor:pointer;transition:transform var(--pims-duration-fast)}
 .pims-fab__toggle:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}

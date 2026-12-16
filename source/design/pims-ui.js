@@ -553,7 +553,8 @@
      Видны только после обложки; прячутся, пока на экране блок со своими кнопками (data-pims-float-hide: обложка, каталог, расписание, квиз, покупка, FAQ, лид-магнит, контакты),
      и с подвала (data-pims-float-stop) до конца страницы — на всех ширинах (проверка 10 дек.). Прилипшая и уже закрытая следующими секциями обложка (visibility:hidden) не считается.
      Ещё прячутся, пока под ними ссылка или кнопка страницы (стрелки лент, «Подробнее», карточки-ссылки), и возвращаются через полсекунды после (проверка 11 дек.).
-     Открытое окошко «Менеджер на связи» не прячется, пока его не закрыли. */
+     Открытое окошко «Менеджер на связи» не прячется, пока его не закрыли.
+     «Менеджер на связи» (16 дек.): на всех страницах прячется, только пока прямо под ним обложка или подвал; над блоками и ссылками не прячется, у плашки cookie поднимается над ней. */
   if (!P.float) {
   P.float = function initFloat(f) {
     var raf = 0, until = 0, timer = 0;
@@ -572,10 +573,21 @@
     };
     var upd = function () {
       raf = 0;
-      var stop = document.querySelector('[data-pims-float-stop]'), vh = window.innerHeight, away = !!stop && stop.getBoundingClientRect().top < vh;
-      document.querySelectorAll('[data-pims-float-hide]').forEach(function (el) { if (away || el.style.visibility === 'hidden') return; var r = el.getBoundingClientRect(); if (r.height && r.top < vh && r.bottom > 0) away = true; });
-      var pop = !f.hasAttribute('data-pims-float') && f.querySelector('[data-pims-fab-pop]'), open = !!pop && !pop.hidden;
-      if (!away && !open) {
+      var stop = document.querySelector('[data-pims-float-stop]'), vh = window.innerHeight, fab = !f.hasAttribute('data-pims-float'), away;
+      if (fab) {
+        /* «Менеджер на связи» — на всех страницах (Артур, 16 дек.): прячется, только пока прямо под ним обложка (первый блок с data-pims-float-hide) или подвал;
+           над остальными блоками и ссылками не прячется; пока открыта плашка cookie — стоит над ней (--pims-fab-raise) */
+        var ck = document.querySelector('[data-pims-cookie]:not([hidden])');
+        f.style.setProperty('--pims-fab-raise', ck ? Math.max(0, Math.round(vh - ck.getBoundingClientRect().top)) + 'px' : '0px');
+        var hr = hit.getBoundingClientRect(), cover = document.querySelector('section[data-pims-float-hide]');
+        var cr = cover && cover.style.visibility !== 'hidden' && cover.getBoundingClientRect();
+        away = !!(cr && cr.height && cr.bottom > hr.top) || (!!stop && stop.getBoundingClientRect().top < hr.bottom);
+      } else {
+        away = !!stop && stop.getBoundingClientRect().top < vh;
+        document.querySelectorAll('[data-pims-float-hide]').forEach(function (el) { if (away || el.style.visibility === 'hidden') return; var r = el.getBoundingClientRect(); if (r.height && r.top < vh && r.bottom > 0) away = true; });
+      }
+      var pop = fab && f.querySelector('[data-pims-fab-pop]'), open = !!pop && !pop.hidden;
+      if (!fab && !away) {
         var now = Date.now();
         if (covers()) until = now + 500;   /* вернётся через полсекунды после того, как под ней ничего не стало, — без мигания */
         if (now < until) { away = true; clearTimeout(timer); timer = setTimeout(later, until - now + 20); }

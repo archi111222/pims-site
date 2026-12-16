@@ -1679,6 +1679,7 @@
   /* «Менеджер на связи» */
   --pims-fab-inset:16px;                             /* от края экрана */
   --pims-fab-bottom:calc(var(--pims-fab-inset) + env(safe-area-inset-bottom,0px));   /* снизу — над полоской «домой» айфона */
+  --pims-fab-raise:0px;                              /* подъём над открытой плашкой cookie — ставит скрипт float */
   --pims-fab-gap:10px;
   --pims-fab-label:flex;                             /* подпись «Менеджер на связи»; на телефоне — только кружок (Артур, 8 дек.) */
   --pims-fab-who-gap:2px;                            /* «Марина, ПИМС» → часы работы */

@@ -1693,6 +1693,7 @@
   /* «Менеджер на связи» */
   --pims-fab-inset:16px;                             /* от края экрана */
   --pims-fab-bottom:calc(var(--pims-fab-inset) + env(safe-area-inset-bottom,0px));   /* снизу — над полоской «домой» айфона */
+  --pims-fab-raise:0px;                              /* подъём над открытой плашкой cookie — ставит скрипт float */
   --pims-fab-gap:10px;
   --pims-fab-label:flex;                             /* подпись «Менеджер на связи»; на телефоне — только кружок (Артур, 8 дек.) */
   --pims-fab-who-gap:2px;                            /* «Марина, ПИМС» → часы работы */
@@ -3957,7 +3958,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
    Скрипт: data-pims-fab (открыть, закрыть, Esc, щелчок мимо; после выбора способа связи окошко закрывается); data-pims-fab="auto" — виден только после обложки,
    спрятан, пока на экране блок со своими кнопками (data-pims-float-hide), и с подвала (data-pims-float-stop) до конца страницы — так же, как pims-page-stick. Состояния кнопки — наведение, нажатие, фокус. */
 .pims-fab{position:relative;z-index:var(--pims-z-fab);display:inline-grid;justify-items:end;transition:opacity var(--pims-duration-slow),transform var(--pims-duration-slow) var(--pims-easing)}
-.pims-fab_fixed{position:fixed;right:var(--pims-fab-inset);bottom:var(--pims-fab-bottom)}
+.pims-fab_fixed{position:fixed;right:var(--pims-fab-inset);bottom:calc(var(--pims-fab-bottom) + var(--pims-fab-raise));transition:opacity var(--pims-duration-slow),transform var(--pims-duration-slow) var(--pims-easing),bottom var(--pims-duration-slow) var(--pims-easing)}
 .pims-fab_hidden{opacity:0;pointer-events:none;transform:translateY(var(--pims-fab-hide-shift))}
 .pims-fab__toggle{display:flex;align-items:center;gap:var(--pims-fab-gap);margin:0;padding:0;border:0;border-radius:var(--pims-radius-pill);background:none;color:var(--pims-color-text);font:inherit;cursor:pointer;transition:transform var(--pims-duration-fast)}
 .pims-fab__toggle:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
@@ -7135,7 +7136,8 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
      Видны только после обложки; прячутся, пока на экране блок со своими кнопками (data-pims-float-hide: обложка, каталог, расписание, квиз, покупка, FAQ, лид-магнит, контакты),
      и с подвала (data-pims-float-stop) до конца страницы — на всех ширинах (проверка 10 дек.). Прилипшая и уже закрытая следующими секциями обложка (visibility:hidden) не считается.
      Ещё прячутся, пока под ними ссылка или кнопка страницы (стрелки лент, «Подробнее», карточки-ссылки), и возвращаются через полсекунды после (проверка 11 дек.).
-     Открытое окошко «Менеджер на связи» не прячется, пока его не закрыли. */
+     Открытое окошко «Менеджер на связи» не прячется, пока его не закрыли.
+     «Менеджер на связи» (16 дек.): на всех страницах прячется, только пока прямо под ним обложка или подвал; над блоками и ссылками не прячется, у плашки cookie поднимается над ней. */
   if (!P.float) {
   P.float = function initFloat(f) {
     var raf = 0, until = 0, timer = 0;
@@ -7154,10 +7156,21 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
     };
     var upd = function () {
       raf = 0;
-      var stop = document.querySelector('[data-pims-float-stop]'), vh = window.innerHeight, away = !!stop && stop.getBoundingClientRect().top < vh;
-      document.querySelectorAll('[data-pims-float-hide]').forEach(function (el) { if (away || el.style.visibility === 'hidden') return; var r = el.getBoundingClientRect(); if (r.height && r.top < vh && r.bottom > 0) away = true; });
-      var pop = !f.hasAttribute('data-pims-float') && f.querySelector('[data-pims-fab-pop]'), open = !!pop && !pop.hidden;
-      if (!away && !open) {
+      var stop = document.querySelector('[data-pims-float-stop]'), vh = window.innerHeight, fab = !f.hasAttribute('data-pims-float'), away;
+      if (fab) {
+        /* «Менеджер на связи» — на всех страницах (Артур, 16 дек.): прячется, только пока прямо под ним обложка (первый блок с data-pims-float-hide) или подвал;
+           над остальными блоками и ссылками не прячется; пока открыта плашка cookie — стоит над ней (--pims-fab-raise) */
+        var ck = document.querySelector('[data-pims-cookie]:not([hidden])');
+        f.style.setProperty('--pims-fab-raise', ck ? Math.max(0, Math.round(vh - ck.getBoundingClientRect().top)) + 'px' : '0px');
+        var hr = hit.getBoundingClientRect(), cover = document.querySelector('section[data-pims-float-hide]');
+        var cr = cover && cover.style.visibility !== 'hidden' && cover.getBoundingClientRect();
+        away = !!(cr && cr.height && cr.bottom > hr.top) || (!!stop && stop.getBoundingClientRect().top < hr.bottom);
+      } else {
+        away = !!stop && stop.getBoundingClientRect().top < vh;
+        document.querySelectorAll('[data-pims-float-hide]').forEach(function (el) { if (away || el.style.visibility === 'hidden') return; var r = el.getBoundingClientRect(); if (r.height && r.top < vh && r.bottom > 0) away = true; });
+      }
+      var pop = fab && f.querySelector('[data-pims-fab-pop]'), open = !!pop && !pop.hidden;
+      if (!fab && !away) {
         var now = Date.now();
         if (covers()) until = now + 500;   /* вернётся через полсекунды после того, как под ней ничего не стало, — без мигания */
         if (now < until) { away = true; clearTimeout(timer); timer = setTimeout(later, until - now + 20); }
