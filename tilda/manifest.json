@@ -186,17 +186,17 @@
  "ct-hero": {
   "name": "Обложка «Контакты»",
   "page": "kontakty",
-  "size": 40379,
-  "hash": "675c2348",
-  "ver": "ct-hero@20261216-675c2348",
+  "size": 40462,
+  "hash": "862e19a2",
+  "ver": "ct-hero@20261216-862e19a2",
   "icons": 6
  },
  "ct-contacts": {
   "name": "Контакты: Марина и форма звонка",
   "page": "kontakty",
-  "size": 37569,
-  "hash": "0a488c61",
-  "ver": "ct-contacts@20261216-0a488c61",
+  "size": 36694,
+  "hash": "3e786800",
+  "ver": "ct-contacts@20261216-3e786800",
   "icons": 4
  },
  "ct-requisites": {
@@ -314,9 +314,9 @@
  "mk-hero": {
   "name": "Обложка «Мастер-классов»",
   "page": "master-klassy",
-  "size": 51503,
-  "hash": "a81ac8b5",
-  "ver": "mk-hero@20261216-a81ac8b5",
+  "size": 51586,
+  "hash": "7c6d6164",
+  "ver": "mk-hero@20261216-7c6d6164",
   "icons": 6
  },
  "mk-schedule": {
