@@ -627,6 +627,8 @@
   --pims-page-hero-fact-min:150px;                    /* «Аренда»: ширина факта в ряду — три в ряд от 1024 */
   --pims-page-hero-row-gap:var(--pims-space-xl);   /* три факта подряд слева, не растянуты на всю обложку (Артур, 16 дек.) */
   --pims-page-hero-row-text-gap:2px;                  /* подпись над значением */
+  --pims-page-hero-photo-pos:50% 50%;                  /* фото обложки — по центру */
+  --pims-page-hero-photo-pos-right:62% 50%;            /* _right: кадр сдвинут вправо (врач с аппаратом на «Аренде») */
   --pims-page-hero-plate-pad:12px 16px 12px 20px;      /* плашка на фото обложки: «До 140 000 ₽» на «Аренде», адрес на «Контактах» */
   --pims-page-hero-plate-max:calc(100% - 2 * var(--pims-page-hero-play-inset));
   --pims-page-hero-after:var(--pims-space-section-end);   /* _gap: отступ под обложкой — как между секциями («Контакты», «Мастер-классы») */
@@ -1616,7 +1618,6 @@
   /* меню */
   --pims-menu-inset:12px;                            /* от края экрана до окна меню; телефон — на весь экран */
   --pims-menu-width:460px;
-  --pims-menu-photo:416px;                           /* фото справа, с 1280 */
   --pims-menu-pad:20px;
   --pims-menu-radius:24px;
   --pims-menu-gap:24px;

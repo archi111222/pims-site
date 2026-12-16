@@ -1,6 +1,6 @@
 /* ПИМС — поведение компонентов pims- (ds/components-pravila.md: скрипты цепляются за data-атрибуты, классы меняют только состояние).
    Лента: data-pims-ribbon (+ -viewport, -prev, -next, -dots); карточки поменялись — событие pims-ribbon-change на ленте. FAQ: data-pims-faq. Вкладки и манипулы: data-pims-tabs.
-   Окно и меню: data-pims-modal-open="id", data-pims-modal-close; фото меню — data-pims-menu-photo / data-pims-menu-img.
+   Окно и меню: data-pims-modal-open="id", data-pims-modal-close.
    Шапка: data-pims-header (светлая после прокрутки, прячется вниз). «Менеджер на связи»: data-pims-fab. Подсказка «i»: data-pims-hint.
    Плавающие кнопки внизу (data-pims-fab="auto", data-pims-float): после обложки, прячутся над data-pims-float-hide и с data-pims-float-stop. Форма с проверкой: data-pims-form. Плашка cookie: data-pims-cookie.
    Подключает build.py на все страницы и в кит.
@@ -506,19 +506,10 @@
   /* @end */
 
   /* @mod menu */
-  /* ---------- меню: фото справа меняется при наведении на пункт ---------- */
+  /* ---------- меню: уходит своей анимацией (фото справа убрано — Артур, 16 дек.) ---------- */
   if (!P.menu) {
   P.menu = function initMenu(m) {
     m.setAttribute('data-pims-out', 'pims-menu_out');   /* окно-модуль закрывает меню своей анимацией ухода */
-    var imgs = m.querySelectorAll('[data-pims-menu-img]');
-    m.querySelectorAll('[data-pims-menu-photo]').forEach(function (it) {
-      var show = function () {
-        var n = it.getAttribute('data-pims-menu-photo');
-        imgs.forEach(function (img) { img.classList.toggle('pims-menu__img_active', img.getAttribute('data-pims-menu-img') === n); });
-      };
-      it.addEventListener('mouseenter', show);
-      it.addEventListener('focus', show);
-    });
   };
   P.use('[data-pims-menu]', P.menu);
   }

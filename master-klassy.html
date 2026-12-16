@@ -644,6 +644,8 @@
   --pims-page-hero-fact-min:150px;                    /* «Аренда»: ширина факта в ряду — три в ряд от 1024 */
   --pims-page-hero-row-gap:var(--pims-space-xl);   /* три факта подряд слева, не растянуты на всю обложку (Артур, 16 дек.) */
   --pims-page-hero-row-text-gap:2px;                  /* подпись над значением */
+  --pims-page-hero-photo-pos:50% 50%;                  /* фото обложки — по центру */
+  --pims-page-hero-photo-pos-right:62% 50%;            /* _right: кадр сдвинут вправо (врач с аппаратом на «Аренде») */
   --pims-page-hero-plate-pad:12px 16px 12px 20px;      /* плашка на фото обложки: «До 140 000 ₽» на «Аренде», адрес на «Контактах» */
   --pims-page-hero-plate-max:calc(100% - 2 * var(--pims-page-hero-play-inset));
   --pims-page-hero-after:var(--pims-space-section-end);   /* _gap: отступ под обложкой — как между секциями («Контакты», «Мастер-классы») */
@@ -1633,7 +1635,6 @@
   /* меню */
   --pims-menu-inset:12px;                            /* от края экрана до окна меню; телефон — на весь экран */
   --pims-menu-width:460px;
-  --pims-menu-photo:416px;                           /* фото справа, с 1280 */
   --pims-menu-pad:20px;
   --pims-menu-radius:24px;
   --pims-menu-gap:24px;
@@ -4925,7 +4926,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 /* ---------- Организм: меню pims-menu ----------
    Где: все страницы — открывается бургером или «Меню». Каркас окна: затемнение, Esc, щелчок мимо (скрипт как у pims-modal: data-pims-modal).
    Элементы: __panel, __main, __top (__logo, __logo-img, __close), __call-btn — «Заказать звонок» поуже до 1279, __tg-label — подпись Telegram одним куском (без зазора кнопки внутри), в ней __tg-pre — «Написать в» (на телефоне скрыто), __list, __item (_current — красная точка), __contact (pims-person _size_md + pims-msg _size_row _fill), __call (__number, __hours + кнопка),
-   __photo (__img, _active) — только с 1280, меняется при наведении на пункт (data-pims-menu-photo).
+   Фото справа убрано (Артур, 16 дек.): меню — одна колонка на всех ширинах.
    Телефон — на весь экран; планшет и ноутбук до 1279 — окно справа; с 1280 — окно слева с фото. */
 .pims-menu{position:fixed;inset:0;z-index:var(--pims-z-menu);display:grid;align-items:start;justify-items:end;padding:var(--pims-menu-inset);background-color:var(--pims-color-overlay);-webkit-backdrop-filter:blur(var(--pims-modal-blur));backdrop-filter:blur(var(--pims-modal-blur))}
 .pims-menu[hidden]{display:none}
@@ -4955,9 +4956,6 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-menu__phone:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
 .pims-menu__number{font-family:var(--pims-text-family-head);font-weight:var(--pims-text-head-weight);font-size:var(--pims-kv-value-size);line-height:var(--pims-leading-tight);letter-spacing:var(--pims-kv-value-tracking);white-space:nowrap}
 .pims-menu__hours{font-family:var(--pims-text-family-body);font-size:var(--pims-text-caption-size);line-height:var(--pims-text-caption-leading);color:var(--pims-color-text-muted)}
-.pims-menu__photo{position:relative;display:none;overflow:hidden;border-radius:var(--pims-radius-card);background-color:var(--pims-color-surface-dark-2)}
-.pims-menu__img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity var(--pims-duration-slow)}
-.pims-menu__img_active{opacity:var(--pims-opacity-visible)}
 @media (hover:hover){
   .pims-menu__item:hover{color:var(--pims-color-accent)}
 }
@@ -4971,8 +4969,6 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 }
 @media (min-width:1280px){
   .pims-menu{justify-items:start;--pims-menu-item-size:var(--pims-menu-item-size-lg);--pims-menu-gap:var(--pims-menu-gap-lg)}
-  .pims-menu__panel{grid-template-columns:var(--pims-menu-width) var(--pims-menu-photo);width:auto}
-  .pims-menu__photo{display:block}
 }
 
 /* ---------- Организм: подвал pims-footer ----------
@@ -5537,7 +5533,8 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-page-hero__lead-short{display:var(--pims-page-hero-lead-short)}
 .pims-page-hero__actions{display:flex;flex-direction:var(--pims-page-hero-actions);flex-wrap:wrap;align-self:stretch;gap:var(--pims-page-hero-actions-gap)}
 .pims-page-hero__media{position:relative;grid-column:var(--pims-page-hero-media-col);height:var(--pims-page-hero-media-height);overflow:hidden;border-radius:var(--pims-page-hero-media-radius);background-color:var(--pims-color-surface-dark-2)}
-.pims-page-hero__video,.pims-page-hero__photo{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.pims-page-hero__video,.pims-page-hero__photo{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:var(--pims-page-hero-photo-pos)}
+.pims-page-hero__photo_right{--pims-page-hero-photo-pos:var(--pims-page-hero-photo-pos-right)}   /* «Аренда»: врач и аппарат в кадре и на узкой вертикальной обложке, и на широкой (телефон, планшет) */
 .pims-page-hero__media::after{content:"";position:absolute;inset:auto 0 0;height:var(--pims-page-hero-media-shade);background:linear-gradient(to top,var(--pims-color-shade),transparent);pointer-events:none}   /* лёгкое затемнение снизу: «Смотреть видео» видна на любом кадре (Артур, 16 дек.) */
 .pims-page-hero__play{position:absolute;top:auto;left:var(--pims-page-hero-play-inset);bottom:var(--pims-page-hero-play-inset);z-index:var(--pims-z-raised)}   /* «Смотреть видео» внизу кадра, как на главной */
 .pims-page-hero__media_video{cursor:pointer}   /* видео открывается по щелчку в любом месте кадра, не только по play (Артур, 16 дек.) */
@@ -6816,11 +6813,11 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
         <button class="pims-btn pims-btn_shape_round pims-btn_color_red" type="button" data-pims-modal-close aria-label="Закрыть меню"><svg class="pims-icon pims-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       </div>
       <nav class="pims-menu__list" aria-label="Страницы сайта">
-        <a class="pims-menu__item" href="index.html" data-pims-modal-close data-pims-menu-photo="0">Главная</a>
-        <a class="pims-menu__item pims-menu__item_current" href="#top" aria-current="page" data-pims-modal-close data-pims-menu-photo="1">Мастер-классы</a>
-        <a class="pims-menu__item" href="arenda.html" data-pims-modal-close data-pims-menu-photo="2">Аренда</a>
-        <a class="pims-menu__item" href="#" data-buy data-pims-menu-photo="3">Покупка аппаратов</a>
-        <a class="pims-menu__item" href="kontakty.html" data-pims-modal-close data-pims-menu-photo="4">Контакты</a>
+        <a class="pims-menu__item" href="index.html" data-pims-modal-close>Главная</a>
+        <a class="pims-menu__item pims-menu__item_current" href="#top" aria-current="page" data-pims-modal-close>Мастер-классы</a>
+        <a class="pims-menu__item" href="arenda.html" data-pims-modal-close>Аренда</a>
+        <a class="pims-menu__item" href="#" data-buy>Покупка аппаратов</a>
+        <a class="pims-menu__item" href="kontakty.html" data-pims-modal-close>Контакты</a>
       </nav>
       <div class="pims-menu__contact">
         <div class="pims-person"><span class="pims-person__avatar"><img class="pims-person__photo" src="media/av-marina.jpg" alt=""></span><span class="pims-person__text"><b class="pims-person__name">Марина</b><span class="pims-person__role">менеджер ПИМС</span></span></div>
@@ -6831,7 +6828,6 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
         <button class="pims-btn pims-btn_size_md pims-btn_color_outline pims-menu__call-btn" type="button" data-call><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-phone"/></svg>Заказать звонок</button>
       </div>
     </div>
-    <div class="pims-menu__photo"><img class="pims-menu__img pims-menu__img_active" src="media/gl-hall.jpg" alt="Зал для теории в ПИМС" loading="lazy" data-pims-menu-img="0"><img class="pims-menu__img" src="media/atm-practice.jpg" alt="Практика на мастер-классе" loading="lazy" data-pims-menu-img="1"><img class="pims-menu__img" src="media/gl-cab.jpg" alt="Кабинет с аппаратами" loading="lazy" data-pims-menu-img="2"><img class="pims-menu__img" src="media/menu-bee.jpg" alt="Врач работает на BeeLift" loading="lazy" data-pims-menu-img="3"><img class="pims-menu__img" src="media/ct-facade.jpg" alt="Вход в ПИМС" loading="lazy" data-pims-menu-img="4"></div>
   </div>
 </div>
 
@@ -8202,7 +8198,7 @@ mark();var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(mar
 <script id="pims-ui-js">
 /* ПИМС — поведение компонентов pims- (ds/components-pravila.md: скрипты цепляются за data-атрибуты, классы меняют только состояние).
    Лента: data-pims-ribbon (+ -viewport, -prev, -next, -dots); карточки поменялись — событие pims-ribbon-change на ленте. FAQ: data-pims-faq. Вкладки и манипулы: data-pims-tabs.
-   Окно и меню: data-pims-modal-open="id", data-pims-modal-close; фото меню — data-pims-menu-photo / data-pims-menu-img.
+   Окно и меню: data-pims-modal-open="id", data-pims-modal-close.
    Шапка: data-pims-header (светлая после прокрутки, прячется вниз). «Менеджер на связи»: data-pims-fab. Подсказка «i»: data-pims-hint.
    Плавающие кнопки внизу (data-pims-fab="auto", data-pims-float): после обложки, прячутся над data-pims-float-hide и с data-pims-float-stop. Форма с проверкой: data-pims-form. Плашка cookie: data-pims-cookie.
    Подключает build.py на все страницы и в кит.
@@ -8708,19 +8704,10 @@ mark();var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(mar
   /* @end */
 
   /* @mod menu */
-  /* ---------- меню: фото справа меняется при наведении на пункт ---------- */
+  /* ---------- меню: уходит своей анимацией (фото справа убрано — Артур, 16 дек.) ---------- */
   if (!P.menu) {
   P.menu = function initMenu(m) {
     m.setAttribute('data-pims-out', 'pims-menu_out');   /* окно-модуль закрывает меню своей анимацией ухода */
-    var imgs = m.querySelectorAll('[data-pims-menu-img]');
-    m.querySelectorAll('[data-pims-menu-photo]').forEach(function (it) {
-      var show = function () {
-        var n = it.getAttribute('data-pims-menu-photo');
-        imgs.forEach(function (img) { img.classList.toggle('pims-menu__img_active', img.getAttribute('data-pims-menu-img') === n); });
-      };
-      it.addEventListener('mouseenter', show);
-      it.addEventListener('focus', show);
-    });
   };
   P.use('[data-pims-menu]', P.menu);
   }

@@ -12,8 +12,8 @@ s=re.sub(r'<title>[^<]*</title>','<title>ПИМС — Контакты</title>',
 # шапка и меню (компоненты pims-header, pims-menu): шапка появляется после прокрутки, текущая страница — своя
 rr('<header class="pims-header pims-header_fixed" id="hdr" data-pims-header="hide">','<header class="pims-header pims-header_fixed pims-header_after-hero" id="hdr" data-pims-header="hide">')
 rr('<a class="pims-header__link pims-header__link_current" href="#top" aria-current="page">Главная</a>','<a class="pims-header__link" href="https://claude.ai/artifact/BTTAFfknzxJcR5ME3dqsDj">Главная</a>')
-rr('<a class="pims-menu__item pims-menu__item_current" href="#top" aria-current="page" data-pims-modal-close data-pims-menu-photo="0">Главная</a>','<a class="pims-menu__item" href="https://claude.ai/artifact/BTTAFfknzxJcR5ME3dqsDj" data-pims-modal-close data-pims-menu-photo="0">Главная</a>')
-rr('<a class="pims-menu__item" href="kontakty.html" data-pims-modal-close data-pims-menu-photo="4">Контакты</a>','<a class="pims-menu__item pims-menu__item_current" href="#top" aria-current="page" data-pims-modal-close data-pims-menu-photo="4">Контакты</a>')
+rr('<a class="pims-menu__item pims-menu__item_current" href="#top" aria-current="page" data-pims-modal-close>Главная</a>','<a class="pims-menu__item" href="https://claude.ai/artifact/BTTAFfknzxJcR5ME3dqsDj" data-pims-modal-close>Главная</a>')
+rr('<a class="pims-menu__item" href="kontakty.html" data-pims-modal-close>Контакты</a>','<a class="pims-menu__item pims-menu__item_current" href="#top" aria-current="page" data-pims-modal-close>Контакты</a>')
 m=re.search(r'<nav class="pims-header__sections" id="pnav"[^>]*>.*?</nav>',s,flags=re.S)
 s=s.replace(m.group(0),'<nav class="pims-header__sections" id="pnav" aria-label="Разделы страницы">\n        <a class="pims-header__link" href="#top">Адрес</a>\n        <a class="pims-header__link" href="#contacts">Связаться</a>\n        <a class="pims-header__link" href="#requisites">Реквизиты</a>\n      </nav>')
 for sid in ['hm','about','mk','atm','rent','buy','preps-b','way','reviews','start']:
