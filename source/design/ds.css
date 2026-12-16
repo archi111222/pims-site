@@ -1082,14 +1082,16 @@
   --pims-home-start-dev-y:0px;
   --pims-home-start-pic-time:.8s;
   /* красная «Ближайшие мастер-классы»: вырезанное фото справа снизу */
-  --pims-home-start-mk-text:50%;
-  --pims-home-start-mk-title:9.5em;   /* «Ближайшие / мастер‑классы» в две строки, как «Аренда / аппаратов»; на вертикальном планшете не заходит на фото */
   --pims-home-start-mk-chips:row;                    /* метки в строку; на планшете и телефоне — столбиком */
-  --pims-home-start-mk-pic-w:60%;
-  --pims-home-start-mk-pic-h:84%;
-  --pims-home-start-mk-fit:contain;
-  --pims-home-start-mk-pos:right bottom;
-  --pims-home-start-mk-fade:linear-gradient(90deg,transparent 0%,#000 24%);   /* левый край фото уходит в фон — без среза кресла снизу слева, на всех ширинах (приёмка 14 дек., п. 2.3) */
+  --pims-home-start-mk-pic-w:min(34%,max(25%,calc(100% - 345px)));   /* узкая карточка (1024) — фото уже, чтобы «мастер‑классы ›» влезло в строку;                    /* фото справа на всю высоту карточки, текст — в колонке слева; на телефоне фото сверху во всю ширину */
+  --pims-home-start-mk-pic-position:absolute;
+  --pims-home-start-mk-pic-place:auto var(--pims-home-start-mk-pic-inset) var(--pims-home-start-mk-pic-inset) auto;
+  --pims-home-start-mk-pic-h:calc(100% - 2 * var(--pims-home-start-mk-pic-inset));
+  --pims-home-start-mk-col:calc(100% - var(--pims-home-start-mk-pic-w) - var(--pims-home-start-mk-pic-inset) - var(--pims-space-md));
+  --pims-home-start-mk-fit:cover;
+  --pims-home-start-mk-pos:40% 40%;
+  --pims-home-start-mk-pic-inset:var(--pims-space-sm);   /* фото в рамке внутри карточки */
+  --pims-home-start-mk-pic-radius:var(--pims-radius-small);
   /* светлая «Аренда аппаратов»: два аппарата справа; уже десктопа — один */
   --pims-home-start-rent-title:7.5em;                /* «Аренда / аппаратов» в две строки */
   --pims-home-start-rent-text:46%;
@@ -1792,7 +1794,6 @@
     --pims-home-preps-actions:inline-grid;
     --pims-home-preps-actions-flow:row;
 
-    --pims-home-start-mk-text:62%;
     --pims-home-start-rent-text:62%;
     --pims-home-start-rent-pic-inset:46% -2% auto auto;
     --pims-home-start-rent-pic-w:38%;
@@ -2096,10 +2097,8 @@
     --pims-home-start-lift:0px;
     --pims-home-start-zoom:1;
     --pims-home-start-dev-lift:0px;
-    --pims-home-start-mk-text:58%;
     --pims-home-start-mk-chips:column;
-    --pims-home-start-mk-pic-w:54%;
-    --pims-home-start-mk-pic-h:220px;
+    --pims-home-start-mk-pic-w:44%;
     --pims-home-start-chips-max:100%;
     --pims-home-start-mk-fit:cover;
     --pims-home-start-mk-pos:30% 30%;
@@ -2247,12 +2246,9 @@
     --pims-home-contacts-tg-pre:none;
     --pims-home-start-cols:minmax(0,1fr);   /* друг под другом: текст слева, картинка справа (Артур, 9 дек.) */
     --pims-home-start-min:300px;
-    --pims-home-start-mk-text:52%;
-    --pims-home-start-mk-title:52%;
     --pims-home-start-rent-text:52%;
     --pims-home-start-chips-max:52%;
     --pims-home-start-mk-pic-w:46%;
-    --pims-home-start-mk-pic-h:100%;
     --pims-home-start-rent-pic-inset:auto 0px 0px auto;
     --pims-home-start-rent-pic-w:44%;
     --pims-home-start-rent-pic-h:100%;
@@ -2587,10 +2583,12 @@
     --pims-home-start-lift:0px;
     --pims-home-start-zoom:1;
     --pims-home-start-dev-lift:0px;
-    --pims-home-start-mk-text:max(58%,180px);          /* на 320 текст в две строки, как было */
     --pims-home-start-mk-chips:column;
-    --pims-home-start-mk-pic-w:54%;
-    --pims-home-start-mk-pic-h:220px;
+    --pims-home-start-mk-pic-w:100%;
+    --pims-home-start-mk-pic-h:190px;                  /* фото полосой сверху карточки */
+    --pims-home-start-mk-pic-position:relative;
+    --pims-home-start-mk-pic-place:auto;
+    --pims-home-start-mk-col:100%;
     --pims-home-start-chips-max:100%;
     --pims-home-start-mk-fit:cover;
     --pims-home-start-mk-pos:30% 30%;
@@ -2721,10 +2719,10 @@
     --pims-mk-after-gap:var(--pims-space-xs);
     --pims-mk-after-pad:var(--pims-space-md);
     --pims-mk-after-sale:48px;
-    --pims-page-lead-doc:min(90%,300px);                  /* на 320 строки цифр гайда помещаются в лист */
+    --pims-page-lead-doc:min(76%,290px);                  /* брошюра меньше, вокруг больше красного (Артур, 16 дек.) */
     --pims-page-lead-row-pad:8px 10px;
     --pims-page-lead-doc-top:10%;
-    --pims-page-lead-pad:var(--pims-space-sm);
+    --pims-page-lead-pad:var(--pims-space-md);
     --pims-page-lead-title:min(var(--pims-font-size-lg),9.5cqi);
     --pims-page-lead-logo:70px;
     --pims-page-lead-logo-h:25px;
