@@ -1,6 +1,6 @@
   /* окно мастер-класса (#mkModal) страницы «Мастер-классы»: галерея, метки, название, вкладки «Программа», «Стоимость», «Как проходит», «Как записаться», панель менеджера.
      На сайте окно строит скрипт страницы; здесь каркас окна — разметка блока, содержимое рисует этот скрипт. Данные (MK, TYPES, GAL) и тексты — как в скрипте страницы сайта.
-     Открывается из любого блока: [data-mkd="<число>"][data-mkmo="<номер месяца>"] — «Подробнее» в карточке расписания (и щелчок по самой карточке .pims-mk-card);
+     Открывается из любого блока: [data-mkd="<число>"][data-mkmo="<номер месяца>"] — «Подробнее» в карточке расписания (щелчок по самой карточке блоки расписания превращают в нажатие «Подробнее»);
      [data-mk-next] — плитка «Ближайший» на обложке (data-d, data-m; без них — ближайший мастер-класс). «Внести предоплату» — [data-call], его ловит окно звонка.
      Другим блокам — window.pimsMK = { list, up, past, cur (открытый), open(i), openDate(d, m), tg(x), remind(x) }.
      Ссылка мастер-класса — /master-klassy#<pimsUI.mkslug(t, день, месяц)>: окно открывается сразу; открытое окно ставит свою ссылку в адрес, закрытое — убирает. «Поделиться» — [data-mk-share].
@@ -220,9 +220,7 @@ GAL.volint=GAL.vol;GAL.ind=GAL.vol;GAL.indm=GAL.inmode;GAL.gt=GAL.thr;
         if (n.dataset.d && n.dataset.m) { e.preventDefault(); openDate(+n.dataset.d, +n.dataset.m); } else if (UP[0]) { e.preventDefault(); openMK(UP[0].i); }
         return;
       }
-      /* щелчок по карточке расписания (не по ссылке и не по кнопке) — как «Подробнее» */
-      var c = e.target.closest('.pims-mk-card');
-      if (c && !e.target.closest('a, button')) { var k = c.querySelector('[data-mkd]'); if (k) openDate(+k.dataset.mkd, +k.dataset.mkmo); }
+      /* щелчок по самой карточке ловят блоки расписания (mk-schedule, home-mk): они нажимают её «Подробнее» — сюда приходит уже ссылка */
     }, true);
     var api = window.pimsMK = { list: MK, up: UP, past: PAST, open: openMK, openDate: openDate, tg: tgText, remind: remText };
     var edit = all && all.getAttribute('data-tilda-mode') === 'edit';   /* в редакторе окно по адресу не открываем */

@@ -7973,11 +7973,11 @@ mark();var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(mar
   /* ---------- окно ---------- */
   if (!P.modal) {
   var lastFocus = null;
-  var OUT = function (m) { return m.classList.contains('pims-menu') ? 'pims-menu_out' : 'pims-modal_out'; };   /* класс ухода — модификатор своего блока */
+  var OUT = function (m) { return m.getAttribute('data-pims-out') || 'pims-modal_out'; };   /* класс ухода — модификатор своего блока (меню ставит свой — data-pims-out) */
   var openModal = function (m) {
     var a = document.activeElement;
     if (!(a && a.closest && a.closest('[data-pims-modal]'))) lastFocus = a;   /* из окна в окно — фокус вернётся на кнопку на странице */
-    m.classList.remove(OUT(m));
+    m.classList.remove(OUT(m)); m.removeAttribute('data-pims-closing');
     m.hidden = false;
     document.documentElement.style.overflow = 'hidden';
     var d = m.querySelector('[role="dialog"]') || m;
@@ -7986,14 +7986,14 @@ mark();var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(mar
   };
   /* закрытие: окно уходит плавно (класс pims-modal_out, у меню — pims-menu_out; анимация из pims-ui.css), потом hidden; без анимации (reduced-motion) — сразу.
      Страница снова прокручивается, только когда не осталось открытых окон (окно спикера поверх окна мастер-класса) */
-  var OPEN_SEL = '[data-pims-modal]:not([hidden]):not(.pims-modal_out):not(.pims-menu_out)';
+  var OPEN_SEL = '[data-pims-modal]:not([hidden]):not([data-pims-closing])';   /* уходящее окно уже не считается открытым */
   var openCount = function () { return document.querySelectorAll(OPEN_SEL).length; };
   var closeModal = function (m) {
     if (!m || m.hidden || m.classList.contains(OUT(m))) return;
     m.querySelectorAll('video').forEach(function (v) { v.pause(); });   /* видео в окне не играет после закрытия */
     var out = OUT(m);
-    var done = function () { if (!m.classList.contains(out)) return; m.classList.remove(out); m.hidden = true; };
-    m.classList.add(out);
+    var done = function () { if (!m.classList.contains(out)) return; m.classList.remove(out); m.removeAttribute('data-pims-closing'); m.hidden = true; };
+    m.classList.add(out); m.setAttribute('data-pims-closing', '');
     if (getComputedStyle(m).animationName === 'none') done(); else { m.addEventListener('animationend', function f(e) { if (e.target !== m) return; m.removeEventListener('animationend', f); done(); }); setTimeout(done, 600); }
     if (!openCount()) document.documentElement.style.overflow = '';
     if (lastFocus && lastFocus.focus && !openCount()) lastFocus.focus();
@@ -8276,6 +8276,7 @@ mark();var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(mar
   /* ---------- меню: фото справа меняется при наведении на пункт ---------- */
   if (!P.menu) {
   P.menu = function initMenu(m) {
+    m.setAttribute('data-pims-out', 'pims-menu_out');   /* окно-модуль закрывает меню своей анимацией ухода */
     var imgs = m.querySelectorAll('[data-pims-menu-img]');
     m.querySelectorAll('[data-pims-menu-photo]').forEach(function (it) {
       var show = function () {

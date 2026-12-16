@@ -2,41 +2,41 @@
  "header": {
   "name": "Шапка и меню",
   "page": "index",
-  "size": 49629,
-  "hash": "5cca42f8",
-  "ver": "header@20261215-5cca42f8",
+  "size": 54007,
+  "hash": "08df0bf0",
+  "ver": "header@20261216-08df0bf0",
   "icons": 5
  },
  "home-hero": {
   "name": "Обложка главной",
   "page": "index",
-  "size": 40155,
-  "hash": "416b68bb",
-  "ver": "home-hero@20261214-416b68bb",
+  "size": 40190,
+  "hash": "e677928e",
+  "ver": "home-hero@20261216-e677928e",
   "icons": 1
  },
  "start": {
   "name": "С чего начать",
   "page": "index",
-  "size": 21951,
-  "hash": "ea4c46c9",
-  "ver": "start@20261215-ea4c46c9",
+  "size": 21998,
+  "hash": "2911cef8",
+  "ver": "start@20261216-2911cef8",
   "icons": 1
  },
  "footer": {
   "name": "Подвал",
   "page": "index",
-  "size": 39721,
-  "hash": "8027647e",
-  "ver": "footer@20261215-8027647e",
+  "size": 40545,
+  "hash": "57da228d",
+  "ver": "footer@20261216-57da228d",
   "icons": 7
  },
  "win-call": {
   "name": "Окно: заказать звонок",
   "page": "index",
-  "size": 30648,
-  "hash": "c991c608",
-  "ver": "win-call@20261215-c991c608",
+  "size": 33437,
+  "hash": "c09c1880",
+  "ver": "win-call@20261216-c09c1880",
   "icons": 1
  },
  "atm": {
@@ -44,111 +44,111 @@
   "page": "index",
   "size": 12160,
   "hash": "f955ec0d",
-  "ver": "atm@20261215-f955ec0d",
+  "ver": "atm@20261216-f955ec0d",
   "icons": 0
  },
  "preps-b": {
   "name": "Препараты",
   "page": "index",
-  "size": 17576,
-  "hash": "c5b2be43",
-  "ver": "preps-b@20261214-c5b2be43",
+  "size": 18092,
+  "hash": "eb5e28c0",
+  "ver": "preps-b@20261216-eb5e28c0",
   "icons": 2
  },
  "way": {
   "name": "Мастер-классы и аренда в одном пространстве",
   "page": "index",
-  "size": 46749,
-  "hash": "faf4c2c8",
-  "ver": "way@20261214-faf4c2c8",
+  "size": 46820,
+  "hash": "006bdfdc",
+  "ver": "way@20261216-006bdfdc",
   "icons": 2
  },
  "reviews": {
   "name": "Что говорят врачи",
   "page": "index",
-  "size": 29025,
-  "hash": "e162570c",
-  "ver": "reviews@20261214-e162570c",
+  "size": 32776,
+  "hash": "969d9b5b",
+  "ver": "reviews@20261216-969d9b5b",
   "icons": 2
  },
  "contacts": {
   "name": "Остались вопросы? Напишите Марине",
   "page": "index",
-  "size": 36122,
-  "hash": "43eef37c",
-  "ver": "contacts@20261214-43eef37c",
+  "size": 37347,
+  "hash": "0afd12c8",
+  "ver": "contacts@20261216-0afd12c8",
   "icons": 6
  },
  "win-dev": {
   "name": "Окно: аппарат",
   "page": "index",
-  "size": 77608,
-  "hash": "cfdd55c6",
-  "ver": "win-dev@20261214-cfdd55c6",
+  "size": 80459,
+  "hash": "5e8adf17",
+  "ver": "win-dev@20261216-5e8adf17",
   "icons": 4
  },
  "win-video": {
   "name": "Окно: видео",
   "page": "index",
-  "size": 13883,
-  "hash": "4b8f09b5",
-  "ver": "win-video@20261214-4b8f09b5",
+  "size": 18581,
+  "hash": "22f2dec5",
+  "ver": "win-video@20261216-22f2dec5",
   "icons": 0
  },
  "win-dawei": {
   "name": "Окно: УЗИ DAWEI",
   "page": "index",
-  "size": 58379,
-  "hash": "38d3c434",
-  "ver": "win-dawei@20261214-38d3c434",
+  "size": 61899,
+  "hash": "8ce66d6e",
+  "ver": "win-dawei@20261216-8ce66d6e",
   "icons": 4
  },
  "win-buy": {
   "name": "Окно: покупка аппаратов",
   "page": "index",
-  "size": 20728,
-  "hash": "35ce4afb",
-  "ver": "win-buy@20261214-35ce4afb",
+  "size": 23555,
+  "hash": "cbb4dcee",
+  "ver": "win-buy@20261216-cbb4dcee",
   "icons": 2
  },
  "win-cat": {
   "name": "Окно: каталог препаратов",
   "page": "index",
-  "size": 22801,
-  "hash": "7aac1991",
-  "ver": "win-cat@20261214-7aac1991",
+  "size": 25583,
+  "hash": "4a51feb2",
+  "ver": "win-cat@20261216-4a51feb2",
   "icons": 1
  },
  "home-about": {
   "name": "О ПИМС",
   "page": "index",
-  "size": 31218,
-  "hash": "45162393",
-  "ver": "home-about@20261211-45162393",
+  "size": 32160,
+  "hash": "e09417f9",
+  "ver": "home-about@20261216-e09417f9",
   "icons": 1
  },
  "home-mk": {
   "name": "Ближайшие мастер-классы",
   "page": "index",
-  "size": 67336,
-  "hash": "6c656282",
-  "ver": "home-mk@20261215-6c656282",
+  "size": 68434,
+  "hash": "2f6792af",
+  "ver": "home-mk@20261216-2f6792af",
   "icons": 2
  },
  "home-rent": {
   "name": "Аренда аппаратов",
   "page": "index",
-  "size": 70093,
-  "hash": "c0be5bfa",
-  "ver": "home-rent@20261214-c0be5bfa",
+  "size": 70764,
+  "hash": "0c89a11b",
+  "ver": "home-rent@20261216-0c89a11b",
   "icons": 5
  },
  "home-buy": {
   "name": "Покупка аппаратов",
   "page": "index",
-  "size": 49549,
-  "hash": "f47ae24b",
-  "ver": "home-buy@20261214-f47ae24b",
+  "size": 50179,
+  "hash": "94c0ad33",
+  "ver": "home-buy@20261216-94c0ad33",
   "icons": 6
  },
  "mk-speakers": {
@@ -306,9 +306,9 @@
  "mk-win-mk": {
   "name": "Окно: мастер-класс",
   "page": "master-klassy",
-  "size": 81254,
-  "hash": "a1627433",
-  "ver": "mk-win-mk@20261216-a1627433",
+  "size": 81282,
+  "hash": "d4c8df5b",
+  "ver": "mk-win-mk@20261216-d4c8df5b",
   "icons": 1
  },
  "mk-hero": {
@@ -346,9 +346,9 @@
  "cookie": {
   "name": "Плашка cookie",
   "page": "index",
-  "size": 10549,
-  "hash": "2d4678d8",
-  "ver": "cookie@20261214-2d4678d8",
+  "size": 10602,
+  "hash": "2a0fa656",
+  "ver": "cookie@20261216-2a0fa656",
   "icons": 0
  },
  "notfound": {
@@ -358,5 +358,13 @@
   "hash": "fcd7b6b6",
   "ver": "notfound@20261214-fcd7b6b6",
   "icons": 0
+ },
+ "fab": {
+  "name": "Менеджер на связи",
+  "page": "index",
+  "size": 23633,
+  "hash": "8106e873",
+  "ver": "fab@20261216-8106e873",
+  "icons": 4
  }
 }
