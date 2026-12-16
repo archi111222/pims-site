@@ -910,8 +910,8 @@
   --pims-mk-after-leading:.92;
   --pims-mk-after-card-pad:var(--pims-space-xs);
   --pims-mk-after-device-end:var(--pims-space-md);
-  --pims-mk-after-device-height:calc(100% - 2 * var(--pims-space-sm));   /* аппарат целиком на всю высоту картинки, с отступом сверху и снизу (Артур, 16 дек.) */
-  --pims-mk-after-device-drop:var(--pims-space-sm);
+  --pims-mk-after-device-height:128%;                 /* аппарат крупно, низ с колёсами уходит за край — как BeeLift в «Возьмите аппарат в собственность» (Артур, 16 дек.) */
+  --pims-mk-after-device-top:9%;
   --pims-mk-after-body-pad:var(--pims-space-md) var(--pims-space-md) var(--pims-space-sm);
   --pims-mk-after-dot-index:0;
   /* «Мастер-классы ведут практикующие врачи» — спикеры на «Мастер-классах» */

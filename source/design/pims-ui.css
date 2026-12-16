@@ -1095,7 +1095,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-mk-after__sale{position:relative;z-index:var(--pims-z-raised);display:grid;gap:var(--pims-chip-gap);padding-inline-start:var(--pims-mk-after-pad)}
 .pims-mk-after__sale-value{font-family:var(--pims-text-family-head);font-weight:var(--pims-text-head-weight);font-size:var(--pims-mk-after-sale);line-height:var(--pims-mk-after-leading);letter-spacing:var(--pims-text-h1-tracking);color:var(--pims-color-accent)}
 .pims-mk-after__sale-text{color:var(--pims-color-text-secondary)}
-.pims-mk-after__device{position:absolute;right:var(--pims-mk-after-device-end);bottom:var(--pims-mk-after-device-drop);height:var(--pims-mk-after-device-height);width:auto;max-width:none}
+.pims-mk-after__device{position:absolute;right:var(--pims-mk-after-device-end);top:var(--pims-mk-after-device-top);height:var(--pims-mk-after-device-height);width:auto;max-width:none}
 .pims-mk-after__more{align-self:end}
 @media (prefers-reduced-motion:reduce){
   .pims-mk-after__dot{animation:none}
