@@ -18,9 +18,9 @@
  "start": {
   "name": "С чего начать",
   "page": "index",
-  "size": 21883,
-  "hash": "daab50e2",
-  "ver": "start@20261216-daab50e2",
+  "size": 22045,
+  "hash": "ad0cbaf0",
+  "ver": "start@20261216-ad0cbaf0",
   "icons": 1
  },
  "footer": {
@@ -42,9 +42,9 @@
  "atm": {
   "name": "Как проходят мастер-классы",
   "page": "index",
-  "size": 12160,
-  "hash": "f955ec0d",
-  "ver": "atm@20261216-f955ec0d",
+  "size": 12254,
+  "hash": "541c8001",
+  "ver": "atm@20261216-541c8001",
   "icons": 0
  },
  "preps-b": {
@@ -58,17 +58,17 @@
  "way": {
   "name": "Мастер-классы и аренда в одном пространстве",
   "page": "index",
-  "size": 46820,
-  "hash": "5af11d33",
-  "ver": "way@20261216-5af11d33",
+  "size": 46914,
+  "hash": "90c50370",
+  "ver": "way@20261216-90c50370",
   "icons": 2
  },
  "reviews": {
   "name": "Что говорят врачи",
   "page": "index",
-  "size": 32776,
-  "hash": "969d9b5b",
-  "ver": "reviews@20261216-969d9b5b",
+  "size": 32870,
+  "hash": "9b1c5c8c",
+  "ver": "reviews@20261216-9b1c5c8c",
   "icons": 2
  },
  "contacts": {
@@ -130,9 +130,9 @@
  "home-mk": {
   "name": "Ближайшие мастер-классы",
   "page": "index",
-  "size": 68698,
-  "hash": "d265ae92",
-  "ver": "home-mk@20261216-d265ae92",
+  "size": 68792,
+  "hash": "470c62ef",
+  "ver": "home-mk@20261216-470c62ef",
   "icons": 2
  },
  "home-rent": {
@@ -146,25 +146,25 @@
  "home-buy": {
   "name": "Покупка аппаратов",
   "page": "index",
-  "size": 50179,
-  "hash": "af3ca35f",
-  "ver": "home-buy@20261216-af3ca35f",
+  "size": 50273,
+  "hash": "239636ea",
+  "ver": "home-buy@20261216-239636ea",
   "icons": 6
  },
  "mk-speakers": {
   "name": "Мастер-классы ведут практикующие врачи",
   "page": "master-klassy",
-  "size": 44709,
-  "hash": "cbbe000f",
-  "ver": "mk-speakers@20261216-cbbe000f",
+  "size": 44803,
+  "hash": "4ab3008e",
+  "ver": "mk-speakers@20261216-4ab3008e",
   "icons": 2
  },
  "mk-after": {
   "name": "Поддержка и практика после мастер-класса",
   "page": "master-klassy",
-  "size": 32154,
-  "hash": "a3d569bb",
-  "ver": "mk-after@20261216-a3d569bb",
+  "size": 32500,
+  "hash": "e02c87f9",
+  "ver": "mk-after@20261216-e02c87f9",
   "icons": 2
  },
  "mk-faq": {
@@ -202,25 +202,25 @@
  "ct-requisites": {
   "name": "Реквизиты",
   "page": "kontakty",
-  "size": 17146,
-  "hash": "13831ddb",
-  "ver": "ct-requisites@20261216-13831ddb",
+  "size": 17240,
+  "hash": "441a6c14",
+  "ver": "ct-requisites@20261216-441a6c14",
   "icons": 1
  },
  "ar-how": {
   "name": "Как проходит аренда",
   "page": "arenda",
-  "size": 33659,
-  "hash": "1eb8caea",
-  "ver": "ar-how@20261216-1eb8caea",
+  "size": 33753,
+  "hash": "e7f7ee0b",
+  "ver": "ar-how@20261216-e7f7ee0b",
   "icons": 4
  },
  "ar-buy": {
   "name": "Возьмите аппарат в собственность",
   "page": "arenda",
-  "size": 29881,
-  "hash": "3d491d56",
-  "ver": "ar-buy@20261216-3d491d56",
+  "size": 29975,
+  "hash": "b987128e",
+  "ver": "ar-buy@20261216-b987128e",
   "icons": 2
  },
  "ar-faq": {
@@ -258,9 +258,9 @@
  "ar-rent": {
   "name": "Аренда: каталог аппаратов",
   "page": "arenda",
-  "size": 55097,
-  "hash": "015c14bc",
-  "ver": "ar-rent@20261216-015c14bc",
+  "size": 55191,
+  "hash": "a5343c83",
+  "ver": "ar-rent@20261216-a5343c83",
   "icons": 4
  },
  "ar-quiz": {
@@ -274,17 +274,17 @@
  "ar-earn": {
   "name": "Аренда: заработок на аппарате",
   "page": "arenda",
-  "size": 50233,
-  "hash": "7f1995d7",
-  "ver": "ar-earn@20261216-7f1995d7",
+  "size": 50327,
+  "hash": "5f84a3a9",
+  "ver": "ar-earn@20261216-5f84a3a9",
   "icons": 2
  },
  "ar-reviews": {
   "name": "Аренда: отзывы врачей и клиник",
   "page": "arenda",
-  "size": 29824,
-  "hash": "ccf9cdf8",
-  "ver": "ar-reviews@20261216-ccf9cdf8",
+  "size": 29918,
+  "hash": "390e7280",
+  "ver": "ar-reviews@20261216-390e7280",
   "icons": 3
  },
  "mk-win-abn": {
@@ -322,9 +322,9 @@
  "mk-schedule": {
   "name": "Расписание мастер-классов",
   "page": "master-klassy",
-  "size": 63924,
-  "hash": "3bfbf844",
-  "ver": "mk-schedule@20261216-3bfbf844",
+  "size": 64018,
+  "hash": "edb65047",
+  "ver": "mk-schedule@20261216-edb65047",
   "icons": 1
  },
  "mk-price": {
@@ -338,9 +338,9 @@
  "mk-formats": {
   "name": "Обучение индивидуально или в клинике",
   "page": "master-klassy",
-  "size": 46318,
-  "hash": "c16a539d",
-  "ver": "mk-formats@20261216-c16a539d",
+  "size": 46412,
+  "hash": "6939c9d9",
+  "ver": "mk-formats@20261216-6939c9d9",
   "icons": 0
  },
  "cookie": {
