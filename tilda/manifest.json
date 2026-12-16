@@ -138,9 +138,9 @@
  "home-rent": {
   "name": "Аренда аппаратов",
   "page": "index",
-  "size": 70764,
-  "hash": "0c89a11b",
-  "ver": "home-rent@20261216-0c89a11b",
+  "size": 70792,
+  "hash": "14007544",
+  "ver": "home-rent@20261216-14007544",
   "icons": 5
  },
  "home-buy": {
