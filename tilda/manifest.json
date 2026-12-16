@@ -59,8 +59,8 @@
   "name": "Мастер-классы и аренда в одном пространстве",
   "page": "index",
   "size": 46820,
-  "hash": "006bdfdc",
-  "ver": "way@20261216-006bdfdc",
+  "hash": "5af11d33",
+  "ver": "way@20261216-5af11d33",
   "icons": 2
  },
  "reviews": {
@@ -83,8 +83,8 @@
   "name": "Окно: аппарат",
   "page": "index",
   "size": 81865,
-  "hash": "9615d34b",
-  "ver": "win-dev@20261216-9615d34b",
+  "hash": "b7b7c39d",
+  "ver": "win-dev@20261216-b7b7c39d",
   "icons": 5
  },
  "win-video": {
@@ -131,16 +131,16 @@
   "name": "Ближайшие мастер-классы",
   "page": "index",
   "size": 68698,
-  "hash": "382ea3b9",
-  "ver": "home-mk@20261216-382ea3b9",
+  "hash": "d265ae92",
+  "ver": "home-mk@20261216-d265ae92",
   "icons": 2
  },
  "home-rent": {
   "name": "Аренда аппаратов",
   "page": "index",
   "size": 70792,
-  "hash": "14007544",
-  "ver": "home-rent@20261216-14007544",
+  "hash": "0c40cc75",
+  "ver": "home-rent@20261216-0c40cc75",
   "icons": 5
  },
  "home-buy": {
@@ -251,16 +251,16 @@
   "name": "Обложка «Аренды»",
   "page": "arenda",
   "size": 49504,
-  "hash": "0c469288",
-  "ver": "ar-hero@20261216-0c469288",
+  "hash": "7d2d0bcb",
+  "ver": "ar-hero@20261216-7d2d0bcb",
   "icons": 8
  },
  "ar-rent": {
   "name": "Аренда: каталог аппаратов",
   "page": "arenda",
   "size": 55097,
-  "hash": "3a0ecacb",
-  "ver": "ar-rent@20261216-3a0ecacb",
+  "hash": "015c14bc",
+  "ver": "ar-rent@20261216-015c14bc",
   "icons": 4
  },
  "ar-quiz": {
@@ -307,8 +307,8 @@
   "name": "Окно: мастер-класс",
   "page": "master-klassy",
   "size": 81396,
-  "hash": "1b749168",
-  "ver": "mk-win-mk@20261216-1b749168",
+  "hash": "748fd739",
+  "ver": "mk-win-mk@20261216-748fd739",
   "icons": 1
  },
  "mk-hero": {
@@ -323,8 +323,8 @@
   "name": "Расписание мастер-классов",
   "page": "master-klassy",
   "size": 63924,
-  "hash": "e4339fb7",
-  "ver": "mk-schedule@20261216-e4339fb7",
+  "hash": "503d9d4e",
+  "ver": "mk-schedule@20261216-503d9d4e",
   "icons": 1
  },
  "mk-price": {
