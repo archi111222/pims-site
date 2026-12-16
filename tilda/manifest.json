@@ -2,9 +2,9 @@
  "header": {
   "name": "Шапка и меню",
   "page": "index",
-  "size": 54007,
-  "hash": "08df0bf0",
-  "ver": "header@20261216-08df0bf0",
+  "size": 51424,
+  "hash": "d285ff41",
+  "ver": "header@20261216-d285ff41",
   "icons": 5
  },
  "home-hero": {
@@ -250,9 +250,9 @@
  "ar-hero": {
   "name": "Обложка «Аренды»",
   "page": "arenda",
-  "size": 49174,
-  "hash": "e6e26053",
-  "ver": "ar-hero@20261216-e6e26053",
+  "size": 49504,
+  "hash": "0c469288",
+  "ver": "ar-hero@20261216-0c469288",
   "icons": 8
  },
  "ar-rent": {
