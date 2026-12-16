@@ -82,10 +82,10 @@
  "win-dev": {
   "name": "Окно: аппарат",
   "page": "index",
-  "size": 80459,
-  "hash": "5e8adf17",
-  "ver": "win-dev@20261216-5e8adf17",
-  "icons": 4
+  "size": 81835,
+  "hash": "a9162b1a",
+  "ver": "win-dev@20261216-a9162b1a",
+  "icons": 5
  },
  "win-video": {
   "name": "Окно: видео",
@@ -210,81 +210,81 @@
  "ar-how": {
   "name": "Как проходит аренда",
   "page": "arenda",
-  "size": 33469,
-  "hash": "ccb57138",
-  "ver": "ar-how@20261215-ccb57138",
+  "size": 33659,
+  "hash": "1eb8caea",
+  "ver": "ar-how@20261216-1eb8caea",
   "icons": 4
  },
  "ar-buy": {
   "name": "Возьмите аппарат в собственность",
   "page": "arenda",
-  "size": 29773,
-  "hash": "06432ea7",
-  "ver": "ar-buy@20261214-06432ea7",
+  "size": 29879,
+  "hash": "76341546",
+  "ver": "ar-buy@20261216-76341546",
   "icons": 2
  },
  "ar-faq": {
   "name": "Частые вопросы об аренде",
   "page": "arenda",
-  "size": 23046,
-  "hash": "5b620593",
-  "ver": "ar-faq@20261211-5b620593",
+  "size": 23086,
+  "hash": "d608841f",
+  "ver": "ar-faq@20261216-d608841f",
   "icons": 2
  },
  "ar-guide": {
   "name": "Гайд: сколько можно заработать на аренде",
   "page": "arenda",
-  "size": 25652,
-  "hash": "a521f1a6",
-  "ver": "ar-guide@20261211-a521f1a6",
+  "size": 26609,
+  "hash": "82f99edb",
+  "ver": "ar-guide@20261216-82f99edb",
   "icons": 3
  },
  "ar-win-price": {
   "name": "Окно: весь прайс",
   "page": "arenda",
-  "size": 34395,
-  "hash": "dfeed70b",
-  "ver": "ar-win-price@20261214-dfeed70b",
+  "size": 37248,
+  "hash": "6c9ef4bd",
+  "ver": "ar-win-price@20261216-6c9ef4bd",
   "icons": 0
  },
  "ar-hero": {
   "name": "Обложка «Аренды»",
   "page": "arenda",
-  "size": 52722,
-  "hash": "83f96958",
-  "ver": "ar-hero@20261215-83f96958",
-  "icons": 9
+  "size": 49129,
+  "hash": "d60fdddc",
+  "ver": "ar-hero@20261216-d60fdddc",
+  "icons": 8
  },
  "ar-rent": {
   "name": "Аренда: каталог аппаратов",
   "page": "arenda",
-  "size": 53877,
-  "hash": "07741924",
-  "ver": "ar-rent@20261214-07741924",
+  "size": 55097,
+  "hash": "3a0ecacb",
+  "ver": "ar-rent@20261216-3a0ecacb",
   "icons": 4
  },
  "ar-quiz": {
   "name": "Аренда: забронируйте аппарат (квиз)",
   "page": "arenda",
-  "size": 55028,
-  "hash": "88b1c6cd",
-  "ver": "ar-quiz@20261215-88b1c6cd",
+  "size": 57022,
+  "hash": "d4bebd3e",
+  "ver": "ar-quiz@20261216-d4bebd3e",
   "icons": 4
  },
  "ar-earn": {
   "name": "Аренда: заработок на аппарате",
   "page": "arenda",
-  "size": 49678,
-  "hash": "b02782df",
-  "ver": "ar-earn@20261215-b02782df",
+  "size": 50233,
+  "hash": "0bcf2440",
+  "ver": "ar-earn@20261216-0bcf2440",
   "icons": 2
  },
  "ar-reviews": {
   "name": "Аренда: отзывы врачей и клиник",
   "page": "arenda",
-  "size": 29002,
-  "hash": "0c979541",
-  "ver": "ar-reviews@20261214-0c979541",
+  "size": 29824,
+  "hash": "ccf9cdf8",
+  "ver": "ar-reviews@20261216-ccf9cdf8",
   "icons": 3
  },
  "mk-win-abn": {
@@ -306,9 +306,9 @@
  "mk-win-mk": {
   "name": "Окно: мастер-класс",
   "page": "master-klassy",
-  "size": 81282,
-  "hash": "d4c8df5b",
-  "ver": "mk-win-mk@20261216-d4c8df5b",
+  "size": 81396,
+  "hash": "1b749168",
+  "ver": "mk-win-mk@20261216-1b749168",
   "icons": 1
  },
  "mk-hero": {

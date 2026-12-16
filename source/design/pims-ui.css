@@ -953,7 +953,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
    Телефон и планшет: галерея сверху; на телефоне в панели «Записаться» и круглая «Позвонить», предоплата — во вкладке «Стоимость». */
 .pims-item-window__dialog{height:var(--pims-item-window-height);padding-block-end:0px;grid-template-rows:minmax(0,1fr) auto;row-gap:var(--pims-item-window-tight);--pims-modal-fade-skip:var(--pims-item-window-fade-skip);--pims-modal-body-overflow:var(--pims-item-window-body-overflow)}   /* высота постоянная: вкладки не меняют окно (Артур, 16 дек.); на планшете и телефоне — по содержимому */
 .pims-item-window__body{display:grid;grid-template-columns:var(--pims-item-window-cols);grid-template-rows:var(--pims-item-window-rows);align-items:var(--pims-item-window-align);gap:var(--pims-item-window-gap)}
-.pims-item-window__gallery{display:grid;grid-template-rows:var(--pims-item-window-gallery-rows);gap:var(--pims-item-window-tight)}
+.pims-item-window__gallery{display:grid;grid-template-rows:var(--pims-item-window-gallery-rows);gap:var(--pims-item-window-tight);order:var(--pims-item-window-gallery-order)}   /* на телефоне фото — после текста и вкладок: вкладки видны сразу (Артур, 16 дек.) */
 .pims-item-window__main{position:relative;aspect-ratio:var(--pims-item-window-photo);overflow:hidden;border-radius:var(--pims-radius-card);background-color:var(--pims-color-surface)}
 .pims-item-window__main::after{content:"";position:absolute;inset:auto 0 0;height:var(--pims-item-window-shade);background:linear-gradient(to top,var(--pims-color-shade),transparent);pointer-events:none}   /* лёгкое затемнение снизу: превью, счётчик и стрелки видны на любом фото */
 .pims-item-window__photo{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}

@@ -842,6 +842,7 @@
   --pims-dawei-call-label:inline;                         /* «Позвонить Ивану»; на телефоне — только значок */
   --pims-dawei-person:flex;                               /* Иван в панели; на телефоне скрыт — кнопки во всю ширину */
   --pims-item-window-caption-max:none;                   /* подпись фото; на планшете фото под крестиком — подпись не заходит под него; на телефоне крестик на своей полосе */
+  --pims-item-window-gallery-order:0;
   --pims-item-window-bar-shift:calc(-1 * var(--pims-modal-inner));   /* чёрная панель — во всю ширину окна, мимо внутреннего отступа */
   --pims-item-window-bar-width:calc(100% + 2 * var(--pims-modal-inner));
   --pims-item-window-bar-pad:var(--pims-space-sm) var(--pims-modal-inner);   /* край Марины = край фото */
@@ -2895,6 +2896,7 @@
     --pims-ar-rent-price-foot:inline-block;
     --pims-ar-quiz-opt-sep:none;
     --pims-ar-quiz-opt-price:block;
+    --pims-item-window-gallery-order:1;
   }
 }
 

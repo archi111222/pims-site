@@ -859,6 +859,7 @@
   --pims-dawei-call-label:inline;                         /* «Позвонить Ивану»; на телефоне — только значок */
   --pims-dawei-person:flex;                               /* Иван в панели; на телефоне скрыт — кнопки во всю ширину */
   --pims-item-window-caption-max:none;                   /* подпись фото; на планшете фото под крестиком — подпись не заходит под него; на телефоне крестик на своей полосе */
+  --pims-item-window-gallery-order:0;
   --pims-item-window-bar-shift:calc(-1 * var(--pims-modal-inner));   /* чёрная панель — во всю ширину окна, мимо внутреннего отступа */
   --pims-item-window-bar-width:calc(100% + 2 * var(--pims-modal-inner));
   --pims-item-window-bar-pad:var(--pims-space-sm) var(--pims-modal-inner);   /* край Марины = край фото */
@@ -2912,6 +2913,7 @@
     --pims-ar-rent-price-foot:inline-block;
     --pims-ar-quiz-opt-sep:none;
     --pims-ar-quiz-opt-price:block;
+    --pims-item-window-gallery-order:1;
   }
 }
 
@@ -5168,7 +5170,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
    Телефон и планшет: галерея сверху; на телефоне в панели «Записаться» и круглая «Позвонить», предоплата — во вкладке «Стоимость». */
 .pims-item-window__dialog{height:var(--pims-item-window-height);padding-block-end:0px;grid-template-rows:minmax(0,1fr) auto;row-gap:var(--pims-item-window-tight);--pims-modal-fade-skip:var(--pims-item-window-fade-skip);--pims-modal-body-overflow:var(--pims-item-window-body-overflow)}   /* высота постоянная: вкладки не меняют окно (Артур, 16 дек.); на планшете и телефоне — по содержимому */
 .pims-item-window__body{display:grid;grid-template-columns:var(--pims-item-window-cols);grid-template-rows:var(--pims-item-window-rows);align-items:var(--pims-item-window-align);gap:var(--pims-item-window-gap)}
-.pims-item-window__gallery{display:grid;grid-template-rows:var(--pims-item-window-gallery-rows);gap:var(--pims-item-window-tight)}
+.pims-item-window__gallery{display:grid;grid-template-rows:var(--pims-item-window-gallery-rows);gap:var(--pims-item-window-tight);order:var(--pims-item-window-gallery-order)}   /* на телефоне фото — после текста и вкладок: вкладки видны сразу (Артур, 16 дек.) */
 .pims-item-window__main{position:relative;aspect-ratio:var(--pims-item-window-photo);overflow:hidden;border-radius:var(--pims-radius-card);background-color:var(--pims-color-surface)}
 .pims-item-window__main::after{content:"";position:absolute;inset:auto 0 0;height:var(--pims-item-window-shade);background:linear-gradient(to top,var(--pims-color-shade),transparent);pointer-events:none}   /* лёгкое затемнение снизу: превью, счётчик и стрелки видны на любом фото */
 .pims-item-window__photo{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
@@ -7189,8 +7191,8 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 
 <!-- ============ MODALS ============ -->
 <div class="pims-modal pims-modal_size_lg pims-item-window" id="devModal" data-pims-modal hidden>
-  <div class="pims-modal__dialog pims-item-window__dialog" role="dialog" aria-modal="true" aria-labelledby="devTitle">
-    <div class="pims-modal__actions"><button class="pims-modal__close pims-btn pims-btn_shape_round pims-btn_color_dark" type="button" data-pims-modal-close aria-label="Закрыть"><svg class="pims-icon pims-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+  <div class="pims-modal__dialog pims-modal__dialog_actions_2 pims-item-window__dialog" role="dialog" aria-modal="true" aria-labelledby="devTitle">
+    <div class="pims-modal__actions"><span class="pims-chip pims-chip_color_dark" role="status" data-dv-share-done hidden>Ссылка скопирована</span><button class="pims-btn pims-btn_shape_round pims-btn_color_white" type="button" data-dv-share aria-label="Поделиться" title="Поделиться"><svg class="pims-icon pims-btn__icon" aria-hidden="true"><use href="#i-share"/></svg></button><button class="pims-modal__close pims-btn pims-btn_shape_round pims-btn_color_dark" type="button" data-pims-modal-close aria-label="Закрыть"><svg class="pims-icon pims-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
     <div class="pims-modal__body pims-modal__body_fade pims-item-window__body">
       <div class="pims-item-window__gallery" id="dvL" data-pims-gallery></div>
       <div class="pims-item-window__content">
@@ -7455,7 +7457,20 @@ function openDev(k){var d=DEVS[k],M=$("#devModal");
   var md=d.m.day?"day":"hour",rent=$("[data-dv-rent]",M);rent.href=tg("Здравствуйте! "+FT[md].replace("%s",d.n));$("[data-dv-rent-day]",rent).hidden=md!=="day";$("[data-dv-rent-hour]",rent).hidden=md==="day";
   var buy=$("[data-dv-buy]",M);buy.hidden=!DBUY[d.n];if(DBUY[d.n]){buy.href=tg("Здравствуйте! Хочу купить "+d.n+". Расскажите об условиях покупки и рассрочки.");$("[data-dv-buy-name]",buy).textContent=d.n}
   typo(M);
-  $$("[data-pims-modal]").forEach(function(x){if(x!==M)x.hidden=true});window.pimsModal.open(M);$(".pims-item-window__body",M).scrollTop=0}
+  $$("[data-pims-modal]").forEach(function(x){if(x!==M)x.hidden=true});window.pimsModal.open(M);$(".pims-item-window__body",M).scrollTop=0;
+  dvCur=k;var sd=$("[data-dv-share-done]",M);if(sd)sd.hidden=true;dvUrl(dvSlug(k))}
+/* «Поделиться» в окне аппарата (Артур, 16 дек.): ссылка — страница + #имя-аппарата; по ней окно открывается сразу; открытое окно ставит её в адрес, закрытое — убирает. На телефоне — меню «Отправить», на компьютере — копия в буфер */
+var dvCur=-1;
+function dvSlug(k){return (DEVS[k].n||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"apparat-"+k}
+function dvByHash(){var h=location.hash.slice(1);for(var k=0;k<DEVS.length;k++)if(DEVS[k]&&dvSlug(k)===h)return k;return -1}
+function dvUrl(h){if(history.replaceState)history.replaceState(history.state,"",location.pathname+location.search+(h?"#"+h:""))}
+(function(){var M=$("#devModal");if(!M)return;
+ new MutationObserver(function(){if(M.hidden&&dvByHash()>=0)dvUrl("")}).observe(M,{attributes:true,attributeFilter:["hidden"]});
+ var fh=function(){var k=dvByHash();if(k>=0&&!(dvCur===k&&!M.hidden))openDev(k)};window.addEventListener("hashchange",fh);if(document.readyState==="complete")fh();else window.addEventListener("load",fh);
+ M.addEventListener("click",function(e){if(!e.target.closest("[data-dv-share]")||dvCur<0)return;var url=location.origin+location.pathname+location.search+"#"+dvSlug(dvCur),s=$("[data-dv-share-done]",M);
+  if(navigator.share&&matchMedia("(pointer:coarse)").matches){navigator.share({title:DEVS[dvCur].n,url:url}).catch(function(){});return}
+  var done=function(){s.hidden=false;clearTimeout(M.pimsShareT);M.pimsShareT=setTimeout(function(){s.hidden=true},2000)};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(done,done);else done()})})();
 function dvTab(t){var M=$("#devModal");$$("[data-dv-tabs] [data-t]",M).forEach(function(x){var on=x.dataset.t===t;x.classList.toggle("pims-tabs__tab_selected",on);x.setAttribute("aria-selected",on)});$$("#dvBd .pims-item-window__pane",M).forEach(function(p){p.hidden=p.dataset.p!==t})}
 $("#dvBd").addEventListener("click",function(e){var b=e.target.closest("[data-dv-tabs] [data-t]");if(b)dvTab(b.dataset.t)});
 $("#dvL").addEventListener("click",function(e){var b=e.target.closest("[data-m]");if(b){dmGo(dmI+ +b.dataset.m);return}var t=e.target.closest("[data-mi]");if(t)dmGo(+t.dataset.mi)});
