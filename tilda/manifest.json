@@ -155,8 +155,8 @@
   "name": "Мастер-классы ведут практикующие врачи",
   "page": "master-klassy",
   "size": 44709,
-  "hash": "68081f7a",
-  "ver": "mk-speakers@20261216-68081f7a",
+  "hash": "cbbe000f",
+  "ver": "mk-speakers@20261216-cbbe000f",
   "icons": 2
  },
  "mk-after": {
@@ -243,8 +243,8 @@
   "name": "Окно: весь прайс",
   "page": "arenda",
   "size": 37248,
-  "hash": "6c9ef4bd",
-  "ver": "ar-win-price@20261216-6c9ef4bd",
+  "hash": "adad6115",
+  "ver": "ar-win-price@20261216-adad6115",
   "icons": 0
  },
  "ar-hero": {
@@ -267,16 +267,16 @@
   "name": "Аренда: забронируйте аппарат (квиз)",
   "page": "arenda",
   "size": 57022,
-  "hash": "d4bebd3e",
-  "ver": "ar-quiz@20261216-d4bebd3e",
+  "hash": "c6ec4109",
+  "ver": "ar-quiz@20261216-c6ec4109",
   "icons": 4
  },
  "ar-earn": {
   "name": "Аренда: заработок на аппарате",
   "page": "arenda",
   "size": 50233,
-  "hash": "0bcf2440",
-  "ver": "ar-earn@20261216-0bcf2440",
+  "hash": "7f1995d7",
+  "ver": "ar-earn@20261216-7f1995d7",
   "icons": 2
  },
  "ar-reviews": {
@@ -323,8 +323,8 @@
   "name": "Расписание мастер-классов",
   "page": "master-klassy",
   "size": 63924,
-  "hash": "503d9d4e",
-  "ver": "mk-schedule@20261216-503d9d4e",
+  "hash": "3bfbf844",
+  "ver": "mk-schedule@20261216-3bfbf844",
   "icons": 1
  },
  "mk-price": {
