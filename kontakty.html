@@ -403,6 +403,7 @@
   --pims-section-head-cols:3;                        /* колонок: заголовок занимает 2, подводка 1 */
   --pims-section-head-title-span:2;
   --pims-section-head-lead-span:1;                   /* подводка — колонок; блок может дать больше */
+  --pims-section-head-lead-indent:0px;                /* сдвиг подводки внутри своей колонки; блок может дать свой */
   --pims-section-head-gap-x:var(--pims-space-sm);    /* между заголовком и подводкой по горизонтали */
   --pims-section-head-gap-y:var(--pims-space-sm);    /* между заголовком и подводкой по вертикали */
   --pims-section-head-lead-max:560px;                /* ширина подводки на телефоне и планшете */
@@ -905,6 +906,7 @@
   --pims-mk-after-chat-span:auto;
   --pims-mk-after-head-cols:var(--pims-mk-after-cols);  /* заголовок секции по сетке: подводка — по левому краю второй карточки (Артур, 9 дек.) */
   --pims-mk-after-head-lead:2;
+  --pims-mk-after-head-indent:calc(var(--pims-mk-after-card-pad) + var(--pims-mk-after-pad));   /* подводка — по тексту «−15%» внутри второй карточки, а не по её краю (Артур, 16 дек.) */
   --pims-mk-after-chat-cols:minmax(0,1fr);             /* чат: описание сверху, переписка снизу; на ноутбуке — рядом */
   --pims-mk-after-chat-areas:"head" "msgs";
   --pims-mk-after-chat-align:start;
@@ -1102,6 +1104,7 @@
   --pims-home-start-mk-title:9.5em;   /* «Ближайшие / мастер‑классы» в две строки, как «Аренда / аппаратов»; на вертикальном планшете не заходит на фото */
   --pims-home-start-mk-chips:row;                    /* метки в строку; на планшете и телефоне — столбиком */
   --pims-home-start-mk-pic-w:60%;
+  --pims-home-start-mk-pic-end:-6%;                 /* девушка с Dawei чуть правее — не теснит заголовок; рука врача уходит за край (Артур, 16 дек.) */
   --pims-home-start-mk-pic-h:84%;
   --pims-home-start-mk-fit:contain;
   --pims-home-start-mk-pos:right bottom;
@@ -1759,6 +1762,7 @@
 /* ноутбук 1001–1439 */
 @media (min-width:1001px) and (max-width:1439px){
   :root{
+    --pims-home-start-mk-pic-end:-2%;              /* на ноутбуке чуть меньше — прибор Dawei целиком */
     --pims-hero-nav-flush-size:136px;
     --pims-space-section:var(--pims-space-8xl);
     --pims-space-section-head:var(--pims-space-4xl);
@@ -1835,6 +1839,7 @@
     --pims-mk-after-cols:repeat(2,minmax(0,1fr));
     --pims-mk-after-chat-span:1 / -1;
     --pims-mk-after-head-lead:1;
+    --pims-mk-after-head-indent:0px;
     --pims-mk-after-chat-cols:repeat(2,minmax(0,1fr));   /* описание в 3 строки слева, переписка справа (Артур, 9 дек.) */
     --pims-mk-after-chat-areas:"head msgs";
     --pims-mk-after-chat-align:center;
@@ -2113,6 +2118,7 @@
     --pims-home-start-mk-text:58%;
     --pims-home-start-mk-chips:column;
     --pims-home-start-mk-pic-w:54%;
+    --pims-home-start-mk-pic-end:0px;
     --pims-home-start-mk-pic-h:220px;
     --pims-home-start-chips-max:100%;
     --pims-home-start-mk-fit:cover;
@@ -2184,6 +2190,7 @@
     --pims-mk-after-chat-span:1 / -1;
     --pims-mk-after-head-cols:minmax(0,1fr);
     --pims-mk-after-head-lead:1;
+    --pims-mk-after-head-indent:0px;
     --pims-mk-after-pad:var(--pims-space-xl);
     --pims-page-stick-left:var(--pims-fab-inset);
     --pims-page-stick-shift:0%;
@@ -2265,6 +2272,7 @@
     --pims-home-start-rent-text:52%;
     --pims-home-start-chips-max:52%;
     --pims-home-start-mk-pic-w:46%;
+    --pims-home-start-mk-pic-end:0px;
     --pims-home-start-mk-pic-h:100%;
     --pims-home-start-rent-pic-inset:auto 0px 0px auto;
     --pims-home-start-rent-pic-w:44%;
@@ -2602,6 +2610,7 @@
     --pims-home-start-mk-text:max(58%,180px);          /* на 320 текст в две строки, как было */
     --pims-home-start-mk-chips:column;
     --pims-home-start-mk-pic-w:54%;
+    --pims-home-start-mk-pic-end:0px;
     --pims-home-start-mk-pic-h:220px;
     --pims-home-start-chips-max:100%;
     --pims-home-start-mk-fit:cover;
@@ -2730,6 +2739,7 @@
     --pims-mk-speakers-item:calc((100% - .2 * var(--pims-ribbon-gap)) / 1.2);
     --pims-mk-after-cols:minmax(0,1fr);
     --pims-mk-after-head-lead:1;
+    --pims-mk-after-head-indent:0px;
     --pims-mk-after-gap:var(--pims-space-xs);
     --pims-mk-after-pad:var(--pims-space-md);
     --pims-mk-after-sale:48px;
@@ -4518,7 +4528,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
    Блок может выровнять подводку по своей сетке карточек: --pims-section-head-template (колонки как у карточек ниже) и спаны заголовка и подводки. */
 .pims-section-head{display:grid;grid-template-columns:var(--pims-section-head-template,repeat(var(--pims-section-head-cols),minmax(0,1fr)));column-gap:var(--pims-section-head-gap-x);row-gap:var(--pims-section-head-gap-y);align-items:end}
 .pims-section-head__title{grid-column:span var(--pims-section-head-title-span);margin:0;color:var(--pims-color-text)}
-.pims-section-head__lead{grid-column:span var(--pims-section-head-lead-span);max-width:var(--pims-section-head-lead-max);margin:0;color:var(--pims-color-text-lead)}
+.pims-section-head__lead{grid-column:span var(--pims-section-head-lead-span);max-width:var(--pims-section-head-lead-max);margin:0;padding-inline-start:var(--pims-section-head-lead-indent);color:var(--pims-color-text-lead)}
 
 /* ---------- Молекула: строка «название — значение» pims-kv ----------
    Где: карточка аппарата, прайс и абонемент на «Мастер-классах», таблица заработка на «Аренде».
@@ -5282,7 +5292,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
    и две карточки-ссылки pims-link-card __card: аренда (__media_sale: «−15%» __sale-value, __sale-text, аппарат __device) и УЗИ (фото; открывает окно Dawei),
    внизу «Смотреть …» __more (pims-link _strong с шевроном). Переносы __br в текстах карточек — только на ноутбуке (вторая — 3 строки, в третьей «официальном дистрибьюторе» — на третьей). */
 .pims-mk-after{padding-block-end:var(--pims-space-section-end)}
-.pims-mk-after__head{--pims-section-head-template:var(--pims-mk-after-head-cols);--pims-section-head-title-span:1;--pims-section-head-lead-span:var(--pims-mk-after-head-lead)}
+.pims-mk-after__head{--pims-section-head-template:var(--pims-mk-after-head-cols);--pims-section-head-lead-indent:var(--pims-mk-after-head-indent);--pims-section-head-title-span:1;--pims-section-head-lead-span:var(--pims-mk-after-head-lead)}
 .pims-mk-after__br{display:var(--pims-mk-after-br)}
 .pims-mk-after__in{display:flex;flex-direction:column;gap:var(--pims-space-section-head)}
 .pims-mk-after__grid{display:grid;grid-template-columns:var(--pims-mk-after-cols);gap:var(--pims-mk-after-gap);margin-inline:var(--pims-about-bleed)}
@@ -5914,7 +5924,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-home-start__line{display:block}
 .pims-home-start__chips{position:relative;z-index:var(--pims-z-raised);display:flex;flex-direction:var(--pims-home-start-chips);flex-wrap:wrap;align-items:flex-start;max-width:var(--pims-home-start-chips-max);gap:var(--pims-home-start-chips-gap);padding-block-start:var(--pims-home-start-chips-top)}
 .pims-home-start__pic{position:absolute;overflow:hidden}
-.pims-home-start__pic_photo{inset:auto 0px 0px auto;width:var(--pims-home-start-mk-pic-w);height:var(--pims-home-start-mk-pic-h)}   /* девушка с Dawei — вырезка Артура на красном, без растушёвки (16 дек.) */
+.pims-home-start__pic_photo{inset:auto var(--pims-home-start-mk-pic-end) 0px auto;width:var(--pims-home-start-mk-pic-w);height:var(--pims-home-start-mk-pic-h)}   /* девушка с Dawei — вырезка Артура на красном, без растушёвки (16 дек.) */
 .pims-home-start__pic_devices{inset:var(--pims-home-start-rent-pic-inset);width:var(--pims-home-start-rent-pic-w);height:var(--pims-home-start-rent-pic-h)}
 .pims-home-start__photo{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:var(--pims-home-start-mk-fit);object-position:var(--pims-home-start-mk-pos);scale:var(--pims-home-start-scale);transition:scale var(--pims-home-start-pic-time) var(--pims-easing)}
 .pims-home-start__device{position:absolute;inset:var(--pims-home-start-dev-inset);display:block;width:var(--pims-home-start-dev-w);height:var(--pims-home-start-dev-h);max-width:none;object-fit:var(--pims-home-start-dev-fit);object-position:var(--pims-home-start-dev-pos);translate:var(--pims-home-start-dev-x) var(--pims-home-start-dev-y);transition:translate var(--pims-home-start-pic-time) var(--pims-easing)}

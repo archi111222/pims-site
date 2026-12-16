@@ -386,6 +386,7 @@
   --pims-section-head-cols:3;                        /* колонок: заголовок занимает 2, подводка 1 */
   --pims-section-head-title-span:2;
   --pims-section-head-lead-span:1;                   /* подводка — колонок; блок может дать больше */
+  --pims-section-head-lead-indent:0px;                /* сдвиг подводки внутри своей колонки; блок может дать свой */
   --pims-section-head-gap-x:var(--pims-space-sm);    /* между заголовком и подводкой по горизонтали */
   --pims-section-head-gap-y:var(--pims-space-sm);    /* между заголовком и подводкой по вертикали */
   --pims-section-head-lead-max:560px;                /* ширина подводки на телефоне и планшете */
@@ -888,6 +889,7 @@
   --pims-mk-after-chat-span:auto;
   --pims-mk-after-head-cols:var(--pims-mk-after-cols);  /* заголовок секции по сетке: подводка — по левому краю второй карточки (Артур, 9 дек.) */
   --pims-mk-after-head-lead:2;
+  --pims-mk-after-head-indent:calc(var(--pims-mk-after-card-pad) + var(--pims-mk-after-pad));   /* подводка — по тексту «−15%» внутри второй карточки, а не по её краю (Артур, 16 дек.) */
   --pims-mk-after-chat-cols:minmax(0,1fr);             /* чат: описание сверху, переписка снизу; на ноутбуке — рядом */
   --pims-mk-after-chat-areas:"head" "msgs";
   --pims-mk-after-chat-align:start;
@@ -1085,6 +1087,7 @@
   --pims-home-start-mk-title:9.5em;   /* «Ближайшие / мастер‑классы» в две строки, как «Аренда / аппаратов»; на вертикальном планшете не заходит на фото */
   --pims-home-start-mk-chips:row;                    /* метки в строку; на планшете и телефоне — столбиком */
   --pims-home-start-mk-pic-w:60%;
+  --pims-home-start-mk-pic-end:-6%;                 /* девушка с Dawei чуть правее — не теснит заголовок; рука врача уходит за край (Артур, 16 дек.) */
   --pims-home-start-mk-pic-h:84%;
   --pims-home-start-mk-fit:contain;
   --pims-home-start-mk-pos:right bottom;
@@ -1742,6 +1745,7 @@
 /* ноутбук 1001–1439 */
 @media (min-width:1001px) and (max-width:1439px){
   :root{
+    --pims-home-start-mk-pic-end:-2%;              /* на ноутбуке чуть меньше — прибор Dawei целиком */
     --pims-hero-nav-flush-size:136px;
     --pims-space-section:var(--pims-space-8xl);
     --pims-space-section-head:var(--pims-space-4xl);
@@ -1818,6 +1822,7 @@
     --pims-mk-after-cols:repeat(2,minmax(0,1fr));
     --pims-mk-after-chat-span:1 / -1;
     --pims-mk-after-head-lead:1;
+    --pims-mk-after-head-indent:0px;
     --pims-mk-after-chat-cols:repeat(2,minmax(0,1fr));   /* описание в 3 строки слева, переписка справа (Артур, 9 дек.) */
     --pims-mk-after-chat-areas:"head msgs";
     --pims-mk-after-chat-align:center;
@@ -2096,6 +2101,7 @@
     --pims-home-start-mk-text:58%;
     --pims-home-start-mk-chips:column;
     --pims-home-start-mk-pic-w:54%;
+    --pims-home-start-mk-pic-end:0px;
     --pims-home-start-mk-pic-h:220px;
     --pims-home-start-chips-max:100%;
     --pims-home-start-mk-fit:cover;
@@ -2167,6 +2173,7 @@
     --pims-mk-after-chat-span:1 / -1;
     --pims-mk-after-head-cols:minmax(0,1fr);
     --pims-mk-after-head-lead:1;
+    --pims-mk-after-head-indent:0px;
     --pims-mk-after-pad:var(--pims-space-xl);
     --pims-page-stick-left:var(--pims-fab-inset);
     --pims-page-stick-shift:0%;
@@ -2248,6 +2255,7 @@
     --pims-home-start-rent-text:52%;
     --pims-home-start-chips-max:52%;
     --pims-home-start-mk-pic-w:46%;
+    --pims-home-start-mk-pic-end:0px;
     --pims-home-start-mk-pic-h:100%;
     --pims-home-start-rent-pic-inset:auto 0px 0px auto;
     --pims-home-start-rent-pic-w:44%;
@@ -2585,6 +2593,7 @@
     --pims-home-start-mk-text:max(58%,180px);          /* на 320 текст в две строки, как было */
     --pims-home-start-mk-chips:column;
     --pims-home-start-mk-pic-w:54%;
+    --pims-home-start-mk-pic-end:0px;
     --pims-home-start-mk-pic-h:220px;
     --pims-home-start-chips-max:100%;
     --pims-home-start-mk-fit:cover;
@@ -2713,6 +2722,7 @@
     --pims-mk-speakers-item:calc((100% - .2 * var(--pims-ribbon-gap)) / 1.2);
     --pims-mk-after-cols:minmax(0,1fr);
     --pims-mk-after-head-lead:1;
+    --pims-mk-after-head-indent:0px;
     --pims-mk-after-gap:var(--pims-space-xs);
     --pims-mk-after-pad:var(--pims-space-md);
     --pims-mk-after-sale:48px;
