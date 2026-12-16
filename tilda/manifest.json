@@ -155,16 +155,16 @@
   "name": "Мастер-классы ведут практикующие врачи",
   "page": "master-klassy",
   "size": 44709,
-  "hash": "5067c0e6",
-  "ver": "mk-speakers@20261216-5067c0e6",
+  "hash": "d78b6ac2",
+  "ver": "mk-speakers@20261216-d78b6ac2",
   "icons": 2
  },
  "mk-after": {
   "name": "Поддержка и практика после мастер-класса",
   "page": "master-klassy",
-  "size": 32210,
-  "hash": "b51b54a3",
-  "ver": "mk-after@20261216-b51b54a3",
+  "size": 32154,
+  "hash": "a3d569bb",
+  "ver": "mk-after@20261216-a3d569bb",
   "icons": 2
  },
  "mk-faq": {
