@@ -131,8 +131,8 @@
   "name": "Ближайшие мастер-классы",
   "page": "index",
   "size": 68698,
-  "hash": "48b0f2b5",
-  "ver": "home-mk@20261216-48b0f2b5",
+  "hash": "382ea3b9",
+  "ver": "home-mk@20261216-382ea3b9",
   "icons": 2
  },
  "home-rent": {
@@ -146,17 +146,17 @@
  "home-buy": {
   "name": "Покупка аппаратов",
   "page": "index",
-  "size": 50177,
-  "hash": "40296469",
-  "ver": "home-buy@20261216-40296469",
+  "size": 50179,
+  "hash": "af3ca35f",
+  "ver": "home-buy@20261216-af3ca35f",
   "icons": 6
  },
  "mk-speakers": {
   "name": "Мастер-классы ведут практикующие врачи",
   "page": "master-klassy",
   "size": 44709,
-  "hash": "b70838c0",
-  "ver": "mk-speakers@20261216-b70838c0",
+  "hash": "5067c0e6",
+  "ver": "mk-speakers@20261216-5067c0e6",
   "icons": 2
  },
  "mk-after": {
@@ -250,9 +250,9 @@
  "ar-hero": {
   "name": "Обложка «Аренды»",
   "page": "arenda",
-  "size": 49129,
-  "hash": "d60fdddc",
-  "ver": "ar-hero@20261216-d60fdddc",
+  "size": 49159,
+  "hash": "95c2b694",
+  "ver": "ar-hero@20261216-95c2b694",
   "icons": 8
  },
  "ar-rent": {
@@ -323,8 +323,8 @@
   "name": "Расписание мастер-классов",
   "page": "master-klassy",
   "size": 63924,
-  "hash": "3021b027",
-  "ver": "mk-schedule@20261216-3021b027",
+  "hash": "e4339fb7",
+  "ver": "mk-schedule@20261216-e4339fb7",
   "icons": 1
  },
  "mk-price": {
