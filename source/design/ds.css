@@ -387,6 +387,7 @@
   --pims-section-head-title-span:2;
   --pims-section-head-lead-span:1;                   /* подводка — колонок; блок может дать больше */
   --pims-section-head-lead-indent:0px;                /* сдвиг подводки внутри своей колонки; блок может дать свой */
+  --pims-anchor-gap:var(--pims-space-xl);           /* зазор сверху при прокрутке к разделу по ссылке */
   --pims-section-head-gap-x:var(--pims-space-sm);    /* между заголовком и подводкой по горизонтали */
   --pims-section-head-gap-y:var(--pims-space-sm);    /* между заголовком и подводкой по вертикали */
   --pims-section-head-lead-max:560px;                /* ширина подводки на телефоне и планшете */

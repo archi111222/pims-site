@@ -505,6 +505,46 @@
   }
   /* @end */
 
+  /* @mod anchor */
+  /* ---------- плавная прокрутка к разделу по ссылке #раздел (Артур, 16 дек.) ----------
+     Ссылка на раздел этой же страницы: плавно, с зазором сверху (--pims-anchor-gap) и с учётом шапки,
+     если она будет видна. Адрес не меняется — метки окон (#аппарат, #мастер-класс) не трогаем.
+     Пришли по ссылке с другой страницы (/arenda#rent) — после загрузки встаём с тем же отступом. */
+  if (!P.anchor) {
+  P.anchor = function initAnchor() {
+    if (P.anchor.on) return;
+    P.anchor.on = true;
+    var gap = function () { var v = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pims-anchor-gap')); return isNaN(v) ? 24 : v; };
+    var target = function (id) {
+      var el = id && document.getElementById(id);
+      return el && !el.closest('[data-pims-modal]') && el.offsetParent !== null ? el : null;
+    };
+    var go = function (el, smooth) {
+      var top = el.getBoundingClientRect().top + window.scrollY, h = document.querySelector('[data-pims-header]');
+      var hidden = h && h.getAttribute('data-pims-header') === 'hide' && top > window.scrollY;
+      var y = Math.max(0, top - gap() - (h && !hidden && getComputedStyle(h).position !== 'static' ? h.offsetHeight : 0));
+      var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: y, behavior: smooth && !still ? 'smooth' : 'auto' });
+    };
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href*="#"]');
+      if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || a.target === '_blank') return;
+      var u = new URL(a.href, location.href);
+      if (u.origin !== location.origin || u.pathname !== location.pathname || !u.hash) return;
+      var id = decodeURIComponent(u.hash.slice(1));
+      if (id === 'top') { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+      var el = target(id);
+      if (!el) return;
+      e.preventDefault();
+      go(el, true);
+    });
+    var arrive = function () { var el = target(decodeURIComponent(location.hash.slice(1))); if (el) go(el, false); };
+    if (document.readyState === 'complete') setTimeout(arrive, 300); else window.addEventListener('load', function () { setTimeout(arrive, 300); });
+  };
+  P.use('[data-pims-header]:not([data-pims-noanchor])', P.anchor);   /* свой селектор: модули с одинаковым селектором запускаются один раз на элемент */
+  }
+  /* @end */
+
   /* @mod menu */
   /* ---------- меню: уходит своей анимацией (фото справа убрано — Артур, 16 дек.) ---------- */
   if (!P.menu) {
