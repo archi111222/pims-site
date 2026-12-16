@@ -626,7 +626,7 @@
   --pims-page-hero-fact-icon-size:18px;
   --pims-page-hero-fact-gap:12px;
   --pims-page-hero-fact-min:150px;                    /* «Аренда»: ширина факта в ряду — три в ряд от 1024 */
-  --pims-page-hero-row-gap:var(--pims-space-md);
+  --pims-page-hero-row-gap:var(--pims-space-xl);   /* три факта подряд слева, не растянуты на всю обложку (Артур, 16 дек.) */
   --pims-page-hero-row-text-gap:2px;                  /* подпись над значением */
   --pims-page-hero-earn-pad:12px 16px 12px 20px;      /* плашка «До 140 000 ₽» на фото обложки «Аренды» */
   --pims-page-hero-earn-max:calc(100% - 2 * var(--pims-page-hero-play-inset));

@@ -1364,7 +1364,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-page-hero__map-route{fill:none;stroke:var(--pims-color-accent);stroke-width:var(--pims-page-hero-map-route-w);stroke-linecap:round;stroke-dasharray:var(--pims-page-hero-map-route-dash)}
 .pims-page-hero__fact-value{font-family:var(--pims-text-family-head);font-weight:var(--pims-text-weight-medium);font-size:var(--pims-text-card-size);line-height:var(--pims-leading-tight);text-align:end;white-space:var(--pims-page-hero-fact-wrap)}
 /* «Аренда»: факты в ряд прямо на красном, без стеклянной подложки (значок · подпись · значение); на планшете и телефоне их нет (_wide) — Артур, 16 дек. */
-.pims-page-hero__facts_row{grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--pims-page-hero-fact-min)),1fr));column-gap:var(--pims-page-hero-row-gap);padding:0;border:0;background-color:transparent;--pims-page-hero-fact-pad:0px;--pims-page-hero-fact-wrap:normal}
+.pims-page-hero__facts_row{grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--pims-page-hero-fact-min)),max-content));justify-content:start;column-gap:var(--pims-page-hero-row-gap);padding:0;border:0;background-color:transparent;--pims-page-hero-fact-pad:0px;--pims-page-hero-fact-wrap:normal}
 .pims-page-hero__facts_row .pims-page-hero__fact{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"icon label" "icon value";row-gap:var(--pims-page-hero-row-text-gap);background-color:transparent}
 .pims-page-hero__facts_row .pims-page-hero__fact-icon{grid-area:icon}
 .pims-page-hero__facts_row .pims-page-hero__fact-label{grid-area:label}
