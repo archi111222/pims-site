@@ -625,7 +625,7 @@
   --pims-page-hero-fact-icon-size:18px;
   --pims-page-hero-fact-gap:12px;
   --pims-page-hero-fact-min:150px;                    /* «Аренда»: ширина факта в ряду — три в ряд от 1024 */
-  --pims-page-hero-row-gap:var(--pims-space-xl);   /* три факта подряд слева, не растянуты на всю обложку (Артур, 16 дек.) */
+  --pims-page-hero-row-gap:var(--pims-space-4xl);   /* три факта подряд слева, не растянуты на всю обложку (Артур, 16 дек.) */
   --pims-page-hero-row-text-gap:2px;                  /* подпись над значением */
   --pims-page-hero-photo-pos:50% 50%;                  /* фото обложки — по центру */
   --pims-page-hero-photo-pos-right:62% 50%;            /* _right: кадр сдвинут вправо (врач с аппаратом на «Аренде») */

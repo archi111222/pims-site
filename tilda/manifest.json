@@ -82,9 +82,9 @@
  "win-dev": {
   "name": "Окно: аппарат",
   "page": "index",
-  "size": 81865,
-  "hash": "b7b7c39d",
-  "ver": "win-dev@20261216-b7b7c39d",
+  "size": 81783,
+  "hash": "00d3cbd6",
+  "ver": "win-dev@20261216-00d3cbd6",
   "icons": 5
  },
  "win-video": {
@@ -250,9 +250,9 @@
  "ar-hero": {
   "name": "Обложка «Аренды»",
   "page": "arenda",
-  "size": 49504,
-  "hash": "7d2d0bcb",
-  "ver": "ar-hero@20261216-7d2d0bcb",
+  "size": 49527,
+  "hash": "46796c5f",
+  "ver": "ar-hero@20261216-46796c5f",
   "icons": 8
  },
  "ar-rent": {
