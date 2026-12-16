@@ -201,7 +201,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
    Цвет: _color_red (переливается) | _color_dark | _color_outline | _color_ghost (стекло; цвета задаёт место — --pims-btn-ghost-bg/-fg) | _color_white | _color_soft (серая).
    Состояния: наведение (только мышь), нажатие, фокус с клавиатуры, неактивная (:disabled или _disabled). Значок — элемент __icon.
    touch-action:manipulation — двойной тап по кнопке не увеличивает страницу (масштаб щипком остаётся). */
-.pims-btn{box-sizing:border-box;touch-action:manipulation;display:inline-flex;align-items:center;justify-content:center;gap:var(--pims-btn-gap);height:var(--pims-btn-height-lg);margin:0;padding:0 var(--pims-btn-pad-lg);border:1px solid transparent;border-radius:var(--pims-radius-pill);background:none;color:var(--pims-color-text);font-family:var(--pims-text-family-body);font-weight:var(--pims-text-weight-medium);font-size:var(--pims-btn-text-lg);line-height:var(--pims-leading-tight);letter-spacing:normal;text-decoration:none;white-space:nowrap;cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent;transition:background-color var(--pims-duration-hover) var(--pims-easing-hover),color var(--pims-duration-hover) var(--pims-easing-hover),border-color var(--pims-duration-hover) var(--pims-easing-hover),transform var(--pims-duration-hover) var(--pims-easing-hover),filter var(--pims-duration-hover) var(--pims-easing-hover)}
+.pims-btn{box-sizing:border-box;touch-action:manipulation;display:inline-flex;align-items:center;justify-content:center;gap:var(--pims-btn-gap);height:var(--pims-btn-height-lg);margin:0;padding:0 var(--pims-btn-pad-lg);border:1px solid transparent;border-radius:var(--pims-radius-pill);background:none;color:var(--pims-color-text);font-family:var(--pims-text-family-body);font-weight:var(--pims-text-weight-medium);font-size:var(--pims-btn-text-lg);line-height:var(--pims-leading-tight);letter-spacing:normal;text-decoration:none;white-space:nowrap;cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent;transition:background-color var(--pims-duration-hover) var(--pims-easing-hover),color var(--pims-duration-hover) var(--pims-easing-hover),border-color var(--pims-duration-hover) var(--pims-easing-hover),transform var(--pims-duration-hover) var(--pims-easing-hover),filter var(--pims-duration-hover) var(--pims-easing-hover);--pims-chevron-gap-sm:0px}   /* шеврон в кнопке: зазор — только gap кнопки (Артур, 16 дек.: был двойной) */
 .pims-btn:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
 .pims-btn:active{transform:translateY(var(--pims-btn-press))}
 .pims-btn:disabled,.pims-btn_disabled,.pims-btn[aria-disabled="true"]{opacity:var(--pims-disabled-opacity);pointer-events:none;cursor:default}
@@ -246,8 +246,8 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
    Где: после заголовков карточек-ссылок (обложка, «С чего начать», концы лент), после крупных слов «Учитесь…», в ссылках.
    <svg class="pims-chevron"><use href="#i-chev-r"/></svg> сразу после последнего слова, перед ним знак-соединитель &#8288; — шеврон не отрывается от слова при переносе. Размер и зазор — в долях текста; зазор входит в сам шеврон.
    Варианты: обычный (после заголовка) | _size_sm (в ссылке) | _dir_down (вниз). Сдвиг при наведении включает родитель: --pims-chevron-shift; цвет — --pims-chevron-color (по умолчанию цвет текста). */
-.pims-chevron{box-sizing:content-box;display:inline-block;flex:none;width:var(--pims-chevron-size);height:var(--pims-chevron-size);padding-inline-start:var(--pims-chevron-gap);vertical-align:middle;color:var(--pims-chevron-color);transform:translateX(var(--pims-chevron-shift));transition:transform var(--pims-duration-fast)}
-.pims-chevron_size_sm{width:var(--pims-chevron-size-sm);height:var(--pims-chevron-size-sm);padding-inline-start:var(--pims-chevron-gap-sm)}
+.pims-chevron{box-sizing:content-box;display:inline-block;flex:none;width:calc(var(--pims-chevron-size) * var(--pims-chevron-ratio));height:var(--pims-chevron-size);padding-inline-start:var(--pims-chevron-gap);vertical-align:middle;color:var(--pims-chevron-color);transform:translateX(var(--pims-chevron-shift));transition:transform var(--pims-duration-fast)}
+.pims-chevron_size_sm{width:calc(var(--pims-chevron-size-sm) * var(--pims-chevron-ratio));height:var(--pims-chevron-size-sm);padding-inline-start:var(--pims-chevron-gap-sm)}
 .pims-chevron_dir_down{transform:translateY(var(--pims-chevron-shift)) rotate(var(--pims-chevron-down-angle))}
 
 /* ---------- Атом: кнопка видео pims-play ----------
@@ -257,11 +257,11 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-play{touch-action:manipulation;box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--pims-play-gap);margin:0;padding:0;border:0;border-radius:var(--pims-radius-pill);background:none;color:var(--pims-color-text-inverse);font:inherit;text-align:start;cursor:pointer;transition:transform var(--pims-duration-hover) var(--pims-easing-hover)}
 .pims-play:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
 .pims-play:active{transform:translateY(var(--pims-btn-press))}
-.pims-play__icon{display:grid;flex:none;place-items:center;width:var(--pims-play-size);height:var(--pims-play-size);border-radius:var(--pims-radius-pill);background-color:var(--pims-play-bg);box-shadow:var(--pims-shadow-play);color:var(--pims-color-text-inverse);transition:background-color var(--pims-duration-hover) var(--pims-easing-hover);--pims-icon-size:var(--pims-play-icon)}
+.pims-play__icon{display:grid;flex:none;place-items:center;width:var(--pims-play-size);height:var(--pims-play-size);border-radius:var(--pims-radius-pill);background-color:var(--pims-play-bg);box-shadow:var(--pims-shadow-play);color:var(--pims-color-text-inverse);scale:var(--pims-play-zoom);transition:background-color var(--pims-duration-hover) var(--pims-easing-hover),scale var(--pims-duration-hover) var(--pims-easing-hover);--pims-icon-size:var(--pims-play-icon)}   /* при наведении растёт только кружок, подпись на месте (Артур, 16 дек.) */
 .pims-play__text{display:grid;gap:var(--pims-play-text-gap);min-width:0;font-family:var(--pims-text-family-body);font-weight:var(--pims-text-weight-semibold);font-size:var(--pims-play-title);line-height:var(--pims-leading-snug);text-shadow:var(--pims-shadow-on-photo)}
 .pims-play__note{font-weight:var(--pims-text-weight-regular);font-size:var(--pims-play-note);line-height:var(--pims-leading-caption);color:var(--pims-color-text-inverse-soft);white-space:var(--pims-play-note-wrap)}
 @media (hover:hover){
-  .pims-play:hover{--pims-play-bg:var(--pims-color-accent-hover)}
+  .pims-play:hover{--pims-play-bg:var(--pims-color-accent-hover);--pims-play-zoom:var(--pims-play-zoom-hover)}
 }
 
 /* ---------- Атом: ссылка pims-link ----------
@@ -324,17 +324,15 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
    (_open ставит скрипт: data-pims-hint; повторный тап, Esc, тап мимо и уход фокуса закрывают; _off — закрыта по Esc при наведённой мыши, до ухода мыши).
    Состояния значка — наведение, нажатие, фокус, открыто. Блок может привязать пояснение к строке: --pims-hint-anchor:static, --pims-hint-left/-right, --pims-hint-width, --pims-hint-max. */
 .pims-hint{position:var(--pims-hint-anchor);display:inline-flex;vertical-align:middle;padding-inline-start:var(--pims-hint-gap)}
-.pims-hint__btn{touch-action:manipulation;box-sizing:border-box;display:grid;place-items:center;width:var(--pims-hint-size);height:var(--pims-hint-size);margin:0;padding:0;border:1px solid var(--pims-color-line-strong);border-radius:var(--pims-radius-pill);background-color:var(--pims-color-surface);color:var(--pims-color-text-secondary);font-family:var(--pims-text-family-body);font-weight:var(--pims-text-weight-semibold);font-size:var(--pims-hint-text);line-height:var(--pims-leading-tight);cursor:pointer;transition:background-color var(--pims-duration-fast),color var(--pims-duration-fast),border-color var(--pims-duration-fast),transform var(--pims-duration-fast)}
+.pims-hint__btn{touch-action:manipulation;box-sizing:border-box;display:grid;place-items:center;width:var(--pims-hint-size);height:var(--pims-hint-size);margin:0;padding:0;border:1px solid var(--pims-color-surface-dark);border-radius:var(--pims-radius-pill);background-color:var(--pims-color-surface-dark);color:var(--pims-color-text-inverse);font-family:var(--pims-text-family-body);font-weight:var(--pims-text-weight-semibold);font-size:var(--pims-hint-text);line-height:var(--pims-leading-tight);cursor:pointer;transition:background-color var(--pims-duration-fast),color var(--pims-duration-fast),border-color var(--pims-duration-fast),transform var(--pims-duration-fast)}   /* чёрный кружок «i»: на розовом таблице светлый не был виден (Артур, 16 дек.) */
 .pims-hint__btn:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
 .pims-hint__btn:active{transform:translateY(var(--pims-btn-press))}
 .pims-hint__pop{position:absolute;top:var(--pims-hint-top);right:var(--pims-hint-right);bottom:var(--pims-hint-bottom);left:var(--pims-hint-left);z-index:var(--pims-z-raised);box-sizing:border-box;width:var(--pims-hint-width);max-width:var(--pims-hint-max);padding:var(--pims-hint-pad);border-radius:var(--pims-radius-small);background-color:var(--pims-color-surface-dark);box-shadow:var(--pims-shadow-floating);color:var(--pims-color-text-inverse);font-family:var(--pims-text-family-body);font-weight:var(--pims-text-weight-regular);font-size:var(--pims-text-caption-size);line-height:var(--pims-text-caption-leading);letter-spacing:normal;text-align:start;white-space:normal;visibility:var(--pims-hint-visibility);opacity:var(--pims-hint-opacity);translate:0 var(--pims-hint-y);pointer-events:none;transition:opacity var(--pims-duration-fast),translate var(--pims-duration-fast) var(--pims-easing),visibility var(--pims-duration-fast)}
 .pims-hint_down{--pims-hint-top:calc(100% + var(--pims-hint-offset));--pims-hint-bottom:auto}
 .pims-hint_open{--pims-hint-visibility:visible;--pims-hint-opacity:1;--pims-hint-y:0px}
-.pims-hint_open .pims-hint__btn{border-color:var(--pims-color-surface-dark);background-color:var(--pims-color-surface-dark);color:var(--pims-color-text-inverse)}
 @media (hover:hover){
   .pims-hint:hover{--pims-hint-visibility:visible;--pims-hint-opacity:1;--pims-hint-y:0px}
   .pims-hint_off:hover{--pims-hint-visibility:hidden;--pims-hint-opacity:0}   /* закрыта по Esc — до ухода мыши */
-  .pims-hint__btn:hover{border-color:var(--pims-color-surface-dark);background-color:var(--pims-color-surface-dark);color:var(--pims-color-text-inverse)}
 }
 
 /* ---------- Молекула: мессенджеры pims-msg ----------
@@ -353,11 +351,12 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
    Где: контакты («Марина / менеджер ПИМС»), меню, окошко «Менеджер на связи», FAQ «Спросите Марину».
    Элементы: __avatar (кольцо), __photo или __initials (нет фото), __text, __name, __role. _size_sm — спикер в карточке мастер-класса: аватар 34 без кольца. */
 .pims-person{display:flex;align-items:center;gap:var(--pims-person-gap)}
-.pims-person__avatar{box-sizing:border-box;flex:none;width:var(--pims-person-avatar);height:var(--pims-person-avatar);padding:var(--pims-person-ring);border-radius:var(--pims-radius-pill);background:var(--pims-person-ring-color)}
-.pims-person__photo{box-sizing:border-box;display:block;width:100%;height:100%;border:var(--pims-person-ring) solid var(--pims-color-surface);border-radius:var(--pims-radius-pill);object-fit:cover}
+.pims-person__avatar{position:relative;box-sizing:border-box;flex:none;width:var(--pims-person-avatar);height:var(--pims-person-avatar);padding:var(--pims-person-ring-gap);border-radius:var(--pims-radius-pill)}
+.pims-person__avatar::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--pims-person-ring-color);-webkit-mask:var(--pims-person-ring-mask);mask:var(--pims-person-ring-mask);pointer-events:none}   /* одно кольцо, зазор прозрачный — без белой обводки на тёмном (Артур, 16 дек.) */
+.pims-person__photo{box-sizing:border-box;display:block;width:100%;height:100%;border-radius:var(--pims-radius-pill);object-fit:cover}
 .pims-person__text{display:grid;min-width:0}
 .pims-person__name{font-family:var(--pims-text-family-body);font-weight:var(--pims-text-weight-semibold);font-size:var(--pims-text-body-size);line-height:var(--pims-person-name-leading);color:var(--pims-color-text)}
-.pims-person__initials{box-sizing:border-box;display:grid;place-items:center;width:100%;height:100%;border:var(--pims-person-ring) solid var(--pims-color-surface);border-radius:var(--pims-radius-pill);background-color:var(--pims-color-accent-soft);color:var(--pims-color-accent);font-family:var(--pims-text-family-body);font-weight:var(--pims-text-weight-semibold);font-size:var(--pims-person-initials-size);line-height:var(--pims-leading-tight)}
+.pims-person__initials{box-sizing:border-box;display:grid;place-items:center;width:100%;height:100%;border-radius:var(--pims-radius-pill);background-color:var(--pims-color-accent-soft);color:var(--pims-color-accent);font-family:var(--pims-text-family-body);font-weight:var(--pims-text-weight-semibold);font-size:var(--pims-person-initials-size);line-height:var(--pims-leading-tight)}
 .pims-person_size_sm{gap:var(--pims-person-gap-sm);--pims-person-avatar:var(--pims-person-avatar-sm);--pims-person-ring:var(--pims-person-ring-sm);--pims-person-ring-color:transparent}
 .pims-person_size_sm .pims-person__name{font-weight:var(--pims-text-weight-medium);font-size:var(--pims-text-card-size)}
 .pims-person_size_sm .pims-person__role{font-size:var(--pims-person-role-size-sm)}
@@ -387,6 +386,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-ribbon__arrow{--pims-btn-round-size:var(--pims-ribbon-arrow-size);--pims-btn-icon:var(--pims-ribbon-arrow-icon)}
 .pims-ribbon_grab .pims-ribbon__viewport{cursor:grab}
 .pims-ribbon_drag .pims-ribbon__viewport{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.pims-ribbon_free .pims-ribbon__viewport{scroll-snap-type:none}   /* лента едет по стрелке — без привязки к карточкам (iPhone: иначе прыгает) */
 @media (hover:hover){
   .pims-ribbon__dot:hover:not(.pims-ribbon__dot_active){background-color:var(--pims-color-text-muted)}
 }
@@ -423,7 +423,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-mk-card__title{margin:0}
 .pims-mk-card__text{flex:1;margin:0;color:var(--pims-color-text-secondary)}
 .pims-mk-card__speaker{padding-block-start:var(--pims-mk-card-block-gap)}
-.pims-mk-card__actions{display:grid;grid-template-columns:var(--pims-card-actions-cols);gap:var(--pims-card-actions-gap);padding-block-start:var(--pims-mk-card-block-gap)}
+.pims-mk-card__actions{display:grid;grid-template-columns:var(--pims-mk-card-actions-cols);gap:var(--pims-card-actions-gap);padding-block-start:var(--pims-mk-card-block-gap)}
 @media (hover:hover){
   .pims-mk-card:hover{translate:0 var(--pims-mk-card-lift);box-shadow:var(--pims-shadow-card-lift)}
 }
@@ -442,7 +442,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-device-card__cutout{position:absolute;top:var(--pims-device-cut-top);left:50%;width:auto;max-width:none;height:var(--pims-device-cut-h);filter:var(--pims-shadow-cutout);translate:-50% var(--pims-device-cut-lift);transition:translate var(--pims-device-cut-time) var(--pims-easing)}
 .pims-device-card__tags{position:absolute;top:var(--pims-media-inset);left:var(--pims-media-inset);z-index:var(--pims-z-raised);display:flex;gap:var(--pims-chip-gap)}
 .pims-device-card__hps{position:relative;z-index:var(--pims-z-raised);display:grid;flex:none;grid-auto-rows:minmax(0,1fr);width:var(--pims-device-hp-width);gap:var(--pims-device-hp-gap);padding:var(--pims-device-hp-inset);padding-inline-start:0}
-.pims-device-card__hp{touch-action:manipulation;box-sizing:border-box;display:grid;justify-items:center;align-content:center;gap:var(--pims-device-hp-label-gap);min-height:0;margin:0;padding:var(--pims-device-hp-pad);border:0;border-radius:var(--pims-device-hp-radius);background-color:var(--pims-device-hp-bg);box-shadow:inset 0 0 0 1px var(--pims-device-hp-line);color:var(--pims-color-text-secondary);font-family:var(--pims-text-family-body);font-weight:var(--pims-text-weight-medium);font-size:var(--pims-device-hp-text);line-height:var(--pims-leading-tight);cursor:pointer;transition:background-color var(--pims-duration-fast),transform var(--pims-duration-fast)}
+.pims-device-card__hp{touch-action:manipulation;box-sizing:border-box;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;align-content:stretch;gap:var(--pims-device-hp-label-gap);min-height:0;margin:0;padding:var(--pims-device-hp-pad);border:0;border-radius:var(--pims-device-hp-radius);background-color:var(--pims-device-hp-bg);box-shadow:inset 0 0 0 1px var(--pims-device-hp-line);color:var(--pims-color-text-secondary);font-family:var(--pims-text-family-body);font-weight:var(--pims-text-weight-medium);font-size:var(--pims-device-hp-text);line-height:var(--pims-leading-tight);cursor:pointer;transition:background-color var(--pims-duration-fast),transform var(--pims-duration-fast)}
 .pims-device-card__hp:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
 .pims-device-card__hp:active{transform:translateY(var(--pims-btn-press))}
 .pims-device-card__hp:disabled{opacity:var(--pims-disabled-opacity);pointer-events:none}
@@ -467,7 +467,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-review-card__star{display:block;flex:none;width:var(--pims-review-star);height:var(--pims-review-star);fill:currentColor}
 .pims-review-card__quote{display:-webkit-box;flex:1;margin:0;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:var(--pims-review-lines);quotes:none}
 .pims-review-card__author{display:flex;align-items:center;gap:var(--pims-person-gap);padding-block-start:var(--pims-review-gap);border-top:1px solid var(--pims-color-line)}
-.pims-review-card__avatar{display:grid;flex:none;place-items:center;width:var(--pims-review-avatar);height:var(--pims-review-avatar);border-radius:var(--pims-radius-pill);background-color:var(--pims-color-bg-page);color:var(--pims-color-text-muted);--pims-icon-size:var(--pims-btn-icon)}
+.pims-review-card__avatar{display:grid;flex:none;place-items:center;width:var(--pims-review-avatar);height:var(--pims-review-avatar);border-radius:var(--pims-radius-pill);background-color:var(--pims-color-accent-soft);color:var(--pims-color-accent);font-family:var(--pims-text-family-body);font-weight:var(--pims-text-weight-semibold);font-size:var(--pims-text-body-size);line-height:var(--pims-leading-tight);--pims-icon-size:var(--pims-btn-icon)}   /* буква имени, пока нет фото автора */
 .pims-review-card__who{display:grid;min-width:0}
 .pims-review-card__name{font-family:var(--pims-text-family-body);font-weight:var(--pims-text-weight-semibold);font-size:var(--pims-text-card-size);line-height:var(--pims-person-name-leading)}
 .pims-review-card__role{font-family:var(--pims-text-family-body);font-size:var(--pims-text-caption-size);line-height:var(--pims-text-caption-leading);color:var(--pims-color-text-muted)}
@@ -532,7 +532,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-faq__ask:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
 .pims-faq__ask:active{translate:0 var(--pims-btn-press)}
 .pims-faq__ask-icon{display:grid;flex:none;place-items:center;width:var(--pims-faq-ask-icon);height:var(--pims-faq-ask-icon);border-radius:var(--pims-radius-pill);background-color:var(--pims-color-surface-dark);color:var(--pims-color-text-inverse);--pims-icon-size:var(--pims-btn-icon)}
-.pims-faq__ask-text{flex:1;min-width:0;font-family:var(--pims-text-family-body);font-size:var(--pims-text-card-size);line-height:var(--pims-text-card-leading);color:var(--pims-color-text-secondary);text-wrap:balance}
+.pims-faq__ask-text{flex:1;min-width:0;font-family:var(--pims-text-family-body);font-size:var(--pims-text-card-size);line-height:var(--pims-faq-ask-leading);color:var(--pims-color-text-secondary);text-wrap:balance}
 .pims-faq__ask-title{font-weight:var(--pims-text-weight-semibold);color:var(--pims-color-text)}
 .pims-faq__ask-go{color:var(--pims-color-text-muted);transform:translateX(var(--pims-chevron-shift));transition:transform var(--pims-duration-fast);--pims-icon-size:var(--pims-faq-ask-go)}
 .pims-faq__item{overflow:hidden;border-radius:var(--pims-radius-card);background-color:var(--pims-color-surface)}
@@ -574,7 +574,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-tabs_rich .pims-tabs__tab{justify-content:flex-start;gap:var(--pims-tab-rich-gap);padding:var(--pims-tab-rich-pad);text-align:start}
 .pims-tabs__badge{display:var(--pims-tab-badge-display);flex:none;place-items:center;width:var(--pims-tab-badge);height:var(--pims-tab-badge);border-radius:var(--pims-radius-pill);background-color:var(--pims-color-bg-page);--pims-icon-size:var(--pims-tab-icon)}
 .pims-tabs_fill .pims-tabs__badge{background-color:var(--pims-color-surface)}
-.pims-tabs__tab_selected .pims-tabs__badge{background-color:var(--pims-color-surface-dark-2)}
+.pims-tabs__tab_selected .pims-tabs__badge{background-color:var(--pims-color-surface-dark-2);box-shadow:inset 0 0 0 1px var(--pims-tab-badge-ring)}   /* лёгкая обводка: тёмный круг не сливается с чёрной вкладкой (Артур, 16 дек.) */
 .pims-tabs__text{display:grid;gap:var(--pims-tab-rich-text-gap)}
 .pims-tabs__label{font-weight:var(--pims-text-weight-semibold);font-size:var(--pims-tab-rich-label)}
 .pims-tabs__note{display:var(--pims-tab-note-display);font-weight:var(--pims-text-weight-regular);font-size:var(--pims-text-caption-size);color:var(--pims-color-text-muted)}
@@ -623,7 +623,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-lead__item{position:relative;padding-inline-start:var(--pims-lead-bullet)}
 .pims-lead__item::before{content:"";position:absolute;top:var(--pims-lead-dot-top);left:0;width:var(--pims-lead-dot);height:var(--pims-lead-dot);border-radius:var(--pims-radius-pill);background-color:var(--pims-color-highlight)}
 .pims-lead__note{margin:0;font-weight:var(--pims-text-weight-semibold);color:var(--pims-color-text-secondary)}
-.pims-lead__preview{position:relative;min-height:var(--pims-lead-preview-min);overflow:hidden;border-radius:calc(var(--pims-radius-panel) - var(--pims-lead-inset));background:var(--pims-color-plate-accent)}
+.pims-lead__preview{position:relative;order:var(--pims-lead-preview-order);min-height:var(--pims-lead-preview-min);overflow:hidden;border-radius:calc(var(--pims-radius-panel) - var(--pims-lead-inset));background:var(--pims-color-plate-accent)}
 
 /* ---------- Организм: окно pims-modal ----------
    Где: все окна сайта — аппарат, мастер-класс, Dawei, абонемент, прайс, «Заказать звонок». Здесь только каркас; содержимое — блок окна.
@@ -636,13 +636,22 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
    Скрипт: data-pims-modal-open, data-pims-modal-close, Esc, щелчок по затемнению. */
 .pims-modal{position:fixed;inset:0;z-index:var(--pims-z-modal);display:grid;align-items:var(--pims-modal-align);justify-items:center;padding:var(--pims-modal-pad);background-color:var(--pims-color-overlay);-webkit-backdrop-filter:blur(var(--pims-modal-blur));backdrop-filter:blur(var(--pims-modal-blur))}
 .pims-modal[hidden]{display:none}
+.pims-modal{animation:pims-modal-fade var(--pims-modal-time) var(--pims-easing) both}   /* появление: затемнение проявляется, окно чуть поднимается (Артур, 16 дек.: было рывком) */
+.pims-modal__dialog{animation:pims-modal-rise var(--pims-modal-time) var(--pims-easing) both}
+.pims-modal_out{animation:pims-modal-fade-out var(--pims-modal-time-out) var(--pims-easing) both}   /* закрытие — то же назад, своими кадрами (иначе анимация не перезапускается и окно ждёт запасной таймер); hidden ставит скрипт после анимации */
+.pims-modal_out .pims-modal__dialog{animation:pims-modal-rise-out var(--pims-modal-time-out) var(--pims-easing) both}
+@keyframes pims-modal-fade{from{opacity:0}}
+@keyframes pims-modal-rise{from{opacity:0;transform:translateY(var(--pims-modal-rise))}}
+@keyframes pims-modal-fade-out{to{opacity:0}}
+@keyframes pims-modal-rise-out{to{opacity:0;transform:translateY(var(--pims-modal-rise))}}
+@media (prefers-reduced-motion:reduce){.pims-modal,.pims-modal__dialog,.pims-modal_out,.pims-modal_out .pims-modal__dialog{animation:none}}
 .pims-modal__dialog:focus{outline:none}
-.pims-modal__dialog{position:relative;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);width:100%;max-width:var(--pims-modal-width);max-height:var(--pims-modal-max-height);overflow:hidden;padding:var(--pims-modal-top) var(--pims-modal-inner) var(--pims-modal-inner);border-radius:var(--pims-modal-radius) var(--pims-modal-radius) var(--pims-modal-radius-bottom) var(--pims-modal-radius-bottom);background-color:var(--pims-color-bg-page);color:var(--pims-color-text);--pims-field-bg:var(--pims-color-surface);--pims-field-border:var(--pims-color-line-strong)}
+.pims-modal__dialog{position:relative;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);width:100%;max-width:var(--pims-modal-width);max-height:var(--pims-modal-max-height);overflow:var(--pims-modal-overflow);padding:var(--pims-modal-top) var(--pims-modal-inner) var(--pims-modal-inner);border-radius:var(--pims-modal-radius) var(--pims-modal-radius) var(--pims-modal-radius-bottom) var(--pims-modal-radius-bottom);background-color:var(--pims-color-bg-page);color:var(--pims-color-text);--pims-field-bg:var(--pims-color-surface);--pims-field-border:var(--pims-color-line-strong)}
 .pims-modal_size_lg .pims-modal__dialog{max-width:var(--pims-modal-width-lg)}
 .pims-modal__actions{position:absolute;inset:var(--pims-modal-actions-pos);z-index:var(--pims-z-raised);display:flex;align-items:center;gap:var(--pims-modal-actions-gap)}
-.pims-modal__close{flex:none}
+.pims-modal__close{flex:none;background-color:var(--pims-modal-close-bg);color:var(--pims-modal-close-fg)}   /* цвет крестика — от окна: на видео в телефоне — светлое стекло */
 .pims-modal__dialog_actions_2{--pims-modal-actions-room:var(--pims-modal-actions-room-2)}   /* две кнопки в углу: «Поделиться» и крестик (окно мастер-класса) */
-.pims-modal__body{min-height:0;overflow:auto;overscroll-behavior:contain}
+.pims-modal__body{min-height:0;overflow:var(--pims-modal-body-overflow);overscroll-behavior:contain}
 .pims-modal__body_fade{-webkit-mask:linear-gradient(black,black) 0 0/var(--pims-modal-fade-skip) 100% no-repeat,linear-gradient(to top,transparent,black var(--pims-modal-fade)) 0 0/100% 100% no-repeat;mask:linear-gradient(black,black) 0 0/var(--pims-modal-fade-skip) 100% no-repeat,linear-gradient(to top,transparent,black var(--pims-modal-fade)) 0 0/100% 100% no-repeat}   /* --pims-modal-fade-skip — левая полоса без градиента (стоящая галерея окна аппарата и мастер-класса) */
 
 /* ---------- Организм: шапка pims-header ----------
@@ -712,6 +721,13 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
    Телефон — на весь экран; планшет и ноутбук до 1279 — окно справа; с 1280 — окно слева с фото. */
 .pims-menu{position:fixed;inset:0;z-index:var(--pims-z-menu);display:grid;align-items:start;justify-items:end;padding:var(--pims-menu-inset);background-color:var(--pims-color-overlay);-webkit-backdrop-filter:blur(var(--pims-modal-blur));backdrop-filter:blur(var(--pims-modal-blur))}
 .pims-menu[hidden]{display:none}
+.pims-menu{animation:pims-modal-fade var(--pims-modal-time) var(--pims-easing) both}   /* меню открывается плавно, как окна (Артур, 16 дек.: было рывком) */
+.pims-menu__panel{animation:pims-menu-drop var(--pims-modal-time) var(--pims-easing) both}
+.pims-menu_out{animation:pims-modal-fade-out var(--pims-modal-time-out) var(--pims-easing) both}
+.pims-menu_out .pims-menu__panel{animation:pims-menu-drop-out var(--pims-modal-time-out) var(--pims-easing) both}
+@keyframes pims-menu-drop{from{opacity:0;transform:translateY(var(--pims-menu-drop))}}
+@keyframes pims-menu-drop-out{to{opacity:0;transform:translateY(var(--pims-menu-drop))}}
+@media (prefers-reduced-motion:reduce){.pims-menu,.pims-menu__panel,.pims-menu_out,.pims-menu_out .pims-menu__panel{animation:none}}
 .pims-menu__panel:focus{outline:none}
 .pims-menu__panel{box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--pims-menu-gap);width:var(--pims-menu-width);max-width:100%;height:var(--pims-menu-height);max-height:var(--pims-menu-max-height);overflow:auto;padding:var(--pims-menu-pad);border-radius:var(--pims-menu-radius);background-color:var(--pims-color-bg-page);box-shadow:var(--pims-shadow-overlay);color:var(--pims-color-text)}
 .pims-menu__main{display:flex;flex-direction:column;gap:var(--pims-menu-gap);min-width:0;padding:var(--pims-menu-main-pad)}
@@ -935,30 +951,31 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
    цены __prices → __price (pims-kv, __price-name, __text, __subprices; __prepay — обёртка кнопки предоплаты с отступом от текста), __note, расписание дня __timeline → __step (__time), шаги __steps.
    Внизу панель __bar (+ pims-inverse): Марина __manager (pims-person) и кнопки __actions (__main-btn, __call с __call-label, __bar-prepay).
    Телефон и планшет: галерея сверху; на телефоне в панели «Записаться» и круглая «Позвонить», предоплата — во вкладке «Стоимость». */
-.pims-item-window__dialog{grid-template-rows:minmax(0,1fr) auto;row-gap:var(--pims-item-window-tight);--pims-modal-fade-skip:var(--pims-item-window-fade-skip)}
-.pims-item-window__body{display:grid;grid-template-columns:var(--pims-item-window-cols);align-items:start;gap:var(--pims-item-window-gap)}
-.pims-item-window__gallery{position:var(--pims-item-window-gallery-pos);top:0;display:grid;gap:var(--pims-item-window-tight)}
+.pims-item-window__dialog{height:var(--pims-item-window-height);padding-block-end:0px;grid-template-rows:minmax(0,1fr) auto;row-gap:var(--pims-item-window-tight);--pims-modal-fade-skip:var(--pims-item-window-fade-skip);--pims-modal-body-overflow:var(--pims-item-window-body-overflow)}   /* высота постоянная: вкладки не меняют окно (Артур, 16 дек.); на планшете и телефоне — по содержимому */
+.pims-item-window__body{display:grid;grid-template-columns:var(--pims-item-window-cols);grid-template-rows:var(--pims-item-window-rows);align-items:var(--pims-item-window-align);gap:var(--pims-item-window-gap)}
+.pims-item-window__gallery{display:grid;grid-template-rows:var(--pims-item-window-gallery-rows);gap:var(--pims-item-window-tight)}
 .pims-item-window__main{position:relative;aspect-ratio:var(--pims-item-window-photo);overflow:hidden;border-radius:var(--pims-radius-card);background-color:var(--pims-color-surface)}
+.pims-item-window__main::after{content:"";position:absolute;inset:auto 0 0;height:var(--pims-item-window-shade);background:linear-gradient(to top,var(--pims-color-shade),transparent);pointer-events:none}   /* лёгкое затемнение снизу: превью, счётчик и стрелки видны на любом фото */
 .pims-item-window__photo{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
-.pims-item-window__caption{position:absolute;top:var(--pims-media-inset);left:var(--pims-media-inset);max-width:var(--pims-item-window-caption-max);height:auto;min-height:var(--pims-chip-height-md);padding-block:var(--pims-chip-gap);white-space:normal;text-wrap:balance}
-.pims-item-window__nav{position:absolute;right:var(--pims-media-inset);bottom:var(--pims-media-inset);display:flex;align-items:center;gap:var(--pims-item-window-tight)}
+.pims-item-window__nav{position:absolute;z-index:var(--pims-z-raised);left:var(--pims-item-window-nav-left);right:var(--pims-media-inset);bottom:var(--pims-media-inset);display:flex;align-items:center;justify-content:flex-end;gap:var(--pims-item-window-tight);--pims-btn-round-size:var(--pims-arrow-size);--pims-btn-icon:var(--pims-arrow-icon)}
+.pims-item-window__count{display:var(--pims-item-window-count);flex:1 1 auto;color:var(--pims-color-text-inverse);font-family:var(--pims-text-family-body);font-weight:var(--pims-text-weight-semibold);font-size:var(--pims-text-caption-size);font-variant-numeric:tabular-nums}   /* «1 / 3» — только на телефоне (там нет превью), слева, без подложки */
 .pims-item-window__nav[hidden],.pims-item-window__thumbs[hidden]{display:none}
-.pims-item-window__thumbs{position:absolute;left:var(--pims-media-inset);bottom:var(--pims-media-inset);display:var(--pims-item-window-thumbs);gap:var(--pims-item-window-tight);right:var(--pims-item-window-thumbs-end);overflow-x:auto;scrollbar-width:none}
+.pims-item-window__thumbs{position:absolute;z-index:var(--pims-z-raised);left:var(--pims-media-inset);bottom:var(--pims-media-inset);display:var(--pims-item-window-thumbs);gap:var(--pims-item-window-tight);right:var(--pims-item-window-thumbs-end);overflow-x:auto;scrollbar-width:none}
 .pims-item-window__thumbs::-webkit-scrollbar{display:none}
 .pims-item-window__thumb{flex:none;width:var(--pims-item-window-thumb);height:var(--pims-item-window-thumb-h);margin:0;padding:0;overflow:hidden;border:var(--pims-item-window-thumb-line) solid transparent;border-radius:var(--pims-radius-small);background:none;cursor:pointer;opacity:var(--pims-disabled-opacity);transition:opacity var(--pims-duration-fast)}
 .pims-item-window__thumb:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset-inset)}
 .pims-item-window__thumb_on{border-color:var(--pims-color-accent);opacity:var(--pims-opacity-visible)}
 .pims-item-window__thumb-img{display:block;width:100%;height:100%;object-fit:cover}
-.pims-item-window__content{display:flex;flex-direction:column;gap:var(--pims-item-window-gap);min-width:0;padding:var(--pims-item-window-pad)}
+.pims-item-window__content{display:flex;flex-direction:column;gap:var(--pims-item-window-gap);min-width:0;overflow:var(--pims-item-window-content-overflow);overscroll-behavior:contain;padding:var(--pims-item-window-pad);scrollbar-width:thin;-webkit-mask:var(--pims-item-window-content-mask);mask:var(--pims-item-window-content-mask)}   /* компьютер: листается только описание, фото стоит; низ уходит под панель через градиент */
 .pims-item-window__head{display:flex;flex-direction:column;align-items:flex-start;gap:var(--pims-item-window-stack);padding-inline-end:var(--pims-modal-actions-room)}
 .pims-item-window__tags{display:flex;flex-wrap:wrap;gap:var(--pims-item-window-tight)}
-.pims-item-window__tag-long{display:var(--pims-item-window-tag-long)}
+.pims-item-window__tags:empty{display:none}   /* у аппарата без «Новинки» меток нет */
+.pims-item-window__title{--pims-text-h3-lg-size:var(--pims-item-window-title)}   /* на телефоне мельче — вкладки видны сразу */
 .pims-item-window__title,.pims-item-window__lead,.pims-item-window__date,.pims-item-window__text,.pims-item-window__note{margin:0}
 .pims-item-window__lead,.pims-item-window__note{color:var(--pims-color-text-secondary)}
 .pims-item-window__date{font-weight:var(--pims-text-weight-semibold)}
 .pims-item-window__speaker{margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer}
 .pims-item-window__speaker:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
-.pims-item-window__speaker-chev{color:var(--pims-color-text-muted)}
 .pims-item-window__tabs{display:flex;flex-direction:column;gap:var(--pims-item-window-stack)}
 .pims-item-window__pane{display:flex;flex-direction:column;gap:var(--pims-item-window-tight)}
 .pims-item-window__pane[hidden]{display:none}
@@ -976,6 +993,12 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-item-window__result-text{display:block;color:var(--pims-color-text-secondary);text-wrap:pretty}
 .pims-item-window__prices{display:flex;flex-direction:column;gap:var(--pims-item-window-tight);--pims-kv-value-wrap:normal;--pims-kv-value-shrink:var(--pims-kv-value-shrink-last);--pims-kv-label-min:min-content}
 .pims-item-window__price{display:flex;flex-direction:column;align-items:stretch;gap:var(--pims-item-window-tight);padding:var(--pims-item-window-stack);border-radius:var(--pims-radius-card);background-color:var(--pims-color-surface);--pims-kv-value-wrap:normal;--pims-kv-value-shrink:var(--pims-kv-value-shrink-last);--pims-kv-label-min:min-content}
+.pims-item-window__price-value{display:grid;justify-items:end;text-align:end}
+.pims-item-window__price-extra{font-family:var(--pims-text-family-body);font-weight:var(--pims-text-weight-regular);font-size:var(--pims-text-caption-size);line-height:var(--pims-text-caption-leading);letter-spacing:normal;color:var(--pims-color-text-muted)}   /* условие цены под суммой: «+ 25 ₽ за линию», «при закупке нитей» (Артур, 16 дек.) */
+.pims-item-window__buy{display:var(--pims-item-window-buy)}   /* «Купить BeeLift» в панели аппарата; на телефоне — только «Арендовать» и «Позвонить» */
+.pims-item-window__buy[hidden]{display:none}
+.pims-item-window__prepay-long{display:var(--pims-item-window-prepay-long)}   /* «Внести предоплату»; на узком телефоне — «Предоплата» */
+.pims-item-window__prepay-short{display:var(--pims-item-window-prepay-short)}
 .pims-item-window__price-name{color:var(--pims-color-text);font-weight:var(--pims-text-weight-semibold)}
 .pims-item-window__subprices{display:grid}
 .pims-item-window__prepay{padding-block-start:var(--pims-item-window-prepay-space)}   /* «Внести предоплату» — дальше от текста, чем строки карточки цены (Артур, 14 дек.) */
@@ -985,10 +1008,6 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-item-window__main_contain{background-color:var(--pims-item-window-photo-bg)}
 .pims-item-window__main_contain .pims-item-window__photo{object-fit:contain}
 .pims-item-window__pm{position:absolute;top:var(--pims-media-inset);right:var(--pims-media-inset)}
-.pims-item-window__meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--pims-item-window-result)),1fr));gap:var(--pims-item-window-tight);padding-block:var(--pims-item-window-stack);border-block:1px solid var(--pims-color-line)}
-.pims-item-window__meta-item{display:grid;gap:var(--pims-chip-gap)}
-.pims-item-window__meta-label{color:var(--pims-color-text-muted)}
-.pims-item-window__meta-value{font-weight:var(--pims-text-weight-semibold)}
 .pims-item-window__own{align-self:stretch;background-color:var(--pims-color-highlight)}
 .pims-item-window__calc-head{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name net" "label net";align-items:center;column-gap:var(--pims-item-window-stack)}
 .pims-item-window__calc-name{grid-area:name}
@@ -1000,14 +1019,10 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-item-window__hp-text{color:var(--pims-color-text-secondary)}
 .pims-item-window__video{align-self:flex-start;max-width:100%;height:auto;min-height:var(--pims-btn-height-lg);padding-block:var(--pims-chip-gap);white-space:normal;text-align:start}
 .pims-item-window__video-more{display:var(--pims-item-window-video-more)}
-.pims-item-window__note[hidden],.pims-item-window__prices[hidden],.pims-item-window__video[hidden],.pims-item-window__own[hidden],.pims-item-window__bar-prepay[hidden]{display:none}
-.pims-item-window__bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--pims-item-window-tight);padding:var(--pims-item-window-bar-pad);border-radius:var(--pims-radius-card);background-color:var(--pims-color-surface-dark);color:var(--pims-color-text-inverse)}
+.pims-item-window__note[hidden],.pims-item-window__prices[hidden],.pims-item-window__video[hidden],.pims-item-window__own[hidden]{display:none}
+.pims-item-window__bar{display:grid;grid-template-columns:var(--pims-item-window-bar-cols);align-items:center;column-gap:var(--pims-item-window-gap);position:relative;inset-inline-start:var(--pims-item-window-bar-shift);width:var(--pims-item-window-bar-width);box-sizing:border-box;padding:var(--pims-item-window-bar-pad);background-color:var(--pims-color-surface-dark);color:var(--pims-color-text-inverse)}   /* во всю ширину окна, без отступов и скруглений: низ скругляет само окно (Артур, 16 дек.); колонки — как у фото и описания */
 .pims-item-window__manager{display:var(--pims-item-window-manager);--pims-color-text:var(--pims-color-text-inverse);--pims-color-text-secondary:var(--pims-color-text-inverse-soft)}
-.pims-item-window__actions{display:flex;flex:1 1 auto;justify-content:var(--pims-item-window-actions-justify);gap:var(--pims-item-window-tight)}
-.pims-item-window__main-btn{flex:1 1 auto;max-width:var(--pims-item-window-main-btn)}
-.pims-item-window__call{width:var(--pims-item-window-call-width);--pims-btn-pad-lg:var(--pims-item-window-call-pad)}
-.pims-item-window__call-label{display:var(--pims-item-window-call-label)}
-.pims-item-window__bar-prepay{display:var(--pims-item-window-bar-prepay)}
+.pims-item-window__actions{display:grid;grid-column:var(--pims-item-window-actions-col);padding-inline-end:var(--pims-item-window-actions-end);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:var(--pims-item-window-tight)}   /* кнопки — по ширине колонки описания, поровну */
 @media (hover:hover){
   .pims-item-window__thumb:hover{opacity:var(--pims-opacity-visible)}
 }
@@ -1049,7 +1064,9 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-page-faq__p:not(:last-child){padding-block-end:var(--pims-page-faq-p-gap)}
 .pims-page-faq__group{margin:0;padding-block-start:var(--pims-page-faq-group-gap);color:var(--pims-color-text-muted)}
 .pims-page-faq__group:first-child{padding-block-start:0}
-.pims-page-faq__list{display:grid;gap:var(--pims-chip-gap);margin:0;padding-inline-start:var(--pims-chip-pad-md)}
+.pims-page-faq__list{display:grid;gap:var(--pims-chip-gap);margin:0;padding:0;list-style:none}   /* по левому краю ответа, без маркеров: строка начинается с жирного «когда / что» (Артур, 16 дек.) */
+.pims-page-faq__br{display:var(--pims-page-faq-br)}
+.pims-page-faq__act{display:flex;padding-block-start:var(--pims-page-faq-p-gap)}
 
 /* ---------- Блок: «Поддержка и практика после мастер-класса» pims-mk-after ----------
    Где: «Мастер-классы» (#after). Заголовок pims-section-head (__head — на десктопе подводка по левому краю второй карточки); __grid: чат __chat (светло-розовая плашка: __chat-head — __chat-copy (__chat-title, __chat-text) и значок __chat-icon;
@@ -1100,6 +1117,10 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-mk-speakers__in{display:flex;flex-direction:column;gap:var(--pims-space-section-head)}
 .pims-mk-speakers__ribbon{--pims-ribbon-item:var(--pims-mk-speakers-item)}
 .pims-mk-speakers__modal-text{min-height:var(--pims-mk-speakers-modal-text-min)}   /* окно одной высоты у всех спикеров */
+.pims-mk-speakers__modal-name{display:var(--pims-mk-speakers-modal-name)}   /* имя и специальность заголовком; на телефоне — плашкой на фото (__modal-plate) */
+.pims-mk-speakers__modal-plate{position:absolute;right:var(--pims-speaker-inset);bottom:var(--pims-speaker-inset);left:var(--pims-speaker-inset);display:var(--pims-mk-speakers-modal-plate);gap:var(--pims-speaker-plate-gap);padding:var(--pims-speaker-plate-pad);border-radius:var(--pims-speaker-plate-radius);background-color:var(--pims-color-glass-strong);color:var(--pims-color-text)}
+.pims-mk-speakers__modal-plate-name{font-family:var(--pims-text-family-body);font-weight:var(--pims-text-weight-semibold);font-size:var(--pims-text-body-size);line-height:var(--pims-speaker-name-leading)}
+.pims-mk-speakers__modal-plate-role{font-family:var(--pims-text-family-body);font-size:var(--pims-speaker-role-size);line-height:var(--pims-text-caption-leading);color:var(--pims-color-text-secondary)}
 .pims-mk-speakers__modal{--pims-photo-modal-pics:var(--pims-mk-speakers-modal-pics);--pims-photo-modal-pics-min:var(--pims-mk-speakers-modal-pics-min)}
 .pims-mk-speakers__card{cursor:pointer}
 .pims-mk-speakers__initials{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--pims-chip-gap);font-family:var(--pims-text-family-head);font-weight:var(--pims-text-head-weight);font-size:var(--pims-mk-speakers-initials);color:var(--pims-color-accent)}
@@ -1162,7 +1183,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
    (__abn-title, __abn-text, квадратики __squares → __square: заполняются по очереди один раз — _filled ставит скрипт; на планшетах скрыты;
    __abn-foot: __abn-sum — __abn-price и рядом __abn-old; «Подробнее» __abn-more (внутри pims-btn) — на телефоне во всю ширину; на планшете вместо неё шеврон в углу __abn-go — круглая pims-btn, значок __abn-go-icon).
    Ноутбук: «С вашей моделью» во всю ширину (текст слева, видео справа), «Без модели» и «Для клиник» ниже двумя половинами; планшет — так же. Телефон — столбиком.
-   Окно абонемента — pims-modal + pims-photo-modal _photo_end; внутри — __abn-tags, __abn-sub, __abn-terms, __abn-price-row. */
+   Окно абонемента — pims-modal + pims-photo-modal _photo_end; внутри — __abn-tags, __abn-sub, __abn-price-row. */
 .pims-mk-price{padding-block-end:var(--pims-space-section-end)}
 .pims-mk-price__in{display:flex;flex-direction:column;gap:var(--pims-space-section-head)}
 .pims-mk-price__head{--pims-section-head-gap-x:var(--pims-mk-price-head-gap)}
@@ -1203,7 +1224,6 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-mk-price__squares{display:var(--pims-mk-price-squares);flex-wrap:wrap;gap:var(--pims-mk-price-tight)}
 .pims-mk-price__square{width:var(--pims-mk-price-square);height:var(--pims-mk-price-square);border-radius:var(--pims-mk-price-square-radius);background-color:var(--pims-mk-price-square-bg);box-shadow:inset 0 0 0 1px var(--pims-mk-price-square-line);transition:background-color var(--pims-mk-price-square-time) var(--pims-easing) calc(var(--pims-mk-price-square-index) * var(--pims-mk-price-square-step)),box-shadow var(--pims-mk-price-square-time) var(--pims-easing) calc(var(--pims-mk-price-square-index) * var(--pims-mk-price-square-step))}
 .pims-mk-price__squares_filled{--pims-mk-price-square-bg:var(--pims-color-highlight);--pims-mk-price-square-line:transparent}
-.pims-mk-price__squares_big{--pims-mk-price-square:var(--pims-mk-price-square-big)}
 .pims-mk-price__abn-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--pims-mk-price-stack);align-self:stretch}
 .pims-mk-price__abn-sum{display:flex;flex-wrap:wrap;align-items:center;column-gap:var(--pims-mk-price-step-gap);row-gap:var(--pims-mk-price-tight)}
 .pims-mk-price__abn-price{font-size:var(--pims-mk-price-abn-price)}
@@ -1213,9 +1233,8 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-mk-price__abn-go{position:absolute;top:var(--pims-mk-price-pad);right:var(--pims-mk-price-pad);display:var(--pims-mk-price-abn-go);--pims-btn-round-size:var(--pims-arrow-size);--pims-btn-icon:var(--pims-arrow-icon)}
 .pims-mk-price__abn-go-icon{transform:translateX(var(--pims-chevron-shift));transition:transform var(--pims-duration-fast)}
 .pims-mk-price__strike{text-decoration:line-through}
-.pims-mk-price__abn-tags{display:flex;flex-wrap:wrap;gap:var(--pims-mk-price-tight)}
+.pims-mk-price__abn-tags{display:flex;flex-wrap:wrap;gap:var(--pims-mk-price-tight);--pims-chip-height-md:var(--pims-mk-price-abn-chip-h);--pims-chip-text-md:var(--pims-mk-price-abn-chip-text);--pims-chip-pad-md:var(--pims-mk-price-abn-chip-pad)}   /* окно абонемента: две метки в одну строку; на телефоне — мелким размером метки (Артур, 16 дек.) */
 .pims-mk-price__abn-sub{margin:0}
-.pims-mk-price__abn-terms{display:grid;gap:var(--pims-mk-price-step-gap);padding-block-start:var(--pims-mk-price-stack);border-top:1px solid var(--pims-color-line)}
 .pims-mk-price__abn-price-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--pims-mk-price-stack)}
 .pims-mk-price__modal-price{font-size:var(--pims-mk-price-modal-price)}
 .pims-mk-price__modal-old{display:grid;gap:var(--pims-mk-price-hair);color:var(--pims-color-text-muted)}
@@ -1245,7 +1264,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-mk-schedule__count{flex:none;color:var(--pims-color-text-secondary)}
 .pims-mk-schedule__rule{flex:1;min-width:0;height:1px;background-color:var(--pims-color-line-strong)}
 .pims-mk-schedule__when{position:relative;flex:none}
-.pims-mk-schedule__when-btn{box-sizing:border-box;touch-action:manipulation;display:inline-flex;align-items:center;gap:var(--pims-chip-gap);height:var(--pims-mk-schedule-when-height);margin:0;padding:var(--pims-mk-schedule-when-pad);border:1px solid var(--pims-mk-schedule-when-line);border-radius:var(--pims-radius-pill);background-color:var(--pims-mk-schedule-when-bg);color:var(--pims-color-text);cursor:pointer;transition:color var(--pims-duration-fast),border-color var(--pims-duration-fast)}
+.pims-mk-schedule__when-btn{box-sizing:border-box;touch-action:manipulation;display:inline-flex;align-items:center;gap:var(--pims-chip-gap);height:var(--pims-mk-schedule-when-height);margin:0;padding:var(--pims-mk-schedule-when-pad);border:1px solid var(--pims-mk-schedule-when-line);border-radius:var(--pims-radius-pill);background-color:var(--pims-mk-schedule-when-bg);color:var(--pims-mk-schedule-when-color);cursor:pointer;transition:color var(--pims-duration-fast),border-color var(--pims-duration-fast)}
 .pims-mk-schedule__when-btn:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
 .pims-mk-schedule__when-btn:active{border-color:var(--pims-color-text-muted)}
 .pims-mk-schedule__when-icon{rotate:var(--pims-mk-schedule-when-turn);transition:rotate var(--pims-duration-fast);--pims-icon-size:var(--pims-mk-schedule-when-icon)}
@@ -1311,6 +1330,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-page-hero__actions{display:flex;flex-direction:var(--pims-page-hero-actions);flex-wrap:wrap;align-self:stretch;gap:var(--pims-page-hero-actions-gap)}
 .pims-page-hero__media{position:relative;grid-column:var(--pims-page-hero-media-col);height:var(--pims-page-hero-media-height);overflow:hidden;border-radius:var(--pims-page-hero-media-radius);background-color:var(--pims-color-surface-dark-2)}
 .pims-page-hero__video,.pims-page-hero__photo{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.pims-page-hero__media::after{content:"";position:absolute;inset:auto 0 0;height:var(--pims-page-hero-media-shade);background:linear-gradient(to top,var(--pims-color-shade),transparent);pointer-events:none}   /* лёгкое затемнение снизу: «Смотреть видео» видна на любом кадре (Артур, 16 дек.) */
 .pims-page-hero__play{position:absolute;top:auto;left:var(--pims-page-hero-play-inset);bottom:var(--pims-page-hero-play-inset);z-index:var(--pims-z-raised)}   /* «Смотреть видео» внизу кадра, как на главной */
 .pims-page-hero_video{--pims-page-hero-media-height:var(--pims-page-hero-video-height)}
 .pims-page-hero_video .pims-page-hero__tiles{display:var(--pims-page-hero-video-tiles)}
@@ -1340,6 +1360,22 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-page-hero__map-home{fill:var(--pims-color-accent-soft)}
 .pims-page-hero__map-route{fill:none;stroke:var(--pims-color-accent);stroke-width:var(--pims-page-hero-map-route-w);stroke-linecap:round;stroke-dasharray:var(--pims-page-hero-map-route-dash)}
 .pims-page-hero__fact-value{font-family:var(--pims-text-family-head);font-weight:var(--pims-text-weight-medium);font-size:var(--pims-text-card-size);line-height:var(--pims-leading-tight);text-align:end;white-space:var(--pims-page-hero-fact-wrap)}
+/* «Аренда»: факты в ряд прямо на красном, без стеклянной подложки (значок · подпись · значение); на планшете и телефоне их нет (_wide) — Артур, 16 дек. */
+.pims-page-hero__facts_row{grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--pims-page-hero-fact-min)),1fr));column-gap:var(--pims-page-hero-row-gap);padding:0;border:0;background-color:transparent;--pims-page-hero-fact-pad:0px;--pims-page-hero-fact-wrap:normal}
+.pims-page-hero__facts_row .pims-page-hero__fact{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"icon label" "icon value";row-gap:var(--pims-page-hero-row-text-gap);background-color:transparent}
+.pims-page-hero__facts_row .pims-page-hero__fact-icon{grid-area:icon}
+.pims-page-hero__facts_row .pims-page-hero__fact-label{grid-area:label}
+.pims-page-hero__facts_row .pims-page-hero__fact-value{grid-area:value;text-align:start}
+/* «Аренда»: плашка «До 140 000 ₽ · в день на одном аппарате» прямо на фото, внизу слева — ведёт к расчёту (#earn) */
+.pims-page-hero__earn{position:absolute;left:var(--pims-page-hero-play-inset);bottom:var(--pims-page-hero-play-inset);z-index:var(--pims-z-raised);display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"value go" "text go";align-items:center;column-gap:var(--pims-hero-nav-item-gap);max-width:var(--pims-page-hero-earn-max);box-sizing:border-box;padding:var(--pims-page-hero-earn-pad);border-radius:var(--pims-hero-nav-radius);background-color:var(--pims-color-surface);color:var(--pims-color-text);text-decoration:none;box-shadow:var(--pims-shadow-card)}
+.pims-page-hero__earn:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
+.pims-page-hero__earn:active{translate:0 var(--pims-btn-press)}
+.pims-page-hero__earn-value{grid-area:value;font-family:var(--pims-text-family-head);font-weight:var(--pims-text-weight-medium);font-size:var(--pims-hero-nav-title-size);line-height:var(--pims-leading-snug)}
+.pims-page-hero__earn-text{grid-area:text;font-family:var(--pims-text-family-body);font-size:var(--pims-text-card-size);line-height:var(--pims-text-card-leading);color:var(--pims-color-text-secondary)}
+.pims-page-hero__earn-go{grid-area:go;color:var(--pims-color-text-muted);transform:translateX(var(--pims-chevron-shift));transition:transform var(--pims-duration-fast);--pims-icon-size:var(--pims-hero-nav-go)}
+@media (hover:hover){
+  .pims-page-hero__earn:hover{--pims-chevron-shift:var(--pims-chevron-shift-hover)}
+}
 
 /* ---------- Блок: страница 404 «Такой страницы нет» pims-notfound ----------
    Где: только Тильда — страница 404 проекта (приёмка 14 дек., п. 7.2). Разметка — source/tilda/pages/notfound.html, источник для сборки — execution/tilda_notfound_src.py.
@@ -1386,6 +1422,8 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-ar-rent{display:flex;flex-direction:column;gap:var(--pims-ar-rent-gap)}
 .pims-ar-rent__bar{display:flex;min-width:0;padding-block-start:var(--pims-ar-rent-gap);border-top:1px solid var(--pims-color-line-strong)}
 .pims-ar-rent__filter{flex:1 1 auto;min-width:0;margin-inline:var(--pims-ar-rent-filter-bleed);padding-inline:var(--pims-ar-rent-filter-inset);scroll-padding-inline:var(--pims-ar-rent-filter-inset);--pims-tab-badge-display:var(--pims-ar-rent-badge);--pims-tab-note-display:var(--pims-ar-rent-note);--pims-tab-rich-pad:var(--pims-ar-rent-tab-pad);--pims-tab-rich-height:var(--pims-ar-rent-tab-height)}
+.pims-ar-rent__price_bar{display:var(--pims-ar-rent-price-bar);flex:none;align-self:center;padding-inline-start:var(--pims-ar-rent-gap)}
+.pims-ar-rent__price_foot{display:var(--pims-ar-rent-price-foot)}
 .pims-ar-rent__long{display:var(--pims-ar-rent-long)}
 .pims-ar-rent__count{display:var(--pims-ar-rent-count);padding-inline-start:var(--pims-chip-gap)}
 .pims-ar-rent__grid{display:grid;grid-template-columns:var(--pims-ar-rent-cols);gap:var(--pims-ar-rent-grid-gap);--pims-card-actions-cols:var(--pims-ar-rent-actions)}
@@ -1423,12 +1461,14 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-ar-quiz__option:active{transform:translateY(var(--pims-btn-press))}
 .pims-ar-quiz__option_selected{background-color:var(--pims-color-surface);color:var(--pims-ar-quiz-selected-fg)}
 .pims-ar-quiz__ic{position:relative;display:grid;place-items:center;width:var(--pims-ar-quiz-ic);height:var(--pims-ar-quiz-ic);overflow:hidden;border-radius:var(--pims-radius-small);background-color:var(--pims-color-glass);font-family:var(--pims-text-family-head);font-size:var(--pims-ar-quiz-ic-icon);--pims-icon-size:var(--pims-ar-quiz-ic-icon)}
-.pims-ar-quiz__ic_photo{background-color:var(--pims-color-surface)}
+.pims-ar-quiz__ic_photo{background-color:var(--pims-color-accent-soft)}   /* аппарат на розовом, как в «Пример расчёта» (Артур, 16 дек.) */
 .pims-ar-quiz__ic-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .pims-ar-quiz__option_selected .pims-ar-quiz__ic{background-color:var(--pims-color-highlight);color:var(--pims-ar-quiz-selected-fg)}
 .pims-ar-quiz__opt-text{display:grid;gap:var(--pims-ar-quiz-tight);min-width:0}
 .pims-ar-quiz__opt-title{font-family:var(--pims-text-family-body);font-weight:var(--pims-text-weight-semibold);font-size:var(--pims-text-body-size);line-height:var(--pims-leading-tight)}
 .pims-ar-quiz__opt-note{font-family:var(--pims-text-family-body);font-size:var(--pims-ar-quiz-note-size);line-height:var(--pims-text-caption-leading);color:var(--pims-color-text-inverse-muted)}
+.pims-ar-quiz__opt-sep{display:var(--pims-ar-quiz-opt-sep)}
+.pims-ar-quiz__opt-price{display:var(--pims-ar-quiz-opt-price);white-space:nowrap}   /* цена — целиком; на телефоне второй строкой (Артур, 16 дек.) */
 .pims-ar-quiz__option_selected .pims-ar-quiz__opt-note{color:var(--pims-ar-quiz-selected-note)}
 .pims-ar-quiz__chat{display:grid;flex:1 1 auto;align-content:start;justify-items:start;gap:var(--pims-ar-quiz-tight);padding-block-start:var(--pims-ar-quiz-chat-top)}
 .pims-ar-quiz__msg{display:flex;align-items:flex-end;gap:var(--pims-ar-quiz-inner)}   /* значок чата и пузырь сообщения */
@@ -1566,9 +1606,10 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 /* ---------- Блок окна: видео pims-video-window ----------
    Где: все страницы — кнопки «Смотреть видео» (data-video, data-src; data-vert — вертикальное). Каркас pims-modal; _vert — узкое окно 9:16.
    __frame: видео __video (вставляет скрипт) или надпись __wait, пока видео нет. При закрытии видео останавливается (pims-ui.js). */
-.pims-video-window{--pims-modal-width:var(--pims-video-window-width);--pims-video-window-r:var(--pims-video-window-ratio)}
+.pims-video-window{--pims-modal-width:var(--pims-video-window-width);--pims-video-window-r:var(--pims-video-window-ratio);--pims-modal-max-height:var(--pims-video-window-modal-h);--pims-modal-pad:var(--pims-video-window-modal-pad);--pims-modal-inner:var(--pims-video-window-inner);--pims-modal-top:var(--pims-video-window-inner);--pims-modal-radius:var(--pims-video-window-radius);--pims-modal-radius-bottom:var(--pims-video-window-radius);--pims-modal-actions-pos:var(--pims-video-window-actions-pos);--pims-modal-overflow:hidden;--pims-modal-close-bg:var(--pims-video-window-close-bg);--pims-modal-close-fg:var(--pims-color-text-inverse);--pims-modal-rise:var(--pims-video-window-rise)}   /* телефон: видео на весь экран на чёрном, крестик сверху поверх видео (Артур, 16 дек.) */
+.pims-video-window__dialog{height:var(--pims-video-window-dialog-h);background-color:var(--pims-video-window-bg)}
 .pims-video-window_vert{--pims-modal-width:var(--pims-video-window-vert);--pims-video-window-r:var(--pims-video-window-ratio-vert)}
-.pims-video-window__frame{position:relative;display:grid;place-items:center;aspect-ratio:var(--pims-video-window-r);max-height:var(--pims-video-window-max);overflow:hidden;border-radius:var(--pims-radius-card);background-color:var(--pims-color-surface-dark)}
+.pims-video-window__frame{position:relative;display:grid;place-items:center;aspect-ratio:var(--pims-video-window-r);max-height:var(--pims-video-window-max);overflow:hidden;border-radius:var(--pims-video-window-frame-radius);background-color:var(--pims-color-surface-dark)}
 .pims-video-window__video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;background-color:var(--pims-color-surface-dark)}
 .pims-video-window__wait{max-width:var(--pims-video-window-wait-max);margin:0;padding:var(--pims-video-window-pad);color:var(--pims-color-text-inverse-soft);text-align:center}
 .pims-video-window__wait[hidden]{display:none}
@@ -1776,7 +1817,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-home-preps__order{width:var(--pims-home-preps-order-width);--pims-btn-pad-lg:var(--pims-home-preps-order-pad)}
 .pims-home-preps__order-label{display:var(--pims-home-preps-order-label)}
 .pims-home-preps__ill{position:relative;align-self:var(--pims-home-preps-ill-align);height:var(--pims-home-preps-ill-height);min-height:var(--pims-home-preps-ill-min);aspect-ratio:var(--pims-home-preps-ill-ratio);overflow:hidden;border-radius:var(--pims-radius-card);background:var(--pims-color-haze)}
-.pims-home-preps__photo{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:var(--pims-home-preps-photo-position)}
+.pims-home-preps__photo{position:var(--pims-home-preps-photo-pos);inset:0;display:block;width:100%;height:var(--pims-home-preps-photo-h);aspect-ratio:var(--pims-home-preps-photo-ratio);object-fit:cover;object-position:var(--pims-home-preps-photo-position)}   /* телефон и планшет: фото в обычном потоке со своей пропорцией — iPhone не показывал фото в рамке, заданной только пропорцией (16 дек.) */
 
 /* ---------- Блок: «Возьмите аппарат в собственность» pims-home-buy ----------
    Где: главная, «Мастер-классы», «Аренда» (#buy; на «Аренде» генератор убирает «Как можно купить»).
@@ -1966,7 +2007,7 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-about__video::after{content:"";position:absolute;inset:0;pointer-events:none;background:var(--pims-color-photo-shade)}
 .pims-about__video:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
 .pims-about__media{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;scale:var(--pims-about-zoom);transition:scale var(--pims-about-video-time) var(--pims-easing)}
-.pims-about__play{position:absolute;inset-inline:var(--pims-about-play-inset);bottom:var(--pims-about-play-inset);z-index:var(--pims-z-raised);scale:var(--pims-about-zoom);transform-origin:0 50%;transition:scale var(--pims-duration-fast)}
+.pims-about__play{position:absolute;inset-inline:var(--pims-about-play-inset);bottom:var(--pims-about-play-inset);z-index:var(--pims-z-raised)}
 .pims-about__stats{display:grid;grid-template-columns:var(--pims-about-stats-cols);gap:var(--pims-about-stats-gap);margin-inline:var(--pims-about-bleed)}
 .pims-about__stat{position:relative;display:flex;flex-direction:column;gap:var(--pims-about-stat-gap);padding:var(--pims-about-stat-pad);border-radius:var(--pims-radius-card);background-color:var(--pims-color-surface);box-shadow:var(--pims-shadow-card)}
 .pims-about__num{font-family:var(--pims-text-family-head);font-weight:var(--pims-text-head-weight);font-size:var(--pims-about-num-size);line-height:var(--pims-about-num-leading);letter-spacing:var(--pims-about-num-tracking);font-variant-numeric:tabular-nums}
@@ -1976,9 +2017,9 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-about__chip{position:absolute;top:var(--pims-about-chip-top);right:var(--pims-about-chip-right);display:var(--pims-about-chip);gap:var(--pims-about-chip-gap);padding:var(--pims-about-chip-pad);border-radius:var(--pims-about-chip-radius);background-color:var(--pims-color-highlight);color:var(--pims-color-text);font-family:var(--pims-text-family-body);font-weight:var(--pims-text-weight-medium);font-size:var(--pims-about-chip-text);line-height:var(--pims-leading-snug);white-space:nowrap;rotate:var(--pims-about-chip-rotate)}
 .pims-about__chip-num{font-family:var(--pims-text-family-head);font-weight:var(--pims-text-head-weight);font-size:var(--pims-about-chip-num);line-height:var(--pims-leading-tight);letter-spacing:var(--pims-about-chip-tracking)}
 @media (hover:hover){
-  .pims-about__video:hover{--pims-about-zoom:var(--pims-about-video-zoom);--pims-play-bg:var(--pims-color-accent-hover)}
+  .pims-about__video:hover{--pims-about-zoom:var(--pims-about-video-zoom);--pims-play-bg:var(--pims-color-accent-hover);--pims-play-zoom:var(--pims-play-zoom-hover)}
 }
-.pims-about__video:active{--pims-about-zoom:1}   /* после наведения: при нажатии видео возвращается на место */
+.pims-about__video:active{--pims-about-zoom:1;--pims-play-zoom:1}   /* после наведения: при нажатии видео возвращается на место */
 
 /* ---------- Блок: обложка главной pims-home-hero ----------
    Где: главная, первый экран (#hm). Высота — по содержимому.

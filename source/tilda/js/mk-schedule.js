@@ -8,6 +8,13 @@
   var $ = function (s, r) { return (r || root).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || root).querySelectorAll(s)); };
   var g = $('#schG'), fl = $('#schF'), mb = $('#schMore'), wb = $('#schS'), wm = $('#schSm');
+  /* темы на телефоне листаются: правый край ряда гаснет, пока справа есть ещё темы (как у вкладок, pims-tabs_more) — видно, что ряд можно пролистать (Артур, 16 дек.) */
+  if (fl) {
+    var flMore = function () { fl.classList.toggle('pims-tabs_more', fl.scrollWidth - fl.clientWidth - fl.scrollLeft > 1); };
+    fl.addEventListener('scroll', flMore, { passive: true });
+    if (window.ResizeObserver) new ResizeObserver(flMore).observe(fl);
+    if (window.MutationObserver) new MutationObserver(flMore).observe(fl, { childList: true });
+  }
   if (g && fl && mb && wb && wm) {
     var TG = 'https://t.me/marina_pims';
     var tg = function (t) { return TG + '?text=' + encodeURIComponent(t); };

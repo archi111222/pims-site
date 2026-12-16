@@ -90,7 +90,7 @@ var CALC={
 
     /* галерея: фото аппарата целиком — на цвете фото, «до и после» — целиком на белом */
     var gal = $('#dvL', M), media = [], mi = 0;
-    var chev = function (d) { return el('svg', 'pims-icon pims-btn__icon', { viewBox: d < 0 ? '7.6 5.1 7.8 13.8' : '8.6 5.1 7.8 13.8', 'aria-hidden': 'true' }, el('path', 0, { fill: 'none', stroke: 'currentColor', 'stroke-width': '1.8', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', d: d < 0 ? 'm14.5 6-6 6 6 6' : 'm9.5 6 6 6-6 6' })); };
+    var chev = function (d) { return el('svg', 'pims-icon pims-btn__icon', { viewBox: d < 0 ? '7.5 4 8 16' : '8.5 4 8 16', 'aria-hidden': 'true' }, el('path', 0, { fill: 'none', stroke: 'currentColor', 'stroke-width': '1.8', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', d: d < 0 ? 'm14.5 6-6 6 6 6' : 'm9.5 6 6 6-6 6' })); };
     var arrow = function (d) { return el('button', 'pims-btn pims-btn_shape_round pims-btn_color_soft', { type: 'button', 'data-m': d, 'data-pims-gallery-step': d, 'aria-label': d < 0 ? 'Предыдущее фото' : 'Следующее фото' }, chev(d)); };
     var go = function (i) {
       if (!media.length) return;
@@ -98,7 +98,7 @@ var CALC={
       var m = media[mi], main = $('.pims-item-window__main', gal), im = $('.pims-item-window__photo', gal);
       main.classList.toggle('pims-item-window__main_contain', m[2] === 'c' || m[2] === 'b');
       if (m[2] === 'c') main.style.setProperty('--pims-item-window-photo-bg', m[3]); else main.style.removeProperty('--pims-item-window-photo-bg');
-      im.src = m[0]; im.alt = m[1]; $('.pims-item-window__caption', gal).textContent = m[1]; $('.pims-item-window__count', gal).textContent = (mi + 1) + ' / ' + media.length;
+      im.src = m[0]; im.alt = m[1]; $('.pims-item-window__count', gal).textContent = (mi + 1) + ' / ' + media.length;
       var ths = $$('.pims-item-window__thumb', gal);
       ths.forEach(function (b, k) { var on = k === mi; b.classList.toggle('pims-item-window__thumb_on', on); b.setAttribute('aria-pressed', on); });
       var t = ths[mi];
@@ -123,20 +123,17 @@ var CALC={
       media = DMED[d.n] || [['media/rc-m8.jpg', d.n, '', '']]; mi = 0;
       var one = media.length < 2 ? { hidden: '' } : {};
       gal.innerHTML = el('div', 'pims-item-window__main', {},
-        el('img', 'pims-item-window__photo', { alt: null, 'data-pims-gallery-photo': true }) + el('span', 'pims-chip pims-item-window__caption') +
-        el('div', 'pims-item-window__nav', one, el('span', 'pims-chip pims-item-window__count') + arrow(-1) + arrow(1)) +
+        el('img', 'pims-item-window__photo', { alt: null, 'data-pims-gallery-photo': true }) +
+        el('div', 'pims-item-window__nav', one, el('span', 'pims-item-window__count') + arrow(-1) + arrow(1)) +
         el('div', 'pims-item-window__thumbs', one, media.map(function (m, i) {
           return el('button', 'pims-item-window__thumb', { type: 'button', 'data-mi': i, 'data-pims-gallery-thumb': true, 'aria-label': m[1] }, el('img', 'pims-item-window__thumb-img', { src: m[0], alt: null, loading: 'lazy' }));
         }).join('')));
       go(0);
-      var fs = ['hour', 'day'].filter(function (x) { return d.m[x]; }), lab = function (x) { return x === 'day' && d.long ? 'В вашей клинике' : F[x]; };
-      $('[data-dv-tags]', M).innerHTML = (d.badge ? el('span', 'pims-chip pims-chip_color_lime', {}, d.badge) : '') + fs.map(function (x) {
-        return el('span', 'pims-chip pims-chip_color_outline', {}, x === 'day' && d.long ? 'На 2 недели или месяц' : x === 'day' ? el('span', 0, {}, 'Посуточно' + el('span', 'pims-item-window__tag-long', {}, ' в&nbsp;вашей клинике')) : F[x]);
-      }).join('');
+      /* над названием — только метка «Новинка»; «Почасово / Посуточно» и строку цен убрали: цены — в карточке и во вкладке «Цены» (Артур, 16 дек.) */
+      $('[data-dv-tags]', M).innerHTML = d.badge ? el('span', 'pims-chip pims-chip_color_lime', {}, d.badge) : '';
       $('[data-dv-title]', M).textContent = d.n;
       var sb = $('[data-dv-sub]', M); sb.hidden = !d.sub; sb.innerHTML = d.sub || '';
       $('[data-dv-desc]', M).innerHTML = DDESC[d.n] || d.t + '.';
-      $('[data-dv-meta]', M).innerHTML = fs.map(function (x) { return el('div', 'pims-item-window__meta-item', {}, el('span', 'pims-item-window__meta-label pims-text-caption', {}, lab(x)) + el('b', 'pims-item-window__meta-value', {}, d.m[x][0] + ' ' + d.m[x][1])); }).join('');
       var own = $('[data-dv-own]', M); own.hidden = !DBUY[d.n];
       if (DBUY[d.n]) { $('[data-dv-own-price]', own).textContent = DBUY[d.n][0]; $('[data-dv-own-text]', own).textContent = DBUY[d.n][1]; }
       var pr = $('[data-dv-prices]', M);

@@ -9,10 +9,10 @@
       "modal",
       "mkslug",
       "tabs",
-      "gallery",
-      "mkdata"
+      "gallery"
     ],
-    "bg": "transparent"
+    "bg": "transparent",
+    "note": "Каталог (модуль mkdata) берёт у блока расписания на той же странице — mk-schedule на «Мастер-классах», home-mk на главной: они стоят выше окна (16 дек.: блок у предела 80 КБ)"
   },
   "mk-win-abn": {
     "page": "master-klassy",

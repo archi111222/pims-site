@@ -9,5 +9,17 @@
       "cookie"
     ],
     "bg": "transparent"
+  },
+  "fab": {
+    "page": "index",
+    "name": "Менеджер на связи",
+    "roots": [
+      "#pimsFab"
+    ],
+    "mods": [
+      "fab",
+      "float"
+    ],
+    "bg": "transparent"
   }
 }

@@ -3,6 +3,7 @@
   Окна ищутся по [data-pims-modal]; открывает первая видимая кнопка из OPEN (или data-pims-modal-open). Плюс окошко «Менеджер на связи» (data-pims-fab).
   Крестик — кнопка data-pims-modal-close с aria-label (у пунктов меню тоже data-pims-modal-close — это ссылки, их не жмём).
 Сервер: PIMS_BASE (по умолчанию http://127.0.0.1:8770/). Код выхода 1, если что-то нашлось."""
+CLOSE_WAIT = 800   # окна уходят с анимацией (16 дек.); без видеокарты на 1440 это до ~0,5 с — ждём с запасом
 import argparse, os, sys
 from playwright.sync_api import sync_playwright
 
@@ -96,7 +97,7 @@ def main():
                         probs += s['out']
                         if s['scroll']: probs += p.evaluate(BAR, mid)
                         # крестик
-                        p.evaluate("(id)=>{const m=document.getElementById(id);const c=[...m.querySelectorAll('button[data-pims-modal-close][aria-label]')].find(x=>x.getBoundingClientRect().width>0);c.click()}", mid); p.wait_for_timeout(350)
+                        p.evaluate("(id)=>{const m=document.getElementById(id);const c=[...m.querySelectorAll('button[data-pims-modal-close][aria-label]')].find(x=>x.getBoundingClientRect().width>0);c.click()}", mid); p.wait_for_timeout(CLOSE_WAIT)
                         if p.evaluate(STATE, mid)['open']: probs.append('крестик не закрыл')
                         # фон
                         s = opn()
@@ -104,14 +105,14 @@ def main():
                             L, T, Rr, Bb = s['box']; pts = [(4, h) for h in (200, 400)] + [(w - 4, 400), (w // 2, 4), (w // 2, (800 if mob else 900) - 4)]
                             pt = next(((x, y) for x, y in pts if not (L <= x <= Rr and T <= y <= Bb)), None)
                             if pt:
-                                p.mouse.click(*pt); p.wait_for_timeout(350)
+                                p.mouse.click(*pt); p.wait_for_timeout(CLOSE_WAIT)
                                 if p.evaluate(STATE, mid)['open']: probs.append(f'щелчок по фону {pt} не закрыл')
                             else:
-                                p.evaluate("(id)=>{const m=document.getElementById(id);const c=[...m.querySelectorAll('button[data-pims-modal-close][aria-label]')].find(x=>x.getBoundingClientRect().width>0);c.click()}", mid); p.wait_for_timeout(300)
+                                p.evaluate("(id)=>{const m=document.getElementById(id);const c=[...m.querySelectorAll('button[data-pims-modal-close][aria-label]')].find(x=>x.getBoundingClientRect().width>0);c.click()}", mid); p.wait_for_timeout(CLOSE_WAIT)
                         # Esc
                         s = opn()
                         if s['open']:
-                            p.keyboard.press('Escape'); p.wait_for_timeout(350)
+                            p.keyboard.press('Escape'); p.wait_for_timeout(CLOSE_WAIT)
                             if p.evaluate(STATE, mid)['open']: probs.append('Esc не закрыл')
                         if p.evaluate("()=>document.documentElement.style.overflow"): probs.append('после закрытия страница не прокручивается')
                     note = 'во весь экран' if s.get('full') else ''

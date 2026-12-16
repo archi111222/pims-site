@@ -17,8 +17,8 @@
       if (document.readyState === 'complete') hgo(); else window.addEventListener('load', hgo);
     }
   }
-  /* логотип и «Мастер‑классы» в меню обложки — наверх этой страницы (на сайте #top); WhatsApp и MAX — пока без номера */
-  root.querySelectorAll('.pims-page-hero__logo, .pims-page-hero__link_current').forEach(function (a) {
+  /* «Мастер‑классы» в меню обложки — наверх этой страницы (на сайте #top); логотип — на главную (Артур, 16 дек.); WhatsApp и MAX — пока без номера */
+  root.querySelectorAll('.pims-page-hero__link_current').forEach(function (a) {
     if (!edit) a.setAttribute('href', location.pathname);
     a.addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
   });

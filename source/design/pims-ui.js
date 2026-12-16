@@ -75,10 +75,17 @@
       });
       return best;
     }
+    /* стрелки и точки ведут к карточке по номеру, а не «на шаг от того места, где лента сейчас»: несколько быстрых нажатий не сбивают ленту.
+       Пока лента едет, привязка к карточкам (scroll-snap) выключена — на iPhone она спорила с прокруткой и лента прыгала (Артур, 16 дек.) */
+    var target = null, endT;
+    function settle() { target = null; root.classList.remove('pims-ribbon_free'); update(); }
     function go(i) {
       i = Math.max(0, Math.min(items.length - 1, i));
+      target = i; root.classList.add('pims-ribbon_free');
       vp.scrollTo({ left: items[i].offsetLeft - items[0].offsetLeft, behavior: 'smooth' });
+      clearTimeout(endT); endT = setTimeout(settle, 900);
     }
+    vp.addEventListener('scrollend', function () { if (target !== null) { clearTimeout(endT); settle(); } });
     function update() {
       var max = vp.scrollWidth - vp.clientWidth - 2;
       var atEnd = vp.scrollLeft >= max;
@@ -112,8 +119,9 @@
     });
     vp.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
     vp.addEventListener('dragstart', function (e) { e.preventDefault(); });
-    if (prev) prev.addEventListener('click', function () { vp.scrollBy({ left: -step(), behavior: 'smooth' }); });
-    if (next) next.addEventListener('click', function () { vp.scrollBy({ left: step(), behavior: 'smooth' }); });
+    var here = function () { return target !== null ? target : current(); };
+    if (prev) prev.addEventListener('click', function () { go(here() - 1); });
+    if (next) next.addEventListener('click', function () { var max = vp.scrollWidth - vp.clientWidth - 2; if (target === null && vp.scrollLeft >= max) return; go(here() + 1); });
     var t;
     vp.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(update, 60); }, { passive: true });
     window.addEventListener('resize', update);
@@ -198,20 +206,30 @@
   /* ---------- окно ---------- */
   if (!P.modal) {
   var lastFocus = null;
+  var OUT = function (m) { return m.classList.contains('pims-menu') ? 'pims-menu_out' : 'pims-modal_out'; };   /* класс ухода — модификатор своего блока */
   var openModal = function (m) {
     var a = document.activeElement;
     if (!(a && a.closest && a.closest('[data-pims-modal]'))) lastFocus = a;   /* из окна в окно — фокус вернётся на кнопку на странице */
+    m.classList.remove(OUT(m));
     m.hidden = false;
     document.documentElement.style.overflow = 'hidden';
     var d = m.querySelector('[role="dialog"]') || m;
     d.setAttribute('tabindex', '-1');
     d.focus();
   };
+  /* закрытие: окно уходит плавно (класс pims-modal_out, у меню — pims-menu_out; анимация из pims-ui.css), потом hidden; без анимации (reduced-motion) — сразу.
+     Страница снова прокручивается, только когда не осталось открытых окон (окно спикера поверх окна мастер-класса) */
+  var OPEN_SEL = '[data-pims-modal]:not([hidden]):not(.pims-modal_out):not(.pims-menu_out)';
+  var openCount = function () { return document.querySelectorAll(OPEN_SEL).length; };
   var closeModal = function (m) {
+    if (!m || m.hidden || m.classList.contains(OUT(m))) return;
     m.querySelectorAll('video').forEach(function (v) { v.pause(); });   /* видео в окне не играет после закрытия */
-    m.hidden = true;
-    document.documentElement.style.overflow = '';
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
+    var out = OUT(m);
+    var done = function () { if (!m.classList.contains(out)) return; m.classList.remove(out); m.hidden = true; };
+    m.classList.add(out);
+    if (getComputedStyle(m).animationName === 'none') done(); else { m.addEventListener('animationend', function f(e) { if (e.target !== m) return; m.removeEventListener('animationend', f); done(); }); setTimeout(done, 600); }
+    if (!openCount()) document.documentElement.style.overflow = '';
+    if (lastFocus && lastFocus.focus && !openCount()) lastFocus.focus();
   };
   document.addEventListener('click', function (e) {
     var o = e.target.closest && e.target.closest('[data-pims-modal-open]');
@@ -227,8 +245,8 @@
   P.modal = window.pimsModal = { open: openModal, close: closeModal };   /* для скриптов страницы, которые сами решают, какое окно открыть */
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
-    var open = document.querySelector('[data-pims-modal]:not([hidden])');
-    if (open) closeModal(open);
+    var open = document.querySelectorAll(OPEN_SEL);
+    if (open.length) closeModal(open[open.length - 1]);   /* верхнее окно — последнее в разметке */
   });
   }
   /* @end */

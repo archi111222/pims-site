@@ -99,3 +99,16 @@
       if (window.ResizeObserver) { var ro = new ResizeObserver(function () { clearTimeout(ro.t); ro.t = setTimeout(setup, 80); }); recs.forEach(function (r) { ro.observe(r); }); }
     });
   }
+  /* цифры «О ПИМС» (500+, 2 500+, 400+, 10 000+) считают от нуля, когда блок показался на экране (Артур, 16 дек.); в редакторе и без анимации — сразу итог */
+  if (all && !edit && !reduce && 'IntersectionObserver' in window) {
+    var nums = root.querySelectorAll('.pims-about__num');
+    var fmt = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); };
+    var count = function (el) {
+      var m = el.textContent.replace(/[\s ]/g, '').match(/^(\d+)(.*)$/); if (!m) return;
+      var to = +m[1], tail = m[2], t0 = null, dur = 1400;
+      var tick = function (t) { if (t0 === null) t0 = t; var k = Math.min(1, (t - t0) / dur); el.textContent = fmt(Math.round(to * (1 - Math.pow(1 - k, 3)))) + tail; if (k < 1) requestAnimationFrame(tick); };
+      el.textContent = '0' + tail; requestAnimationFrame(tick);
+    };
+    var cio = new IntersectionObserver(function (es) { es.forEach(function (en) { if (!en.isIntersecting) return; count(en.target); cio.unobserve(en.target); }); }, { threshold: .6 });
+    nums.forEach(function (n) { cio.observe(n); });
+  }

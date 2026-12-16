@@ -154,9 +154,9 @@
  "mk-speakers": {
   "name": "Мастер-классы ведут практикующие врачи",
   "page": "master-klassy",
-  "size": 42134,
-  "hash": "017372b3",
-  "ver": "mk-speakers@20261215-017372b3",
+  "size": 42145,
+  "hash": "50162469",
+  "ver": "mk-speakers@20261216-50162469",
   "icons": 2
  },
  "mk-after": {
@@ -290,25 +290,25 @@
  "mk-win-abn": {
   "name": "Окно: абонемент",
   "page": "master-klassy",
-  "size": 27746,
-  "hash": "f9294ed5",
-  "ver": "mk-win-abn@20261214-f9294ed5",
+  "size": 30018,
+  "hash": "5d396aaf",
+  "ver": "mk-win-abn@20261216-5d396aaf",
   "icons": 1
  },
  "mk-win-sp": {
   "name": "Окно: спикер",
   "page": "master-klassy",
-  "size": 31079,
-  "hash": "a882442d",
-  "ver": "mk-win-sp@20261215-a882442d",
+  "size": 33209,
+  "hash": "8c595af4",
+  "ver": "mk-win-sp@20261216-8c595af4",
   "icons": 0
  },
  "mk-win-mk": {
   "name": "Окно: мастер-класс",
   "page": "master-klassy",
-  "size": 81614,
-  "hash": "098e9642",
-  "ver": "mk-win-mk@20261215-098e9642",
+  "size": 81254,
+  "hash": "a1627433",
+  "ver": "mk-win-mk@20261216-a1627433",
   "icons": 1
  },
  "mk-hero": {
@@ -322,17 +322,17 @@
  "mk-schedule": {
   "name": "Расписание мастер-классов",
   "page": "master-klassy",
-  "size": 62353,
-  "hash": "1033db38",
-  "ver": "mk-schedule@20261215-1033db38",
+  "size": 62656,
+  "hash": "869764e2",
+  "ver": "mk-schedule@20261216-869764e2",
   "icons": 1
  },
  "mk-price": {
   "name": "Стоимость: с моделью, без модели, абонемент",
   "page": "master-klassy",
-  "size": 38309,
-  "hash": "c4be0737",
-  "ver": "mk-price@20261215-c4be0737",
+  "size": 38410,
+  "hash": "4805d743",
+  "ver": "mk-price@20261216-4805d743",
   "icons": 1
  },
  "mk-formats": {

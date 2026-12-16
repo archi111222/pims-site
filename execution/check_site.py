@@ -49,7 +49,7 @@ with sync_playwright() as pw:
                     modals[t] = opened or 'НЕ ОТКРЫЛОСЬ'
                     if SHOTS and opened and w == 1440:
                         p.screenshot(path=f'{SHOTS}/{name[:-5]}-{opened[0]}-{w}.png')
-                    p.keyboard.press('Escape'); p.wait_for_timeout(300)
+                    p.keyboard.press('Escape'); p.wait_for_timeout(800)   # окна уходят с анимацией (16 дек.)
                     if visible_modals(p):
                         modals[t] = f'{opened} не закрылось по Esc'
                         x = p.query_selector('.mdl:not([hidden]) [data-x], .pims-modal:not([hidden]) [data-pims-modal-close]')

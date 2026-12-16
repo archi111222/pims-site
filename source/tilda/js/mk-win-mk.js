@@ -22,11 +22,10 @@
     };
     /* значки сайта — внутрь svg (в Тильде нет общего спрайта), как делает сборщик со значками разметки */
     var ICO = {
-      'chev-l': ['7.6 5.1 7.8 13.8', '<path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m14.5 6-6 6 6 6"/>'],
-      'chev-r': ['8.6 5.1 7.8 13.8', '<path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m9.5 6 6 6-6 6"/>'],
+      'chev-l': ['7.5 4 8 16', '<path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="m14.5 6-6 6 6 6"/>'],
+      'chev-r': ['8.5 4 8 16', '<path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="m9.5 6 6 6-6 6"/>'],
       cert: ['0 0 24 24', '<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 9h10M7 12.5h6"/><circle cx="16.5" cy="17.5" r="2.5"/><path d="m15.3 19.6-.8 2.9 2-1 2 1-.8-2.9"/></g>'],
-      tg: ['0 0 24 24', '<path fill="currentColor" d="M21.5 4.3 2.9 11.4c-.9.4-.9 1.6.1 1.9l4.6 1.4 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.4 4.8 3.5c.6.4 1.4.1 1.6-.6l3-15.6c.2-.9-.7-1.6-1.5-1.3zm-4 4.1-7.7 6.9-.3 3-1.3-4 9-6.2c.3-.2.6.1.3.3z"/>'],
-      phone: ['0 0 24 24', '<path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M6.6 3.5h3l1.6 4.4-2 1.3a11.5 11.5 0 0 0 5.6 5.6l1.3-2 4.4 1.6v3a2 2 0 0 1-2.1 2A16.6 16.6 0 0 1 4.6 5.6a2 2 0 0 1 2-2.1z"/>']
+      tg: ['0 0 24 24', '<path fill="currentColor" d="M21.5 4.3 2.9 11.4c-.9.4-.9 1.6.1 1.9l4.6 1.4 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.4 4.8 3.5c.6.4 1.4.1 1.6-.6l3-15.6c.2-.9-.7-1.6-1.5-1.3zm-4 4.1-7.7 6.9-.3 3-1.3-4 9-6.2c.3-.2.6.1.3.3z"/>']
     };
     var ico = function (n, cls) { return el('svg', cls, { 'aria-hidden': 'true', viewBox: ICO[n][0] }, ICO[n][1]); };
 
@@ -95,7 +94,7 @@ GAL.volint=GAL.vol;GAL.ind=GAL.vol;GAL.indm=GAL.inmode;GAL.gt=GAL.thr;
     var MEDIA = GAL.inmode, mI = 0, gal = $('#mkL', M);
     var mediaGo = function (i) {
       mI = (i + MEDIA.length) % MEDIA.length; var m = MEDIA[mI], im = $('.pims-item-window__photo', gal);
-      im.src = m[2]; im.alt = m[1]; $('.pims-item-window__caption', gal).textContent = m[1]; $('.pims-item-window__count', gal).textContent = (mI + 1) + ' / ' + MEDIA.length;
+      im.src = m[2]; im.alt = m[1]; $('.pims-item-window__count', gal).textContent = (mI + 1) + ' / ' + MEDIA.length;
       $$('.pims-item-window__thumb', gal).forEach(function (b, k) { var on = k === mI; b.classList.toggle('pims-item-window__thumb_on', on); b.setAttribute('aria-pressed', on); });
     };
     var arrow = function (d) { return el('button', 'pims-btn pims-btn_shape_round pims-btn_color_soft', { type: 'button', 'data-m': d, 'data-pims-gallery-step': d, 'aria-label': d < 0 ? 'Предыдущее фото' : 'Следующее фото' }, ico(d < 0 ? 'chev-l' : 'chev-r', 'pims-icon pims-btn__icon')); };
@@ -103,9 +102,15 @@ GAL.volint=GAL.vol;GAL.ind=GAL.vol;GAL.indm=GAL.inmode;GAL.gt=GAL.thr;
     /* куски окна */
     var chip = function (cls, t) { return el('span', cls, {}, t); };
     var tags = function (x) { return chip('pims-chip pims-chip_color_dark', x.f) + (x.tag ? chip('pims-chip pims-chip_color_lime', x.tag) : ''); };
-    var kv = function (r) { return el('div', 'pims-kv', {}, el('span', 'pims-kv__label', {}, r[0]) + el('b', 'pims-kv__value', {}, r[1])); };
+    /* цена: сумма крупно, условие после неё («+ 25 ₽ за линию», «при закупке нитей») — мелкой строкой под суммой */
+    var money = function (v) {
+      var m = String(v).replace(/<small>([\s\S]*?)<\/small>/, ' $1').match(/^(.*?₽)\s+(\S[\s\S]*)$/);
+      return m ? m[1] + el('span', 'pims-item-window__price-extra', {}, m[2]) : v;
+    };
+    var val = function (v) { return el('b', 'pims-kv__value pims-item-window__price-value', {}, money(v)); };
+    var kv = function (r) { return el('div', 'pims-kv', {}, el('span', 'pims-kv__label', {}, r[0]) + val(r[1])); };
     var kvrow = function (name, price, text, extra) {
-      return el('div', 'pims-item-window__price', {}, el('div', 'pims-kv', {}, el('span', 'pims-kv__label pims-item-window__price-name', {}, name) + el('b', 'pims-kv__value', {}, price)) +
+      return el('div', 'pims-item-window__price', {}, el('div', 'pims-kv', {}, el('span', 'pims-kv__label pims-item-window__price-name', {}, name) + val(price)) +
         (text ? el('p', 'pims-item-window__text pims-text-card', {}, text) : '') + (extra || ''));
     };
     var sec = function (h, c) { return el('div', 'pims-item-window__sec', {}, el('h3', 'pims-item-window__sec-title pims-text-eyebrow', {}, h) + c); };
@@ -118,7 +123,7 @@ GAL.volint=GAL.vol;GAL.ind=GAL.vol;GAL.indm=GAL.inmode;GAL.gt=GAL.thr;
       ['13:30–21:00', 'Практика. У&nbsp;каждого врача свой час и&nbsp;своя модель, спикер рядом и&nbsp;подсказывает параметры и&nbsp;технику. Врачи без модели смотрят и&nbsp;задают вопросы.']];
 
     /* строку спикера под датой дописывает блок окна спикера (mk-win-sp); её стили — в этом блоке, по этим строкам */
-    M.pimsSpCls = ['pims-item-window__speaker', 'pims-item-window__speaker-chev'];
+    M.pimsSpCls = ['pims-item-window__speaker'];
     var others = function () { document.querySelectorAll('[data-pims-modal]').forEach(function (m) { if (m !== M && !m.hidden) P.modal.close(m); }); };
     var last = [-1, 0];
     var openMK = function (i) {
@@ -129,8 +134,8 @@ GAL.volint=GAL.vol;GAL.ind=GAL.vol;GAL.indm=GAL.inmode;GAL.gt=GAL.thr;
       var gl = GAL[x.cv] || GAL[x.type] || GAL.inmode;   /* галерея — по обложке (направлению), иначе по типу */
       MEDIA = x.img ? [['', x.n || x.t, x.img]].concat(gl) : gl;
       var one = MEDIA.length < 2 ? { hidden: true } : {};
-      gal.innerHTML = el('div', 'pims-item-window__main', {}, el('img', 'pims-item-window__photo', { alt: null, 'data-pims-gallery-photo': true }) + el('span', 'pims-chip pims-item-window__caption') +
-        el('div', 'pims-item-window__nav', one, el('span', 'pims-chip pims-item-window__count') + arrow(-1) + arrow(1)) +
+      gal.innerHTML = el('div', 'pims-item-window__main', {}, el('img', 'pims-item-window__photo', { alt: null, 'data-pims-gallery-photo': true }) +
+        el('div', 'pims-item-window__nav', one, el('span', 'pims-item-window__count') + arrow(-1) + arrow(1)) +
         el('div', 'pims-item-window__thumbs', one, MEDIA.map(function (m, k) {
           return el('button', 'pims-item-window__thumb', { type: 'button', 'data-mi': k, 'data-pims-gallery-thumb': true, 'aria-label': m[1] }, el('img', 'pims-item-window__thumb-img', { src: m[2], alt: null }));
         }).join('')));
@@ -163,10 +168,9 @@ GAL.volint=GAL.vol;GAL.ind=GAL.vol;GAL.indm=GAL.inmode;GAL.gt=GAL.thr;
       }).join('')) + TB.map(function (t, k) { return el('div', 'pims-item-window__pane', k === 0 ? { role: 'tabpanel', 'data-p': t[0] } : { role: 'tabpanel', 'data-p': t[0], hidden: true }, t[2]); }).join('');
       $('#mkAct', M).innerHTML = el('div', 'pims-person pims-item-window__manager', {}, el('span', 'pims-person__avatar', {}, el('img', 'pims-person__photo', { src: 'media/av-marina.jpg', alt: null })) +
           el('span', 'pims-person__text', {}, el('b', 'pims-person__name', {}, 'Марина, менеджер ПИМС') + el('span', 'pims-person__role', {}, x.past ? 'напомнит, когда тема снова будет в&nbsp;расписании' : 'запишет вас на&nbsp;мастер‑класс'))) +
-        el('div', 'pims-item-window__actions', {}, (x.past ? el('a', 'pims-btn pims-btn_color_red pims-item-window__main-btn', { href: remText(x), target: '_blank', rel: 'noopener' }, 'Напомнить о&nbsp;следующей дате') :
-          el('a', 'pims-btn pims-btn_color_red pims-item-window__main-btn', { href: tgText(x), target: '_blank', rel: 'noopener' }, ico('tg', 'pims-icon pims-btn__icon') + 'Записаться')) +
-          el('a', 'pims-btn pims-btn_color_ghost pims-item-window__call', { href: 'tel:+79811707828' }, ico('phone', 'pims-icon pims-btn__icon') + el('span', 'pims-item-window__call-label', {}, 'Позвонить')) +
-          (!x.past ? el('button', 'pims-btn pims-btn_color_ghost pims-item-window__bar-prepay', { type: 'button', 'data-call': true }, 'Внести предоплату') : ''));
+        el('div', 'pims-item-window__actions', {}, x.past ? el('a', 'pims-btn pims-btn_color_red', { href: remText(x), target: '_blank', rel: 'noopener' }, 'Напомнить о&nbsp;следующей дате') :
+          el('a', 'pims-btn pims-btn_color_red', { href: tgText(x), target: '_blank', rel: 'noopener' }, ico('tg', 'pims-icon pims-btn__icon') + 'Записаться') +
+          el('button', 'pims-btn pims-btn_color_ghost', { type: 'button', 'data-call': true }, el('span', 'pims-item-window__prepay-long', {}, 'Внести предоплату') + el('span', 'pims-item-window__prepay-short', {}, 'Предоплата')));
       P.run(M);   /* вкладки построены заново: затухание у края ряда (модуль tabs); галерея — пролистывание и свайп (gallery, --pims-gallery-time:, --pims-easing:) */
       others(); P.modal.open(M);
       $('.pims-item-window__body', M).scrollTop = 0;
@@ -208,6 +212,9 @@ GAL.volint=GAL.vol;GAL.ind=GAL.vol;GAL.indm=GAL.inmode;GAL.gt=GAL.thr;
       if (!e.target.closest) return;
       var b = e.target.closest('[data-mkd]');
       if (b) { e.preventDefault(); openDate(+b.dataset.mkd, +b.dataset.mkmo); return; }
+      /* «Подробнее» в ленте главной (/master-klassy#адрес): окно стоит и на главной — открываем здесь, без перехода (Артур, 16 дек.) */
+      var mo = e.target.closest('a[data-mk-more]'), mx = mo && bySlug(mo.hash);
+      if (mx) { e.preventDefault(); openMK(mx.i); return; }
       var n = e.target.closest('[data-mk-next]');
       if (n) {   /* ближайших нет — плитка ведёт к расписанию («Новые даты скоро») обычной ссылкой */
         if (n.dataset.d && n.dataset.m) { e.preventDefault(); openDate(+n.dataset.d, +n.dataset.m); } else if (UP[0]) { e.preventDefault(); openMK(UP[0].i); }

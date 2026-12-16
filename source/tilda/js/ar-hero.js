@@ -16,9 +16,9 @@
     if (!reduce) { if (document.readyState === 'complete') vgo(); else window.addEventListener('load', vgo); }
   }
 
-  /* логотип и пункт «Аренда» — наверх этой страницы, как #top на сайте (сборщик заменил #top на адрес главной) */
+  /* пункт «Аренда» — наверх этой страницы, как #top на сайте; логотип — на главную (Артур, 16 дек.) */
   var al = (all && all.getAttribute('data-tilda-page-alias')) || location.pathname.replace(/^\/+/, '').split('/')[0];
-  root.querySelectorAll('.pims-page-hero__logo, .pims-page-hero__link_current').forEach(function (a) {
+  root.querySelectorAll('.pims-page-hero__link_current').forEach(function (a) {
     if (al) a.setAttribute('href', '/' + al);
     a.addEventListener('click', function (e) { if (edit) return; e.preventDefault(); window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
   });
