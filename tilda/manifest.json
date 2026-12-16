@@ -18,9 +18,9 @@
  "start": {
   "name": "С чего начать",
   "page": "index",
-  "size": 21998,
-  "hash": "2911cef8",
-  "ver": "start@20261216-2911cef8",
+  "size": 21883,
+  "hash": "71bf5adc",
+  "ver": "start@20261216-71bf5adc",
   "icons": 1
  },
  "footer": {
@@ -146,9 +146,9 @@
  "home-buy": {
   "name": "Покупка аппаратов",
   "page": "index",
-  "size": 50179,
-  "hash": "94c0ad33",
-  "ver": "home-buy@20261216-94c0ad33",
+  "size": 50177,
+  "hash": "40296469",
+  "ver": "home-buy@20261216-40296469",
   "icons": 6
  },
  "mk-speakers": {
@@ -179,8 +179,8 @@
   "name": "Шпаргалка: рабочие параметры спикеров",
   "page": "master-klassy",
   "size": 24983,
-  "hash": "d51c72cb",
-  "ver": "mk-lead@20261216-d51c72cb",
+  "hash": "dfd719c3",
+  "ver": "mk-lead@20261216-dfd719c3",
   "icons": 3
  },
  "ct-hero": {
@@ -314,9 +314,9 @@
  "mk-hero": {
   "name": "Обложка «Мастер-классов»",
   "page": "master-klassy",
-  "size": 51109,
-  "hash": "bf0c7836",
-  "ver": "mk-hero@20261216-bf0c7836",
+  "size": 51503,
+  "hash": "a81ac8b5",
+  "ver": "mk-hero@20261216-a81ac8b5",
   "icons": 6
  },
  "mk-schedule": {
@@ -338,9 +338,9 @@
  "mk-formats": {
   "name": "Обучение индивидуально или в клинике",
   "page": "master-klassy",
-  "size": 46055,
-  "hash": "71dafdad",
-  "ver": "mk-formats@20261216-71dafdad",
+  "size": 46271,
+  "hash": "2782c16a",
+  "ver": "mk-formats@20261216-2782c16a",
   "icons": 0
  },
  "cookie": {
