@@ -186,25 +186,25 @@
  "ct-hero": {
   "name": "Обложка «Контакты»",
   "page": "kontakty",
-  "size": 48936,
-  "hash": "81796d7f",
-  "ver": "ct-hero@20261215-81796d7f",
+  "size": 50262,
+  "hash": "9ceaa311",
+  "ver": "ct-hero@20261216-9ceaa311",
   "icons": 9
  },
  "ct-contacts": {
   "name": "Контакты: Марина и форма звонка",
   "page": "kontakty",
-  "size": 36391,
-  "hash": "2600b868",
-  "ver": "ct-contacts@20261214-2600b868",
+  "size": 37569,
+  "hash": "0a488c61",
+  "ver": "ct-contacts@20261216-0a488c61",
   "icons": 4
  },
  "ct-requisites": {
   "name": "Реквизиты",
   "page": "kontakty",
-  "size": 17093,
-  "hash": "2179d7ef",
-  "ver": "ct-requisites@20261211-2179d7ef",
+  "size": 17146,
+  "hash": "13831ddb",
+  "ver": "ct-requisites@20261216-13831ddb",
   "icons": 1
  },
  "ar-how": {
