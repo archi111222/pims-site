@@ -1338,7 +1338,6 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-page-hero_video .pims-page-hero__tiles{display:var(--pims-page-hero-video-tiles)}
 .pims-page-hero__live{flex:none;width:var(--pims-live-dot);height:var(--pims-live-dot);border-radius:var(--pims-radius-pill);background-color:var(--pims-color-accent)}
 @media (hover:hover){
-  .pims-page-hero__fact-link:hover{color:var(--pims-color-highlight)}
   .pims-page-hero__media_video:hover{--pims-play-zoom:var(--pims-play-zoom-hover)}
   .pims-page-hero__link:hover{background-color:var(--pims-color-glass)}
 }
@@ -1346,22 +1345,11 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 /* ---------- Блок: обложка внутренней страницы pims-page-hero — низ с фактами ----------
    Где: «Аренда» (#arhero: плитка «До 140 000 ₽ в день»), «Контакты» (#cthero: плитка адреса, значок __pin). Низ __bottom: плитка pims-hero-nav (__tile-nav) и карточка фактов __facts
    (строки __fact: белый квадрат со значком __fact-icon, подпись __fact-label, значение __fact-value; _wide — только на компьютере, на планшете и телефоне убраны: «Аренда»). На ноутбуке и телефоне плитка и факты друг под другом. */
-.pims-page-hero__bottom{display:grid;grid-template-columns:var(--pims-page-hero-bottom-cols);gap:var(--pims-hero-nav-gap)}
-.pims-page-hero__tile-nav{--pims-hero-nav-item:minmax(0,1fr);--pims-hero-nav-overflow:visible;--pims-hero-nav-flush-size:var(--pims-page-hero-map-thumb)}
 .pims-page-hero__facts{box-sizing:border-box;display:grid;align-content:center;gap:var(--pims-page-hero-facts-gap);margin:0;padding:var(--pims-page-hero-facts-pad);list-style:none;border:1px solid var(--pims-color-glass-line);border-radius:var(--pims-hero-nav-radius);background-color:var(--pims-color-glass)}
 .pims-page-hero__facts_wide{display:var(--pims-page-hero-facts-wide)}
 .pims-page-hero__fact{display:grid;grid-template-columns:auto minmax(min-content,1fr) auto;align-items:center;gap:var(--pims-page-hero-fact-gap);padding:var(--pims-page-hero-fact-pad);border-radius:var(--pims-page-hero-fact-radius);background-color:var(--pims-color-glass)}
 .pims-page-hero__fact-icon{display:grid;place-items:center;width:var(--pims-page-hero-fact-icon);height:var(--pims-page-hero-fact-icon);border-radius:var(--pims-radius-small);background-color:var(--pims-color-surface);color:var(--pims-color-accent);--pims-icon-size:var(--pims-page-hero-fact-icon-size)}
 .pims-page-hero__fact-label{min-width:0;color:var(--pims-color-text-inverse-soft)}
-.pims-page-hero__fact-link{border-radius:var(--pims-radius-small);color:inherit;text-decoration:none;transition:color var(--pims-duration-hover) var(--pims-easing-hover)}
-.pims-page-hero__fact-link:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
-.pims-page-hero__fact-link:active{color:var(--pims-color-text-inverse-soft)}
-.pims-page-hero__pin{position:relative;color:var(--pims-color-accent);--pims-icon-size:var(--pims-page-hero-pin)}
-.pims-page-hero__map{position:absolute;inset:0;display:block;width:100%;height:100%}   /* мини-карта на всю плитку адреса: кварталы, улицы, дом ПИМС с булавкой */
-.pims-page-hero__map-bg{fill:var(--pims-color-surface)}
-.pims-page-hero__map-block{fill:var(--pims-color-surface-soft)}
-.pims-page-hero__map-home{fill:var(--pims-color-accent-soft)}
-.pims-page-hero__map-route{fill:none;stroke:var(--pims-color-accent);stroke-width:var(--pims-page-hero-map-route-w);stroke-linecap:round;stroke-dasharray:var(--pims-page-hero-map-route-dash)}
 .pims-page-hero__fact-value{font-family:var(--pims-text-family-head);font-weight:var(--pims-text-weight-medium);font-size:var(--pims-text-card-size);line-height:var(--pims-leading-tight);text-align:end;white-space:var(--pims-page-hero-fact-wrap)}
 /* «Аренда»: факты в ряд прямо на красном, без стеклянной подложки (значок · подпись · значение); на планшете и телефоне их нет (_wide) — Артур, 16 дек. */
 .pims-page-hero__facts_row{grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--pims-page-hero-fact-min)),max-content));justify-content:start;column-gap:var(--pims-page-hero-row-gap);padding:0;border:0;background-color:transparent;--pims-page-hero-fact-pad:0px;--pims-page-hero-fact-wrap:normal}
@@ -1370,14 +1358,14 @@ main .cta-v>.btn:only-child{grid-column:1/-1}
 .pims-page-hero__facts_row .pims-page-hero__fact-label{grid-area:label}
 .pims-page-hero__facts_row .pims-page-hero__fact-value{grid-area:value;text-align:start}
 /* «Аренда»: плашка «До 140 000 ₽ · в день на одном аппарате» прямо на фото, внизу слева — ведёт к расчёту (#earn) */
-.pims-page-hero__earn{position:absolute;left:var(--pims-page-hero-play-inset);bottom:var(--pims-page-hero-play-inset);z-index:var(--pims-z-raised);display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"value go" "text go";align-items:center;column-gap:var(--pims-hero-nav-item-gap);max-width:var(--pims-page-hero-earn-max);box-sizing:border-box;padding:var(--pims-page-hero-earn-pad);border-radius:var(--pims-hero-nav-radius);background-color:var(--pims-color-surface);color:var(--pims-color-text);text-decoration:none;box-shadow:var(--pims-shadow-card)}
-.pims-page-hero__earn:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
-.pims-page-hero__earn:active{translate:0 var(--pims-btn-press)}
-.pims-page-hero__earn-value{grid-area:value;font-family:var(--pims-text-family-head);font-weight:var(--pims-text-weight-medium);font-size:var(--pims-hero-nav-title-size);line-height:var(--pims-leading-snug)}
-.pims-page-hero__earn-text{grid-area:text;font-family:var(--pims-text-family-body);font-size:var(--pims-text-card-size);line-height:var(--pims-text-card-leading);color:var(--pims-color-text-secondary)}
-.pims-page-hero__earn-go{grid-area:go;color:var(--pims-color-text-muted);transform:translateX(var(--pims-chevron-shift));transition:transform var(--pims-duration-fast);--pims-icon-size:var(--pims-hero-nav-go)}
+.pims-page-hero__plate{position:absolute;left:var(--pims-page-hero-play-inset);bottom:var(--pims-page-hero-play-inset);z-index:var(--pims-z-raised);display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"value go" "text go";align-items:center;column-gap:var(--pims-hero-nav-item-gap);max-width:var(--pims-page-hero-plate-max);box-sizing:border-box;padding:var(--pims-page-hero-plate-pad);border-radius:var(--pims-hero-nav-radius);background-color:var(--pims-color-surface);color:var(--pims-color-text);text-decoration:none;box-shadow:var(--pims-shadow-card)}
+.pims-page-hero__plate:focus-visible{outline:var(--pims-focus-width) solid var(--pims-focus-color);outline-offset:var(--pims-focus-offset)}
+.pims-page-hero__plate:active{translate:0 var(--pims-btn-press)}
+.pims-page-hero__plate-value{grid-area:value;font-family:var(--pims-text-family-head);font-weight:var(--pims-text-weight-medium);font-size:var(--pims-hero-nav-title-size);line-height:var(--pims-leading-snug)}
+.pims-page-hero__plate-text{grid-area:text;font-family:var(--pims-text-family-body);font-size:var(--pims-text-card-size);line-height:var(--pims-text-card-leading);color:var(--pims-color-text-secondary)}
+.pims-page-hero__plate-go{grid-area:go;color:var(--pims-color-text-muted);transform:translateX(var(--pims-chevron-shift));transition:transform var(--pims-duration-fast);--pims-icon-size:var(--pims-hero-nav-go)}
 @media (hover:hover){
-  .pims-page-hero__earn:hover{--pims-chevron-shift:var(--pims-chevron-shift-hover)}
+  .pims-page-hero__plate:hover{--pims-chevron-shift:var(--pims-chevron-shift-hover)}
 }
 
 /* ---------- Блок: страница 404 «Такой страницы нет» pims-notfound ----------

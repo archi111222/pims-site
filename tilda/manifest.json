@@ -186,10 +186,10 @@
  "ct-hero": {
   "name": "Обложка «Контакты»",
   "page": "kontakty",
-  "size": 50262,
-  "hash": "9ceaa311",
-  "ver": "ct-hero@20261216-9ceaa311",
-  "icons": 9
+  "size": 40379,
+  "hash": "675c2348",
+  "ver": "ct-hero@20261216-675c2348",
+  "icons": 6
  },
  "ct-contacts": {
   "name": "Контакты: Марина и форма звонка",
@@ -250,9 +250,9 @@
  "ar-hero": {
   "name": "Обложка «Аренды»",
   "page": "arenda",
-  "size": 49159,
-  "hash": "95c2b694",
-  "ver": "ar-hero@20261216-95c2b694",
+  "size": 49174,
+  "hash": "e6e26053",
+  "ver": "ar-hero@20261216-e6e26053",
   "icons": 8
  },
  "ar-rent": {

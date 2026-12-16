@@ -617,7 +617,6 @@
   --pims-page-hero-media-shade:40%;                  /* затемнение снизу кадра обложки под «Смотреть видео» */
   --pims-page-hero-play-inset:20px;
   /* низ обложки «Аренды» и «Контактов»: плитка и карточка из трёх фактов */
-  --pims-page-hero-bottom-cols:minmax(0,1.1fr) minmax(0,1fr);   /* рядом; на ноутбуке, планшете и телефоне — друг под другом */
   --pims-page-hero-facts-pad:8px;
   --pims-page-hero-facts-gap:6px;
   --pims-page-hero-fact-pad:6px 14px 6px 6px;
@@ -628,12 +627,8 @@
   --pims-page-hero-fact-min:150px;                    /* «Аренда»: ширина факта в ряду — три в ряд от 1024 */
   --pims-page-hero-row-gap:var(--pims-space-xl);   /* три факта подряд слева, не растянуты на всю обложку (Артур, 16 дек.) */
   --pims-page-hero-row-text-gap:2px;                  /* подпись над значением */
-  --pims-page-hero-earn-pad:12px 16px 12px 20px;      /* плашка «До 140 000 ₽» на фото обложки «Аренды» */
-  --pims-page-hero-earn-max:calc(100% - 2 * var(--pims-page-hero-play-inset));
-  --pims-page-hero-pin:40px;                         /* «Контакты»: значок адреса в плитке */
-  --pims-page-hero-map-thumb:var(--pims-hero-nav-flush-size);   /* мини-карта адреса на «Контактах»; на телефоне уже — адрес влезает в строку */
-  --pims-page-hero-map-route-w:3;                     /* пунктир пути к дому на мини-карте, в долях её 100×100 */
-  --pims-page-hero-map-route-dash:1 6;
+  --pims-page-hero-plate-pad:12px 16px 12px 20px;      /* плашка на фото обложки: «До 140 000 ₽» на «Аренде», адрес на «Контактах» */
+  --pims-page-hero-plate-max:calc(100% - 2 * var(--pims-page-hero-play-inset));
   --pims-page-hero-after:var(--pims-space-section-end);   /* _gap: отступ под обложкой — как между секциями («Контакты», «Мастер-классы») */
   --pims-page-hero-shade:var(--pims-color-hero-shade);   /* мягкая подсветка под текстом, как на обложке главной: фон одинаковый на всех внутренних страницах (Артур, 14 дек.) */
   --pims-page-hero-lead-full:inline;                    /* подводка: длинная; на телефоне — короткая («Аренда») */
@@ -1834,7 +1829,6 @@
     --pims-mk-schedule-head-cols:3;                    /* подводка по сетке карточек — со второй колонки (Артур, 9 дек.) */
     --pims-mk-schedule-head-title:1;
     --pims-mk-schedule-head-lead:2;
-    --pims-page-hero-bottom-cols:minmax(0,1fr);
     --pims-quiz-title-size:var(--pims-font-size-4xl);
     --pims-ar-quiz-pad:var(--pims-space-2xl);
     --pims-ar-quiz-box-pad:var(--pims-space-lg);
@@ -2195,7 +2189,6 @@
     --pims-item-window-bar-cols:auto minmax(0,1fr);
     --pims-item-window-actions-end:0px;
     --pims-page-hero-col-gap:0px;
-    --pims-page-hero-bottom-cols:minmax(0,1fr);
     --pims-quiz-title-size:var(--pims-text-h2-size);
     --pims-ar-quiz-cols:minmax(0,1fr);
     --pims-ar-quiz-pad:var(--pims-space-2xl);
@@ -2334,7 +2327,6 @@
     --pims-hero-nav-item:84%;
     --pims-hero-nav-overflow:auto;
     --pims-hero-nav-thumb:80px;                       /* на телефоне миниатюра меньше — тексту плитки шире */
-    --pims-page-hero-map-thumb:64px;
     --pims-hero-nav-thumb-h:74px;
     --pims-hero-nav-title-size:17px;
     --pims-hero-nav-value-size:32px;
@@ -2768,7 +2760,6 @@
     --pims-item-window-title:var(--pims-text-h3-size);
     --pims-page-hero-col-gap:0px;
     --pims-item-window-actions-justify:flex-start;
-    --pims-page-hero-bottom-cols:minmax(0,1fr);
     --pims-page-hero-fact-pad:6px 12px 6px 6px;
     --pims-tab-rich-height:56px;
     --pims-tab-rich-pad:0 18px 0 6px;
